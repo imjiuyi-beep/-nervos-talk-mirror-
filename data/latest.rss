@@ -5,8 +5,109 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Sat, 28 Nov 2026 08:18:48 +0000</lastBuildDate>
+      <lastBuildDate>Sat, 28 Nov 2026 21:23:13 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Q-Day: A Worst-Case Analysis of Crypto Agility</title>
+          <dc:creator><![CDATA[jm9k]]></dc:creator>
+          <category>General</category>
+          <description><![CDATA[
+            <p>Following up on my <a href="https://x.com/jordan_mack/status/2126475949235741016">post on Twitter</a>, we ran a drill at Sōnami to see how quickly we could deploy and test a new lock on CKB using AI if widely used signature schemes broke.</p>
+<hr>
+<h1><a name="p-27939-q-day-a-worst-case-analysis-of-crypto-agility-1" class="anchor" href="https://talk.nervos.org#p-27939-q-day-a-worst-case-analysis-of-crypto-agility-1" aria-label="Heading link"></a>Q-Day: A Worst-Case Analysis of Crypto Agility</h1>
+<p>Cryptography has a finite lifespan. <a href="https://iacr.org/cryptodb/data/paper.php?pubkey=1739">Merkle-Hellman</a>, <a href="https://www.eff.org/press/releases/eff-des-cracker-machine-brings-honesty-crypto-debate">DES</a>, <a href="https://cims.nyu.edu/~regev/papers/gghattack.pdf">GGH</a>, <a href="https://eprint.iacr.org/2007/141">SFLASH</a>, <a href="https://www.win.tue.nl/hashclash/rogue-ca/">MD5</a>, <a href="https://arstechnica.com/information-technology/2009/12/one-leg-of-gsm-encryption-cracked-cell-industry-unimpressed/">A5/1</a>, <a href="https://www.cs.cornell.edu/people/egs/615/rc4_ksaproc.pdf">RC4</a>, <a href="https://security.googleblog.com/2017/02/announcing-first-sha1-collision.html">SHA-1</a>, <a href="https://eprint.iacr.org/2022/214">Rainbow</a>, and <a href="https://www.quantamagazine.org/post-quantum-cryptography-scheme-is-cracked-on-a-laptop-20220824/">SIKE</a> were all trusted, and all broken. This is normal. Now AI is speeding it up. Claude Mythos Preview <a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses">found a new attack on HAWK</a>, and the Ethereum Foundation <a href="https://blog.ethereum.org/2026/11/23/pqai-0">calls AI “a more urgent risk”</a> than quantum computers.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/b/b300ba6ac1db32a071183d8ef07ada6b5a547cf8.png" data-download-href="https://talk.nervos.org/uploads/default/b300ba6ac1db32a071183d8ef07ada6b5a547cf8" title="A timeline shows when well-known ciphers and algorithms were broken. Caesar broke around 850. Vigenère broke in 1863. Enigma broke in 1932. Merkle-Hellman broke in 1982. MD4 broke in 1995. DES broke in 1998. RSA-512 broke in 1999. RC4 broke in 2001. HFE broke in 2003. SHA-0 broke in 2004. GGH signatures broke in 2006. SFLASH broke in 2007. MD5 broke in 2008. A5/1 broke in 2009. Logjam broke 512-bit Diffie-Hellman in 2015. SHA-1 broke in 2017. Rainbow and SIKE both broke in 2022. HAWK was withdrawn in 2026 after a new attack."><img src="https://talk.nervos.org/uploads/default/optimized/2X/b/b300ba6ac1db32a071183d8ef07ada6b5a547cf8_2_690x406.png" alt="A timeline shows when well-known ciphers and algorithms were broken. Caesar broke around 850. Vigenère broke in 1863. Enigma broke in 1932. Merkle-Hellman broke in 1982. MD4 broke in 1995. DES broke in 1998. RSA-512 broke in 1999. RC4 broke in 2001. HFE broke in 2003. SHA-0 broke in 2004. GGH signatures broke in 2006. SFLASH broke in 2007. MD5 broke in 2008. A5/1 broke in 2009. Logjam broke 512-bit Diffie-Hellman in 2015. SHA-1 broke in 2017. Rainbow and SIKE both broke in 2022. HAWK was withdrawn in 2026 after a new attack." data-base62-sha1="pxx1H95GLLn7uzRdOTcAvjRI9Hq" width="690" height="406" srcset="https://talk.nervos.org/uploads/default/optimized/2X/b/b300ba6ac1db32a071183d8ef07ada6b5a547cf8_2_690x406.png, https://talk.nervos.org/uploads/default/optimized/2X/b/b300ba6ac1db32a071183d8ef07ada6b5a547cf8_2_1035x609.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/b/b300ba6ac1db32a071183d8ef07ada6b5a547cf8.png 2x" data-dominant-color="EDEFF2"></a></div><p></p>
+<p>Picture the worst case. A whole class of algorithms breaks at once. Call it Q-Day, whether quantum computers or AI get there first. Reports of drained wallets pour in. You can do nothing, because blockchains all need a hard fork to change their cryptography. You are powerless, waiting for others to save you.</p>
+<p>CKB is the only blockchain that’s different. The lock that controls your address is just a smart contract. Anyone can deploy a new one and move their funds to it, with no fork and no vote.</p>
+<p>So let’s run a drill. What can one person with an AI account do on Q-Day?</p>
+<h2><a name="p-27939-the-drill-2" class="anchor" href="https://talk.nervos.org#p-27939-the-drill-2" aria-label="Heading link"></a>The Drill</h2>
+<p>The goal is simple: build a brand new lock, with signature schemes that no other blockchain uses, and prove it works on a live network.</p>
+<p>We choose two post-quantum schemes from unrelated classes, <strong>HAETAE-5</strong> and <strong>QR-UOV</strong>, then let AI take over. In only <strong>1 hour, 8 minutes, and 48 seconds</strong>, it writes the lock, tests it, deploys it, and sends real transactions.</p>
+<p>In about an hour, two brand new signature schemes are live on a public network.</p>
+<p>We go one step further with formal verification of the lock’s core rules, which takes another 2 hours and 18 minutes. A panel of different models then reviews the code and signs off.</p>
+<h2><a name="p-27939-why-two-signatures-3" class="anchor" href="https://talk.nervos.org#p-27939-why-two-signatures-3" aria-label="Heading link"></a>Why Two Signatures</h2>
+<p>Post-quantum math is young, and many schemes have already fallen. Our lock opens only when <strong>both</strong> signatures are valid.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/5/59efdd439655779c1adca45a346c13f0ef647155.png" data-download-href="https://talk.nervos.org/uploads/default/59efdd439655779c1adca45a346c13f0ef647155" title="Post-quantum signature schemes are grouped by the family of math they use. 20 schemes are broken: GGH, NTRUSign, EagleSign, EHT, HAWK, SFLASH, HFE, Rainbow, GeMSS, HPPC, DME-Sign, 3WISE, VOX, RaCoSS, pqsigRM, FuLeeca, WalnutDSA, KAZ-Sign, Xifrat, and eMLE-Sig. 31 schemes are still standing. Our lock uses HAETAE from the lattice family and QR-UOV from the multivariate family."><img src="https://talk.nervos.org/uploads/default/optimized/2X/5/59efdd439655779c1adca45a346c13f0ef647155_2_534x500.png" alt="Post-quantum signature schemes are grouped by the family of math they use. 20 schemes are broken: GGH, NTRUSign, EagleSign, EHT, HAWK, SFLASH, HFE, Rainbow, GeMSS, HPPC, DME-Sign, 3WISE, VOX, RaCoSS, pqsigRM, FuLeeca, WalnutDSA, KAZ-Sign, Xifrat, and eMLE-Sig. 31 schemes are still standing. Our lock uses HAETAE from the lattice family and QR-UOV from the multivariate family." data-base62-sha1="cPCoUtGv1qv04F66k7CQ9tav9Rj" width="534" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/5/59efdd439655779c1adca45a346c13f0ef647155_2_534x500.png, https://talk.nervos.org/uploads/default/optimized/2X/5/59efdd439655779c1adca45a346c13f0ef647155_2_801x750.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/5/59efdd439655779c1adca45a346c13f0ef647155.png 2x" data-dominant-color="E4E5ED"></a></div><p></p>
+<ul>
+<li><strong>HAETAE-5</strong> is a lattice scheme that won the Korean post-quantum competition (KpqC).</li>
+<li><strong>QR-UOV</strong> is a multivariate scheme in round 3 of NIST’s additional signature process.</li>
+</ul>
+<p>If one family falls, the other still guards the funds.</p>
+<h2><a name="p-27939-the-proof-is-on-chain-4" class="anchor" href="https://talk.nervos.org#p-27939-the-proof-is-on-chain-4" aria-label="Heading link"></a>The Proof Is On-Chain</h2>
+<p>The lock is <a href="https://explorer.ckbdev.com/tx/0x8ace5598c3db2a59b0e3a831b28f545e20549c26b36414e278b46cd53b5a211d?network=Testnet%20Archive">deployed on the CKB testnet</a>, and the <a href="https://github.com/jordanmack/ckb-hybrid-pq-lock">source code</a> is public. These transactions come from four test wallets:</p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Example</th>
+<th>Transaction</th>
+<th>What It Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basic Transfer</td>
+<td><a href="https://explorer.ckbdev.com/tx/0x566b9adc9db439fa2e5d537602edf5d037709bf8c2c0fa0a4d6901bf56ebba8d?network=Testnet%20Archive"><code>0x566b9adc…ebba8d</code></a></td>
+<td>Alice pays 500 CKB to Carol.</td>
+</tr>
+<tr>
+<td>Basic Transfer</td>
+<td><a href="https://explorer.ckbdev.com/tx/0xe9820479547277b4b2c7a4a880141d0c80c9b8e5194420c84c54cdaf0b5b5951?network=Testnet%20Archive"><code>0xe9820479…5b5951</code></a></td>
+<td>Carol spends the cell she received from Alice.</td>
+</tr>
+<tr>
+<td>Several Inputs, One Address</td>
+<td><a href="https://explorer.ckbdev.com/tx/0x81597bd4ab0e70edd01818aa4eb15c1cd02268443be7852bea6f958f300ffcca?network=Testnet%20Archive"><code>0x81597bd4…0ffcca</code></a></td>
+<td>Alice spends 3 cells with one pair of signatures.</td>
+</tr>
+<tr>
+<td>Several Inputs, One Address</td>
+<td><a href="https://explorer.ckbdev.com/tx/0x1b417dcb8ba297d816fdf8fb29611ee2882d79fd07a312c54f1fe95b6c8dbd1f?network=Testnet%20Archive"><code>0x1b417dcb…8dbd1f</code></a></td>
+<td>Dave spends 3 cells with one pair of signatures.</td>
+</tr>
+<tr>
+<td>Two Hybrid Addresses</td>
+<td><a href="https://explorer.ckbdev.com/tx/0xa1486b2bbb9f908219f3c5fd06a7b876fb9e719fda741e6565d4cf5b521d1bb9?network=Testnet%20Archive"><code>0xa1486b2b…1d1bb9</code></a></td>
+<td>Bob and Carol sign together.</td>
+</tr>
+<tr>
+<td>Two Hybrid Addresses</td>
+<td><a href="https://explorer.ckbdev.com/tx/0xc9788d7c57087c4d383122346833150f6224f9bcae288f7cba9fd2bf0458c8b4?network=Testnet%20Archive"><code>0xc9788d7c…58c8b4</code></a></td>
+<td>Alice and Dave sign together.</td>
+</tr>
+<tr>
+<td>Mixed with secp256k1</td>
+<td><a href="https://explorer.ckbdev.com/tx/0x85b47c2d981113250c788ffc693bc497b1a84e439cbe26134c8b5312725c1b0e?network=Testnet%20Archive"><code>0x85b47c2d…5c1b0e</code></a></td>
+<td>Bob’s hybrid input pays with a secp256k1 input.</td>
+</tr>
+<tr>
+<td>Mixed with secp256k1</td>
+<td><a href="https://explorer.ckbdev.com/tx/0x2dbf0ddf7c1b806602356543a537b14e44ff15b414f658f0abca9da9ed2731b3?network=Testnet%20Archive"><code>0x2dbf0ddf…2731b3</code></a></td>
+<td>The same mix in the other order, with Carol.</td>
+</tr>
+</tbody>
+</table>
+</div><p>Each spend has a transaction fee of less than a millionth of a dollar at the current exchange rate.</p>
+<h2><a name="p-27939-this-is-only-a-drill-for-now-5" class="anchor" href="https://talk.nervos.org#p-27939-this-is-only-a-drill-for-now-5" aria-label="Heading link"></a>This Is Only a Drill… For Now</h2>
+<p>The rate of AI discoveries is accelerating, and it’s rewriting our understanding of math and computing. Some of our major pillars will fall.</p>
+<p>This is just a test. We would not use this lock on real funds today. It exists to prove what is possible.</p>
+<p>AI still makes mistakes. Human review matters for anything secure. However, the writing is on the wall.</p>
+<p>AI is quickly becoming the normal way to write code. Soon it will write code better than any human, and the formality of human code review will eventually disappear entirely.</p>
+<p>If a crisis arises, the power to act for yourself and stand apart becomes your strongest asset. Attackers want the biggest payout, so they naturally take aim at the majority. Using your own custom lock moves you out of their crosshairs.</p>
+<p>Today, it’s a drill. On Q-Day, it’s how you save yourself.</p>
+<hr>
+<p>This post was originally published on the Sōnami blog: <a href="https://blog.sonami.cc/posts/post-quantum-hybrid-lock-ckb/">Q-Day: A Worst-Case Analysis of Crypto Agility | Sōnami Blog</a></p>
+            <p><small>2 posts - 2 participants</small></p>
+            <p><a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384</link>
+          <pubDate>Sat, 28 Nov 2026 21:23:13 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11384</guid>
+          <source url="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384.rss">Q-Day: A Worst-Case Analysis of Crypto Agility</source>
+        </item>
         <item>
           <title>Spark Program | CKB 资助追踪器：给 Spark 和社区基金 DAO 建一本公开账 (CKB Funding Tracker)</title>
           <dc:creator><![CDATA[The_Notes_Publisher]]></dc:creator>
@@ -539,24 +640,22 @@ While I’…
           <source url="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371.rss">Show Me the Use Case: Fiber Network Product Hackathon announcement!</source>
         </item>
         <item>
-          <title>What Else Could a Cell Become ? [1]</title>
+          <title>What Else Could a Cell Become ? [1] : Polytype &amp; Metatype</title>
           <dc:creator><![CDATA[ArthurZhang]]></dc:creator>
           <category>Infrastructure</category>
           <description><![CDATA[
-            <p><em>Polytype, Metatype, and the unfinished possibilities of the Cell model</em></p>
-<h1><a name="p-27844-i-revisiting-the-cell-model-1" class="anchor" href="https://talk.nervos.org#p-27844-i-revisiting-the-cell-model-1" aria-label="Heading link"></a><strong>I. Revisiting the Cell model</strong></h1>
+            <h1><a name="p-27844-i-revisiting-the-cell-model-1" class="anchor" href="https://talk.nervos.org#p-27844-i-revisiting-the-cell-model-1" aria-label="Heading link"></a><strong>I. Revisiting the Cell model</strong></h1>
 <p>During CKCON 2026 last month, I found myself returning to a question I had encountered repeatedly whilst developing <a href="https://talk.nervos.org/t/cellscript-a-dsl-for-cell-based-contracts/10193/36">CellScript</a>: how much does the author of one protocol need to know about another before the two can work together?</p>
 <p><a class="mention" href="https://talk.nervos.org/u/hanssen">@Hanssen</a> has approached this through SSRI, <a class="mention" href="https://talk.nervos.org/u/xxuejie">@xxuejie</a> and <a class="mention" href="https://talk.nervos.org/u/janx">@janx</a> through CoBuild, <a class="mention" href="https://talk.nervos.org/u/owk50ga">@OWK50GA</a> through IDL. In CellScript, I introduced <a href="https://github.com/CellScript-Labs/CellScript/issues/9">ProtocolBundle</a> to coordinate the requirements of independently developed contracts. <a class="mention" href="https://talk.nervos.org/u/doitian">@doitian</a> had been wrestling with various aspects of this problem long before many of us began building on CKB.</p>
-<p>Shortly before the conference, <a class="mention" href="https://talk.nervos.org/u/jm9k">@jm9k</a> <a href="https://talk.nervos.org/t/introducing-myelin-a-ckb-aligned-off-chain-cell-session-runtime/10498/11">asked me</a> whether a Myelin session could run an enhanced Cell Model v1.5, with transaction structures and rules beyond those currently supported by CKB L1.</p>
-<p>I gave him a technical answer and went back to writing code, but the question stayed with me. Curiously enough, I always had an intuition whilst developing Myelin that, sooner or later, certain applications would warrant an alternative Cell-like UTXO model, supported alongside the original CKB model. And this question has planted a seed in my mind, and i began to think more seriously about what such a model might look like, and what new possibilities it could open up.</p>
-<p>It seems to me that the community have spent seven years learning how to build protocols around the Cell model. Suppose, for a moment, that we had the luxury of toying with the model itself, with everything we have learnt in the intervening years. Which of our architectural decisions would we make again? Which might we reconsider?</p>
+<p>Shortly before the conference, <a class="mention" href="https://talk.nervos.org/u/jm9k">@jm9k</a> <a href="https://talk.nervos.org/t/introducing-myelin-a-ckb-aligned-off-chain-cell-session-runtime/10498/11">asked me</a> whether a Myelin session could run an enhanced ’Cell Model v1.5‘, with transaction structures and rules beyond those currently supported by CKB L1.</p>
+<p>I gave him a technical answer and went back to writing code. During the development of Myelin, however, I had already vaguely considered supporting alternative Cell-like UTXO models alongside CKB’s native model. His question gave me a reason to revisit the idea.</p>
+<p>The community has spent seven years learning how to build protocols around the Cell model. But what might we do differently if we were designing the Cell model afresh for off-chain and Layer 2 systems?</p>
 <p>I began looking through some of the older Nervos discussions and found several ideas worth dusting off.</p>
-<p>In August 2019, before CKB mainnet went live, Doitian published his <a href="https://talk.nervos.org/t/cell-model-changes-preview-in-v0-19-0/3349?utm_source=chatgpt.com">Cell Model Changes Preview in v0.19.0</a>, exploring a transaction structure in which Scripts and data were stored in separate collections, with Cells referring to their contents through hashes.</p>
-<p>Although this representation did not survive into the Cell model we use today, I find the structural separation between a Script and the Cell referencing it rather interesting.</p>
+<p>In August 2019, before CKB mainnet went live, Doitian published his <a href="https://talk.nervos.org/t/cell-model-changes-preview-in-v0-19-0/3349?utm_source=chatgpt.com">Cell Model Changes Preview in v0.19.0</a>, exploring a transaction structure in which Scripts and data were stored in separate collections, with Cells referring to their contents through hashes. Although this representation never made it into the current Cell model, but separating Script descriptions from Cell Outputs could reduce redundant encoding when multiple Cells share the same Script.</p>
 <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/8/83f58577c0e0aa55fcf12ed8ab8b118478d1a11e.png" data-download-href="https://talk.nervos.org/uploads/default/83f58577c0e0aa55fcf12ed8ab8b118478d1a11e" title=""><img src="https://talk.nervos.org/uploads/default/optimized/2X/8/83f58577c0e0aa55fcf12ed8ab8b118478d1a11e_2_690x432.png" alt="" data-base62-sha1="iPmzH2DZM2lWLMH34JyHVBKX1wO" width="690" height="432" role="presentation" srcset="https://talk.nervos.org/uploads/default/optimized/2X/8/83f58577c0e0aa55fcf12ed8ab8b118478d1a11e_2_690x432.png, https://talk.nervos.org/uploads/default/original/2X/8/83f58577c0e0aa55fcf12ed8ab8b118478d1a11e.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/8/83f58577c0e0aa55fcf12ed8ab8b118478d1a11e.png 2x" data-dominant-color="EBEFEF"></a></div><br>
 <em>Figure 1. The 2019 design separated Script descriptions from Cell Outputs.</em><p></p>
 <p>Two years later, Xuejie’s <a href="https://talk.nervos.org/t/rfc-extensible-udt/5337?utm_source=chatgpt.com">Extensible UDT</a> explored a different aspect of the model. An asset could carry additional validation logic through a vector of extension scripts, allowing monetary conservation and supplementary policies to coexist within a single Type implementation.</p>
-<p>The two proposals concern different things. The former explores how Scripts are represented and referenced; the latter explores how several validation programmes can jointly govern an asset. Read together, they invite an interesting architectural question about the relationship between a Cell and the programmes governing its evolution.</p>
+<p>Could a Cell directly reference several independently identified validation programmes, with each governing a different aspect of its state?</p>
 <p>In 2022, Doitian’s assert proposal separated the conditions of a partial transaction from its signing mechanism. His subsequent <a href="https://github.com/nervosnetwork/ckb/discussions/3638?utm_source=chatgpt.com">And-Then pattern</a>, drawing upon Xuejie’s earlier Chained Lock work, allowed several validation programmes to share a script slot. The OTX prototype developed by Doitian and Ethan in 2023 encountered some of the subtler security problems arising when independently constructed transactions intersect with existing Script Groups.</p>
 <p>The 2024 article on <a href="https://talk.nervos.org/t/the-challenge-to-implement-ownerless-contracts-working-with-any-type-script/7843?utm_source=chatgpt.com">ownerless contracts</a> is particularly relevant to what I have in mind. <strong>Consider a protocol that wishes to enforce conditions on the creation of an asset whose Type slot is already occupied.</strong> Where should its validation logic reside? How can it work with an asset protocol whose author had no knowledge of its existence?</p>
 <p>During the iCKB discussions in 2025, Jan proposed a common Meta Type capable of dispatching constituent scripts. Phroi went further, questioning the number of script slots altogether, exploring independent data regions and considering the storage implications of such a model.</p>
@@ -566,16 +665,16 @@ While I’…
 <p>Looking back through these discussions, I began to recognise two dimensions of composability.</p>
 <p>One concerns how independent protocols discover one another, communicate their requirements and collaborate in constructing a transaction. Much of our work on CKB has been devoted to making this easier.</p>
 <p>The other concerns the object itself. Can an asset become subject to several independently developed protocols, with each retaining its own identity, validation context and authority over its particular concerns?</p>
-<p>I had often approached the second problem through the mechanisms available to the first. Perhaps it would be interesting to approach it from the Cell model instead.</p>
+<p>We had all previously approached object-level composition through transaction construction. I wanted to explore what the Cell itself could express.</p>
 <h1><a name="p-27844-ii-beyond-a-single-type-2" class="anchor" href="https://talk.nervos.org#p-27844-ii-beyond-a-single-type-2" aria-label="Heading link"></a><strong>II. Beyond a single Type</strong></h1>
-<p>One of the things I have always admired about the Cell model is the distinction between Lock and Type. There is a rather profound idea embedded within this modest architectural decision: ownership and legitimate transformation are separate concerns.</p>
+<p>I have always admired CKB’s distinction between Lock and Type: ownership and legitimate transformation are separate concerns.</p>
 <p>I may own an object whose existence is governed by rules beyond my authority. A fungible asset belongs to me, but possession of its private key does not entitle me to increase its monetary supply.</p>
 <p>Now suppose that I hold an asset subject to a vesting agreement and subsequently pledge it as collateral.</p>
 <p>There are three protocols involved. The asset protocol governs issuance and conservation; the vesting protocol determines when certain rights become exercisable; the lending protocol governs the conditions under which the collateral may be released.</p>
 <p>All three describe legitimate concerns about the same asset, and ideally their authors should be able to develop them independently.</p>
 <p>On CKB today, we have several ways of constructing such an arrangement. We could introduce companion Cells, use a specialised Lock, devise a wrapper or seek cooperation from the asset’s existing Type implementation.</p>
 <p>The appropriate choice depends on the application. Nevertheless, the author of a new protocol must often accommodate architectural decisions made by the author of an earlier one.</p>
-<p>I became curious about a simpler and more intuitice arrangement. Suppose the asset retains its original monetary rules and acquires additional validation relationships throughout its existence. Each relationship is represented explicitly in the ledger.</p>
+<p>Suppose an asset could retain its original monetary rules whilst acquiring additional, independently identified constraints throughout its lifetime. Each constraint would be explicitly represented in the ledger.</p>
 <p>I am tentatively calling this proposed model Polytype.</p>
 <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/2/2fb4fe1abec63ee98b9acb7634d903239ddead34.png" data-download-href="https://talk.nervos.org/uploads/default/2fb4fe1abec63ee98b9acb7634d903239ddead34" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/2/2fb4fe1abec63ee98b9acb7634d903239ddead34_2_557x500.png" alt="image" data-base62-sha1="6O2do91tUTWMQ0O9cqEOwpaXSrG" width="557" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/2/2fb4fe1abec63ee98b9acb7634d903239ddead34_2_557x500.png, https://talk.nervos.org/uploads/default/optimized/2X/2/2fb4fe1abec63ee98b9acb7634d903239ddead34_2_835x750.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/2/2fb4fe1abec63ee98b9acb7634d903239ddead34.png 2x" data-dominant-color="EEEEEE"></a></div><p></p>
 <p><em>Figure 3. Independent constraints attached to a common Cell. Companion Cells remain useful wherever separate state or independent concurrency is required.</em></p>
@@ -584,17 +683,15 @@ While I’…
 <p><img src="https://talk.nervos.org/uploads/default/original/2X/8/82fe325278c96db476f4666617737926a675c093.png" alt="image" data-base62-sha1="iGOGsmYyKdYoK2UXrxnIFqCxOLh" width="333" height="73"></p>
 <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/6/6a906c931214aff46aba5ed3cea12d4ca9276a3f.png" data-download-href="https://talk.nervos.org/uploads/default/6a906c931214aff46aba5ed3cea12d4ca9276a3f" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/6/6a906c931214aff46aba5ed3cea12d4ca9276a3f_2_690x473.png" alt="image" data-base62-sha1="fcI2qmntbexokErnO0fHeypL3un" width="690" height="473" srcset="https://talk.nervos.org/uploads/default/optimized/2X/6/6a906c931214aff46aba5ed3cea12d4ca9276a3f_2_690x473.png, https://talk.nervos.org/uploads/default/original/2X/6/6a906c931214aff46aba5ed3cea12d4ca9276a3f.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/6/6a906c931214aff46aba5ed3cea12d4ca9276a3f.png 2x" data-dominant-color="ECEEED"></a></div><p></p>
 <p><em>The admissible transaction space is the intersection of the attached validators’ conditions.</em></p>
-<p>The composition rule is deliberately simple. Given a common transaction context, every attached validator must accept the proposed transition.</p>
-<p>(Of course, the intersection may be empty. Three perfectly respectable protocols, each behaving exactly as intended, could collectively produce an asset that nobody can ever spend. We would have invented a very sophisticated brick.)</p>
+<p>Of course, the intersection may be empty. Three perfectly respectable protocols, each behaving exactly as intended, could collectively produce an asset that nobody can ever spend. We would have invented a very sophisticated brick.</p>
 <h1><a name="p-27844-iii-polytype-3" class="anchor" href="https://talk.nervos.org#p-27844-iii-polytype-3" aria-label="Heading link"></a><strong>III. Polytype</strong></h1>
 <h2><a name="p-27844-a-cell-and-its-relationships-4" class="anchor" href="https://talk.nervos.org#p-27844-a-cell-and-its-relationships-4" aria-label="Heading link"></a><strong>A Cell and its relationships</strong></h2>
 <p>Returning to Doitian’s 2019 proposal, we might find some practical advantages in separating Script descriptions from the Cells that reference them.</p>
 <p>A transaction containing many Cells governed by the same protocol has little reason to encode its complete Script description repeatedly. A transaction-level Script Dictionary could provide a compact representation, whilst the persistent ledger retains independently verifiable Script identities.</p>
 <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/4/47d717602756f8407213151a6470485b917cffab.png" data-download-href="https://talk.nervos.org/uploads/default/47d717602756f8407213151a6470485b917cffab" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/4/47d717602756f8407213151a6470485b917cffab_2_690x499.png" alt="image" data-base62-sha1="afwJlxxrtLLBniiUPEYgOyvLRWj" width="690" height="499" srcset="https://talk.nervos.org/uploads/default/optimized/2X/4/47d717602756f8407213151a6470485b917cffab_2_690x499.png, https://talk.nervos.org/uploads/default/original/2X/4/47d717602756f8407213151a6470485b917cffab.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/4/47d717602756f8407213151a6470485b917cffab.png 2x" data-dominant-color="EBECED"></a></div><p></p>
-<p><em>Figure 4. A possible Polytype encoding inspired by the 2019 Script collection. Dictionary indices are local to a transaction; persistent Script identities remain independently verifiable.</em></p>
+<p>*Figure 4. A possible Polytype encoding inspired by the 2019 Script collection. *</p>
 <p>The choice between hashes, indices and other forms of reference is largely a matter of representation. We could explore any of these without altering the fundamental validation semantics of Polytype.</p>
 <p>What matters semantically is that the relationship between Cells and Types becomes many-to-many. Each Cell can participate in several protocols, and each protocol can govern arbitrarily many Cells.</p>
-<p>This has a particularly interesting consequence for something CKB developers are already familiar with: Script Groups.</p>
 <h2><a name="p-27844-overlapping-type-groups-5" class="anchor" href="https://talk.nervos.org#p-27844-overlapping-type-groups-5" aria-label="Heading link"></a><strong>Overlapping Type Groups</strong></h2>
 <p>One of the virtues of CKB’s Type Script Groups is that they allow a programme to reason about several related Cells at once.</p>
 <p>An asset validator, for instance, can examine a collection of consumed token Cells and compare their combined balance with that of the newly created Cells. The rules of monetary conservation are expressed over the group as a whole.</p>
@@ -607,21 +704,16 @@ While I’…
 <p>Validator A sees the Cells relevant to its monetary rules. B sees those participating in the vesting arrangement. C sees those participating in the lending agreement.</p>
 <p>The runtime derives these groups from the complete Script identities and authenticated contents of the consumed and newly created Cells.</p>
 <p>Doitian’s OTX research becomes especially relevant here. A validator’s understanding of which Cells belong to its group is part of its security model. Group membership must be derived independently of the transaction builder’s intentions.</p>
-<p>There is, naturally, a question of data representation. Independently developed validators require compatible ways of interpreting the state they govern. Phroi’s earlier exploration of separate data regions deserves further attention in this regard.</p>
-<p>I would like to establish the grouping semantics first. There is plenty of room to experiment with how the underlying data ought to be organised.</p>
 <h2><a name="p-27844-the-evolution-of-constraints-6" class="anchor" href="https://talk.nervos.org#p-27844-the-evolution-of-constraints-6" aria-label="Heading link"></a><strong>The evolution of constraints</strong></h2>
 <p>An interesting consequence of Polytype is that the relationships between a Cell and its governing protocols can themselves evolve.</p>
 <p>An asset may acquire a collateral constraint when pledged against a loan and discharge it upon repayment. An immutable-content validator might forbid its own removal, whilst a governance validator might permit its replacement under certain conditions.</p>
 <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/7/7d2e9236231227c96417d2536e77ae0f596eafab.png" data-download-href="https://talk.nervos.org/uploads/default/7d2e9236231227c96417d2536e77ae0f596eafab" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/7/7d2e9236231227c96417d2536e77ae0f596eafab_2_685x500.png" alt="image" data-base62-sha1="hRpsDXZWB25HAyFdfD5qnLHQaHF" width="685" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/7/7d2e9236231227c96417d2536e77ae0f596eafab_2_685x500.png, https://talk.nervos.org/uploads/default/optimized/2X/7/7d2e9236231227c96417d2536e77ae0f596eafab_2_1027x750.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/7/7d2e9236231227c96417d2536e77ae0f596eafab.png 2x" data-dominant-color="EDEEEC"></a></div><br>
 <em>Figure 6. The attachment and removal of a constraint are themselves validated state transitions. The asset retains its original logical Type identity throughout.</em><p></p>
-<p>Since validation groups are derived from both consumed and newly created Cells, removing a Type remains subject to that Type’s own rules. The existing distinction between spending authority and validation authority is preserved.</p>
-<p>This opens up a possibility I find particularly compelling: an asset created today could participate in a protocol invented years later, without its original developer having anticipated that particular relationship.</p>
-<p>I think of this as a form of open-world composability.</p>
+<p>Subject to its existing validation rules and compatible interfaces, an asset issued today could acquire obligations under a protocol developed years later, without its original developer having anticipated that particular arrangement.</p>
+<p>I call this open-world composability.</p>
 <h1><a name="p-27844-iv-metatype-an-experiment-on-ckb-7" class="anchor" href="https://talk.nervos.org#p-27844-iv-metatype-an-experiment-on-ckb-7" aria-label="Heading link"></a><strong>IV. Metatype: an experiment on CKB</strong></h1>
 <p>How much of the proposed semantics could we already express on CKB?</p>
-<p><a class="mention" href="https://talk.nervos.org/u/janx">@janx</a>’s earlier suggestion of a common Meta Type provides a particularly promising starting point. CKB’s RISC-V execution environment gives us considerable freedom to experiment with the interpretation of a Cell without changing the consensus-level structure of the Cell itself.</p>
-<p>I would like to develop it a bit further here as a common composition mechanism occupying the ordinary Type Script slot. A Metatype Cell commits to a collection of logical Types, with the wrapper responsible for enforcing their validation.</p>
-<p>The difficulty lies in preserving the grouping semantics described earlier.</p>
+<p>Building on Jan’s earlier Meta Type proposal, I am experimenting with a common dispatcher occupying CKB’s existing Type Script slot. A Metatype Cell commits to a collection of logical Types, whose validation is enforced by the dispatcher within CKB’s existing consensus rules.</p>
 <p>Suppose two CKB Cells use Metatype, one carrying logical Types A and B, the other carrying A and C. Depending on their physical Script representation, they may belong to different CKB Type Script Groups.</p>
 <p>Yet A must be able to reason about both Cells together.</p>
 <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/b/b107b22c4d6491ebd0256745e797696fac146006.png" data-download-href="https://talk.nervos.org/uploads/default/b107b22c4d6491ebd0256745e797696fac146006" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/b/b107b22c4d6491ebd0256745e797696fac146006_2_526x500.png" alt="image" data-base62-sha1="pg503gi874rSFcYYTx44uhgRS62" width="526" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/b/b107b22c4d6491ebd0256745e797696fac146006_2_526x500.png, https://talk.nervos.org/uploads/default/optimized/2X/b/b107b22c4d6491ebd0256745e797696fac146006_2_789x750.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/b/b107b22c4d6491ebd0256745e797696fac146006.png 2x" data-dominant-color="EDEEEE"></a></div><p></p>
@@ -635,36 +727,25 @@ While I’…
 <p>Polytype and Metatype as two implementations of a common logical validation model. Establishing semantic equivalence between the two would itself be a worthwhile research objective.</p>
 <p><em>There is a pleasant research opportunity here for a DSL such as CellScript as well.</em> Contracts compiled against a sufficiently precise logical validation interface could potentially target both environments.</p>
 <p>I am particularly keen to explore Metatype independently on CKB. Even if the native Polytype experiment never leaves the laboratory, there may be useful things we can learn and put into production on L1.</p>
-<h2><a name="p-27844-where-our-existing-work-comes-together-8" class="anchor" href="https://talk.nervos.org#p-27844-where-our-existing-work-comes-together-8" aria-label="Heading link"></a><strong>Where our existing work comes together</strong></h2>
-<p>We can see that Hanssen’s SSRI provides a means for scripts to expose information and executable behaviour. Wilfrid’s IDL provides a vocabulary for describing interfaces. CoBuild and OTX concern the construction and authorisation of transactions involving independent participants. ProtocolBundle coordinates requirements arising from independently compiled contracts.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/b/be69eea59596f70cf87251e5af2e77716799cb0b.png" data-download-href="https://talk.nervos.org/uploads/default/be69eea59596f70cf87251e5af2e77716799cb0b" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/b/be69eea59596f70cf87251e5af2e77716799cb0b_2_559x500.png" alt="image" data-base62-sha1="ratG2DXVJrjE2eEFkhbI4iub7Un" width="559" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/b/be69eea59596f70cf87251e5af2e77716799cb0b_2_559x500.png, https://talk.nervos.org/uploads/default/optimized/2X/b/be69eea59596f70cf87251e5af2e77716799cb0b_2_838x750.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/b/be69eea59596f70cf87251e5af2e77716799cb0b.png 2x" data-dominant-color="ECEEED"></a></div><p></p>
-<p><em>Figure 8. Protocol discovery, interface description, transaction construction, authorisation and validation within a common composition model. The layers indicate complementary responsibilities rather than mandatory dependencies.</em></p>
-<p>Polytype and Metatype give these capabilities a more explicit object upon which to operate.</p>
-<p>A validator might describe the evidence required to discharge an obligation. A wallet could discover this information and obtain suitable construction logic. Several protocols could contribute requirements to a partially constructed transaction, which could then be examined against their combined conditions.</p>
-<p>I also find Phroi’s suggestion of interpreting Cell data through SSRI-like methods particularly intriguing.</p>
-<p>An iCKB receipt, for example, might expose its economic relationship with CKB through a commonly understood asset interface, despite having a physical representation quite different from that of an ordinary UDT.</p>
-<p>Given sufficiently expressive interfaces, an application might learn something meaningful about an unfamiliar asset without having been written specifically for it.</p>
-<p>We would still have a great deal of work to do in establishing shared semantic conventions. Fortunately, many of the people I mentioned at the beginning of this article are already working on precisely these questions.</p>
-<h1><a name="p-27844-v-an-open-world-of-cells-9" class="anchor" href="https://talk.nervos.org#p-27844-v-an-open-world-of-cells-9" aria-label="Heading link"></a><strong>V. An open world of Cells</strong></h1>
+<h1><a name="p-27844-v-an-open-world-of-cells-8" class="anchor" href="https://talk.nervos.org#p-27844-v-an-open-world-of-cells-8" aria-label="Heading link"></a><strong>V. An open world of Cells</strong></h1>
 <p>This brings me back to <a class="mention" href="https://talk.nervos.org/u/jm9k">@jm9k</a>’s question about Myelin.</p>
-<p>Myelin was originally conceived around close compatibility with CKB’s existing transaction and execution semantics. With Cell Model v1.5 still very much a <code>todo!()</code>, one possible direction is to explore native Polytype in a fast PoS execution layer, with Metatype providing a corresponding representation on L1. A Myelin session might offer another environment in which to investigate some of the same validation semantics, albeit with different assumptions about state progression and settlement.</p>
+<p>A Myelin session or an altenative cell-based L2 system might offer a different environment to investigate some of the same validation semantics, albeit with different assumptions about state progression and settlement.</p>
 <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/5/569dd85e4d9172c3e863965f9e0f87eb575395da.png" data-download-href="https://talk.nervos.org/uploads/default/569dd85e4d9172c3e863965f9e0f87eb575395da" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/5/569dd85e4d9172c3e863965f9e0f87eb575395da_2_501x500.png" alt="image" data-base62-sha1="cmff8LzAXbNilvDfdoBujm0tnGW" width="501" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/5/569dd85e4d9172c3e863965f9e0f87eb575395da_2_501x500.png, https://talk.nervos.org/uploads/default/optimized/2X/5/569dd85e4d9172c3e863965f9e0f87eb575395da_2_751x750.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/5/569dd85e4d9172c3e863965f9e0f87eb575395da.png 2x" data-dominant-color="EAEEED"></a></div><p></p>
 <p><em>Figure 9. Native Polytype execution and Metatype enforcement on CKB. State authentication, settlement and exclusive spending authority require their own cross-layer mechanisms.</em></p>
-<p>I find the prospect of an object travelling between these environments rather intriguing. An asset might undergo thousands of transitions elsewhere before returning to CKB. Ideally, the validators governing its behaviour could retain their logical identities throughout this journey, even as their physical representation changes.</p>
-<p>Phroi has previously expressed reservations about general-purpose L2 development within the Nervos ecosystem. I do share his concern about devoting years to infrastructure that ultimately does little to improve what developers can accomplish on L1.</p>
-<p>This is one of the reasons I am keen to give Metatype independent utility. An experimental execution environment could serve as somewhere to investigate more ambitious architectural ideas; the useful ones could find their way back into CKB through mechanisms available to us today.</p>
+<p>An asset might undergo thousands of state transitions in another execution environment before returning to CKB. I would like its logical Type identities and outstanding obligations to survive the journey, even as its physical representation changes.</p>
+<p>This is one of the reasons I am keen to give Metatype and Polytype independent utility. Experimental execution environments could serve as somewhere to investigate more ambitious architectural ideas, the useful ones could find their way back into CKB through mechanisms available to us today.</p>
 <p>I suspect some of our existing abstractions will survive this exercise remarkably well. Others may become simpler. A few may turn out to have been elaborate solutions to problems peculiar to the original arrangement of script slots.</p>
 <p>Finding out which is which should be rather good fun.</p>
             <p><small>6 posts - 3 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/what-else-could-a-cell-become-1/11370">Read full topic</a></p>
+            <p><a href="https://talk.nervos.org/t/what-else-could-a-cell-become-1-polytype-metatype/11370">Read full topic</a></p>
           ]]></description>
-          <link>https://talk.nervos.org/t/what-else-could-a-cell-become-1/11370</link>
+          <link>https://talk.nervos.org/t/what-else-could-a-cell-become-1-polytype-metatype/11370</link>
           <pubDate>Thu, 26 Nov 2026 09:10:10 +0000</pubDate>
           <discourse:topicPinned>No</discourse:topicPinned>
           <discourse:topicClosed>No</discourse:topicClosed>
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11370</guid>
-          <source url="https://talk.nervos.org/t/what-else-could-a-cell-become-1/11370.rss">What Else Could a Cell Become ? [1]</source>
+          <source url="https://talk.nervos.org/t/what-else-could-a-cell-become-1-polytype-metatype/11370.rss">What Else Could a Cell Become ? [1] : Polytype &amp; Metatype</source>
         </item>
         <item>
           <title>Spark Program | Sigsheet: a unified standard for signing CKB multisig transactions</title>
@@ -2964,16 +3045,18 @@ Total| | $680</p>
           <category>Spark Program</category>
           <description><![CDATA[
             <h1><a name="p-27694-h-1" class="anchor" href="https://talk.nervos.org#p-27694-h-1" aria-label="Heading link"></a></h1>
+<h1><a name="p-27694-h-2" class="anchor" href="https://talk.nervos.org#p-27694-h-2" aria-label="Heading link"></a></h1>
 <p><strong>Project:</strong> FiberVPN<br>
-<strong>Applicant:</strong> Akan Theodore (<code>kd-designs</code> on GitHub: <a href="https://github.com/kd-designs/fibervpn" class="inline-onebox" rel="noopener nofollow ugc">GitHub - kd-designs/fibervpn: Pay-per-hour and pay-per-MB WireGuard VPN exit gateway powered by Nervos Fiber Network · GitHub</a> )<br>
+<strong>Applicant:</strong> Akan Theodore (<code>kd-designs</code> on GitHub: <a href="https://github.com/kd-designs/fibervpn" class="inline-onebox" rel="noopener nofollow ugc">GitHub - kd-designs/fibervpn: Pay-per-hour and pay-per-MB WireGuard VPN exit gateway powered by Nervos Fiber Network · GitHub</a>)<br>
 <strong>Funding requested:</strong> $750 USD equivalent in CKB (payout address shared on approval)<br>
 <strong>Timeline:</strong> 5 weeks<br>
-<strong>Contact:</strong> Nervos Talk DM</p>
+<strong>Contact:</strong> Nervos Talk DM<br>
+<strong>Revision (v2):</strong> Added measurable trial hypotheses (H1-H4), an external-host deployment test, user acquisition plan and an explicit fallback &amp; decision rule if organic testnet usage is low. Budget and timeline unchanged.</p>
 <hr>
-<h3><a name="p-27694-what-fibervpn-is-2" class="anchor" href="https://talk.nervos.org#p-27694-what-fibervpn-is-2" aria-label="Heading link"></a>What FiberVPN Is</h3>
+<h3><a name="p-27694-what-fibervpn-is-3" class="anchor" href="https://talk.nervos.org#p-27694-what-fibervpn-is-3" aria-label="Heading link"></a>What FiberVPN Is</h3>
 <p>FiberVPN is a self-hosted WireGuard exit gateway and browser checkout that sells encrypted VPN tunnels by the hour or by the megabyte over Nervos Fiber Network.</p>
-<p>You open the web page, pick a tier (<code>1 hour / 500 MB</code> or <code>24 hours / 5 GB</code>), pay a Fiber invoice and get a WireGuard QR code and <code>.conf</code> file immediately. You scan it into the official WireGuard app on your phone or laptop, route traffic through the exit node and get disconnected cleanly as soon as the paid time or byte quota hits zero</p>
-<h3><a name="p-27694-why-build-this-3" class="anchor" href="https://talk.nervos.org#p-27694-why-build-this-3" aria-label="Heading link"></a>Why Build This</h3>
+<p>You open the web page, pick a tier (<code>1 hour / 500 MB</code> or <code>24 hours / 5 GB</code>), pay a Fiber invoice and get a WireGuard QR code and <code>.conf</code> file immediately. You scan it into the official WireGuard app on your phone or laptop, route traffic through the exit node and get disconnected cleanly as soon as the paid time or byte quota hits zero.</p>
+<h3><a name="p-27694-why-build-this-4" class="anchor" href="https://talk.nervos.org#p-27694-why-build-this-4" aria-label="Heading link"></a>Why Build This</h3>
 <p>Most commercial VPNs force users into $10+/month subscriptions, email signups or credit card billing just to get encrypted internet on airport, hotel or cafe Wi-Fi for an afternoon. On Bitcoin Lightning, <strong>LNVPN</strong> showed that pay-as-you-go WireGuard tunnels are one of the few micropayment apps people actually return to use.</p>
 <p>FiberVPN brings that same pattern to Fiber without accounts or custodial logins:</p>
 <ul>
@@ -2982,7 +3065,7 @@ Total| | $680</p>
 <li>Every 10 seconds, the quota daemon checks <code>wg show wg0 transfer</code> and tears down any peer whose paid duration or byte limit is reached, recycling its IP back into the <code>/24</code> pool.</li>
 </ul>
 <p><em>How it sits next to other Fiber projects:</em> <code>MeterNet</code> meters local router Wi-Fi per megabyte via <code>openNDS</code> captive-portal rules, while <code>Fiber Paid HTTP</code> gates single HTTP requests behind payment headers. Neither gives a remote user an OS-level encrypted WireGuard tunnel they can turn on from anywhere using the standard WireGuard app.</p>
-<h3><a name="p-27694-how-it-works-4" class="anchor" href="https://talk.nervos.org#p-27694-how-it-works-4" aria-label="Heading link"></a>How It Works</h3>
+<h3><a name="p-27694-how-it-works-5" class="anchor" href="https://talk.nervos.org#p-27694-how-it-works-5" aria-label="Heading link"></a>How It Works</h3>
 <pre><code class="lang-plaintext">Browser generates WireGuard keypair locally (saved in localStorage)
   -&gt; sends publicKey + tier to FiberVPN gateway
   -&gt; gateway validates Curve25519 key, calls fnn new_invoice and returns invoice
@@ -2998,48 +3081,128 @@ Quota daemon (every 10s, backed by SQLite)
 </code></pre>
 <p>The HTTP server runs unprivileged (not as <code>root</code>), scoped via <code>CAP_NET_ADMIN</code> / <code>sudoers</code> strictly to <code>wg set wg0</code> and <code>wg show wg0 transfer</code> with <code>execFile</code> and zero shell interpolation. During the public testnet trial, <code>nftables</code> forwarding on <code>wg0</code> blocks outbound SMTP (<code>25, 465, 587</code>) and BitTorrent while leaving standard web, SSH and DNS ports (<code>80, 443, 53</code>) open so testers cannot get the VPS flagged for spam.</p>
 <p>For reviewers who do not run a local <code>fnn</code> node, <strong>Week 2 puts a public testnet web MVP online</strong> with a built-in <code>@nervosnetwork/fiber-js</code> browser WASM flow alongside the raw invoice QR. You fund from the testnet faucet, pay a <code>15 min / 50 MB</code> test tier right in your browser, scan the WireGuard QR on your phone or laptop and confirm your public IP switches to the exit node and cuts off at expiry.</p>
-<h3><a name="p-27694-applicant-background-5" class="anchor" href="https://talk.nervos.org#p-27694-applicant-background-5" aria-label="Heading link"></a>Applicant Background</h3>
+<h3><a name="p-27694-testnet-trial-goals-hypotheses-post-trial-plan-6" class="anchor" href="https://talk.nervos.org#p-27694-testnet-trial-goals-hypotheses-post-trial-plan-6" aria-label="Heading link"></a>Testnet Trial Goals, Hypotheses &amp; Post-Trial Plan</h3>
+<p>To make the 14-day trial measurable rather than open-ended, every run is evaluated against four pre-registered criteria:</p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hypothesis</th>
+<th>Pass if</th>
+<th>If it fails, report publishes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>H1</strong></td>
+<td>Payment-to-tunnel provisioning works reliably across failure cases</td>
+<td><code>18/18</code> runs pass across 6 failure scenarios x 3 runs (daemon restart mid-session, browser refresh while unpaid, duplicate-key attempt, unpaid flood, byte-cap hit, time expiry) and live median invoice-to-handshake <code>&lt; 10s</code></td>
+<td>Exact failing scenario, error logs and fix</td>
+</tr>
+<tr>
+<td><strong>H2</strong></td>
+<td>Cutoff and IP cleanup leak neither capacity nor addresses</td>
+<td><code>0</code> leaked IPs in <code>/24</code> pool after disconnect/restart and peer cut off within <code>&lt;= 15s</code> of reaching time or byte limit</td>
+<td>Cutoff delay histogram and orphaned peer logs</td>
+</tr>
+<tr>
+<td><strong>H3</strong></td>
+<td>An independent operator can deploy an exit node without manual liquidity babysitting</td>
+<td>At least <code>1</code> external operator (recruited from Nervos Talk or dev peers, confirming on this thread before Week 4) runs <code>docker compose</code> + <code>wg0</code> on a sandboxed VPS and processes <code>&gt;= 5</code> tunnels with <code>&lt;= 2</code> manual liquidity actions</td>
+<td>Setup time, every manual action in minutes, <code>fnn</code> channel friction and config bugs hit (if no outside host volunteers by Week 3, a fresh second-region VPS is spun up solely from the public README and labeled self-operated)</td>
+</tr>
+<tr>
+<td><strong>H4</strong></td>
+<td>Real users complete end-to-end mobile/desktop sessions without getting stuck</td>
+<td><code>&gt;= 10</code> distinct testers across iOS, Android, macOS or Linux complete a paid tunnel (IP switch + automatic cutoff) and answer a 4-question feedback form on drop-offs and willingness to use</td>
+<td>Exact split of open-trial vs closed-beta testers, drop-off step (faucet, WASM or WireGuard import) and raw user feedback</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>User acquisition plan (Weeks 4-5):</strong></p>
+<ul>
+<li>Rather than just posting a link and waiting, run a <strong>recruited closed beta</strong> alongside the open public trial: post a 2-minute mobile guide on Nervos Talk and X (<code>#CKB</code> / <code>#FiberNetwork</code>) and directly invite <code>10</code> testers (CKB builders plus local developers/students on public Wi-Fi across iOS, Android, macOS and Linux) with no paid incentives.</li>
+<li>Ship <code>npx fibervpn connect</code> alongside the web UI so AI agent and CLI builders can test ephemeral exit IPs programmatically.</li>
+</ul>
+<p><strong>Fallback if organic/unassisted traffic is still near zero:</strong><br>
+Because testnet VPN traffic requires faucet CKB and routing real traffic through a test box, unassisted organic signups may still stay low. If that happens:</p>
+<ol>
+<li><strong>Report the real count openly:</strong> Publish the exact split between unassisted organic users and direct closed-beta testers without padding numbers.</li>
+<li><strong>Prove reliability &amp; deployability anyway:</strong> Run a <strong>48-hour automated suite</strong> (50+ scripted connect → real HTTP transfer → byte-cap cutoff → IP recycle cycles) alongside the <strong>external-host deployment test (H3)</strong> and publish all logs in <code>FIBER_NOTES.md</code>.</li>
+<li><strong>Decision rule:</strong> If <code>H1-H4</code> pass, the closing report documents what a mainnet version would need once stable-value Fiber routing is live, without claiming it. If technical checks pass but user demand is weak, publish that negative demand finding plainly and stop at the open-source reference.</li>
+</ol>
+<p><em>Note on scope:</em> Testnet payments use free faucet CKB, so the trial validates end-to-end reliability, external-host deployability and UX friction. With USDI ceasing operations, there is no public mainnet stable-value Fiber asset to price VPN bandwidth in yet, so mainnet deployment, real-money billing, stablecoins and multi-region commercial operations remain out of scope for this grant.</p>
+<h3><a name="p-27694-risks-mitigations-7" class="anchor" href="https://talk.nervos.org#p-27694-risks-mitigations-7" aria-label="Heading link"></a>Risks &amp; Mitigations</h3>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fewer than 10 outside users join organically</td>
+<td>Run the recruited 10-tester closed beta (no paid incentives) plus the 48-hour 50-cycle automated suite; report organic and closed-beta counts separately</td>
+</tr>
+<tr>
+<td>External host drops out or none volunteers by Week 3</td>
+<td>Confirm backup/external host on this thread before Week 4; if none volunteers, deploy a fresh second-region VPS solely from the public README and label it self-operated</td>
+</tr>
+<tr>
+<td><code>fnn</code> or browser <code>@nervosnetwork/fiber-js</code> WASM bug blocks checkout</td>
+<td>Pin the <code>fnn</code> release, keep raw Fiber invoice QR/string checkout as a zero-WASM fallback and file every upstream bug in <code>FIBER_NOTES.md</code></td>
+</tr>
+<tr>
+<td>Public testnet exit node abused for spam or torrents</td>
+<td><code>nftables</code> blocks outbound SMTP (<code>25, 465, 587</code>) and BitTorrent on <code>wg0</code>, limits active peers per IP and caps per-session bytes</td>
+</tr>
+</tbody>
+</table>
+</div><h3><a name="p-27694-applicant-background-8" class="anchor" href="https://talk.nervos.org#p-27694-applicant-background-8" aria-label="Heading link"></a>Applicant Background</h3>
 <p>I’m Akan Theodore (<code>kd-designs</code>), an independent full-stack developer working mostly with TypeScript, Node.js services and Linux networking. I haven’t run a public <code>fnn</code> node before, so Week 1 tackles live Pudge testnet channel opening and <code>wg set</code> peer provisioning on a Linux VPS up front before building the browser UI on top of it.</p>
-<h3><a name="p-27694-what-already-exists-vs-what-the-grant-funds-6" class="anchor" href="https://talk.nervos.org#p-27694-what-already-exists-vs-what-the-grant-funds-6" aria-label="Heading link"></a>What Already Exists vs. What the Grant Funds</h3>
-<p>An initial <code>v0.1.0</code> core is already written in TypeScript ( <a href="http://github.com/kd-designs/fibervpn" class="inline-onebox" rel="noopener nofollow ugc">GitHub - kd-designs/fibervpn: Pay-per-hour and pay-per-MB WireGuard VPN exit gateway powered by Nervos Fiber Network · GitHub</a> ) and runs locally today:</p>
+<h3><a name="p-27694-what-already-exists-vs-what-the-grant-funds-9" class="anchor" href="https://talk.nervos.org#p-27694-what-already-exists-vs-what-the-grant-funds-9" aria-label="Heading link"></a>What Already Exists vs. What the Grant Funds</h3>
+<p>An initial <code>v0.1.0</code> core is already written in TypeScript (<code>github.com/kd-designs/fibervpn</code>) and runs locally today:</p>
 <ul>
 <li>Curve25519 base64 key validation rejecting malformed or shell-injected keys (<code>src/wireguard.ts</code>)</li>
 <li><code>/24</code> IP pool allocator (<code>IpPoolAllocator</code>), <code>.conf</code> builder and <code>WgCliAdapter</code> using <code>execFile('wg', ...)</code></li>
-<li><code>FnnRpcClient</code> wired to FNN’s <code>new_invoice</code> and <code>get_invoice</code> JSON-RPC schema plus an in-memory mock (<code>src/fiber-rpc.ts</code>)</li>
+<li><code>FnnRpcClient</code> targeting FNN’s <code>new_invoice</code> and <code>get_invoice</code> JSON-RPC schema plus an offline mock (<code>src/fiber-rpc.ts</code>)</li>
 <li><code>VpnManager</code> with post-payment IP allocation, concurrent activation locking, duplicate-active-key protection and automatic time/byte quota cutoffs (<code>src/manager.ts</code>)</li>
 <li>8 passing unit tests (<code>npm test</code>) and a local simulation (<code>npm run demo</code>)</li>
 </ul>
 <p><strong>What this grant funds (5 weeks):</strong></p>
 <ul>
-<li><strong>Live Linux + WireGuard + <code>fnn</code> gateway:</strong> Provisioning <code>wg0</code> NAT/forwarding, <code>nftables</code> port filtering and a funded Pudge testnet <code>fnn</code> node on a public Linux VPS.</li>
+<li><strong>Live Linux + WireGuard + <code>fnn</code> gateway:</strong> Provisioning <code>wg0</code> NAT/forwarding, <code>nftables</code> port filtering and a funded Pudge testnet <code>fnn</code> node on a public Linux VPS, packaged as a reproducible <code>docker compose</code> stack for external hosts.</li>
 <li><strong>Public browser MVP (Week 2):</strong> Hosted testnet page with client-side Curve25519 keygen (<code>localStorage</code>-backed), <code>@nervosnetwork/fiber-js</code> WASM checkout alongside raw invoice QRs and WireGuard QR rendering.</li>
-<li><strong>SQLite persistence &amp; restart reconciliation (Week 3):</strong> Persisting sessions and byte checkpoints in SQLite so daemon restarts clean up peers that expired offline and never reset <code>wg</code> byte counters.</li>
-<li><strong>14-day public testnet trial &amp; verifier (Weeks 4-5):</strong> Opening the testnet exit node to Nervos Talk testers for two weeks, publishing a standalone status/verification CLI (<code>npx fibervpn status &lt;payment_hash&gt;</code>), recording an unedited mobile WireGuard demo video and posting the closing report with testnet payment hashes and honest latency/failure notes.</li>
+<li><strong>SQLite persistence &amp; 6-scenario failure lab (Week 3):</strong> Persisting sessions and byte checkpoints in SQLite so daemon restarts clean up peers that expired offline and never reset <code>wg</code> byte counters, verified across 18 automated runs (<code>6 scenarios x 3</code>).</li>
+<li><strong>14-day public testnet trial, external host test &amp; verifier (Weeks 4-5):</strong> Opening the testnet exit node to <code>&gt;= 10</code> testers, onboarding <code>&gt;= 1</code> external host confirmed on this thread before Week 4 (or deploying a fresh second-region VPS solely from the public README and labeling it self-operated if no outside volunteer steps up), publishing append-only JSON session logs and a verification CLI (<code>npx fibervpn report logs/</code> + <code>npx fibervpn status &lt;payment_hash&gt;</code>), filing any <code>fnn</code> / <code>fiber-js</code> issues upstream in <code>FIBER_NOTES.md</code>, recording an unedited mobile WireGuard demo video and posting the closing report with H1-H4 outcomes.</li>
 </ul>
-<h3><a name="p-27694-deliverables-timeline-7" class="anchor" href="https://talk.nervos.org#p-27694-deliverables-timeline-7" aria-label="Heading link"></a>Deliverables &amp; Timeline</h3>
+<h3><a name="p-27694-deliverables-timeline-10" class="anchor" href="https://talk.nervos.org#p-27694-deliverables-timeline-10" aria-label="Heading link"></a>Deliverables &amp; Timeline</h3>
 <ul>
-<li><strong>Week 1: Live <code>wg0</code> + <code>fnn</code> testnet node:</strong> Linux VPS running WireGuard <code>wg0</code>, <code>nftables</code> rules and a funded Pudge testnet <code>fnn</code> node; first real invoice-to-peer-add test passed</li>
+<li><strong>Week 1: Live <code>wg0</code> + <code>fnn</code> testnet node:</strong> Linux VPS running WireGuard <code>wg0</code>, <code>nftables</code> rules and a funded Pudge testnet <code>fnn</code> node; first real invoice-to-peer-add test passed.</li>
 <li><strong>Week 2: Public testnet web MVP:</strong> Hosted demo URL posted on this thread with browser <code>@nervosnetwork/fiber-js</code> + QR checkout, WireGuard QR generation and live peer status board.</li>
-<li><strong>Week 3: Persistence &amp; quota cutoff suite:</strong> SQLite session recovery across restarts and live cutoff tests for both time expiry and byte-cap exhaustion.</li>
-<li><strong>Weeks 4-5: 14-day community trial, CLI &amp; wrap-up:</strong> Two weeks of public testnet usage, verification CLI published, unedited mobile WireGuard cutoff video recorded and closing report posted.</li>
+<li><strong>Week 3: Persistence &amp; failure lab:</strong> SQLite session recovery across restarts and <code>18/18</code> automated failure-lab cutoff tests passing.</li>
+<li><strong>Weeks 4-5: 14-day community trial, external host &amp; final closing report:</strong> External-host deployment verified (or self-operated second-region fallback labeled), <code>&gt;= 10</code> tester sessions (plus 10 closed-beta sessions and 50-cycle automated suite if organic count is low) logged, <code>npx fibervpn report logs/</code> CLI published, unedited mobile WireGuard video recorded and a final closing report posted on this thread containing: (1) <code>H1-H4</code> pass/fail results table, (2) testnet channel-funding tx hashes on Pudge Explorer and reproducible JSON logs, (3) structured user &amp; external-host feedback summary and (4) <code>FIBER_NOTES.md</code> upstream issue links.</li>
 </ul>
-<h3><a name="p-27694-budget-750-usd-in-ckb-8" class="anchor" href="https://talk.nervos.org#p-27694-budget-750-usd-in-ckb-8" aria-label="Heading link"></a>Budget: $750 USD in CKB</h3>
+<h3><a name="p-27694-budget-750-usd-in-ckb-11" class="anchor" href="https://talk.nervos.org#p-27694-budget-750-usd-in-ckb-11" aria-label="Heading link"></a>Budget: $750 USD in CKB</h3>
 <p>Priced by milestone (no VPS hardware or hosting fees billed separately):</p>
 <ul>
-<li><strong>Week 1 ($150):</strong> Linux VPS <code>wg0</code> setup, <code>nftables</code> rules and testnet <code>fnn</code> channel liquidity</li>
+<li><strong>Week 1 ($150):</strong> Linux VPS <code>wg0</code> setup, <code>nftables</code> rules, <code>docker compose</code> packaging and testnet <code>fnn</code> channel liquidity</li>
 <li><strong>Week 2 ($200):</strong> Public testnet web MVP, client-side keygen, WASM checkout and WireGuard QR UI</li>
-<li><strong>Week 3 ($200):</strong> SQLite persistence, restart reconciliation and automated quota cutoff tests</li>
-<li><strong>Weeks 4-5 ($200):</strong> 14-day public trial, verification CLI, walkthrough video and closing report</li>
+<li><strong>Week 3 ($200):</strong> SQLite persistence, restart reconciliation and 6-scenario failure lab</li>
+<li><strong>Weeks 4-5 ($200):</strong> 14-day trial, external host onboarding, verification CLI, walkthrough video and H1-H4 closing report</li>
 </ul>
-<h3><a name="p-27694-how-anyone-can-verify-9" class="anchor" href="https://talk.nervos.org#p-27694-how-anyone-can-verify-9" aria-label="Heading link"></a>How Anyone Can Verify</h3>
+<h3><a name="p-27694-how-anyone-can-verify-12" class="anchor" href="https://talk.nervos.org#p-27694-how-anyone-can-verify-12" aria-label="Heading link"></a>How Anyone Can Verify</h3>
 <ol>
-<li><strong>Right now (local repo):</strong> Clone <a href="http://github.com/kd-designs/fibervpn" class="inline-onebox" rel="noopener nofollow ugc">GitHub - kd-designs/fibervpn: Pay-per-hour and pay-per-MB WireGuard VPN exit gateway powered by Nervos Fiber Network · GitHub</a> , run <code>npm install &amp;&amp; npm test &amp;&amp; npm run demo</code> to verify the 8 tests, key validation, concurrency guard and quota cutoff simulation.</li>
+<li><strong>Right now (local repo):</strong> Clone <code>github.com/kd-designs/fibervpn</code>, run <code>npm install &amp;&amp; npm test &amp;&amp; npm run demo</code> to verify the 8 tests, key validation, concurrency guard and quota cutoff simulation.</li>
 <li><strong>From Week 2:</strong> Open the live testnet URL, pay a testnet Fiber invoice via the browser WASM flow (or your own Fiber node), scan the WireGuard QR in the official WireGuard app, check <code>ifconfig.me</code> before and after connecting and watch traffic stop at expiry.</li>
-<li><strong>At completion:</strong> Run <code>npx fibervpn status &lt;payment_hash&gt;</code> against our public logs and watch the unedited phone-to-WireGuard walkthrough video.</li>
+<li><strong>At completion:</strong> Run <code>npx fibervpn report logs/</code> and <code>npx fibervpn status &lt;payment_hash&gt;</code> against our published append-only logs, check the external host’s confirmation reply on this thread, review <code>FIBER_NOTES.md</code> and watch the unedited phone-to-WireGuard walkthrough video.</li>
 </ol>
-<h3><a name="p-27694-maintenance-10" class="anchor" href="https://talk.nervos.org#p-27694-maintenance-10" aria-label="Heading link"></a>Maintenance</h3>
-<p>For 6 months after completion, I will keep <code>fibervpn</code> updated against <code>fnn</code> JSON-RPC changes and answer setup issues on GitHub within 48 hours.</p>
-            <p><small>2 posts - 2 participants</small></p>
+<h3><a name="p-27694-maintenance-13" class="anchor" href="https://talk.nervos.org#p-27694-maintenance-13" aria-label="Heading link"></a>Maintenance</h3>
+<p>For 6 months after completion I will keep <code>fibervpn</code> updated against <code>fnn</code> JSON-RPC changes and answer setup issues on GitHub within 48 hours. The public testnet web MVP stays online so reviewers can continue testing it.</p>
+            <p><small>3 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/spark-program-fibervpn-pay-per-hour-wireguard-tunnels-over-fiber/11300">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/spark-program-fibervpn-pay-per-hour-wireguard-tunnels-over-fiber/11300</link>
@@ -4684,45 +4847,6 @@ On every pull request <a href="https://talk.nervos.org/t/ckb-pulse-today-a-new-l
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11268</guid>
           <source url="https://talk.nervos.org/t/ckb-pulse-today-a-new-look-lessons-from-real-fixes-and-ckb-inside-your-tools/11268.rss">CKB Pulse today: a new look, lessons from real fixes, and CKB inside your tools</source>
-        </item>
-        <item>
-          <title>Spark Program | CKB script regression fixtures: reproducible tests for review findings</title>
-          <dc:creator><![CDATA[it44]]></dc:creator>
-          <category>Spark Program</category>
-          <description><![CDATA[
-            <p>Applicant: it44 · GitHub: agentcontrolmap/ckb-script-fixtures (public repo; links will follow in a reply once the forum allows them) · Contact: replies in this thread<br>
-Funding requested: $600 USD equivalent, paid in USDI · Duration: 4 weeks · License: MIT</p>
-<p><strong>1. What this is</strong><br>
-Open-source test fixtures (Rust, ckb-testtool, runnable with <code>cargo test</code>) that turn review findings about CKB scripts into executable, reproducible checks: a “naive” version that accepts the bad transaction and a “hardened” version that rejects it, so a maintainer sees the issue and the fix in one run. Not a scanner, not an audit, not a new security framework.</p>
-<p><strong>2. Existing work (not requested for funding)</strong></p>
-<ul>
-<li>Escrow review, five points (group inputs, refund/release race, fee burn on permissionless refund, minimum-capacity remainder, terms not validated at creation): my post <span class="hashtag-raw">#2</span> in the “Spark Program | CKB Escrow Security Test Kit” topic (topic 11150).</li>
-<li>Public repo agentcontrolmap/ckb-script-fixtures with the first fixtures already in place (seven scenarios on a toy escrow lock, naive vs hardened; the README lists what they do NOT show). CI passes on a clean checkout: workflow run <span class="hashtag-raw">#3</span> in the repo’s Actions tab.</li>
-<li>Price-feed question (upper bound on the update timestamp): my post <span class="hashtag-raw">#3</span> in the “Asset Price Oracle on Nervos Network” topic (topic 10800). The maintainer’s reply (post <span class="hashtag-raw">#5</span>) agrees the scenario is valid for the deployed <code>price_feed_type</code> and says an on-chain bound is worth investigating.</li>
-</ul>
-<p><strong>3. Deliverables (4 weeks)</strong></p>
-<ul>
-<li>M1 (week 1): minimum-capacity remainder fixture on a local dev chain, plus CI on the repo as it stands. Acceptance: clean checkout, <code>cargo test</code> passes, README says what each fixture shows and does NOT show.</li>
-<li>M2 (week 2): fixture for the feed-timestamp scenario against a local copy of the logic, only if public source allows a standalone reproduction; otherwise publish why and the exact missing input.</li>
-<li>M3 (week 3): the same method on ONE further public CKB script with its owner’s consent; negative results published too.</li>
-<li>M4 (week 4): final report: planned vs done, limitations, owner feedback if given.</li>
-</ul>
-<p><strong>4. Budget</strong><br>
-M1 remaining work $100 · M2 $200 · M3 $200 · M4 report $100. Total $600. The fixtures already published are not charged. No recurring costs.</p>
-<p><strong>5. Verification</strong><br>
-Everything is reproducible from a clean checkout; every claim in the report is tagged as run, read-only, or unverified. Weekly updates in this thread.</p>
-<p><strong>6. Risks</strong><br>
-Owners may not engage (then published as independent work, disclosed); fixtures show the behaviour of the code given, not an audit or guarantee; scope limited to the listed scripts. A negative result is still reported.</p>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/spark-program-ckb-script-regression-fixtures-reproducible-tests-for-review-findings/11264">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/spark-program-ckb-script-regression-fixtures-reproducible-tests-for-review-findings/11264</link>
-          <pubDate>Thu, 19 Nov 2026 10:45:02 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11264</guid>
-          <source url="https://talk.nervos.org/t/spark-program-ckb-script-regression-fixtures-reproducible-tests-for-review-findings/11264.rss">Spark Program | CKB script regression fixtures: reproducible tests for review findings</source>
         </item>
   </channel>
 </rss>
