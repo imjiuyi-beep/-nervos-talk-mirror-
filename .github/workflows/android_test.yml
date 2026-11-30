@@ -29,14 +29,14 @@ jobs:
             adb install -r tessera-app.apk
             adb shell am start -n xyz.tessera.app/.MainActivity
             sleep 14
-            echo "===== UI DUMP ANALYZE ====="
-            python3 scripts/tap2.py analyze
             adb exec-out screencap -p > shot_0_home.png
             python3 scripts/tap2.py tap 可编程; sleep 3; adb exec-out screencap -p > shot_1_ckb.png
             python3 scripts/tap2.py tap 交易; sleep 3; adb exec-out screencap -p > shot_2_trade.png
             python3 scripts/tap2.py tap 验证; sleep 3; adb exec-out screencap -p > shot_3_verify.png
             python3 scripts/tap2.py tap 资产; sleep 2
-            python3 scripts/tap2.py tap 收款; sleep 2; adb exec-out screencap -p > shot_5_receive.png
+            python3 scripts/tap2.py tap 付款; sleep 2; adb exec-out screencap -p > shot_5_send.png
+            adb shell input keyevent 4; sleep 1
+            python3 scripts/tap2.py tap 收款; sleep 2; adb exec-out screencap -p > shot_6_receive.png
             ls -la *.png
       - uses: actions/upload-artifact@v4
         with:
