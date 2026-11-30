@@ -30,9 +30,10 @@ jobs:
             adb install -r tessera-app.apk
             adb shell am start -n xyz.tessera.app/.MainActivity
             sleep 12
-            SIZE=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | head -1)
+            SIZE=$(adb shell wm size | tr -d '\r' | grep -oE '[0-9]+x[0-9]+' | head -1)
             W=${SIZE%x*}; H=${SIZE#*x}
-            echo "screen $W x $H"
+            [ -z "$W" ] && W=320 && H=640
+            echo "SCREEN_RESOLVED=$W x $H"
             TY=$((H*93/100)); BY=$((H*64/100))
             adb exec-out screencap -p > shot_0_home.png
             adb shell input tap $((W*375/1000)) $TY; sleep 3; adb exec-out screencap -p > shot_1_ckb.png
