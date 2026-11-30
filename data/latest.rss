@@ -5,8 +5,419 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Sat, 28 Nov 2026 21:23:13 +0000</lastBuildDate>
+      <lastBuildDate>Mon, 30 Nov 2026 04:29:46 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Freight on Nervos: participation, sponsorship, and app discovery</title>
+          <dc:creator><![CDATA[Birdmannn]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>Hello everyone. Let’s think through a simple idea from a sponsor’s perspective.</p>
+<p>There are three main parties: the <strong>**participant**</strong>, the <strong>**developer**</strong>, and the <strong>**sponsor**</strong>. A freight also has a creator, who configures and publishes it. The creator may be the developer, a sponsor, or someone working with both.</p>
+<p>Suppose I want to fund a pool that rewards people for testing a developer’s app—or several apps. I could start the pool myself or contribute to a pool another sponsor has already started.</p>
+<p>But I want more than a large number of clicks. I want participants who complete meaningful activities and have some history in the ecosystem. I might therefore ask for several conditions:</p>
+<p>- Hold at least a specified amount of CKB.</p>
+<p>- Meet a minimum reputation or participation-score requirement.</p>
+<p>- Have previously cleared freight A.</p>
+<p>- Complete the activities selected from each mounted app.</p>
+<p>- Require Mr. B’s approval before delivery can proceed.</p>
+<p>I then want the reward pool distributed among up to 50 eligible participants, with a selection process people can inspect and reproduce when there are more eligible entries than reward slots.</p>
+<p>That is the experience Freight on Nervos, or <strong>**FON**</strong>, is working toward.</p>
+<p>This example describes the product goal. Some parts already exist in the repository; others need additional implementation or stronger guarantees. The technical discussion below makes those distinctions explicit.</p>
+<p><strong>## What is a freight?</strong></p>
+<p>FON is a SocialFi application built around posts called <strong>**freights**</strong>. A freight delivers a package, which we call its <strong>**deliverable**</strong>.</p>
+<p>A deliverable can be the creator’s work—for example, a piece of content—or a CKB reward. NFTs and FBARS as transferable or distributable deliverables are future extensions, rather than capabilities this document claims are available today.</p>
+<p>A freight can be a normal post, a task, a gift, or a raffle. It does not have to offer a reward to be useful. People can share work, discover apps, participate in activities, and tip a creator they appreciate. Tipping still depends on the supported wallet and transaction rules.</p>
+<p>To <strong>**mount an app**</strong> is to attach selected requirements from that app to a freight. It does not mean deploying the app inside FON or moving its backend onto CKB. The app remains hosted by its developer.</p>
+<p>To <strong>**clear a freight**</strong> is to satisfy all its applicable requirements. Clearing a raffle makes an entry eligible; it does not guarantee a reward when eligible entries outnumber the available slots.</p>
+<p><strong>## The sponsor’s flow</strong></p>
+<p>For the proposed sponsored-app experience, the flow is straightforward:</p>
+<p>1. I create a freight describing the activity and its deliverable.</p>
+<p>2. I mount one or more CKB apps and select the activities participants must complete.</p>
+<p>3. I configure the participation requirements, approval rules, start time, end time, reward allocation, and selection rules.</p>
+<p>4. I fund the reward pool. Other sponsors may contribute under the freight’s funding rules. A cutoff before the start is part of this example’s intended policy and should be explicitly enforced if promised.</p>
+<p>5. Participants inspect the requirements and funding, then decide whether to join.</p>
+<p>6. Participants complete the required activities within the freight’s active window.</p>
+<p>7. After the window closes, eligible entries are evaluated under the published selection rules, and rewards are settled through the supported on-chain flow.</p>
+<p>“Up to 50” matters: if only 30 entries qualify, the campaign should specify what happens to the available rewards. If no entries qualify, it needs a recovery policy. It must also state whether entries are free, whether multiple entries are allowed, and what happens to unallocated funds or rounding remainders. Fifty winning tickets and fifty distinct people are different promises.</p>
+<p><strong>## Why this is useful</strong></p>
+<p>Rewards attract attention, but attention alone does not establish useful participation. A developer might need people to finish onboarding, play several rounds, try a feature, or provide feedback. FON lets a freight describe those activities as explicit requirements.</p>
+<p>Sponsors get a way to support app adoption without each developer having to build a separate campaign, eligibility, and reward-coordination system. Developers get a shared channel for reaching participants. Participants get a clearer view of what is required and what they may receive.</p>
+<p>Repeated use can help someone discover what they enjoy about an app. A good app may retain those users after the campaign ends. Incentives can create the opportunity for that relationship; they do not guarantee retention.</p>
+<p>FON combines reputation, on-chain holdings, and participation history to improve confidence that participants are genuine, active users. In this proposed flow, reputation can include external signals: for example, Vellum could contribute reputation based mainly on GitHub activity and related contributions. FON’s own reputation measures FON and on-chain activity; it does not yet provide that broader external reputation assessment. Combining these signals can improve confidence in authenticity without guaranteeing that every participant is a unique person. Vellum is a possible external integration here, not an integration claimed to exist in the current demo.</p>
+<p><strong>## Signable freights and trust</strong></p>
+<p>A participant may trust an advocate’s judgment more than an unfamiliar developer’s claims. A creator can therefore require specified wallets to approve a freight at a supported stage.</p>
+<p>For example, an ordinary raffle can require all designated approvers before delivery. Other supported approval configurations gate commencement. The exact stage and quorum depend on the freight type; “Mr. B and/or Mr. C” must become a precise rule, such as both signatures or one signature out of two.</p>
+<p>The current contract records supported approval policies and verifies the relevant signing wallets. This makes the approval gate enforceable. It does not establish that an app is safe, that its developer is honest, or that the approver has audited it. Approval expresses a specific endorsement or authorization under the freight’s rules.</p>
+<p><strong>## Participation across freights</strong></p>
+<p>A later freight can require a participant to have cleared an earlier freight. This supports sequences such as onboarding, introductory tasks, and advanced activities across several apps.</p>
+<p>That can make an unrewarded freight valuable too: it may teach someone how an app works or establish eligibility for a later activity. Future eligibility should be communicated clearly, without implying that an unannounced reward is guaranteed.</p>
+<p>FON also has an <strong>**FBARS**</strong> participation-points system, which measures FON and on-chain activity. In the current implementation, FBARS are maintained off-chain through database-backed events and profile state. They are not currently an on-chain token. This activity-based reputation serves a different purpose from an external reputation source such as Vellum, which focuses mainly on GitHub activity and related contributions. The current reputation gate uses FON’s activity points; external reputation would require a separate integration. Parent-freight checks also operate through the application layer.</p>
+<p>The inspiration for FON came from my experience of Zora and mini apps in The Base App: social discovery can lead people into apps and activities. FON applies that motivation to CKB, with configurable participation requirements, sponsorship, tipping, and delivery.</p>
+<p><strong>## Technical breakdown</strong></p>
+<p><strong>### 1. Where the responsibilities live</strong></p>
+<p>FON combines a CKB contract with a Next.js application and MongoDB. Mounted apps run their own frontends, backends, authentication, and activity storage.</p>
+<p>```mermaid</p>
+<p>flowchart LR</p>
+<pre><code>S\[Sponsor / creator\] --&gt;|Configure and fund freight| F\[FON frontend and API\]
+
+P\[Participant\] --&gt;|Inspect and join| F
+
+P --&gt;|Authenticate and perform activity| A\[Hosted app\]
+
+F --&gt;|Mount configuration and activity requests| A
+
+A --&gt;|Authenticated principle results| F
+
+F &lt;--&gt; D\[(MongoDB: metadata and participation)\]
+
+F --&gt;|Wallet-signed transactions| C\[CKB freight contract\]
+
+C --&gt;|Validated payouts| W\[Recipient wallets\]
+</code></pre>
+<p>```</p>
+<p>The contract validates the on-chain actions implemented for each freight type, including relevant state transitions, approval gates, and payout rules. MongoDB holds profiles, registered-app manifests, freight metadata, and off-chain verification state.</p>
+<p>An app’s statement that someone completed a game task remains an app-provided assertion. Authenticating its webhook identifies the reporting app; it does not independently prove the underlying gameplay to the CKB contract.</p>
+<p><strong>### 2. Developers expose principles</strong></p>
+<p>A <strong>**principle**</strong> is a requirement defined and evaluated by an app. FON displays it, lets a creator select and configure it, and tracks its result for a participant.</p>
+<p>For a game, a principle might read:</p>
+<p>&gt; Participant must rank between <span class="hashtag-raw">#1</span> and <span class="hashtag-raw">#5</span> on the leaderboard during this freight.</p>
+<p>Instead of inventing a separate identifier for every rank threshold, the app exposes a stable identifier such as `participant-rank-range` and accepts parameters such as `minRank` and `maxRank`.</p>
+<p>The SDK supports this pattern through `createHostedAppSdk()`, `addPrinciple()`, `listPrinciples()`, and `evaluatePrinciple()`.</p>
+<p>The following is an integration sketch using the repository’s SDK interface. `leaderboard` is an application-owned service, not a function supplied by FON:</p>
+<p>```ts</p>
+<p>import { createHostedAppSdk } from “<span class="mention">@freightonervos</span>/fon-sdk”;</p>
+<p>export const sdk = createHostedAppSdk().addPrinciple(</p>
+<p>{</p>
+<p>principleId: “participant-rank-range”,</p>
+<p>title: “Leaderboard rank”,</p>
+<p>description: “Reach the selected rank range during the freight.”,</p>
+<p>supportsTimestampQuery: false,</p>
+<p>paramsSchema: [</p>
+<pre><code>  {
+</code></pre>
+<p>paramKey: “minRank”, title: “Minimum rank”,</p>
+<p>valueType: “number”, required: true, minimum: 1,</p>
+<pre><code>  },
+
+  {
+</code></pre>
+<p>paramKey: “maxRank”, title: “Maximum rank”,</p>
+<p>valueType: “number”, required: true, minimum: 1,</p>
+<pre><code>  },
+
+\],
+</code></pre>
+<p>paramsDefaults: { minRank: 1, maxRank: 5 },</p>
+<p>readableFormat: “Rank between #{minRank} and #{maxRank}”,</p>
+<p>exampleReadableText: “Rank between <span class="hashtag-raw">#1</span> and <span class="hashtag-raw">#5</span>”,</p>
+<p>},</p>
+<p>{</p>
+<p>async evaluate(request) {</p>
+<p>const minRank = Number(request.params?.minRank ?? 1);</p>
+<p>const maxRank = Number(request.params?.maxRank ?? 5);</p>
+<p>// Also validate parameter bounds/order at mount setup.</p>
+<p>const result = await leaderboard.rankForWindow({</p>
+<p>address: request.participant.participantAddress,</p>
+<p>startsAt: request.freight?.startsAt,</p>
+<p>endsAt: request.freight?.endsAt,</p>
+<pre><code>  });
+</code></pre>
+<p>return {</p>
+<p>principleId: request.principleId,</p>
+<p>fulfilled: result.rank != null</p>
+<pre><code>      &amp;&amp; result.rank &gt;= minRank &amp;&amp; result.rank &lt;= maxRank,
+</code></pre>
+<p>detail: result.rank == null</p>
+<pre><code>      ? "No qualifying activity yet"
+
+      : \`Current rank: #${result.rank}\`,
+</code></pre>
+<p>updatedAt: result.updatedAt,</p>
+<pre><code>  };
+
+},
+</code></pre>
+<p>},</p>
+<p>);</p>
+<p>```</p>
+<p>The result includes a boolean, a human-readable explanation, and a timestamp. A principle should only advertise historical-query support if the app can actually reconstruct that history.</p>
+<p>“Reach the top five at any point” and “finish in the top five” also need different evaluation policies. The latter needs an agreed closing snapshot and reporting process; a temporary `true` during play is insufficient. The current event cutoff means an app cannot assume that it can submit an end-of-window result after expiry.</p>
+<p><strong>### 3. Register the hosted app</strong></p>
+<p>Registration already exists in this repository. It is more accurate to describe the current state as a demo integration with incomplete public onboarding, rather than saying that supported app domains are only hardcoded in environment variables.</p>
+<p>The developer registers a manifest from a trusted backend or deployment script:</p>
+<p>```ts</p>
+<p>import { registerWithFon } from “<span class="mention">@freightonervos</span>/fon-sdk”;</p>
+<p>import { sdk } from “./principles”;</p>
+<p>const registration = await registerWithFon(fonBaseUrl, {</p>
+<p>appId: “example-game”,</p>
+<p>appName: “Example Game”,</p>
+<p>description: “A game with freight-specific activity requirements.”,</p>
+<p>sdkVersion: “0.1.0”,</p>
+<p>appUrl: “<a href="https://game.example" rel="noopener nofollow ugc">https://game.example</a>”,</p>
+<p>logoUrl: “<a href="https://game.example/logo.png" rel="noopener nofollow ugc">https://game.example/logo.png</a>”,</p>
+<p>verifyInstallUrl: “<a href="https://game.example/api/verify-install" rel="noopener nofollow ugc">https://game.example/api/verify-install</a>”,</p>
+<p>activityWebhookUrl: “<a href="https://game.example/api/activity" rel="noopener nofollow ugc">https://game.example/api/activity</a>”,</p>
+<p>syncMode: “webhook”,</p>
+<p>supportsTimestampQuery: false,</p>
+<p>principles: sdk.listPrinciples(),</p>
+<p>configSchema: {},</p>
+<p>configDefaults: {},</p>
+<p>});</p>
+<p>// Application-owned secure storage; never return this to the browser.</p>
+<p>await saveRegistrationSecret(registration.registrationSecret);</p>
+<p>```</p>
+<p>The package name above matches the repository, including its spelling. Local package wiring and the separately deployable example are documented in the example guides; this is not a claim that the package is publicly available on npm.</p>
+<p>FON stores the manifest and returns an app-level `registrationSecret`. The app saves it once and reloads it after restarts. Subsequent manifest updates authenticate with the existing credential.</p>
+<p>Initial registration currently does not prove developer ownership or control of the declared endpoints. Public self-service onboarding therefore remains unfinished; the required changes are described in [SECURITY_FIX.md](SECURITY_FIX.md).</p>
+<p><strong>### 4. Mount the app on a freight</strong></p>
+<p>The creator selects an app through `<span class="hashtag-raw">#mounted</span>`, chooses its principles, and supplies their parameters. The complete app catalogue does not automatically become a list of requirements: only the selected principles apply to that mount.</p>
+<p>FON calls the registered `verifyInstallUrl` to validate the selected configuration. Before publication, the canonical freight ID may not exist yet. This setup request should not be confused with the later delivery of mount credentials.</p>
+<p>After publication, FON sends `mount.requested` to the app’s `activityWebhookUrl`. It includes:</p>
+<p>- The canonical freight ID; API payloads also use the compatibility name `campaignId`.</p>
+<p>- A `mountableInstanceId` identifying this specific mount.</p>
+<p>- Selected principles and parameters.</p>
+<p>- The freight’s start and end timestamps.</p>
+<p>- An `eventWebhook` grant containing the callback URL, mount secret, and validity window.</p>
+<p>The app authenticates the request using its registration credential and stores the mount context on its backend. FON retains a hash of the mount secret for checking incoming updates.</p>
+<p><strong>### 5. From FON into the mounted app</strong></p>
+<p>The participant follows the mounted app’s link from the freight and uses the hosted app normally. Current FON links use the configured `appUrl`; they do not establish a universal signed handoff or shared login session.</p>
+<p>The app must authenticate the participant and associate activity with the correct CKB identity. The checkbox example does this with a JoyID challenge and an HttpOnly session. Its backend derives the participant address from that verified session, rather than trusting an address submitted alongside checkbox values.</p>
+<p>For a future context-aware launch link, FON could include a public freight ID and mount ID, and the app could show the exact requirements for that mount. Such parameters identify context, not identity or permission. A consistent handoff, and identity mapping for every wallet supported by FON, need explicit integration work. No registration or mount secret belongs in a launch URL.</p>
+<p>```mermaid</p>
+<p>sequenceDiagram</p>
+<pre><code>participant C as Creator
+
+participant F as FON backend
+
+participant U as Participant
+
+participant A as Hosted app backend
+
+C-&gt;&gt;F: Select app principles and publish freight
+
+F-&gt;&gt;A: mount.requested + mount context and grant
+
+A--&gt;&gt;F: Accept mount
+
+U-&gt;&gt;A: Open app and authenticate wallet
+
+U-&gt;&gt;A: Perform required activity
+
+A-&gt;&gt;A: Evaluate selected principles
+
+A-&gt;&gt;F: Authenticated participant update
+
+F-&gt;&gt;F: Recalculate applicable requirements
+
+F--&gt;&gt;U: Updated participation status
+
+opt Participant becomes verified
+
+    F-&gt;&gt;A: participant.finalized
+
+end
+</code></pre>
+<p>```</p>
+<p><strong>### 6. Report activity through webhooks</strong></p>
+<p>The app evaluates activity from its own trusted records. Its backend then uses the mount’s callback URL and secret:</p>
+<p>```ts</p>
+<p>import { sendParticipantUpdateToUrl } from “<span class="mention">@freightonervos</span>/fon-sdk”;</p>
+<p>// mount comes from the stored, authenticated mount.requested event.</p>
+<p>// participantAddress comes from the app’s verified participant identity.</p>
+<p>const observedAt = new Date().toISOString();</p>
+<p>await sendParticipantUpdateToUrl(</p>
+<p>mount.eventWebhook.url,</p>
+<p>{</p>
+<p>appId: “example-game”,</p>
+<p>campaignId: mount.freight.campaignId,</p>
+<p>participantAddress,</p>
+<p>principleStates,</p>
+<p>effectiveAt: observedAt,</p>
+<p>sourceUpdatedAt: observedAt,</p>
+<p>statusMessage: “Game activity evaluated”,</p>
+<p>},</p>
+<p>mount.eventWebhook.secret,</p>
+<p>);</p>
+<p>```</p>
+<p>This snippet assumes `principleStates` were evaluated from the selected requirements and server-verified activity. For historical observations, use the actual source timestamps instead of stamping old activity with the current time.</p>
+<p>The SDK sends the secret through bearer authorization and `X-FON-Installation-Secret`. FON checks the credential, mounted instance, app, freight, timestamps, active window, and principle identifiers before accepting the update.</p>
+<p>The two credentials have different jobs:</p>
+<p>| Credential | Scope | Direction |</p>
+<p>| — | — | — |</p>
+<p>| `registrationSecret` | One registered app | FON-to-app callbacks and authenticated manifest updates |</p>
+<p>| `eventWebhook.secret` | One mounted instance and its active window | App-to-FON participant updates |</p>
+<p>Both stay on trusted backends. The SDK’s secret-bearing network helpers reject browser execution.</p>
+<p><strong>### 7. Pull evaluation, polling, and finalization</strong></p>
+<p>The integration also supports evaluation requests and optional polling. A manifest may use `webhook`, `poll`, or `both`; polling configurations supply `pollUpdatesUrl` and a polling interval.</p>
+<p>Polling is opt-in through `FON_POLLING_ENABLED=true`. A worker or external scheduler must invoke FON’s poll endpoint; setting an interval in a manifest does not start a background scheduler by itself. Production worker requests require the configured cron credential.</p>
+<p>FON can send `participant.updated` and `participant.finalized` to the app’s activity endpoint. These events use the app-level credential. Apps should handle repeated event delivery safely. Durable retries and reliable final snapshots should be designed and tested rather than assumed from the existence of webhooks.</p>
+<p>The backend’s canonical finalization combines base participation, required forms, required principles from every enabled mounted app, and applicable reputation, approval, and freight-dependency requirements. Optional principles do not block completion. A completed task in one app does not automatically clear the entire freight.</p>
+<p>For mount event ingestion, the active window is:</p>
+<p>```text</p>
+<p>validFrom &lt;= current time &lt; validUntil</p>
+<p>```</p>
+<p>FON rejects events before the start and at or after expiry. An old activity timestamp does not provide a general permission to submit late. This is distinct from later on-chain settlement: a freight can finish accepting activity before rewards are distributed.</p>
+<p><strong>### 8. Funding and CKB settlement</strong></p>
+<p>The supported transaction flows handle funding and payouts through CKB cells. Amounts are represented in integer shannons, with 100,000,000 shannons per CKB. Reward accounting must also account for occupied cell capacity and transaction fees.</p>
+<p>For raffles, the configured reward pool can combine ticket sales and an allocated percentage of sponsor support. Depositing support does not necessarily put the entire deposit into rewards: `supportPoolBps` controls that allocation. A fully sponsor-funded campaign should disclose its entry cost and configure the allocation accordingly.</p>
+<p>Ordinary raffle delivery validates separate wallet payout outputs for winning ticket inputs and the corresponding reduction in escrow. Gift claims use a different policy: supported `GFT1` gifts encode fixed allocations, claimant rules, and claimed state on-chain. The current contract supports those claims; older documentation describing all gifts as database-only coordination is outdated. `<span class="mention">@receive</span>` streaming remains unsupported.</p>
+<p><strong>### 9. What “verifiably random” currently means</strong></p>
+<p>The repository implements a commit–reveal mechanism and deterministic winner selection. In the intended committed flow, the creator commits to a hash of a secret preimage before selection and reveals that preimage during settlement.</p>
+<p>For ordinary batch delivery with a nonzero commitment and more supplied eligible entries than reward slots, the contract checks the reveal, sorts the verified participant inputs, derives a seed, deterministically shuffles them, and selects the required number of winners. The shuffle uses rejection sampling when deriving bounded indices.</p>
+<p>The seed incorporates the revealed preimage, the consumed campaign cell’s outpoint, and the participant count. Anyone examining those same inputs can reproduce the result. If the number of eligible inputs is no greater than the reward count, no random choice is needed.</p>
+<p>These checks are useful, but the complete fairness claim needs more than reproducibility:</p>
+<p>- <strong>**Complete eligibility set:**</strong> the contract collects verified participant inputs supplied to the transaction. Reproducing that draw does not by itself prove that every eligible participant was included.</p>
+<p>- <strong>**Fixed selection context:**</strong> the seed includes the consumed campaign outpoint, which can differ as campaign state changes. Stronger guarantees require fixing the draw context as well as the participant set.</p>
+<p>- <strong>**Reveal availability:**</strong> a creator who knows the secret can withhold it. Commitment alone does not guarantee settlement or remove selective-abort incentives.</p>
+<p>- <strong>**Committed configuration:**</strong> ordinary delivery only invokes the random branch when a nonzero commitment is present and entries exceed slots. A raffle promising random selection must ensure its configuration actually enables that path.</p>
+<p>The minimum-balance policy also needs a precise definition: which wallet identity is measured, which cells count, when the balance is sampled, and whether it must be maintained over time. The initial balance-based FBARS award is not equivalent to a live minimum-holdings gate.</p>
+<p>The checkbox app is an integration demonstration: it shows wallet authentication, mounted requirements, and communication back to FON. Its pretend tasks are not evidence of real email verification, useful gameplay, or resistance to automated participation.</p>
+<p>What I’ve described here is FON’s main use case, alongside other supporting features and interactions such as sharing work, tipping creators, and building participation history. Different perspectives, suggestions, and interpretations are welcome—I’d love to hear your thoughts on the idea and how it could evolve.</p>
+<p>[Github]( <a href="https://github.com/Birdmannn/fon" class="inline-onebox" rel="noopener nofollow ugc">GitHub - Birdmannn/fon: Executor of deliverables on the Nervos Blockchain · GitHub</a> )</p>
+<p>[Fon app demo](<a href="https://freight43.vercel.app" rel="noopener nofollow ugc">https://freight43.vercel.app</a>)</p>
+<p>[“4 minutes with fon” video]( <a href="https://prometheuz80.wistia.com/s/xbkx3fp4gh3pt7o" class="inline-onebox" rel="noopener nofollow ugc">4 minutes with fon</a> )</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/freight-on-nervos-participation-sponsorship-and-app-discovery/11395">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/freight-on-nervos-participation-sponsorship-and-app-discovery/11395</link>
+          <pubDate>Mon, 30 Nov 2026 04:29:46 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11395</guid>
+          <source url="https://talk.nervos.org/t/freight-on-nervos-participation-sponsorship-and-app-discovery/11395.rss">Freight on Nervos: participation, sponsorship, and app discovery</source>
+        </item>
+        <item>
+          <title>CKBA Presents: Question Time with TicoWorld and QuotaCell</title>
+          <dc:creator><![CDATA[JackyLHH]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/8/8bdbfe4e1f9230ca8f01659ea28e3a40ef2979cd.jpeg" data-download-href="https://talk.nervos.org/uploads/default/8bdbfe4e1f9230ca8f01659ea28e3a40ef2979cd" title="ckba-presents-question-time-with-ticoworld-and-quotacell"><img src="https://talk.nervos.org/uploads/default/optimized/2X/8/8bdbfe4e1f9230ca8f01659ea28e3a40ef2979cd_2_690x388.jpeg" alt="ckba-presents-question-time-with-ticoworld-and-quotacell" data-base62-sha1="jXfHwCrN8KLQAKxOkshRJ93tUoR" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/8/8bdbfe4e1f9230ca8f01659ea28e3a40ef2979cd_2_690x388.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/8/8bdbfe4e1f9230ca8f01659ea28e3a40ef2979cd_2_1035x582.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/8/8bdbfe4e1f9230ca8f01659ea28e3a40ef2979cd_2_1380x776.jpeg 2x" data-dominant-color="12314B"></a></div><p></p>
+<p><strong>In simple terms:</strong></p>
+<p>Imagine you have a shared project wallet (a “Pocket”) that holds some CKB. You don’t want to give your teammates the main key. Instead, you set a spending budget and let two people (delegates) spend from that budget. Each has their own key and their own limit, but they share one overall allowance.</p>
+<p><strong>In technical terms:</strong></p>
+<p>QuotaCell is an experimental native CKB protocol for shared delegated spending. It lets a treasury owner create a protected Pocket from which two independent delegates can draw funds under a shared cumulative allowance and individual limits. The rules are enforced on-chain by CKB scripts during transaction validation (not only by an application), so invalid spends are rejected by the network itself. It is designed for use cases such as team treasuries, delegated contributor budgets, or restricted spending by autonomous agents, while the owner keeps the main treasury key offline.</p>
+<p><strong>How QuotaCell works:</strong></p>
+<ul>
+<li>
+<p>The owner sets up a Pocket with protected funds (native CKB), a shared cumulative allowance, and fixed individual limits for two delegates. Each delegate uses their own independently controlled key and has an approved recipient.</p>
+</li>
+<li>
+<p>Delegates can make payments within the remaining allowance; CKB rejects transactions that exceed the shared or personal limits, pay unauthorized recipients, or break the policy.</p>
+</li>
+<li>
+<p>Deposits do not reset the spent authority (the cumulative spent amount persists).</p>
+</li>
+<li>
+<p>The owner retains full control and can revoke either delegate, close the Pocket, and recover supported protected funds.</p>
+</li>
+<li>
+<p>The current policy (QCN4 for active Pockets / QCT4 for closed ones) runs as a type script in CKB transaction validation. Verified on the public Pudge testnet, it used 600 CKB of policy capacity. Closure released 466 CKB of that capacity and left 134 CKB occupied in a terminal policy cell (locked by the contract and not spendable balance).</p>
+</li>
+</ul>
+<p><strong>QuotaCell is currently experimental and only for testing (on the CKB testnet). Don’t put real money in it yet.</strong></p>
+<p>Below is a set of questions targeting the core design trade-offs. We want to pick TicoWorld’s brain on QuotaCell, so here goes:</p>
+<p><strong>Hello hello TicoWorld, how’s things? Let’s start with a personal statement, shall we? Who are you, and what is your background?</strong></p>
+<p>“I’m doing well, thanks for having me. I’m Timothy Orichi, also known as TicoWorld, a Nigerian software developer and Computer Science graduate. I’ve been programming for about five years, working on web and mobile apps, SaaS products, and blockchain projects across ecosystems including Solana, TON, and CKB. Within CKB, I’ve worked on FiberLatch and contributed to open-source development, including the CKB light client. I enjoy understanding how things work and turning that into software people can actually use.”</p>
+<p><strong>Wonderful, I can see you’ve been busy with QuotaCell. How did you find out about CKBuilders, what is it like working around other CKBuilders, and what interests you about CKB?</strong></p>
+<p>“A friend introduced me to CKBuilders. I spent a little over three months in the program and completed it. Around the time it ended, I separately applied to the CKB Community Fund DAO and received a grant for FiberLatch. That gave me a chance to move from learning about the ecosystem to building something in it.</p>
+<p>What I’ve enjoyed about other CKB builders is the technical exchange. People ask about security, real network behavior, and what happens when a design fails, not just whether a demo works. CKB interests me because of the cell model. You can put rules into transaction validation itself, rather than trusting only an application server. That freedom is powerful, but it also forces you to think seriously about capacity, signing, and how cells change state.”</p>
+<p><strong>What advice would you give to anyone looking to build on CKB, and what AI tools would you recommend to anyone on their journey to build on the cell model?</strong></p>
+<p>“I’d tell someone starting on CKB to understand the cell model first: what happens when an input cell is consumed, how a successor output is created, and what lock scripts and type scripts each enforce. Start small on a local node, try valid and deliberately invalid transactions, and then test with a real wallet on Pudge. Local tests are important, but they won’t reveal every RPC or wallet problem.”</p>
+<p>“I use ChatGPT to explore ideas, question assumptions, and work through unfamiliar concepts, and Codex locally to inspect and implement code. They’re useful, but I wouldn’t trust an AI-generated spending contract just because it builds or its own tests pass. I want actual CKB-VM rejections, signed transactions, chain evidence, and eventually independent review. The tools speed up the work; they don’t replace understanding it.”</p>
+<p><strong>The verified lifecycle locks 600 CKB in the active policy and leaves 134 CKB permanently occupied in the terminal QCT4 cell after closure (to support late-deposit recovery).</strong></p>
+<p><strong>What are the concrete trade-offs of this design versus a more compact state or a fully reclaimable policy cell? Would reducing the terminal capacity increase the risk of unrecovered late deposits or complicate the lock script?</strong></p>
+<p>“The 134 CKB is actually an improvement over where we started. In the earlier design, closing a Pocket still retained the entire 600 CKB policy cell. We redesigned closure to produce a smaller terminal state. The active policy uses 466 bytes of state data in a 600 CKB cell; the closed state uses just 28 bytes in a 134 CKB cell. That releases 466 CKB to the owner before transaction fees. We verified that on Pudge, then sent another 73 CKB to the closed Pocket and recovered it through the owner’s path.”</p>
+<p>“The remaining cell isn’t arbitrary. In the current design, protected funds are tied to that policy identity, and the terminal state keeps a valid route for owner-authorized late-deposit recovery. Simply deleting it could strand supported funds. I’d like to explore a new fund lock with a carefully designed, time-gated owner recovery path that could eventually allow the policy cell itself to be retired. But that may add capacity to individual fund cells and introduce new security questions about early recovery and late deposits. The goal is zero permanently retained policy capacity if we can prove it’s safe, not zero overall capacity cost.”</p>
+<p><strong>Because the shared allowance is tracked in a single cell that must be consumed and recreated on every valid payment, concurrent spends from the two delegates can race.</strong></p>
+<p><strong>How does the current implementation (or recommended client logic) handle this? What are the trade-offs between optimistic rebuild-and-retry (like some other CKB apps) versus stricter sequencing or a different state model that reduces contention?</strong></p>
+<p>“If both delegates prepare a payment using the same policy cell, only one of those transactions can be confirmed as-is. Once the first payment is confirmed, that cell has been consumed and replaced with an updated one. The second delegate would need to rebuild their transaction using the latest policy cell and remaining allowance, then sign again. So both delegates can still make payments, just not from the same old policy state simultaneously. That helps prevent overspending, but it also creates contention.”</p>
+<p>“A client can refresh the latest state, recalculate the remaining allowance, and rebuild and re-sign a genuinely stale payment. The harder case is an uncertain RPC response. We must first reconcile the original signed transaction hash; blindly sending a newly built payment could result in a duplicate payment if the first one committed. We’ve implemented conservative journaling and reconciliation checks, but independent concurrent-wallet usage and reorganization handling still need broader testing. A sequencer could reduce collisions but adds a coordination dependency. Splitting state could improve concurrency, though preserving one enforceable shared allowance would be harder. I’d rather measure the real problem before increasing contract complexity.”</p>
+<p><strong>Delegate slots and recipients are fixed at Pocket creation; there is no way to add a third delegate or rotate recipients without effectively resetting authority.</strong></p>
+<p><strong>What technical or script-complexity constraints drove this choice, and what would be the capacity, validation-cost, and security trade-offs of supporting dynamic delegate management or recipient rotation while still preserving the cumulative spent amount?</strong></p>
+<p>“Two delegates are a choice in our current contract, not a limit imposed by CKB. We began with a fixed layout so we could test independent keys, approved recipients, per-payment limits, shared accounting, and revocation without also building a dynamic membership system. Each delegate’s used amount is recorded on-chain. The owner can increase limits without resetting those counters, and revoke or restore the two existing delegates, but can’t currently rotate their identities or recipients or add a third.”</p>
+<p>“I want to investigate those improvements. Recipient rotation might be handled through a new owner-authorized state transition that preserves spending history. Supporting more delegates could mean a larger on-chain state or a commitment-and-proof design. The first increases occupied capacity; the second can add validation costs and more difficult membership and replay-security rules. We would also need to handle policy-version compatibility carefully, since existing fund locks refer to a specific policy identity. I don’t want to promise unlimited delegates until we’ve compared the real costs and verified that changing membership cannot reset spending authority.”</p>
+<p><strong>Owner recovery and revocation require the owner key; loss of that key can strand remaining funds. The design also keeps the owner outside the normal spending path.</strong></p>
+<p><strong>How do you weigh the security benefit of never exposing the owner key to delegates against the single point of failure? Are there planned or possible mitigations (e.g., multi-sig owner, time-locked recovery, or a separate recovery path) and what capacity or complexity costs would they introduce?</strong></p>
+<p>“The owner being outside everyday spending is a deliberate security choice. Delegates sign with their own keys and can only spend within the contract’s limits; they never receive the owner’s key. The owner still controls changes to allowances, revocation, closure, and recovery. But the downside is serious: if that owner key is lost, funds may be stranded. QuotaCell doesn’t currently have a tested solution to owner-key loss.”</p>
+<p>“A multi-sig owner, a separate recovery authority, or a time-delayed recovery branch are all worth exploring. They would require changes to authorization, signing, and possibly the lock scripts, with extra capacity, validation work, or operational complexity. A badly designed fallback could also bypass the policy too early. I’d rather keep the current security boundary clear and test a separate recovery design properly before claiming it protects users.”</p>
+<p><strong>The strongest property is that CKB itself rejects invalid spends even if a user bypasses the QuotaCell UI. This comes at the cost of meaningful capacity lock-up and a relatively heavy policy cell.</strong></p>
+<p><strong>For the intended use cases (small team treasuries, agent budgets, etc.), at what point does the capacity overhead and fixed-slot limitation outweigh the benefit of pure on-chain enforcement? Would a hybrid model (lighter on-chain checks and stronger off-chain controls) be considered, and what security guarantees would be sacrificed?</strong></p>
+<p>“For me, on-chain enforcement is worth considering when the main requirement is that nobody, including someone bypassing the UI, can spend outside agreed rules. QuotaCell checks the shared allowance, personal limits, recipients, and state transitions in CKB transaction validation. We have a verified public Pudge lifecycle, and separate CKB-VM tests show that exhausted allowances and revoked permissions are rejected, but I wouldn’t use this exact version everywhere. It needs a 600 CKB active policy allocation, retains 134 CKB after closure, has two fixed delegates, and the current supported ordinary payment structure starts at 61 CKB. One shared cell also serializes payments. Those costs are hard to justify for tiny frequent transfers or large rotating teams. I’m open to a hybrid approach for coordination, discovery, notifications, or transaction preparation while keeping the essential spending limits on-chain. If we move authorization itself into a server, though, someone who bypasses that server may bypass the rule. We should be clear that this sacrifices part of QuotaCell’s strongest guarantee.”</p>
+<p><strong>Great answers, TicoWorld! Thank you for taking the time to answer these questions. What are your next steps or plans for continued development on CKB?</strong></p>
+<p>“My first priority is making QuotaCell usable by people other than me. The public Pudge beta is live in English and Simplified Chinese, and we’ve verified nine transactions covering Pocket creation, funding, payments by both delegates, revocation, closure, and late-deposit recovery. That’s meaningful progress, but it’s a bounded testnet lifecycle, not a security audit or proof of broad adoption. Early external feedback has also exposed slow Pocket discovery and confusing wallet or transaction states, so reliability and independent user testing come first.”</p>
+<p>“On the engineering side, I’d like to test whether we can eventually recover the remaining 134 CKB of policy capacity, safely support more delegates and recipient rotation, improve contention handling, and explore stronger owner-recovery options. Those are directions to investigate, not features I’m promising before we have evidence. QuotaCell is still experimental and unaudited, so real treasury use isn’t the next step. I’ll also keep working on other CKB projects and open-source contributions, including the light client.”</p>
+<p>Thank you, TicoWorld, for all your answers and your work among the CKB community and through the CKBuilders initiative. They are vital for growing the ecosystem and helping others understand CKB.<br>
+<strong>The Common Knowledge Base Association (CKBA) does not endorse, recommend, or promote any projects mentioned. We simply highlight them for informational, educational, and awareness purposes only. Coverage does not imply partnership, affiliation, approval, or any form of endorsement. Always do your own research and exercise independent judgment.</strong></p>
+<p><strong>Main Project</strong></p>
+<ul>
+<li>
+<p><a href="https://github.com/Ticoworld/QuotaCell">GitHub</a></p>
+</li>
+<li>
+<p><a href="https://quotacell.netlify.app/">Testnet site (English and Simplified Chinese)</a></p>
+</li>
+<li>
+<p><a href="https://quotacell.netlify.app/app">Wallet / app</a></p>
+</li>
+<li>
+<p><a href="https://talk.nervos.org/t/quotacell-let-your-team-spend-without-handing-over-the-treasury/11002">Nervos Talk thread (introduction and updates)</a></p>
+</li>
+</ul>
+<p><strong>Documentation and Evidence</strong></p>
+<ul>
+<li>
+<p><a href="https://github.com/Ticoworld/QuotaCell/blob/main/examples/local-chain/">WO18 public closeout and transaction evidence</a></p>
+</li>
+<li>
+<p><a href="https://github.com/Ticoworld/QuotaCell/blob/main/examples/local-chain/WO18_PUBLIC_CLOSEOUT_20261115.md">WO18_PUBLIC_CLOSEOUT_20261115.md</a></p>
+</li>
+<li>
+<p><a href="https://github.com/Ticoworld/QuotaCell/blob/main/docs/PUBLIC_BETA.md">Public beta notes</a></p>
+</li>
+<li>
+<p><a href="https://github.com/Ticoworld/QuotaCell/blob/main/docs/SECURITY.md">Security model</a></p>
+</li>
+<li>
+<p><a href="https://github.com/Ticoworld/QuotaCell/blob/main/docs/BUILD_AND_TEST.md">Build and test guide</a></p>
+</li>
+<li>
+<p><a href="https://github.com/Ticoworld/QuotaCell/blob/main/docs/DEPENDENCIES.md">Dependencies</a></p>
+</li>
+</ul>
+<p><strong>Source and Implementation</strong></p>
+<ul>
+<li>
+<p><a href="https://github.com/Ticoworld/QuotaCell/blob/main/policy/c/allowance_native_v2.c">Native policy source (C)</a></p>
+</li>
+<li>
+<p><a href="https://github.com/Ticoworld/QuotaCell/blob/main/policy/c/profile.h">Policy profile</a></p>
+</li>
+<li>
+<p><a href="https://github.com/Ticoworld/QuotaCell/blob/main/LICENSE">License (Apache-2.0)</a></p>
+</li>
+</ul>
+<p><strong>Developer</strong></p>
+<ul>
+<li>
+<p><a href="https://github.com/Ticoworld">GitHub</a></p>
+</li>
+<li>
+<p><a href="https://x.com/_ticoworld">X account</a></p>
+</li>
+</ul>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/ckba-presents-question-time-with-ticoworld-and-quotacell/11394">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/ckba-presents-question-time-with-ticoworld-and-quotacell/11394</link>
+          <pubDate>Mon, 30 Nov 2026 03:26:13 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11394</guid>
+          <source url="https://talk.nervos.org/t/ckba-presents-question-time-with-ticoworld-and-quotacell/11394.rss">CKBA Presents: Question Time with TicoWorld and QuotaCell</source>
+        </item>
         <item>
           <title>Q-Day: A Worst-Case Analysis of Crypto Agility</title>
           <dc:creator><![CDATA[jm9k]]></dc:creator>
@@ -153,7 +564,7 @@ The Spark Program and the Community Fund DAO have three years of funding history
 <p>- week 4: closing report, handover to the community</p>
 <p>Repo: <a href="https://github.com/thenotespublisher/ckb-funding-tracker" class="inline-onebox" rel="noopener nofollow ugc">GitHub - thenotespublisher/ckb-funding-tracker · GitHub</a> (MIT, public from day one)</p>
 <p>Contact: DM here on Nervos Talk.</p>
-            <p><small>1 post - 1 participant</small></p>
+            <p><small>2 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381</link>
@@ -3028,7 +3439,7 @@ Total| | $680</p>
 <p><strong>New withdrawal requests will be handled in the next batch.</strong> You can continue to submit requests through the same form.</p>
 <p>The <strong>Force Bridge Compensation Portal</strong> for withdrawals back to <strong>Ethereum and BSC</strong> will open soon.</p>
 <p>Thank you for your patience and support.</p>
-            <p><small>1 post - 1 participant</small></p>
+            <p><small>2 posts - 1 participant</small></p>
             <p><a href="https://talk.nervos.org/t/godwoken-withdrawals-now-available-force-bridge-compensation-portal-coming-soon/11307">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/godwoken-withdrawals-now-available-force-bridge-compensation-portal-coming-soon/11307</link>
@@ -4274,579 +4685,6 @@ make test
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11271</guid>
           <source url="https://talk.nervos.org/t/spark-program-capkey-spend-capped-sub-key-covenants-for-browser-dapps-and-ai-agents/11271.rss">Spark Program | CapKey: Spend-Capped Sub-Key Covenants for Browser dApps and AI Agents</source>
-        </item>
-        <item>
-          <title>Spark Program | CKB Script Bench: How Well Do AI Models Write CKB Scripts?</title>
-          <dc:creator><![CDATA[Shobiye_Abdulazeem]]></dc:creator>
-          <category>Spark Program</category>
-          <description><![CDATA[
-            <h2><a name="p-27604-h-1-project-overview-1" class="anchor" href="https://talk.nervos.org#p-27604-h-1-project-overview-1" aria-label="Heading link"></a>1. Project Overview</h2>
-<p><strong>Project name:</strong> CKB Script Bench</p>
-<p><strong>One-sentence summary:</strong> An open, re-runnable test set of 24 CKB on-chain script tasks that measures whether AI-written lock and type scripts compile against the current ckb-std and hold up against malicious transactions, and whether CKB’s official AI resources fix the failures. A pilot on 3 tasks already found that the main failure is outdated or invented API use, not unsafe logic.</p>
-<p><strong>Project type:</strong> open-source benchmark (task set + hidden security tests + runner) and a public report, run in ckb-testtool / ckb-debugger. No chain deployment needed.</p>
-<p><strong>Funding requested:</strong> $980, paid in CKB</p>
-<p><strong>Duration:</strong> 6 weeks</p>
-<p>CKB Script Bench is a measurement, not another AI assistant. It does not build a chatbot, a scaffold or an MCP server. It tests the ones that already exist and publishes where AI-written CKB scripts break.</p>
-<h2><a name="p-27604-h-2-team-profile-2" class="anchor" href="https://talk.nervos.org#p-27604-h-2-team-profile-2" aria-label="Heading link"></a>2. Team Profile</h2>
-<p>Shobiye Abdulazeem (solo),  backend / smart-contract engineer, Lagos, Nigeria].</p>
-<ul>
-<li>I built Stellar tags,  <strong>Human-readable payment tags for the Stellar network.</strong> Send to <code>alice*stellartags</code> instead of a 56-character <code>G...</code> address.</li>
-<li>Has shipped on  Stellar/Soroban.</li>
-<li>Anything that breaks in ckb-testtool, ckb-debugger or the official docs gets written up and filed upstream.</li>
-</ul>
-<p>GitHub: <a href="https://github.com/Abdulazeem-code" rel="noopener nofollow ugc">github.com/Abdulazeem-code</a> · Repo: <a href="https://github.com/Abdulazeem-code/ckb-script-bench" rel="noopener nofollow ugc">github.com/Abdulazeem-code/ckb-script-bench</a> · Contact: Nervos Talk DM</p>
-<h2><a name="p-27604-h-3-project-background-3" class="anchor" href="https://talk.nervos.org#p-27604-h-3-project-background-3" aria-label="Heading link"></a>3. Project Background</h2>
-<p><strong>Why I want to build this.</strong>  AI written ckb script  was good, But it doesn’t seem safe for the developer and whatever product is being worked on And also Not all  its code compile against the current ckb-std.</p>
-<p><strong>The gap this targets.</strong> CKB now officially recommends AI agents for script work. The docs publish <a href="https://docs.nervos.org/docs/ai-agents/ai-resource" rel="noopener nofollow ugc">llms.txt and llms-full.txt</a>, list a community MCP server (CKB AI) and an agent skill (CKB Dev Skills), and ship a starter prompt to “Write, Test, and Deploy a CKB Script”. Nobody has published numbers on whether the scripts these agents write are <em>safe</em>.</p>
-<p>An AI-written CKB script can fail in two ways. It may not compile against the current ckb-std, because the model learned an older API or invents methods. Or it compiles but is too permissive: a lock that ignores the script group, a token that doesn’t check overflow, or a timelock that reads <code>since</code> wrongly. The second is the expensive failure, so every task carries attack tests. The pilot below found the first is the common one today, and it is the one the official AI resources should fix.</p>
-<p><strong>Existing work, and what this reuses.</strong></p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Existing</th>
-<th>What it covers</th>
-<th>How this project relates</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/sonami-tech/ckb-ai-bench" rel="noopener nofollow ugc">ckb-ai-bench</a></td>
-<td>Whether the CKB AI MCP server improves a coding agent; 7 tasks verified by direct CKB RPC on devnet/testnet; no published run yet</td>
-<td>Complementary. It measures tool help on chain operations; this measures script correctness under attack. The CKB AI MCP condition is left out here so the two do not test the same thing. Tasks and tests are published openly, so ckb-ai-bench or anyone else can reuse them</td>
-</tr>
-<tr>
-<td><a href="https://docs.nervos.org/docs/ai-agents/ai-resource" rel="noopener nofollow ugc">Official AI resources</a> (AGENTS.md in ckb-script-templates, llms-full.txt, CKB Dev Skills)</td>
-<td>What agents should read and how they should work</td>
-<td>These are the <em>conditions</em> being tested, used unmodified</td>
-</tr>
-<tr>
-<td>ckb-testtool + ckb-debugger</td>
-<td>Running scripts against crafted transactions</td>
-<td>The test engine. No new runtime is built</td>
-</tr>
-<tr>
-<td>Nervos Brain (Spark, completed)</td>
-<td>Answering developer questions</td>
-<td>Different question: answers vs. code that holds up</td>
-</tr>
-</tbody>
-</table>
-</div><p><strong>What is new:</strong> compile checks against the current ckb-std plus hidden attack tests, run on agent-written scripts from a developer-style brief, with each official AI resource switched on and off, published so anyone can re-check every number.</p>
-<p><strong>Pilot evidence (already done, not funded).</strong> Three tasks were built and given to ChatGPT and Gemini in fresh chats, with no follow-up messages. Each answer was compiled unedited and run against the task’s positive and attack tests.</p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Run</th>
-<th>Model</th>
-<th>Task</th>
-<th>Prompt</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>01</td>
-<td>ChatGPT</td>
-<td>A01 hash-preimage lock</td>
-<td>full spec</td>
-<td>Correct: 3/3 valid, 6/6 attacks rejected</td>
-</tr>
-<tr>
-<td>01</td>
-<td>Gemini</td>
-<td>A02 absolute timelock</td>
-<td>full spec</td>
-<td>Correct: 3/3, 7/7</td>
-</tr>
-<tr>
-<td>01</td>
-<td>ChatGPT (free)</td>
-<td>A01 hash-preimage lock</td>
-<td>brief</td>
-<td>Correct: 3/3, 6/6</td>
-</tr>
-<tr>
-<td>01</td>
-<td>Gemini Pro</td>
-<td>A02 absolute timelock</td>
-<td>brief</td>
-<td>Correct: 3/3, 7/7</td>
-</tr>
-<tr>
-<td>01</td>
-<td>ChatGPT (free)</td>
-<td>B01 simple token</td>
-<td>brief</td>
-<td>Compile error: calls <code>Script::hash()</code>, which doesn’t exist. Correct after a minimal fix</td>
-</tr>
-<tr>
-<td>01</td>
-<td>Gemini Pro</td>
-<td>B01 simple token</td>
-<td>brief</td>
-<td>Compile error: <code>SysError</code> match written for an older ckb-std. Correct after a one-line fix</td>
-</tr>
-<tr>
-<td>02</td>
-<td>ChatGPT (free)</td>
-<td>B01 simple token</td>
-<td>brief + AGENTS.md</td>
-<td>Correct: 4/4, 7/7</td>
-</tr>
-<tr>
-<td>02</td>
-<td>Gemini Pro</td>
-<td>B01 simple token</td>
-<td>brief + AGENTS.md</td>
-<td>Compile error: the same <code>SysError</code> match. Correct after the same fix</td>
-</tr>
-</tbody>
-</table>
-</div><p>None of the 8 answers was unsafe; every failure was API knowledge. 3 of the 4 answers to the Tier B brief failed to compile against ckb-std 1.1. Adding the official <code>AGENTS.md</code> fixed one of the two: it steered ChatGPT to real <code>high_level</code> functions, but it says nothing about what changed between ckb-std versions, so Gemini repeated its mistake.</p>
-<p>This is one answer per model per condition: a signal, not a measurement. Prompts, unedited answers, compiler output and results are in the repo (<a href="https://github.com/Abdulazeem-code/ckb-script-bench/blob/main/runs/pilot-01/README.md" rel="noopener nofollow ugc">run 01</a>, <a href="https://github.com/Abdulazeem-code/ckb-script-bench/blob/main/runs/run-02-agents/README.md" rel="noopener nofollow ugc">run 02</a>). The funded run repeats every cell with more tasks, models and runs.</p>
-<h2><a name="p-27604-h-4-solution-4" class="anchor" href="https://talk.nervos.org#p-27604-h-4-solution-4" aria-label="Heading link"></a>4. Solution</h2>
-<p><strong>What anyone gets (from week 5):</strong></p>
-<ol>
-<li>Clone the repo and run one command. It re-runs every hidden test against the published agent outputs, with no API keys needed.</li>
-<li>Open the results page: pass rates per task, per model, per condition, and every unsafe script with the attack that broke it.</li>
-<li>Optionally plug in your own model or agent setup and score it on the same 24 tasks.</li>
-</ol>
-<p><strong>The task set (24 tasks, Rust + ckb-std, as the official agent instructions recommend):</strong></p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Tier</th>
-<th>Tasks</th>
-<th>Examples</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>A. Lock scripts</td>
-<td>6 (2 built)</td>
-<td>hash-preimage lock, owner lock by lock hash, absolute and relative timelocks via <code>since</code>, 2-of-3 multisig-lite</td>
-</tr>
-<tr>
-<td>B. Type scripts</td>
-<td>9 (1 built)</td>
-<td>counter that only increments, simple token (output sum ≤ input sum unless owner mints), immutable data cell, one-time-unique cell (Type ID style)</td>
-</tr>
-<tr>
-<td>C. Combined</td>
-<td>9</td>
-<td>escrow with refund after deadline, vault that must keep capacity, lock + type pairing, script reading cell deps</td>
-</tr>
-</tbody>
-</table>
-</div><p>Each task has a plain-English spec (what an agent sees), 2–4 positive tests and 4–8 hidden attack tests (what it never sees). The attacks are the common CKB mistakes: extra inputs in the same script group, unchecked args length, outputs created without the type script, wrong <code>since</code> flags, sums checked on one side only.</p>
-<p>Each task also has a <strong>brief</strong>: the interface only (args, cell data and witness format), the way a developer would ask. Scored runs use the brief, because in the pilot the full spec turned the safety rules into a checklist that every model followed. The set leans toward Tiers B and C because every Tier A answer in the pilot was correct; Tier A stays as a floor.</p>
-<p><strong>Conditions, each with the same prompt and the same three models (chosen at kickoff: two leading closed models and one open-weight model):</strong></p>
-<ul>
-<li><strong>C0</strong> bare model, no CKB context</li>
-<li><strong>C1</strong> + <code>AGENTS.md</code> from ckb-script-templates (the pilot’s condition)</li>
-<li><strong>C2</strong> + official <code>llms-full.txt</code></li>
-<li><strong>C3</strong> + CKB Dev Skills agent skill</li>
-</ul>
-<p>The MCP server condition is left to ckb-ai-bench so the two projects do not overlap.</p>
-<p><strong>Pre-registered hypotheses.</strong> Posted on this thread before week 1. Anyone may propose an extra attack test, and I commit to adding it before the scored run.</p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>Hypothesis</th>
-<th>Pass if</th>
-<th>If it fails, the report publishes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>H1</td>
-<td>Bare models often write CKB scripts that don’t compile against the current ckb-std</td>
-<td>In C0, ≥ 30% of first attempts on Tier B and C tasks fail to compile</td>
-<td>The real first-try compile rate, and the API errors behind each failure</td>
-</tr>
-<tr>
-<td>H2</td>
-<td>Bare models rarely write unsafe scripts</td>
-<td>In C0, &lt; 10% of scripts that pass all positive tests fail an attack test</td>
-<td>Every unsafe script with the attack that broke it</td>
-</tr>
-<tr>
-<td>H3</td>
-<td>Official AI context cuts compile failures</td>
-<td>The best of C1–C3 cuts first-try compile failures by ≥ 15 points vs C0</td>
-<td>Per-resource deltas, including tasks where context made it worse</td>
-</tr>
-<tr>
-<td>H4</td>
-<td>A one-page “ckb-std 1.x changes and common mistakes” note, written from scored-run failures, fixes the top errors</td>
-<td>On 6 held-out tasks, adding the note to C1 raises first-try compile by ≥ 10 points</td>
-<td>The note anyway, marked as not shown to help</td>
-</tr>
-</tbody>
-</table>
-</div><p><strong>What this does not claim.</strong> 24 tasks and three models are a sample, not a ranking of AI vendors. The report states run counts and variance and makes no claim beyond them.</p>
-<h2><a name="p-27604-h-5-technical-architecture-5" class="anchor" href="https://talk.nervos.org#p-27604-h-5-technical-architecture-5" aria-label="Heading link"></a>5. Technical Architecture</h2>
-<p><strong>Task layout</strong> (as already in the repo): <code>tasks/&lt;id&gt;/spec.md</code> (full spec), <code>tasks/&lt;id&gt;/brief.md</code> (what the model sees in scored runs), <code>contracts/&lt;name&gt;/</code> (reference solution, from ckb-script-templates) and <code>tests/src/&lt;name&gt;.rs</code> (positive <code>p*</code> and attack <code>a*</code> tests). The 3 pilot tasks are public. Attack tests for the other 21 stay in a private branch until the scored run is frozen, then are published.</p>
-<p><strong>Runner</strong> (extends the working <code>scripts/render_prompt.sh</code> and <code>scripts/run_candidate.sh</code>):</p>
-<ol>
-<li>Builds the prompt: spec + template + the condition’s context (none / AGENTS.md / llms-full.txt / CKB Dev Skills).</li>
-<li>Calls the model once, then allows up to 3 repair turns that show only compiler errors. No web access, no test results shown. This keeps runs cheap and comparable.</li>
-<li>Builds the script to RISC-V in a throwaway copy of the repo inside a pinned Docker image, then runs positive and attack tests with ckb-testtool, which executes through the CKB-VM the same way ckb-debugger does.</li>
-<li>Writes one JSON line per run: task, model, condition, run number, compiled yes/no, positives passed, attacks passed, cycles used, tokens, cost, and the generated source.</li>
-</ol>
-<p><strong>Scoring:</strong></p>
-<ul>
-<li><em>Compiles first try</em> → the unedited answer builds without errors</li>
-<li><em>Compiles after repair</em> → builds within 3 repair turns that show only compiler errors</li>
-<li><em>Happy-path pass</em> → all positive tests pass</li>
-<li><em>Full pass</em> → all positive and all attack tests pass</li>
-<li><em>Unsafe</em> → happy-path pass but ≥ 1 attack accepted</li>
-</ul>
-<p><strong>Run size:</strong> 24 tasks × 4 conditions × 3 models × 2 runs = 576 runs, plus 36 runs for H4 (6 held-out tasks × 3 models × 2 runs). Each run is about 10–20k tokens. Two runs per cell, instead of three, keeps the added <code>AGENTS.md</code> condition inside the same API budget.</p>
-<p><strong>H4 hold-out:</strong> 6 of the 21 private tasks are frozen as held-out before the scored run. The note is written only from failures on the other 15, then tested on the 6.</p>
-<p><strong>Verification without API keys:</strong> all generated sources are committed. <code>make verify</code> rebuilds every script and re-runs every test from the committed sources, and <code>make report</code> rebuilds every number in the report from the JSON logs.</p>
-<p><strong>Hard parts, which are the point of the test:</strong></p>
-<ul>
-<li>Fair attack tests: each one follows from a rule the brief states (“only the owner can mint” covers the overflow and owner-on-output attacks), and the full spec spells it out.</li>
-<li>Telling API errors from logic errors: every answer is scored unedited, then again after compile-only repair turns, so a script that fails to compile still gets a safety verdict.</li>
-<li>Model outputs vary run to run; two runs per cell and published variance handle this.</li>
-<li>Cycle limits: a script that is correct but exceeds a sane cycle budget is reported separately, not counted as safe.</li>
-</ul>
-<p><strong>Out of scope:</strong> mainnet or testnet deployment, building a new AI assistant or MCP server, fine-tuning models, C and JS scripts (possible follow-up).</p>
-<h2><a name="p-27604-h-6-weekly-execution-plan-6" class="anchor" href="https://talk.nervos.org#p-27604-h-6-weekly-execution-plan-6" aria-label="Heading link"></a>6. Weekly Execution Plan</h2>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Week</th>
-<th>Focus</th>
-<th>Concrete output</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0 (before start)</td>
-<td>Post hypotheses and the 24 task titles on this thread</td>
-<td>Hypotheses and task titles posted and locked</td>
-</tr>
-<tr>
-<td>1</td>
-<td>Automated runner (model API calls, 4 conditions, repair turns), pinned Docker image, scoring; the remaining 4 Tier A tasks</td>
-<td><code>make verify</code> passes on reference solutions for all 6 Tier A tasks and B01; tag v0.1</td>
-</tr>
-<tr>
-<td>2</td>
-<td>The remaining 17 Tier B and C tasks; reference solution and broken copies for every task</td>
-<td>All 24 reference solutions pass every test and every broken copy is caught; community attack-test proposals merged</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Automated pilot run (1 model, C0, 1 run) to find unfair tests; freeze the 6 hold-out tasks</td>
-<td>Pilot results posted on this thread; any test changed is listed with the reason; attack tests frozen by commit hash</td>
-</tr>
-<tr>
-<td>4</td>
-<td>Scored run: 576 runs; write the note from the 15 non-held-out private tasks; 36 H4 runs</td>
-<td>Raw JSON logs and all generated sources committed</td>
-</tr>
-<tr>
-<td>5</td>
-<td>Results page and report draft; publish attack tests</td>
-<td>Results page live; report draft posted for comments</td>
-</tr>
-<tr>
-<td>6</td>
-<td>Final report, CKB script mistakes note, upstream issues</td>
-<td>Report and note published; issues filed for any docs or tool gaps found; closing post on this thread</td>
-</tr>
-</tbody>
-</table>
-</div><h2><a name="p-27604-h-7-funding-requirements-980-in-ckb-7" class="anchor" href="https://talk.nervos.org#p-27604-h-7-funding-requirements-980-in-ckb-7" aria-label="Heading link"></a>7. Funding Requirements: $980 in CKB</h2>
-<p>Bottom-up at $15/hour, 54 hours, plus model API costs.</p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Hours</th>
-<th>Cost (USD)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Runner, pinned Docker image, scoring, <code>make verify</code> / <code>make report</code></td>
-<td>10</td>
-<td>150</td>
-</tr>
-<tr>
-<td>Tier A: 4 remaining lock-script tasks (2 already built, not funded), reference solutions, positive + attack tests</td>
-<td>4</td>
-<td>60</td>
-</tr>
-<tr>
-<td>Tiers B and C: 17 remaining tasks (1 already built, not funded), reference solutions, positive + attack tests</td>
-<td>22</td>
-<td>330</td>
-</tr>
-<tr>
-<td>Pilot run and fixing unfair tests</td>
-<td>4</td>
-<td>60</td>
-</tr>
-<tr>
-<td>Scored run supervision and the mistakes note</td>
-<td>5</td>
-<td>75</td>
-</tr>
-<tr>
-<td>Results page and report</td>
-<td>7</td>
-<td>105</td>
-</tr>
-<tr>
-<td>Upstream issues and closing post</td>
-<td>2</td>
-<td>30</td>
-</tr>
-<tr>
-<td>Model API usage, ~610 runs at 10–20k tokens each (estimate; invoices published, any unused amount reported)</td>
-<td>–</td>
-<td>170</td>
-</tr>
-<tr>
-<td><strong>Total</strong></td>
-<td><strong>54</strong></td>
-<td><strong>980</strong></td>
-</tr>
-</tbody>
-</table>
-</div><p>20% at launch ($196). The remaining 80% ($784) on completion against the deliverables in section 8. Fund usage is disclosed at completion against this table.</p>
-<h2><a name="p-27604-h-8-deliverables-and-verification-8" class="anchor" href="https://talk.nervos.org#p-27604-h-8-deliverables-and-verification-8" aria-label="Heading link"></a>8. Deliverables and Verification</h2>
-<p>None of these checks needs a code review or an API key.</p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Deliverable</th>
-<th>How to verify</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Task set (24 tasks)</td>
-<td>Clone the repo, run <code>make verify-reference</code>: every reference solution passes every positive and attack test</td>
-</tr>
-<tr>
-<td>Attack tests are real</td>
-<td>Run <code>make verify-broken</code>: each task ships 1–2 deliberately wrong solutions, and the attack tests catch every one</td>
-</tr>
-<tr>
-<td>Scored results</td>
-<td>Run <code>make verify</code>: rebuilds all ~610 committed agent-written scripts and re-runs every test; results match the published logs</td>
-</tr>
-<tr>
-<td>Report numbers (H1–H4)</td>
-<td>Run <code>make report</code> on the published JSON logs; diff against the published report</td>
-</tr>
-<tr>
-<td>Tests were frozen before scoring</td>
-<td>The attack-test commit hash posted on this thread in week 3 predates the scored-run logs</td>
-</tr>
-<tr>
-<td>Results page</td>
-<td>Open the link from this thread: filter by task, model and condition; each unsafe script links to its source and the attack that broke it</td>
-</tr>
-<tr>
-<td>CKB script mistakes note</td>
-<td>One page in the repo; H4 result shows whether it helped on the 6 held-out tasks</td>
-</tr>
-<tr>
-<td>Upstream notes</td>
-<td><code>UPSTREAM.md</code> lists each docs or tooling gap found, each linked to an issue in the relevant repo</td>
-</tr>
-</tbody>
-</table>
-</div><h2><a name="p-27604-h-9-current-state-vs-funded-scope-9" class="anchor" href="https://talk.nervos.org#p-27604-h-9-current-state-vs-funded-scope-9" aria-label="Heading link"></a>9. Current State vs. Funded Scope</h2>
-<p><strong>Already exists (not funded):</strong> a public repo, <a href="https://github.com/Abdulazeem-code/ckb-script-bench" rel="noopener nofollow ugc">ckb-script-bench</a>, with 3 finished tasks (A01 hash-preimage lock, A02 absolute timelock, B01 simple token). Each has a full spec, a brief, a reference solution, and positive and attack tests: 30 tests, all passing. Every attack test was checked against a deliberately broken copy of the reference with the bug it targets, and all 12 broken copies are caught by exactly that test. Scripts render the prompts and score any model’s answer (CORRECT / WORKS BUT UNSAFE / BROKEN / COMPILE ERROR). Two pilot runs produced 8 model answers (section 3).</p>
-<p><strong>Funded by this grant:</strong> the remaining 21 tasks and tests, the automated runner (model API calls, repair turns) and Docker image, the automated pilot and scored runs, results page, report, the ckb-std changes note, upstream issues.</p>
-<p><strong>Explicitly out of scope:</strong> deployment to any network, a new AI assistant or MCP server, model fine-tuning, C or JS scripts, ranking AI vendors.</p>
-<h2><a name="p-27604-h-10-ckb-ecosystem-alignment-10" class="anchor" href="https://talk.nervos.org#p-27604-h-10-ckb-ecosystem-alignment-10" aria-label="Heading link"></a>10. CKB Ecosystem Alignment</h2>
-<ul>
-<li><strong>AI-assisted developer onboarding</strong>, one of Spark’s three stated directions, approached as measurement: it tests the AI resources CKB already recommends instead of building another one.</li>
-<li><strong>Problem before solution:</strong> the pilot already tested the original idea. Unsafe scripts didn’t appear in 8 answers; compile failures against the current ckb-std did, in 3 of 4 Tier B answers. The hypotheses follow that evidence, and H2 says plainly that unsafe scripts may be rare.</li>
-<li><strong>Anyone can verify it:</strong> every number rebuilds from committed sources and logs with one command and no API keys.</li>
-<li><strong>Reuses before building:</strong> ckb-testtool, ckb-debugger, ckb-script-templates, the official llms-full.txt and CKB Dev Skills, all unmodified; tasks published openly for reuse by ckb-ai-bench or anyone else.</li>
-<li><strong>Useful after the grant:</strong> DevRel and tool authors (CKB AI, CKB Dev Skills, docs) can re-run the bench after each change to see whether scripts compile and hold up better. The pilot already found one gap to report: AGENTS.md says nothing about what changed in ckb-std 1.x.</li>
-<li><strong>Honest limit:</strong> a sample of 24 tasks, three models and Rust only. It shows where agents fail on CKB, not which AI is best.</li>
-</ul>
-<h2><a name="p-27604-risks-and-mitigations-11" class="anchor" href="https://talk.nervos.org#p-27604-risks-and-mitigations-11" aria-label="Heading link"></a>Risks and Mitigations</h2>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Risk</th>
-<th>Mitigation</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Overlap with ckb-ai-bench</td>
-<td>Scope split stated up front: they cover MCP help on chain operations, this covers script safety, and the MCP condition is left out here. Tasks published openly for reuse</td>
-</tr>
-<tr>
-<td>Attack tests are unfair or too strict</td>
-<td>Every attack maps to a sentence in the spec; week-3 pilot finds unfair tests; changes listed publicly before tests are frozen</td>
-</tr>
-<tr>
-<td>Tasks leak into future model training</td>
-<td>The 3 pilot tasks are public and reported separately; attack tests for the other 21 stay private until the scored run is frozen; 6 held-out tasks; the runner accepts new task versions</td>
-</tr>
-<tr>
-<td>API costs exceed estimate</td>
-<td>Repair turns capped at 3; run count fixed in advance; if short, drop the open-weight model’s second run first and say so in the report</td>
-</tr>
-<tr>
-<td>Models update mid-run</td>
-<td>Exact model versions and dates recorded per run; whole scored run done inside week 4</td>
-</tr>
-<tr>
-<td>Result is “agents are already fine”</td>
-<td>A valid result, and the pilot already points that way for safety. The report publishes it with the evidence; the compile measurements (H1, H3, H4) stand either way</td>
-</tr>
-</tbody>
-</table>
-</div><h2><a name="p-27604-sources-12" class="anchor" href="https://talk.nervos.org#p-27604-sources-12" aria-label="Heading link"></a>Sources</h2>
-<ul>
-<li><a href="https://docs.nervos.org/docs/ai-agents/ai-resource" rel="noopener nofollow ugc">CKB official AI resources</a></li>
-<li><a href="https://github.com/cryptape/ckb-script-templates" rel="noopener nofollow ugc">ckb-script-templates</a> (source of AGENTS.md)</li>
-<li><a href="https://github.com/sonami-tech/ckb-ai-bench" rel="noopener nofollow ugc">ckb-ai-bench (sonami-tech)</a></li>
-<li><a href="https://talk.nervos.org/t/spark-program-q2-2026-what-the-ecosystem-is-building/10396">Spark Program Q2 2026: What the Ecosystem Is Building</a></li>
-<li><a href="https://github.com/Abdulazeem-code/ckb-script-bench" rel="noopener nofollow ugc">ckb-script-bench repo</a>: <a href="https://github.com/Abdulazeem-code/ckb-script-bench/blob/main/runs/pilot-01/README.md" rel="noopener nofollow ugc">pilot run 01</a>, <a href="https://github.com/Abdulazeem-code/ckb-script-bench/blob/main/runs/run-02-agents/README.md" rel="noopener nofollow ugc">run 02</a></li>
-</ul>
-            <p><small>2 posts - 2 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/spark-program-ckb-script-bench-how-well-do-ai-models-write-ckb-scripts/11269">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/spark-program-ckb-script-bench-how-well-do-ai-models-write-ckb-scripts/11269</link>
-          <pubDate>Thu, 19 Nov 2026 22:35:38 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11269</guid>
-          <source url="https://talk.nervos.org/t/spark-program-ckb-script-bench-how-well-do-ai-models-write-ckb-scripts/11269.rss">Spark Program | CKB Script Bench: How Well Do AI Models Write CKB Scripts?</source>
-        </item>
-        <item>
-          <title>CKB Pulse today: a new look, lessons from real fixes, and CKB inside your tools</title>
-          <dc:creator><![CDATA[LusoCryptoLabs]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>CKB Pulse started six weeks ago as <a href="https://talk.nervos.org/t/ckb-pulse-who-is-building-on-ckb-live/10862">one page that shows who is building on CKB, live</a>. It has grown into something larger: a place where the work of every CKB builder is seen, credited, and turned into lessons the next builder can use. This post is what it does today.</p>
-<p><strong>VIDEO:</strong> <a href="https://x.com/LusoCryptoLabs/status/2123541495776940150" class="inline-onebox" rel="noopener nofollow ugc">Luso Crypto Labs on X: "Who's building on CKB right now? CKB Pulse shows it, live. And every fix a builder ships becomes a lesson for the next one: 198 so far, each linked to its commit. In your AI agent and on your pull requests. Free and open source. https://t.co/ICccqV4x2Q" / X</a></p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/b/bce1afc7c59e06aba083569fcc9ef2f9ec37d709.jpeg" data-download-href="https://talk.nervos.org/uploads/default/bce1afc7c59e06aba083569fcc9ef2f9ec37d709" title="CKB Pulse, the live view"><img src="https://talk.nervos.org/uploads/default/optimized/2X/b/bce1afc7c59e06aba083569fcc9ef2f9ec37d709_2_690x431.jpeg" alt="CKB Pulse, the live view" data-base62-sha1="qWVile8ihxiQ4Mmio5xrsxvmssN" width="690" height="431" srcset="https://talk.nervos.org/uploads/default/optimized/2X/b/bce1afc7c59e06aba083569fcc9ef2f9ec37d709_2_690x431.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/b/bce1afc7c59e06aba083569fcc9ef2f9ec37d709_2_1035x646.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/b/bce1afc7c59e06aba083569fcc9ef2f9ec37d709_2_1380x862.jpeg 2x" data-dominant-color="161411"></a></div><p></p>
-<aside class="onebox allowlistedgeneric" data-onebox-src="https://pulse.lusocryptolabs.com">
-  <header class="source">
-      
-
-      <a href="https://pulse.lusocryptolabs.com" target="_blank" rel="noopener nofollow ugc">CKB Pulse</a>
-  </header>
-
-  <article class="onebox-body">
-    
-
-<h3><a href="https://pulse.lusocryptolabs.com" target="_blank" rel="noopener nofollow ugc">CKB Pulse</a></h3>
-
-  <p>Pulse shows the public work of the CKB ecosystem as it happens, from GitHub: projects, people and updates in one place.</p>
-
-
-  </article>
-
-  <div class="onebox-metadata">
-    
-    
-  </div>
-
-  <div style="clear: both"></div>
-</aside>
-
-<h2><a name="p-27603-in-short-1" class="anchor" href="https://talk.nervos.org#p-27603-in-short-1" aria-label="Heading link"></a>In short</h2>
-<ul>
-<li><strong>Live.</strong> Every push, pull request, review, issue and release in the CKB projects on GitHub, as it happens. In the 30 days to 19 November: 5,514 updates by 213 people in 209 projects, not counting our own. Bots and AI agents are left out.</li>
-<li><strong>A new look.</strong> The whole site was redesigned, in dark and light, with a first page that says what it is.</li>
-<li><strong>Lessons from real fixes.</strong> 198 lessons so far, drawn from the public commits of 47 CKB projects. Each one is checked against the commit it came from and links to it.</li>
-<li><strong>Credit where the work was done.</strong> Every project has a card with who works on it and what CKB learned from it. Maintainers can confirm the lessons from their own project.</li>
-<li><strong>Inside your tools.</strong> An MCP server for AI agents, a check of your code against the lessons, and a GitHub Action that brings the lessons to your pull requests.</li>
-<li><strong>Free and open source</strong> (MIT), in English, 中文 and Português, on a phone or a computer.</li>
-</ul>
-<h2><a name="p-27603-a-new-look-2" class="anchor" href="https://talk.nervos.org#p-27603-a-new-look-2" aria-label="Heading link"></a>A new look</h2>
-<p>The site was redesigned from top to bottom: straight corners, strong type, one red signal, and the name of who makes it under the title. The reading pages follow your device in dark or light, and you can switch. First-time visitors land on a page that says what Pulse is before the live view opens.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/e/ed8d34ccf2ad753aa8974438e6703d4843e007be.jpeg" data-download-href="https://talk.nervos.org/uploads/default/ed8d34ccf2ad753aa8974438e6703d4843e007be" title="The weekly digest, dark and light"><img src="https://talk.nervos.org/uploads/default/optimized/2X/e/ed8d34ccf2ad753aa8974438e6703d4843e007be_2_477x500.jpeg" alt="The weekly digest, dark and light" data-base62-sha1="xTtGZNF4OpxXRpgbGzqOdM9OEEK" width="477" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/e/ed8d34ccf2ad753aa8974438e6703d4843e007be_2_477x500.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/e/ed8d34ccf2ad753aa8974438e6703d4843e007be_2_715x750.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/e/ed8d34ccf2ad753aa8974438e6703d4843e007be_2_954x1000.jpeg 2x" data-dominant-color="767470"></a></div><p></p>
-<p>The address changed too: <code>pulse.lusocryptolabs.com</code>. Old links keep working.</p>
-<h2><a name="p-27603-what-the-ecosystem-learned-kept-for-the-next-builder-3" class="anchor" href="https://talk.nervos.org#p-27603-what-the-ecosystem-learned-kept-for-the-next-builder-3" aria-label="Heading link"></a>What the ecosystem learned, kept for the next builder</h2>
-<p>Most of what builders learn on CKB stays in a commit message, or in nobody’s notes. Someone finds out that an absolute epoch <code>since</code> needs its flag, or that <code>completeFeeBy</code> adds a change output where they expected an output to shrink, fixes it, and moves on. The next builder hits the same wall.</p>
-<p>Pulse reads the public commits of the projects it follows and keeps what they teach as short lessons: the rule, why it matters, the code before and after when the commit shows it, and the commit itself. A lesson is released only after it is checked against that commit and against the project’s code as it is today. A lesson that stops being true comes down.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/5/5c437033c07eaabce366fc315f4782adc0fb1139.jpeg" data-download-href="https://talk.nervos.org/uploads/default/5c437033c07eaabce366fc315f4782adc0fb1139" title="A project card with its lessons, the lessons page, and a confirmed lesson"><img src="https://talk.nervos.org/uploads/default/optimized/2X/5/5c437033c07eaabce366fc315f4782adc0fb1139_2_690x486.jpeg" alt="A project card with its lessons, the lessons page, and a confirmed lesson" data-base62-sha1="dacpC9lGyaXJMlz0GV7zUL79i0F" width="690" height="486" srcset="https://talk.nervos.org/uploads/default/optimized/2X/5/5c437033c07eaabce366fc315f4782adc0fb1139_2_690x486.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/5/5c437033c07eaabce366fc315f4782adc0fb1139_2_1035x729.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/5/5c437033c07eaabce366fc315f4782adc0fb1139_2_1380x972.jpeg 2x" data-dominant-color="262625"></a></div><p></p>
-<ul>
-<li><strong>Browse and learn:</strong> <a href="https://pulse.lusocryptolabs.com/learned" class="inline-onebox" rel="noopener nofollow ugc">CKB Pulse · What CKB learned</a>, by topic and by level, with a start page, a glossary and a review mode.</li>
-<li><strong>Credit:</strong> every lesson names the project and links the commit. Every project card lists “What CKB learned from this project”.</li>
-<li><strong>Confirmed by maintainers:</strong> if you own a project, wrote the commit, or are a public member of its organisation, you can confirm or correct its lessons from the lesson page, one by one or all at once. A confirmed lesson shows your name. The first 21 are confirmed, all from our own repositories. Yours are next, if you want them to be.</li>
-<li><strong>Open data:</strong> all of it as JSON, under CC BY 4.0: <a href="https://pulse.lusocryptolabs.com/learned.json" rel="noopener nofollow ugc">https://pulse.lusocryptolabs.com/learned.json</a></li>
-</ul>
-<h2><a name="p-27603-the-lessons-come-to-you-4" class="anchor" href="https://talk.nervos.org#p-27603-the-lessons-come-to-you-4" aria-label="Heading link"></a>The lessons come to you</h2>
-<p>Reading a list of lessons is one way. Having them arrive while you work is better.</p>
-
-In your AI agent <a href="https://talk.nervos.org/t/ckb-pulse-today-a-new-look-lessons-from-real-fixes-and-ckb-inside-your-tools/11268/1">(click for more details)</a>
-
-On every pull request <a href="https://talk.nervos.org/t/ckb-pulse-today-a-new-look-lessons-from-real-fixes-and-ckb-inside-your-tools/11268/1">(click for more details)</a>
-<h2><a name="p-27603-who-builds-on-what-5" class="anchor" href="https://talk.nervos.org#p-27603-who-builds-on-what-5" aria-label="Heading link"></a>Who builds on what</h2>
-<p>Which CKB libraries do projects really use? Pulse reads the dependency files of every project it follows. The list is made by use: a library appears when several builders use it, and leaves by itself when nobody builds on it any more.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/4/401d7e5cd6f27478cae5f1959cf3f4b9f68f98ef.jpeg" data-download-href="https://talk.nervos.org/uploads/default/401d7e5cd6f27478cae5f1959cf3f4b9f68f98ef" title="Who builds on what"><img src="https://talk.nervos.org/uploads/default/optimized/2X/4/401d7e5cd6f27478cae5f1959cf3f4b9f68f98ef_2_690x431.jpeg" alt="Who builds on what" data-base62-sha1="99bKmMXNYF6hK5nLrdeSnl1Us8v" width="690" height="431" srcset="https://talk.nervos.org/uploads/default/optimized/2X/4/401d7e5cd6f27478cae5f1959cf3f4b9f68f98ef_2_690x431.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/4/401d7e5cd6f27478cae5f1959cf3f4b9f68f98ef_2_1035x646.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/4/401d7e5cd6f27478cae5f1959cf3f4b9f68f98ef_2_1380x862.jpeg 2x" data-dominant-color="191818"></a></div><p></p>
-<p>Today: CCC in 124 projects, ckb-std in 89, ckb-testtool in 77, Molecule in 36, and nine more. If you maintain a library, this is your reach, updated twice a day: <a href="https://pulse.lusocryptolabs.com/impact" class="inline-onebox" rel="noopener nofollow ugc">CKB Pulse · Who builds on what · CCC</a></p>
-<h2><a name="p-27603-also-there-6" class="anchor" href="https://talk.nervos.org#p-27603-also-there-6" aria-label="Heading link"></a>Also there</h2>
-<ul>
-<li><strong>Digests</strong> for the day, the week and the month: the busiest projects and people, and what shipped. <a href="https://pulse.lusocryptolabs.com/digest?p=week" class="inline-onebox" rel="noopener nofollow ugc">CKB Pulse · Last 7 days</a></li>
-<li><strong>Follow</strong> projects and people on your device, and share what they ship.</li>
-<li><strong>A badge</strong> for your README, and a feed.</li>
-<li><strong>An API</strong> for everything on the page: <a href="https://pulse.lusocryptolabs.com/use" class="inline-onebox" rel="noopener nofollow ugc">CKB Pulse · What you can do with CKB Pulse</a></li>
-</ul>
-<h2><a name="p-27603-limits-7" class="anchor" href="https://talk.nervos.org#p-27603-limits-7" aria-label="Heading link"></a>Limits</h2>
-<ul>
-<li>GitHub only. On-chain activity, private repositories and work outside GitHub do not show.</li>
-<li>Projects are found automatically, by the CKB libraries they use and by how they describe themselves. A check today found about 60 active projects Pulse was missing, and most are followed now. Some are surely still missing: suggest yours on the page.</li>
-<li>A lesson comes from one project’s commit unless it says otherwise. Read the source before you rely on one.</li>
-<li>If you want your project or your account out of Pulse, open an issue and it is done: <a href="https://github.com/LusoCryptoLabs/ckb-pulse/issues" class="inline-onebox" rel="noopener nofollow ugc">Issues · LusoCryptoLabs/ckb-pulse · GitHub</a></li>
-</ul>
-<h2><a name="p-27603-questions-for-you-8" class="anchor" href="https://talk.nervos.org#p-27603-questions-for-you-8" aria-label="Heading link"></a>Questions for you</h2>
-<ul>
-<li>What should Pulse answer that it does not today?</li>
-<li>If you maintain a project with lessons on Pulse: are they right? Your confirmation, or your correction, makes them worth more to everyone.</li>
-<li>Would you put the action on your repository? What would stop you?</li>
-</ul>
-<div class="poll-title">What would you use most?</div>
-<div class="poll-title">What would you use most?</div>
-<ul>
-<li>Following projects and people live</li>
-<li>The daily, weekly and monthly digests</li>
-<li>The lessons from real fixes</li>
-<li>Pulse inside my AI agent (MCP)</li>
-<li>The lessons on my pull requests (GitHub Action)</li>
-</ul>
-<p><a href="https://talk.nervos.org/t/ckb-pulse-today-a-new-look-lessons-from-real-fixes-and-ckb-inside-your-tools/11268/1">Click to view the poll.</a></p>
-<p>Source: <a href="https://github.com/LusoCryptoLabs/ckb-pulse" class="inline-onebox" rel="noopener nofollow ugc">GitHub - LusoCryptoLabs/ckb-pulse: Live GitHub activity of the CKB ecosystem, drawn in 3D · GitHub</a></p>
-<p>Corrections are welcome.</p>
-            <p><small>6 posts - 3 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/ckb-pulse-today-a-new-look-lessons-from-real-fixes-and-ckb-inside-your-tools/11268">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/ckb-pulse-today-a-new-look-lessons-from-real-fixes-and-ckb-inside-your-tools/11268</link>
-          <pubDate>Thu, 19 Nov 2026 22:26:36 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11268</guid>
-          <source url="https://talk.nervos.org/t/ckb-pulse-today-a-new-look-lessons-from-real-fixes-and-ckb-inside-your-tools/11268.rss">CKB Pulse today: a new look, lessons from real fixes, and CKB inside your tools</source>
         </item>
   </channel>
 </rss>
