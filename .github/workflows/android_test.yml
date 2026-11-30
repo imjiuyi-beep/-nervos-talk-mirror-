@@ -16,7 +16,6 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-          ls -la /dev/kvm || true
       - name: Run emulator and capture screenshots
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -28,23 +27,16 @@ jobs:
           script: |
             adb wait-for-device
             adb install -r tessera-app.apk
-            adb shell wm size 1080x1920
-            adb shell wm density 420
-            sleep 3
-            adb shell am force-stop xyz.tessera.app
             adb shell am start -n xyz.tessera.app/.MainActivity
-            sleep 12
-            W=1080; H=1920
-            TY=1785; BY=1229
+            sleep 14
+            echo "===== UI DUMP ANALYZE ====="
+            python3 scripts/tap2.py analyze
             adb exec-out screencap -p > shot_0_home.png
-            adb shell input tap $((W*375/1000)) $TY; sleep 3; adb exec-out screencap -p > shot_1_ckb.png
-            adb shell input tap $((W*625/1000)) $TY; sleep 3; adb exec-out screencap -p > shot_2_trade.png
-            adb shell input tap $((W*875/1000)) $TY; sleep 3; adb exec-out screencap -p > shot_3_verify.png
-            adb shell input tap $((W*125/1000)) $TY; sleep 2
-            adb shell input tap $((W*840/1000)) $((H*33/100)); sleep 2; adb exec-out screencap -p > shot_4_xfer.png
-            adb shell input keyevent 4; sleep 2
-            adb shell input tap $((W*230/1000)) $BY; sleep 2; adb exec-out screencap -p > shot_5_receive.png
-            adb shell input tap $((W*500/1000)) $BY; sleep 2; adb exec-out screencap -p > shot_6_send.png
+            python3 scripts/tap2.py tap 可编程; sleep 3; adb exec-out screencap -p > shot_1_ckb.png
+            python3 scripts/tap2.py tap 交易; sleep 3; adb exec-out screencap -p > shot_2_trade.png
+            python3 scripts/tap2.py tap 验证; sleep 3; adb exec-out screencap -p > shot_3_verify.png
+            python3 scripts/tap2.py tap 资产; sleep 2
+            python3 scripts/tap2.py tap 收款; sleep 2; adb exec-out screencap -p > shot_5_receive.png
             ls -la *.png
       - uses: actions/upload-artifact@v4
         with:
