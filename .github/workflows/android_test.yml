@@ -30,16 +30,19 @@ jobs:
             adb install -r tessera-app.apk
             adb shell am start -n xyz.tessera.app/.MainActivity
             sleep 12
+            SIZE=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | head -1)
+            W=${SIZE%x*}; H=${SIZE#*x}
+            echo "screen $W x $H"
+            TY=$((H*93/100)); BY=$((H*64/100))
             adb exec-out screencap -p > shot_0_home.png
-            t(){ python3 scripts/tap.py "$1" "${2:-down}"; sleep 3; }
-            t "可编程"; adb exec-out screencap -p > shot_1_ckb.png
-            t "交易"; adb exec-out screencap -p > shot_2_trade.png
-            t "验证"; adb exec-out screencap -p > shot_3_verify.png
-            t "资产" down; sleep 1
-            t "转" up; sleep 2; adb exec-out screencap -p > shot_4_xfer.png
+            adb shell input tap $((W*375/1000)) $TY; sleep 3; adb exec-out screencap -p > shot_1_ckb.png
+            adb shell input tap $((W*625/1000)) $TY; sleep 3; adb exec-out screencap -p > shot_2_trade.png
+            adb shell input tap $((W*875/1000)) $TY; sleep 3; adb exec-out screencap -p > shot_3_verify.png
+            adb shell input tap $((W*125/1000)) $TY; sleep 2
+            adb shell input tap $((W*840/1000)) $((H*33/100)); sleep 2; adb exec-out screencap -p > shot_4_xfer.png
             adb shell input keyevent 4; sleep 2
-            t "收款"; adb exec-out screencap -p > shot_5_receive.png
-            t "付款"; adb exec-out screencap -p > shot_6_send.png
+            adb shell input tap $((W*230/1000)) $BY; sleep 2; adb exec-out screencap -p > shot_5_receive.png
+            adb shell input tap $((W*500/1000)) $BY; sleep 2; adb exec-out screencap -p > shot_6_send.png
             ls -la *.png
       - uses: actions/upload-artifact@v4
         with:
