@@ -10,4 +10,4 @@ jobs:
         with:
           node-version: '20'
       - run: npm install rgb-sdk@1.2.7
-      - run: node scripts/ux_rgb.mjs
+      - run: node scripts/ux_rgb.cjs
