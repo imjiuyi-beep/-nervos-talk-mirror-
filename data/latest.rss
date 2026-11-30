@@ -5,61 +5,802 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Mon, 30 Nov 2026 04:29:46 +0000</lastBuildDate>
+      <lastBuildDate>Mon, 30 Nov 2026 18:33:16 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Before mainnet: 20 questions and 24 CKB script bug classes | 上主网之前</title>
+          <dc:creator><![CDATA[LusoCryptoLabs]]></dc:creator>
+          <category>Infrastructure</category>
+          <description><![CDATA[
+            <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/2/2902a78df5a6e43b1e709f530b3e362bd719d029.png" data-download-href="https://talk.nervos.org/uploads/default/2902a78df5a6e43b1e709f530b3e362bd719d029" title="The fifteen fixed toys, seven never broken and eight broken and fixed"><img src="https://talk.nervos.org/uploads/default/optimized/2X/2/2902a78df5a6e43b1e709f530b3e362bd719d029_2_690x388.png" alt="The fifteen fixed toys, seven never broken and eight broken and fixed" data-base62-sha1="5QNgl5ftBy4BkKeyMTcXse1y7ON" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/2/2902a78df5a6e43b1e709f530b3e362bd719d029_2_690x388.png, https://talk.nervos.org/uploads/default/optimized/2X/2/2902a78df5a6e43b1e709f530b3e362bd719d029_2_1035x582.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/2/2902a78df5a6e43b1e709f530b3e362bd719d029_2_1380x776.png 2x" data-dominant-color="333332"></a></div><p></p>
+<p>中文版在下方。 (The Chinese version follows the English one.)</p>
+<p>A catalogue of ways a CKB script goes wrong, each with a toy script and a test, and a one page sheet to answer before a launch. Open source, MIT. The fixed examples are there to be broken.</p>
+<p><strong>In short</strong></p>
+<ul>
+<li><a href="https://github.com/LusoCryptoLabs/ckb-script-pitfalls" rel="noopener nofollow ugc">CKB script pitfalls</a>: 24 classes. Each has the pattern, the transaction that exploits it, the fix, and a test that is accepted by the script as first written and refused once fixed. <code>cd code &amp;&amp; make test</code> builds them and runs all 39 tests.</li>
+<li><a href="https://github.com/LusoCryptoLabs/ckb-script-pitfalls/blob/main/BEFORE-MAINNET.md" rel="noopener nofollow ugc">Before mainnet</a>: twenty questions a project answers in writing before it holds other people’s funds. Thirteen link the class behind them. <a href="https://github.com/LusoCryptoLabs/ckb-script-pitfalls/blob/main/BEFORE-MAINNET.zh-CN.md" rel="noopener nofollow ugc">中文</a>.</li>
+<li>The fixed toys are a claim that each class is closed. If you can get a transaction past one, tell us and your name goes in the entry.</li>
+</ul>
+<h2><a name="p-27986-why-these-are-ckbs-own-1" class="anchor" href="https://talk.nervos.org#p-27986-why-these-are-ckbs-own-1" aria-label="Heading link"></a>Why these are CKB’s own</h2>
+<p>A type script runs on inputs and on outputs. It sees the whole transaction and nothing outside it. Every copy of a script in a transaction reads the same outputs. The size of a cell is money. A lock that always succeeds is a legitimate design. Habits from other chains do not cover these, and a test suite that only checks the honest path does not either.</p>
+<p>Three examples of what is in there:</p>
+<ul>
+<li><strong>One payment answers two cells.</strong> Two sales in one transaction each look for “an output that pays the seller”, and both find the same one.</li>
+<li><strong>A verifier’s answer is not read.</strong> A proof check returns “no error” for a proof that is well formed and false, and the script only propagates the error.</li>
+<li><strong>A cell found by its shape.</strong> A receipt recognised by its data layout is a receipt anyone can write. Only a type script says who made a cell.</li>
+</ul>
+<h2><a name="p-27986-the-sheet-2" class="anchor" href="https://talk.nervos.org#p-27986-the-sheet-2" aria-label="Heading link"></a>The sheet</h2>
+<p>It is one page. The questions are plain: who can move each cell other than its owner, what counts as “paid”, does your script read the answer of the check or only its error, who can replace the code your users depend on, where does a stranger send a private report.</p>
+<p>Nobody approves it. A project answers, says how it checked, and publishes the answers next to its code. “We do not know yet” is an honest answer, and it tells you what to do before launch. It is not an audit and does not replace one.</p>
+<h2><a name="p-27986-break-the-fixed-toys-3" class="anchor" href="https://talk.nervos.org#p-27986-break-the-fixed-toys-3" aria-label="Heading link"></a>Break the fixed toys</h2>
+<p>Every toy is built twice: as first written, and fixed. Two people have already improved the catalogue this way. <a class="mention" href="https://talk.nervos.org/u/phroi">@phroi</a>  showed <code>since</code> values that cannot be compared, now part of entry 09. <a class="mention" href="https://talk.nervos.org/u/gpblockchain">@gpBlockchain</a>  found two gaps in the fixed examples of entry 01, fixed since.</p>
+<p>So the invitation is to the people who know CKB best: pick a fixed toy and get a transaction past it. An issue with the transaction is enough. Before writing this we tried it ourselves and broke five of our own fixed toys, three of them written the same week. They are fixed now, and the README has a table of how long each fixed toy has stood and who broke it before. Seven of the fifteen have never been broken.</p>
+<h2><a name="p-27986-what-it-is-not-4" class="anchor" href="https://talk.nervos.org#p-27986-what-it-is-not-4" aria-label="Heading link"></a>What it is not</h2>
+<ul>
+<li>Not a complete list. These are the classes we have met and could reproduce.</li>
+<li>Not an audit of anybody’s script. Entries describe classes, not projects.</li>
+<li>Not a place to report an open hole in a deployed script. That goes to its maintainers in private first, and an entry is written after the fix.</li>
+<li>From entry 18 on, the classes are shown on a toy script, not against a deployed one. The README says which is which.</li>
+<li>The Chinese translations of the sheet and of this post were not read by a native speaker. Corrections are welcome.</li>
+</ul>
+<h2><a name="p-27986-questions-5" class="anchor" href="https://talk.nervos.org#p-27986-questions-5" aria-label="Heading link"></a>Questions</h2>
+<ol>
+<li>Which class is missing? If you have fixed a bug in a CKB script that is not here, a link to the fix is enough for us to write the entry and credit you.</li>
+<li>Would a short sheet like this be useful to ask of projects before a launch or a grant, or is it one more form?</li>
+<li>Is any entry wrong, or any fix weaker than it says?</li>
+</ol>
+<p>Corrections are welcome, here or as issues.</p>
+<hr>
+<h1><a name="p-27986-h-24-ckb-6" class="anchor" href="https://talk.nervos.org#p-27986-h-24-ckb-6" aria-label="Heading link"></a>上主网之前的二十个问题，以及 24 类可以运行的 CKB 脚本漏洞</h1>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/a/aa2726bbbcbd65c01cc201bc8728645ca957d7e4.png" data-download-href="https://talk.nervos.org/uploads/default/aa2726bbbcbd65c01cc201bc8728645ca957d7e4" title="十五个修复后的示例，七个从未被攻破，八个已攻破并修复"><img src="https://talk.nervos.org/uploads/default/optimized/2X/a/aa2726bbbcbd65c01cc201bc8728645ca957d7e4_2_690x388.png" alt="十五个修复后的示例，七个从未被攻破，八个已攻破并修复" data-base62-sha1="ohf3b1l7GZ1XWvRq8BMccUTK936" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/a/aa2726bbbcbd65c01cc201bc8728645ca957d7e4_2_690x388.png, https://talk.nervos.org/uploads/default/optimized/2X/a/aa2726bbbcbd65c01cc201bc8728645ca957d7e4_2_1035x582.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/a/aa2726bbbcbd65c01cc201bc8728645ca957d7e4_2_1380x776.png 2x" data-dominant-color="343332"></a></div><p></p>
+<p>一份 CKB 脚本出错方式的目录，每一类都附带示例脚本和测试，外加一页上线前要回答的问题表。开源，MIT 许可。修复后的示例就是用来被攻破的。</p>
+<p><strong>简要说明</strong></p>
+<ul>
+<li><a href="https://github.com/LusoCryptoLabs/ckb-script-pitfalls" rel="noopener nofollow ugc">CKB script pitfalls</a>：24 类问题。每一类都有模式、利用它的交易、修复方法，以及一个测试：最初写法的脚本接受这笔交易，修复后的脚本拒绝它。<code>cd code &amp;&amp; make test</code> 会构建全部示例并运行 39 个测试。</li>
+<li><a href="https://github.com/LusoCryptoLabs/ckb-script-pitfalls/blob/main/BEFORE-MAINNET.zh-CN.md" rel="noopener nofollow ugc">上主网之前</a>：项目在保管他人资金之前用文字回答的二十个问题。其中十三个链接到背后的那一类问题。<a href="https://github.com/LusoCryptoLabs/ckb-script-pitfalls/blob/main/BEFORE-MAINNET.md" rel="noopener nofollow ugc">English</a>。</li>
+<li>修复后的示例是一种声明：这一类问题在这里已经堵住。如果你能让一笔交易通过其中一个，请告诉我们，你的名字会写进对应条目。</li>
+</ul>
+<h2><a name="p-27986-ckb-7" class="anchor" href="https://talk.nervos.org#p-27986-ckb-7" aria-label="Heading link"></a>为什么这些是 CKB 特有的</h2>
+<p>Type Script 在输入和输出上都会运行。它能看到整笔交易，看不到交易之外的任何东西。同一笔交易中，脚本的每一个实例读到的是同一组输出。Cell 的大小就是钱。永远成功的 Lock Script 是一种正当的设计。其他链上的习惯覆盖不了这些，只检查诚实路径的测试也覆盖不了。</p>
+<p>目录中的三个例子：</p>
+<ul>
+<li><strong>一笔付款满足两个 Cell。</strong> 同一笔交易中的两笔销售各自寻找“一个付给卖家的输出”，结果找到的是同一个。</li>
+<li><strong>验证函数的结果没有被读取。</strong> 证明检查对格式正确但内容为假的证明返回“没有错误”，而脚本只传递了错误。</li>
+<li><strong>靠形状识别的 Cell。</strong> 靠数据布局识别的收据，任何人都能写出来。只有 Type Script 能说明一个 Cell 是谁创建的。</li>
+</ul>
+<h2><a name="p-27986-h-8" class="anchor" href="https://talk.nervos.org#p-27986-h-8" aria-label="Heading link"></a>问题表</h2>
+<p>只有一页。问题很直接：除了所有者，谁能动用每一个 Cell；什么才算“已付款”；你的脚本读取了检查的结果，还是只看它有没有报错；谁能替换用户所依赖的代码；陌生人应该把私下的报告发到哪里。</p>
+<p>没有人审批它。项目方回答问题，说明是如何检查的，并把回答和代码放在一起公开。“我们还不知道”是诚实的回答，它告诉你上线前还要做什么。它不是审计，也不能代替审计。</p>
+<h2><a name="p-27986-h-9" class="anchor" href="https://talk.nervos.org#p-27986-h-9" aria-label="Heading link"></a>攻破修复后的示例</h2>
+<p>每个示例都构建两次：最初的写法，和修复后的写法。已经有两个人用这种方式改进了这份目录。phroi 指出了无法比较的 <code>since</code> 值，现在是条目 09 的一部分。gpBlockchain 在条目 01 的修复示例中发现了两处缺口，已经修复。</p>
+<p>所以这份邀请是发给最了解 CKB 的人的：选一个修复后的示例，让一笔交易通过它。提交一个带有这笔交易的 issue 就够了。在写这篇文章之前，我们自己先试了一遍，攻破了五个我们自己的修复示例，其中三个是同一周刚写的。它们现在已经修复，README 中有一张表，列出每个修复示例已经站立了多久，以及之前被谁攻破过。十五个示例中有七个从未被攻破。</p>
+<h2><a name="p-27986-h-10" class="anchor" href="https://talk.nervos.org#p-27986-h-10" aria-label="Heading link"></a>它不是什么</h2>
+<ul>
+<li>不是完整的清单。这些是我们遇到过并且能够复现的问题。</li>
+<li>不是对任何人脚本的审计。条目描述的是问题的类别，不是项目。</li>
+<li>不是报告已部署脚本中未修复漏洞的地方。那种情况应先私下告知维护者，条目在修复上线之后才写。</li>
+<li>从条目 18 开始，问题是在示例脚本上展示的，而不是针对已部署的脚本。README 说明了哪些是哪一种。</li>
+<li>问题表和这篇文章的中文翻译没有经过母语者审阅。如有不准确之处，欢迎指正。</li>
+</ul>
+<h2><a name="p-27986-h-11" class="anchor" href="https://talk.nervos.org#p-27986-h-11" aria-label="Heading link"></a>问题</h2>
+<ol>
+<li>缺了哪一类？如果你修复过一个不在这里的 CKB 脚本漏洞，给我们修复的链接就够了，我们来写条目并注明你的贡献。</li>
+<li>在上线或申请资助之前，要求项目填写这样一份简短的表是否有用？还是只是多了一张表格？</li>
+<li>有没有哪个条目是错的，或者哪个修复比它声称的要弱？</li>
+</ol>
+<p>欢迎指正，可以在这里回复，也可以提交 issue。</p>
+<hr>
+<p><strong>One question for everyone / 请大家回答一个问题</strong></p>
+<div class="poll-title">Would a sheet like “Before mainnet” be useful to ask of projects? / 要求项目填写“上主网之前”这样的表是否有用？</div>
+<div class="poll-title">Would a sheet like “Before mainnet” be useful to ask of projects? / 要求项目填写“上主网之前”这样的表是否有用？</div>
+<ul>
+<li>Yes, before a grant or a launch / 有用，应在资助或上线前要求</li>
+<li>Useful, but only as a voluntary guide / 有用，但只应自愿使用</li>
+<li>No, it is one more form / 没用，只是多一张表格</li>
+<li>I have not read it yet / 还没看</li>
+</ul>
+<p><a href="https://talk.nervos.org/t/before-mainnet-20-questions-and-24-ckb-script-bug-classes/11397/1">Click to view the poll.</a></p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/before-mainnet-20-questions-and-24-ckb-script-bug-classes/11397">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/before-mainnet-20-questions-and-24-ckb-script-bug-classes/11397</link>
+          <pubDate>Mon, 30 Nov 2026 18:33:16 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11397</guid>
+          <source url="https://talk.nervos.org/t/before-mainnet-20-questions-and-24-ckb-script-bug-classes/11397.rss">Before mainnet: 20 questions and 24 CKB script bug classes | 上主网之前</source>
+        </item>
+        <item>
+          <title>Spark Program | FiberContinuity — Browser-Based Fiber Node Backup and Recovery</title>
+          <dc:creator><![CDATA[Dangbaty2004]]></dc:creator>
+          <category>Spark Program</category>
+          <description><![CDATA[
+            <p><strong>Applicant:</strong> Dang Ba Ty (<a class="mention" href="https://talk.nervos.org/u/dangbaty2004">@Dangbaty2004</a>)<br>
+<strong>GitHub:</strong> <a href="https://github.com/tydeptrai21042004" class="inline-onebox" rel="noopener nofollow ugc">tydeptrai21042004 (Dang Ba Ty) · GitHub</a><br>
+<strong>Discord:</strong> tyforwork<br>
+<strong>Email:</strong> <a href="mailto:dangbaty.work@gmail.com">dangbaty.work@gmail.com</a><br>
+<strong>Funding requested:</strong> $300 USD, payable in equivalent CKB<br>
+<strong>Duration:</strong> 4 weeks<br>
+<strong>Category:</strong> Fiber Network / Developer Tool / Proof of Concept<br>
+<strong>Target environment:</strong> Browser-based Fiber WASM on Testnet</p>
+<p><strong>Project links</strong></p>
+<ul>
+<li>
+<p>Repository: <a href="https://github.com/tydeptrai21042004/FiberContinuity" class="inline-onebox" rel="noopener nofollow ugc">GitHub - tydeptrai21042004/FiberContinuity · GitHub</a></p>
+</li>
+<li>
+<p>Existing demo: <a href="https://fiber-continuity.vercel.app/" rel="noopener nofollow ugc">https://fiber-continuity.vercel.app/</a></p>
+</li>
+<li>
+<p>CKBuilder review: <a href="https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/41" class="inline-onebox" rel="noopener nofollow ugc">FiberContinuity: A fail-closed backup and recovery console for Nervos Fiber applications · Issue #41 · Nervos-Community-Catalyst/CKBuilder-projects · GitHub</a></p>
+</li>
+<li>
+<p>Related upstream fix: <a href="https://github.com/nervosnetwork/fiber/pull/1699" class="inline-onebox" rel="noopener nofollow ugc">fix: wait for Fiber JS shutdown before terminating workers by jjyr · Pull Request #1699 · nervosnetwork/fiber · GitHub</a></p>
+</li>
+</ul>
+<h2><a name="p-27971-h-1-project-overview-1" class="anchor" href="https://talk.nervos.org#p-27971-h-1-project-overview-1" aria-label="Heading link"></a>1. Project Overview</h2>
+<p>FiberContinuity is a browser-based backup and recovery reference implementation for self-custodial applications using the Nervos Fiber Network.</p>
+<p>The project focuses on a specific question: <strong>can a browser-embedded Fiber node recover its local state after browser storage loss, using an encrypted whole-node backup and a supported Fiber runtime?</strong></p>
+<p>The existing prototype demonstrates encrypted backup creation, recovery preflight, restoration, and verification using simulated Fiber state. Initial browser tests have also exercised real Fiber WASM startup and Testnet observation.</p>
+<p>The proposed Spark phase will move from this foundation to a reproducible, real Testnet recovery workflow.</p>
+<p>The scope is limited to whole-node cold recovery with zero active channels. Recovery of funded channels, partial channel restoration, and Mainnet deployment are excluded.</p>
+<h2><a name="p-27971-h-2-team-profile-2" class="anchor" href="https://talk.nervos.org#p-27971-h-2-team-profile-2" aria-label="Heading link"></a>2. Team Profile</h2>
+<p>I am Dang Ba Ty, an independent developer participating in the CKBuilder program.</p>
+<p>My work in the CKB ecosystem has involved Cell-based applications, transaction verification, and Fiber integration.</p>
+<p>I developed FiberContinuity to investigate how browser-based Fiber applications can handle local state loss without requiring users to understand internal database formats.</p>
+<p>During the CKBuilder review, <span class="mention">@jjyr</span> provided technical guidance on IndexedDB backup, complete-node restoration, compatibility checks, and the limitations of post-recovery verification.</p>
+<p>Our discussion also identified a shutdown limitation in Fiber JS v0.9.1, subsequently addressed through upstream PR <span class="hashtag-raw">#1699</span>.</p>
+<p>I will be responsible for implementation, browser integration, Testnet validation, documentation, and community feedback.</p>
+<h2><a name="p-27971-h-3-project-background-3" class="anchor" href="https://talk.nervos.org#p-27971-h-3-project-background-3" aria-label="Heading link"></a>3. Project Background</h2>
+<p>Browser-based Fiber applications can run a local Fiber node through WebAssembly, with persistent node data stored in IndexedDB.</p>
+<p>Unlike a conventional server deployment, browser storage may become unavailable when a user clears site data, changes browser profiles, or loses access to a device.</p>
+<p>A representative scenario is:</p>
+<ol>
+<li>
+<p>A user starts a Fiber-enabled application in the browser.</p>
+</li>
+<li>
+<p>The local Fiber node initializes its persistent state.</p>
+</li>
+<li>
+<p>The user creates an encrypted recovery archive.</p>
+</li>
+<li>
+<p>The original browser storage becomes unavailable.</p>
+</li>
+<li>
+<p>The user opens the application in a clean browser profile.</p>
+</li>
+<li>
+<p>The application restores the saved state and checks whether the original node identity can be recovered.</p>
+</li>
+</ol>
+<p>The technical difficulty is not simply exporting IndexedDB. A backup must be taken after all relevant database writers have stopped, restored into a compatible and isolated environment, and verified after restarting the runtime.</p>
+<h3><a name="p-27971-upstream-technical-findings-4" class="anchor" href="https://talk.nervos.org#p-27971-upstream-technical-findings-4" aria-label="Heading link"></a>Upstream technical findings</h3>
+<p>During the FiberContinuity CKBuilder review, <span class="mention">@jjyr</span> explained that:</p>
+<ul>
+<li>
+<p>Whole-node backup can be implemented by exporting IndexedDB after Fiber and its database writers have stopped.</p>
+</li>
+<li>
+<p>Partial channel restoration is not supported.</p>
+</li>
+<li>
+<p>Restoring while a node is running may introduce inconsistent state.</p>
+</li>
+<li>
+<p>Successful channel reestablishment alone does not establish complete recovery.</p>
+</li>
+<li>
+<p>Fiber JS v0.9.1 did not guarantee that pending IndexedDB writes had completed when <code>fiber.stop()</code> returned.</p>
+</li>
+</ul>
+<p>The shutdown limitation was subsequently addressed in upstream PR <span class="hashtag-raw">#1699</span>.</p>
+<p>The first task of this proposal is to establish a compatible browser build containing that fix and verify the shutdown behavior before exporting any state.</p>
+<h3><a name="p-27971-ecosystem-relevance-5" class="anchor" href="https://talk.nervos.org#p-27971-ecosystem-relevance-5" aria-label="Heading link"></a>Ecosystem relevance</h3>
+<p>Browser-based Fiber applications already exist.</p>
+<p>Dular has demonstrated Fiber WASM running directly in mobile browsers:</p>
+<aside class="quote quote-modified" data-post="27" data-topic="10212">
+  <div class="title">
+    <div class="quote-controls"></div>
+    <img alt="" width="24" height="24" src="https://talk.nervos.org/user_avatar/talk.nervos.org/duongja/48/12192_2.png" class="avatar">
+    <div class="quote-title__text-content">
+      <a href="https://talk.nervos.org/t/spark-program-dular/10212/27">Spark Program | Dular</a> <a class="badge-category__wrapper " href="https://talk.nervos.org/c/daos-funding/spark-program/77"><span data-category-id="77" style="--category-badge-color: #AB9364; --category-badge-text-color: #FFFFFF; --parent-category-badge-color: #F39C12;" data-parent-category-id="73" data-drop-close="true" class="badge-category --style-square --has-parent"><span class="badge-category__name">Spark Program</span></span></a>
+    </div>
+  </div>
+  <blockquote>
+    <a name="p-25317-dular-fiber-web-implementation-completion-report-1" class="anchor" href="https://talk.nervos.org#p-25317-dular-fiber-web-implementation-completion-report-1" aria-label="Heading link"></a>Dular Fiber Web Implementation Completion Report
+Hello everyone, 
+We have completed the proposed transition to a mobile web architecture where Fiber is central to the user identity and payment flow. 
+Links 
+
+Live application: <a href="https://dular.vercel.app/" rel="noopener nofollow ugc">https://dular.vercel.app/</a>
+Public repository: <a href="https://github.com/duongja/Dular" class="inline-onebox" rel="noopener nofollow ugc">GitHub - duongja/Dular · GitHub</a>
+
+<a name="p-25317-fiber-implementation-completed-2" class="anchor" href="https://talk.nervos.org#p-25317-fiber-implementation-completed-2" aria-label="Heading link"></a>Fiber Implementation Completed
+The following functionality is now implemented and deployed: 
+
+Fiber runs directly in the mobile browser through Fiber WASM and fiber-js.
+Each user’s Fiber and CKB k…
+  </blockquote>
+</aside>
+
+<p>MeterNet also identifies browser persistence and recovery after tab closure or device loss as practical concerns in its proposed Wi-Fi payment workflow:</p>
+<aside class="quote quote-modified" data-post="1" data-topic="11041">
+  <div class="title">
+    <div class="quote-controls"></div>
+    <img alt="" width="24" height="24" src="https://talk.nervos.org/user_avatar/talk.nervos.org/timilehin_olowu/48/11780_2.png" class="avatar">
+    <div class="quote-title__text-content">
+      <a href="https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041">Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments</a> <a class="badge-category__wrapper " href="https://talk.nervos.org/c/daos-funding/spark-program/77"><span data-category-id="77" style="--category-badge-color: #AB9364; --category-badge-text-color: #FFFFFF; --parent-category-badge-color: #F39C12;" data-parent-category-id="73" data-drop-close="true" class="badge-category --style-square --has-parent"><span class="badge-category__name">Spark Program</span></span></a>
+    </div>
+  </div>
+  <blockquote>
+    English first, 中文版在下方. 
+<a name="p-26860-h-1-project-overview-1" class="anchor" href="https://talk.nervos.org#p-26860-h-1-project-overview-1" aria-label="Heading link"></a>1. Project Overview
+
+Project name: MeterNet
+One-sentence summary: An open-source hotspot box (any Linux laptop or Raspberry Pi) that sells Wi-Fi per megabyte and keeps each phone online only while small Fiber payments keep arriving.
+Project type: public web MVP that anyone can join from a browser + hotspot box + public field report (2 hotspots, ≥10 outside users, 14 days, testnet)
+Funding requested: $980, paid in CKB
+Duration: 6 weeks
+Revision (v2): following the committe…
+  </blockquote>
+</aside>
+
+<p>These examples motivate a small, reusable browser recovery experiment. They do not constitute confirmed integration agreements or endorsements of FiberContinuity.</p>
+<h2><a name="p-27971-h-4-proposed-solution-6" class="anchor" href="https://talk.nervos.org#p-27971-h-4-proposed-solution-6" aria-label="Heading link"></a>4. Proposed Solution</h2>
+<p>FiberContinuity will provide a local-first recovery workflow using the existing Fiber runtime and its supported storage mechanisms.</p>
+<p>A developer or Testnet user will be able to:</p>
+<ol>
+<li>
+<p>Initialize a real Fiber WASM Testnet node.</p>
+</li>
+<li>
+<p>Stop the node and establish that database writes have completed.</p>
+</li>
+<li>
+<p>Export its complete IndexedDB state.</p>
+</li>
+<li>
+<p>Encrypt the backup locally using a user-supplied password.</p>
+</li>
+<li>
+<p>Open a clean, isolated browser profile.</p>
+</li>
+<li>
+<p>Validate the archive and target environment before restoration.</p>
+</li>
+<li>
+<p>Restore the complete node database.</p>
+</li>
+<li>
+<p>Restart Fiber and verify observable recovery results.</p>
+</li>
+</ol>
+<p>The recovery interface will distinguish between successful verification, blocked restoration, and inconclusive results.</p>
+<h3><a name="p-27971-scope-and-differentiation-7" class="anchor" href="https://talk.nervos.org#p-27971-scope-and-differentiation-7" aria-label="Heading link"></a>Scope and differentiation</h3>
+<p>FiberContinuity does not introduce another wallet, payment protocol, channel-state format, or backend service.</p>
+<p>The project will reuse upstream Fiber functionality wherever possible. If upstream provides an appropriate browser backup or restoration interface, the implementation will use that interface rather than maintain a competing storage mechanism.</p>
+<p>Native Fiber backup tools already address node recovery in conventional environments. This proposal concentrates on the integration and verification requirements of browser-embedded Fiber nodes.</p>
+<p>The experiment does not attempt to establish the safety of restoring active or funded channels.</p>
+<h2><a name="p-27971-h-5-technical-approach-8" class="anchor" href="https://talk.nervos.org#p-27971-h-5-technical-approach-8" aria-label="Heading link"></a>5. Technical Approach</h2>
+<p><strong>Technology stack</strong></p>
+<ul>
+<li>
+<p>React and TypeScript</p>
+</li>
+<li>
+<p>Vite</p>
+</li>
+<li>
+<p><code>@nervosnetwork/fiber-js</code></p>
+</li>
+<li>
+<p>Fiber WebAssembly runtime</p>
+</li>
+<li>
+<p>IndexedDB</p>
+</li>
+<li>
+<p>Browser Web Crypto API</p>
+</li>
+<li>
+<p>Vitest and browser integration tests</p>
+</li>
+<li>
+<p>GitHub Actions</p>
+</li>
+</ul>
+<h3><a name="p-27971-architecture-9" class="anchor" href="https://talk.nervos.org#p-27971-architecture-9" aria-label="Heading link"></a>Architecture</h3>
+<pre><code class="lang-auto">flowchart TD
+    A["Real Fiber WASM Testnet node"] --&gt; B["Stop node and verify shutdown"]
+    B --&gt; C{"Database quiescent?"}
+    C --&gt;|No or unknown| X["Block operation"]
+    C --&gt;|Yes| D["Export complete IndexedDB state"]
+    D --&gt; E["Encrypt and authenticate locally"]
+    E --&gt; F["Download recovery archive"]
+    F --&gt; G["Open isolated recovery profile"]
+    G --&gt; H["Validate archive and target"]
+    H --&gt; I{"Compatible and clean target?"}
+    I --&gt;|No or unknown| X
+    I --&gt;|Yes| J["Restore complete node database"]
+    J --&gt; K["Restart Fiber WASM"]
+    K --&gt; L["Verify node identity and observable state"]
+    L --&gt; M["Recovery report"]
+</code></pre>
+<h3><a name="p-27971-backup-integrity-10" class="anchor" href="https://talk.nervos.org#p-27971-backup-integrity-10" aria-label="Heading link"></a>Backup integrity</h3>
+<p>The backup will include the complete supported node database and authenticated compatibility metadata.</p>
+<p>Archive encryption will use the existing Web Crypto implementation with AES-256-GCM and PBKDF2-SHA256.</p>
+<p>Passwords, decrypted node data, and recovery archives will remain local. No FiberContinuity backend will receive them.</p>
+<p>Because backups may contain sensitive node credentials, the public evidence package will exclude raw database contents, private keys, and recovery passwords.</p>
+<h3><a name="p-27971-compatibility-and-restoration-11" class="anchor" href="https://talk.nervos.org#p-27971-compatibility-and-restoration-11" aria-label="Heading link"></a>Compatibility and restoration</h3>
+<p>The first release will use a pinned Fiber JS/WASM build and matching network configuration.</p>
+<p>Restoration will be limited to an isolated, empty target. The original node must remain stopped throughout the experiment.</p>
+<p>The pilot will reject unsupported versions, incompatible network configurations, occupied targets, corrupted archives, and uncertain shutdown conditions.</p>
+<p>Cross-version database migration will not be included.</p>
+<h3><a name="p-27971-verification-12" class="anchor" href="https://talk.nervos.org#p-27971-verification-12" aria-label="Heading link"></a>Verification</h3>
+<p>After restoration, the application will compare observable node identity and supported state information against the pre-backup reference.</p>
+<p>The verification will distinguish storage restoration from successful network operation. A matching node identity or database digest does not establish that funded-channel recovery would be safe.</p>
+<h2><a name="p-27971-h-6-execution-plan-and-milestones-13" class="anchor" href="https://talk.nervos.org#p-27971-h-6-execution-plan-and-milestones-13" aria-label="Heading link"></a>6. Execution Plan and Milestones</h2>
+<p><strong>Total duration: 4 weeks</strong></p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Milestone</th>
+<th>Timeline</th>
+<th>Deliverable</th>
+<th>Acceptance criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1 — Runtime integration</td>
+<td>Week 1</td>
+<td>Version-pinned Fiber WASM Testnet environment</td>
+<td>Real node starts, reports its identity, and completes the required shutdown checks</td>
+</tr>
+<tr>
+<td>M2 — Encrypted backup</td>
+<td>Week 2</td>
+<td>Complete supported IndexedDB export and authenticated archive</td>
+<td>Backup contents round-trip correctly; wrong passwords and modified archives are rejected</td>
+</tr>
+<tr>
+<td>M3 — Cold recovery</td>
+<td>Week 3</td>
+<td>Restoration into an isolated browser profile</td>
+<td>Original node identity and supported state checks match after restart</td>
+</tr>
+<tr>
+<td>M4 — Community verification</td>
+<td>Week 4</td>
+<td>Public demo, reproducible tests, documentation, and feedback report</td>
+<td>Reviewers can reproduce the workflow and inspect its limitations</td>
+</tr>
+</tbody>
+</table>
+</div><h3><a name="p-27971-m1-runtime-integration-14" class="anchor" href="https://talk.nervos.org#p-27971-m1-runtime-integration-14" aria-label="Heading link"></a>M1 — Runtime integration</h3>
+<ul>
+<li>
+<p>Establish a Fiber JS/WASM build containing the upstream shutdown fix.</p>
+</li>
+<li>
+<p>Pin the source revision, runtime version, and network configuration.</p>
+</li>
+<li>
+<p>Run real browser startup and shutdown tests.</p>
+</li>
+<li>
+<p>Verify the storage-access boundary before enabling backup.</p>
+</li>
+</ul>
+<p>If a compatible browser build cannot be established, backup and recovery operations will remain disabled. I will report the blocker to the committee rather than bypass the shutdown requirement.</p>
+<h3><a name="p-27971-m2-encrypted-backup-15" class="anchor" href="https://talk.nervos.org#p-27971-m2-encrypted-backup-15" aria-label="Heading link"></a>M2 — Encrypted backup</h3>
+<ul>
+<li>
+<p>Export the complete supported database after verified shutdown.</p>
+</li>
+<li>
+<p>Bind the backup to authenticated network and version metadata.</p>
+</li>
+<li>
+<p>Test archive encryption, decryption, and integrity.</p>
+</li>
+<li>
+<p>Reject incomplete or corrupted recovery archives.</p>
+</li>
+</ul>
+<h3><a name="p-27971-m3-real-browser-recovery-16" class="anchor" href="https://talk.nervos.org#p-27971-m3-real-browser-recovery-16" aria-label="Heading link"></a>M3 — Real browser recovery</h3>
+<ul>
+<li>
+<p>Create a backup from a real zero-channel Testnet node.</p>
+</li>
+<li>
+<p>Simulate browser-state loss using an isolated test environment.</p>
+</li>
+<li>
+<p>Restore into a separate, clean browser profile.</p>
+</li>
+<li>
+<p>Restart the node and compare supported identity and state observations.</p>
+</li>
+<li>
+<p>Run negative tests for unsafe recovery conditions.</p>
+</li>
+</ul>
+<h3><a name="p-27971-m4-external-evaluation-17" class="anchor" href="https://talk.nervos.org#p-27971-m4-external-evaluation-17" aria-label="Heading link"></a>M4 — External evaluation</h3>
+<ul>
+<li>
+<p>Publish a browser-accessible Testnet recovery demonstration.</p>
+</li>
+<li>
+<p>Provide a clean-checkout verification procedure.</p>
+</li>
+<li>
+<p>Invite Fiber developers to reproduce the experiment.</p>
+</li>
+<li>
+<p>Request feedback from maintainers of browser-based Fiber applications.</p>
+</li>
+<li>
+<p>Publish the results, limitations, and funding report.</p>
+</li>
+</ul>
+<p>External application adoption is not a guaranteed milestone. Actual participation and feedback will be reported.</p>
+<h2><a name="p-27971-h-7-required-funding-and-funding-breakdown-18" class="anchor" href="https://talk.nervos.org#p-27971-h-7-required-funding-and-funding-breakdown-18" aria-label="Heading link"></a>7. Required Funding and Funding Breakdown</h2>
+<p><strong>Total requested: $300 USD equivalent in CKB.</strong></p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Work package</th>
+<th style="text-align:right">Estimated funding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fiber WASM runtime integration and shutdown validation</td>
+<td style="text-align:right">$80</td>
+</tr>
+<tr>
+<td>IndexedDB backup and cold recovery integration</td>
+<td style="text-align:right">$100</td>
+</tr>
+<tr>
+<td>Browser regression tests and reproducible Testnet evidence</td>
+<td style="text-align:right">$80</td>
+</tr>
+<tr>
+<td>Developer documentation, demonstration, and feedback</td>
+<td style="text-align:right">$40</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align:right"><strong>$300</strong></td>
+</tr>
+</tbody>
+</table>
+</div><p>The funding supports the incremental implementation and evaluation of the real browser recovery workflow.</p>
+<p>Existing hardware, open-source development tools, free-tier hosting, and public Testnet infrastructure will be reused where possible.</p>
+<p>No paid database, dedicated recovery server, or recurring infrastructure subscription is required.</p>
+<p>The request excludes previously completed development and does not include compensation for the upstream Fiber shutdown fix.</p>
+<p>Actual fund usage will be disclosed at completion.</p>
+<h2><a name="p-27971-h-8-deliverables-and-how-to-verify-19" class="anchor" href="https://talk.nervos.org#p-27971-h-8-deliverables-and-how-to-verify-19" aria-label="Heading link"></a>8. Deliverables and How to Verify</h2>
+<h3><a name="p-27971-expected-deliverables-20" class="anchor" href="https://talk.nervos.org#p-27971-expected-deliverables-20" aria-label="Heading link"></a>Expected deliverables</h3>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Deliverable</th>
+<th>Format</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fiber WASM recovery integration</td>
+<td>Open-source code</td>
+<td>Start and stop a real Testnet node</td>
+</tr>
+<tr>
+<td>Encrypted recovery archive</td>
+<td>Downloadable local file</td>
+<td>Successful integrity and encryption round-trip tests</td>
+</tr>
+<tr>
+<td>Browser recovery demonstration</td>
+<td>Public web application</td>
+<td>Restore an isolated Testnet node and inspect the result</td>
+</tr>
+<tr>
+<td>Negative recovery tests</td>
+<td>Automated browser tests</td>
+<td>Unsafe restoration attempts are blocked</td>
+</tr>
+<tr>
+<td>Reproducible evidence</td>
+<td>JSON reports and CI logs</td>
+<td>Inspect runtime versions, test conditions, and observed results</td>
+</tr>
+<tr>
+<td>Integration guide</td>
+<td>README and walkthrough</td>
+<td>Reproduce from a clean checkout</td>
+</tr>
+<tr>
+<td>Final report</td>
+<td>Public Nervos Talk post</td>
+<td>Review results, limitations, feedback, and spending</td>
+</tr>
+</tbody>
+</table>
+</div><h3><a name="p-27971-independent-verification-21" class="anchor" href="https://talk.nervos.org#p-27971-independent-verification-21" aria-label="Heading link"></a>Independent verification</h3>
+<p>A reviewer should be able to reproduce the following workflow using a supported desktop browser:</p>
+<ol>
+<li>
+<p>Open the Testnet recovery demonstration.</p>
+</li>
+<li>
+<p>Initialize an isolated Fiber WASM node.</p>
+</li>
+<li>
+<p>Record its public node identity.</p>
+</li>
+<li>
+<p>Stop the node and complete the backup preflight.</p>
+</li>
+<li>
+<p>Download an encrypted archive.</p>
+</li>
+<li>
+<p>Open a separate, clean browser profile.</p>
+</li>
+<li>
+<p>Restore the archive with the correct password.</p>
+</li>
+<li>
+<p>Restart the node.</p>
+</li>
+<li>
+<p>Compare the original and restored node identity.</p>
+</li>
+<li>
+<p>Inspect the recovery report and test results.</p>
+</li>
+</ol>
+<p>The automated verification workflow will reproduce these steps without requiring Mainnet funds.</p>
+<h3><a name="p-27971-acceptance-tests-22" class="anchor" href="https://talk.nervos.org#p-27971-acceptance-tests-22" aria-label="Heading link"></a>Acceptance tests</h3>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Valid backup after verified shutdown</td>
+<td>Backup created</td>
+</tr>
+<tr>
+<td>Shutdown completion cannot be established</td>
+<td>Backup blocked</td>
+</tr>
+<tr>
+<td>Correct password and intact archive</td>
+<td>Archive authenticated</td>
+</tr>
+<tr>
+<td>Incorrect password</td>
+<td>Restoration blocked</td>
+</tr>
+<tr>
+<td>Modified archive contents</td>
+<td>Restoration blocked</td>
+</tr>
+<tr>
+<td>Network mismatch</td>
+<td>Restoration blocked</td>
+</tr>
+<tr>
+<td>Unsupported runtime version</td>
+<td>Restoration blocked</td>
+</tr>
+<tr>
+<td>Target contains existing node state</td>
+<td>Restoration blocked</td>
+</tr>
+<tr>
+<td>Active or funded channels detected</td>
+<td>Restoration unsupported</td>
+</tr>
+<tr>
+<td>Valid archive restored into clean target</td>
+<td>Restore completed</td>
+</tr>
+<tr>
+<td>Restarted node identity matches reference</td>
+<td>Identity verification passes</td>
+</tr>
+<tr>
+<td>Required observation unavailable</td>
+<td>Result marked inconclusive</td>
+</tr>
+</tbody>
+</table>
+</div><p>The final release will provide one documented verification entry point for the browser integration tests.</p>
+<p>The evidence package will identify the exact source revision, Fiber runtime build, browser version, archive format, test environment, and actual observed outcomes.</p>
+<p>The public report will not contain private node data or credentials.</p>
+<h2><a name="p-27971-h-9-current-state-vs-funded-work-23" class="anchor" href="https://talk.nervos.org#p-27971-h-9-current-state-vs-funded-work-23" aria-label="Heading link"></a>9. Current State vs. Funded Work</h2>
+<h3><a name="p-27971-already-completed-24" class="anchor" href="https://talk.nervos.org#p-27971-already-completed-24" aria-label="Heading link"></a>Already completed</h3>
+<p>The existing FiberContinuity prototype includes:</p>
+<ul>
+<li>
+<p>Browser-based backup and recovery interface.</p>
+</li>
+<li>
+<p>Authenticated encrypted recovery archives.</p>
+</li>
+<li>
+<p>Simulated local-state loss and recovery scenarios.</p>
+</li>
+<li>
+<p>Network, version, and target compatibility checks.</p>
+</li>
+<li>
+<p>Fail-closed recovery preflight.</p>
+</li>
+<li>
+<p>Post-recovery verification and evidence export.</p>
+</li>
+<li>
+<p>Fiber adapter abstraction.</p>
+</li>
+<li>
+<p>Automated regression tests.</p>
+</li>
+<li>
+<p>Publicly hosted simulation.</p>
+</li>
+<li>
+<p>Initial real Fiber WASM startup, Testnet observation, and worker-shutdown experiments, as reported in the CKBuilder discussion.</p>
+</li>
+</ul>
+<p>The existing public demo uses simulated Fiber state. A complete real Testnet backup–restore–restart cycle has not yet been established in the published review evidence.</p>
+<p>The upstream Fiber shutdown fix is external work and is not claimed as a FiberContinuity contribution.</p>
+<h3><a name="p-27971-new-spark-funded-work-25" class="anchor" href="https://talk.nervos.org#p-27971-new-spark-funded-work-25" aria-label="Heading link"></a>New Spark-funded work</h3>
+<p>The requested funding will support:</p>
+<ul>
+<li>
+<p>Integration with a compatible Fiber WASM build containing the shutdown fix.</p>
+</li>
+<li>
+<p>Verified cold export of actual browser node state.</p>
+</li>
+<li>
+<p>Complete restoration into an isolated browser profile.</p>
+</li>
+<li>
+<p>Real Testnet restart and node-identity verification.</p>
+</li>
+<li>
+<p>Reproducible browser-level acceptance tests.</p>
+</li>
+<li>
+<p>A public recovery walkthrough and initial developer evaluation.</p>
+</li>
+</ul>
+<p>The existing simulated recovery engine and archive functionality will be reused.</p>
+<p>The funded milestone is the transition from a simulated recovery demonstration to a verified real-runtime integration.</p>
+<h2><a name="p-27971-h-10-ckb-alignment-26" class="anchor" href="https://talk.nervos.org#p-27971-h-10-ckb-alignment-26" aria-label="Heading link"></a>10. CKB Alignment</h2>
+<p>FiberContinuity directly targets applications using the Nervos Fiber Network in web browsers.</p>
+<p>Browser-embedded nodes provide a path toward self-custodial payments without requiring every application to operate a centralized payment backend. However, local state persistence and recovery remain important integration considerations.</p>
+<p>The proposed experiment uses Fiber’s actual WebAssembly runtime, node identity, storage lifecycle, and Testnet configuration.</p>
+<p>Its contribution is a small, open-source reference implementation showing how application developers can integrate recovery with explicit compatibility and verification boundaries.</p>
+<p>The project complements Fiber rather than replacing its recovery mechanisms.</p>
+<h3><a name="p-27971-project-boundaries-27" class="anchor" href="https://talk.nervos.org#p-27971-project-boundaries-27" aria-label="Heading link"></a>Project boundaries</h3>
+<p>The following are outside this Spark phase:</p>
+<ul>
+<li>
+<p>Mainnet recovery.</p>
+</li>
+<li>
+<p>Restoration of active or funded channels.</p>
+</li>
+<li>
+<p>Partial channel restoration.</p>
+</li>
+<li>
+<p>Simultaneous operation of duplicated node identities.</p>
+</li>
+<li>
+<p>Cross-version storage migration.</p>
+</li>
+<li>
+<p>General-purpose wallet recovery.</p>
+</li>
+<li>
+<p>Cloud backup services.</p>
+</li>
+<li>
+<p>Production security certification.</p>
+</li>
+</ul>
+<p>A successful zero-channel recovery experiment establishes only the documented storage and runtime recovery properties. It does not prove that an older backup can safely restore a channel whose state has advanced.</p>
+<p>All new implementation code, tests, and documentation will be published under an explicit open-source license.</p>
+<p>I will provide weekly progress updates on Nervos Talk and publish a final report comparing proposed and completed deliverables, actual funding usage, reproducibility results, and developer feedback.</p>
+<p>The objective is to establish one verified browser recovery workflow that other Fiber developers can inspect, reproduce, and evaluate before considering more complex channel-recovery scenarios.</p>
+<p>Thank you for considering the proposal. I particularly welcome feedback from Fiber maintainers and developers of browser-based Fiber applications on whether this recovery workflow would be useful and appropriately scoped for Spark.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/spark-program-fibercontinuity-browser-based-fiber-node-backup-and-recovery/11396">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/spark-program-fibercontinuity-browser-based-fiber-node-backup-and-recovery/11396</link>
+          <pubDate>Mon, 30 Nov 2026 08:15:55 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11396</guid>
+          <source url="https://talk.nervos.org/t/spark-program-fibercontinuity-browser-based-fiber-node-backup-and-recovery/11396.rss">Spark Program | FiberContinuity — Browser-Based Fiber Node Backup and Recovery</source>
+        </item>
         <item>
           <title>Freight on Nervos: participation, sponsorship, and app discovery</title>
           <dc:creator><![CDATA[Birdmannn]]></dc:creator>
           <category>Applications &amp; Ecosystem</category>
           <description><![CDATA[
             <p>Hello everyone. Let’s think through a simple idea from a sponsor’s perspective.</p>
-<p>There are three main parties: the <strong>**participant**</strong>, the <strong>**developer**</strong>, and the <strong>**sponsor**</strong>. A freight also has a creator, who configures and publishes it. The creator may be the developer, a sponsor, or someone working with both.</p>
+<p>There are three main parties: the <strong>participant</strong>, the <strong>developer</strong>, and the <strong>sponsor</strong>. A freight also has a creator, who configures and publishes it. The creator may be the developer, a sponsor, or someone working with both.</p>
 <p>Suppose I want to fund a pool that rewards people for testing a developer’s app—or several apps. I could start the pool myself or contribute to a pool another sponsor has already started.</p>
 <p>But I want more than a large number of clicks. I want participants who complete meaningful activities and have some history in the ecosystem. I might therefore ask for several conditions:</p>
-<p>- Hold at least a specified amount of CKB.</p>
-<p>- Meet a minimum reputation or participation-score requirement.</p>
-<p>- Have previously cleared freight A.</p>
-<p>- Complete the activities selected from each mounted app.</p>
-<p>- Require Mr. B’s approval before delivery can proceed.</p>
+<ul>
+<li>Hold at least a specified amount of CKB.</li>
+<li>Meet a minimum reputation or participation-score requirement.</li>
+<li>Have previously cleared freight A.</li>
+<li>Complete the activities selected from each mounted app.</li>
+<li>Require Mr. B’s approval before delivery can proceed.</li>
+</ul>
 <p>I then want the reward pool distributed among up to 50 eligible participants, with a selection process people can inspect and reproduce when there are more eligible entries than reward slots.</p>
-<p>That is the experience Freight on Nervos, or <strong>**FON**</strong>, is working toward.</p>
+<p>That is the experience FreightOnNervos, or <strong>FON</strong>, is working toward.</p>
 <p>This example describes the product goal. Some parts already exist in the repository; others need additional implementation or stronger guarantees. The technical discussion below makes those distinctions explicit.</p>
-<p><strong>## What is a freight?</strong></p>
-<p>FON is a SocialFi application built around posts called <strong>**freights**</strong>. A freight delivers a package, which we call its <strong>**deliverable**</strong>.</p>
+<p><strong>What is a freight?</strong></p>
+<p>FON is a SocialFi application built around posts called <strong>freights</strong>. A freight delivers a package, which we call its <strong>deliverable</strong>.</p>
 <p>A deliverable can be the creator’s work—for example, a piece of content—or a CKB reward. NFTs and FBARS as transferable or distributable deliverables are future extensions, rather than capabilities this document claims are available today.</p>
 <p>A freight can be a normal post, a task, a gift, or a raffle. It does not have to offer a reward to be useful. People can share work, discover apps, participate in activities, and tip a creator they appreciate. Tipping still depends on the supported wallet and transaction rules.</p>
-<p>To <strong>**mount an app**</strong> is to attach selected requirements from that app to a freight. It does not mean deploying the app inside FON or moving its backend onto CKB. The app remains hosted by its developer.</p>
-<p>To <strong>**clear a freight**</strong> is to satisfy all its applicable requirements. Clearing a raffle makes an entry eligible; it does not guarantee a reward when eligible entries outnumber the available slots.</p>
-<p><strong>## The sponsor’s flow</strong></p>
+<p>To <strong>mount an app</strong> is to attach selected requirements from that app to a freight. It does not mean deploying the app inside FON or moving its backend onto CKB. The app remains hosted by its developer.</p>
+<p>To <strong>clear a freight</strong> is to satisfy all its applicable requirements. Clearing a raffle makes an entry eligible; it does not guarantee a reward when eligible entries outnumber the available slots.</p>
+<p><strong>The sponsor’s flow</strong></p>
 <p>For the proposed sponsored-app experience, the flow is straightforward:</p>
-<p>1. I create a freight describing the activity and its deliverable.</p>
-<p>2. I mount one or more CKB apps and select the activities participants must complete.</p>
-<p>3. I configure the participation requirements, approval rules, start time, end time, reward allocation, and selection rules.</p>
-<p>4. I fund the reward pool. Other sponsors may contribute under the freight’s funding rules. A cutoff before the start is part of this example’s intended policy and should be explicitly enforced if promised.</p>
-<p>5. Participants inspect the requirements and funding, then decide whether to join.</p>
-<p>6. Participants complete the required activities within the freight’s active window.</p>
-<p>7. After the window closes, eligible entries are evaluated under the published selection rules, and rewards are settled through the supported on-chain flow.</p>
+<ol>
+<li>I create a freight describing the activity and its deliverable.</li>
+<li>I mount one or more CKB apps and select the activities participants must complete.</li>
+<li>I configure the participation requirements, approval rules, start time, end time, reward allocation, and selection rules.</li>
+<li>I fund the reward pool. Other sponsors may contribute under the freight’s funding rules. A cutoff before the start is part of this example’s intended policy and should be explicitly enforced if promised.</li>
+<li>Participants inspect the requirements and funding, then decide whether to join.</li>
+<li>Participants complete the required activities within the freight’s active window.</li>
+<li>After the window closes, eligible entries are evaluated under the published selection rules, and rewards are settled through the supported on-chain flow.</li>
+</ol>
 <p>“Up to 50” matters: if only 30 entries qualify, the campaign should specify what happens to the available rewards. If no entries qualify, it needs a recovery policy. It must also state whether entries are free, whether multiple entries are allowed, and what happens to unallocated funds or rounding remainders. Fifty winning tickets and fifty distinct people are different promises.</p>
-<p><strong>## Why this is useful</strong></p>
+<p><strong>Why this is useful</strong></p>
 <p>Rewards attract attention, but attention alone does not establish useful participation. A developer might need people to finish onboarding, play several rounds, try a feature, or provide feedback. FON lets a freight describe those activities as explicit requirements.</p>
 <p>Sponsors get a way to support app adoption without each developer having to build a separate campaign, eligibility, and reward-coordination system. Developers get a shared channel for reaching participants. Participants get a clearer view of what is required and what they may receive.</p>
 <p>Repeated use can help someone discover what they enjoy about an app. A good app may retain those users after the campaign ends. Incentives can create the opportunity for that relationship; they do not guarantee retention.</p>
-<p>FON combines reputation, on-chain holdings, and participation history to improve confidence that participants are genuine, active users. In this proposed flow, reputation can include external signals: for example, Vellum could contribute reputation based mainly on GitHub activity and related contributions. FON’s own reputation measures FON and on-chain activity; it does not yet provide that broader external reputation assessment. Combining these signals can improve confidence in authenticity without guaranteeing that every participant is a unique person. Vellum is a possible external integration here, not an integration claimed to exist in the current demo.</p>
-<p><strong>## Signable freights and trust</strong></p>
+<p>FON combines reputation, on-chain holdings, and participation history to improve confidence that participants are genuine, active users. In this proposed flow, reputation can include external signals: for example, Vellum could contribute reputation based mainly on GitHub activity and related contributions. FON’s own reputation measures FON and on-chain activity; it does not yet provide that broader external reputation assessment. Combining these signals can improve confidence in authenticity without guaranteeing that every participant is a unique person. Vellum is a possible external integration here, not an integration claimed to exist in the current implementation</p>
+<p><strong>Sign-able freights and trust</strong></p>
 <p>A participant may trust an advocate’s judgment more than an unfamiliar developer’s claims. A creator can therefore require specified wallets to approve a freight at a supported stage.</p>
 <p>For example, an ordinary raffle can require all designated approvers before delivery. Other supported approval configurations gate commencement. The exact stage and quorum depend on the freight type; “Mr. B and/or Mr. C” must become a precise rule, such as both signatures or one signature out of two.</p>
 <p>The current contract records supported approval policies and verifies the relevant signing wallets. This makes the approval gate enforceable. It does not establish that an app is safe, that its developer is honest, or that the approver has audited it. Approval expresses a specific endorsement or authorization under the freight’s rules.</p>
-<p><strong>## Participation across freights</strong></p>
+<p><strong>Participation across freights</strong></p>
 <p>A later freight can require a participant to have cleared an earlier freight. This supports sequences such as onboarding, introductory tasks, and advanced activities across several apps.</p>
 <p>That can make an unrewarded freight valuable too: it may teach someone how an app works or establish eligibility for a later activity. Future eligibility should be communicated clearly, without implying that an unannounced reward is guaranteed.</p>
-<p>FON also has an <strong>**FBARS**</strong> participation-points system, which measures FON and on-chain activity. In the current implementation, FBARS are maintained off-chain through database-backed events and profile state. They are not currently an on-chain token. This activity-based reputation serves a different purpose from an external reputation source such as Vellum, which focuses mainly on GitHub activity and related contributions. The current reputation gate uses FON’s activity points; external reputation would require a separate integration. Parent-freight checks also operate through the application layer.</p>
+<p>FON also has an <strong>FBARS</strong> participation-points system, which measures FON and on-chain activity. In the current implementation, FBARS are maintained off-chain through database-backed events and profile state. They are not currently an on-chain token. This activity-based reputation serves a different purpose from an external reputation source such as Vellum, which focuses mainly on GitHub activity and related contributions. The current reputation gate uses FON’s activity points; external reputation would require a separate integration. Parent-freight checks also operate through the application layer.</p>
 <p>The inspiration for FON came from my experience of Zora and mini apps in The Base App: social discovery can lead people into apps and activities. FON applies that motivation to CKB, with configurable participation requirements, sponsorship, tipping, and delivery.</p>
-<p><strong>## Technical breakdown</strong></p>
-<p><strong>### 1. Where the responsibilities live</strong></p>
+<p><strong>Technical breakdown</strong></p>
+<p><strong>1. Where the responsibilities live</strong></p>
 <p>FON combines a CKB contract with a Next.js application and MongoDB. Mounted apps run their own frontends, backends, authentication, and activity storage.</p>
-<p>```mermaid</p>
 <p>flowchart LR</p>
-<pre><code>S\[Sponsor / creator\] --&gt;|Configure and fund freight| F\[FON frontend and API\]
+<pre><code class="lang-auto">S\[Sponsor / creator\] --&gt;|Configure and fund freight| F\[FON frontend and API\]
 
 P\[Participant\] --&gt;|Inspect and join| F
 
@@ -75,18 +816,17 @@ F --&gt;|Wallet-signed transactions| C\[CKB freight contract\]
 
 C --&gt;|Validated payouts| W\[Recipient wallets\]
 </code></pre>
-<p>```</p>
 <p>The contract validates the on-chain actions implemented for each freight type, including relevant state transitions, approval gates, and payout rules. MongoDB holds profiles, registered-app manifests, freight metadata, and off-chain verification state.</p>
 <p>An app’s statement that someone completed a game task remains an app-provided assertion. Authenticating its webhook identifies the reporting app; it does not independently prove the underlying gameplay to the CKB contract.</p>
-<p><strong>### 2. Developers expose principles</strong></p>
-<p>A <strong>**principle**</strong> is a requirement defined and evaluated by an app. FON displays it, lets a creator select and configure it, and tracks its result for a participant.</p>
+<p><strong>2. Developers expose principles</strong></p>
+<p>A <strong>principle</strong> is a requirement defined and evaluated by an app. FON displays it, lets a creator select and configure it, and tracks its result for a participant.</p>
 <p>For a game, a principle might read:</p>
 <p>&gt; Participant must rank between <span class="hashtag-raw">#1</span> and <span class="hashtag-raw">#5</span> on the leaderboard during this freight.</p>
 <p>Instead of inventing a separate identifier for every rank threshold, the app exposes a stable identifier such as `participant-rank-range` and accepts parameters such as `minRank` and `maxRank`.</p>
 <p>The SDK supports this pattern through `createHostedAppSdk()`, `addPrinciple()`, `listPrinciples()`, and `evaluatePrinciple()`.</p>
 <p>The following is an integration sketch using the repository’s SDK interface. `leaderboard` is an application-owned service, not a function supplied by FON:</p>
 <p>```ts</p>
-<p>import { createHostedAppSdk } from “<span class="mention">@freightonervos</span>/fon-sdk”;</p>
+<p>import { createHostedAppSdk } from@freightonervosfreightonervo@freightonervos"<span class="mention">@freightonervos</span>/fon-sdk";</p>
 <p>export const sdk = createHostedAppSdk().addPrinciple(</p>
 <p>{</p>
 <p>principleId: “participant-rank-range”,</p>
@@ -94,17 +834,17 @@ C --&gt;|Validated payouts| W\[Recipient wallets\]
 <p>description: “Reach the selected rank range during the freight.”,</p>
 <p>supportsTimestampQuery: false,</p>
 <p>paramsSchema: [</p>
-<pre><code>  {
+<pre><code class="lang-auto">  {
 </code></pre>
 <p>paramKey: “minRank”, title: “Minimum rank”,</p>
 <p>valueType: “number”, required: true, minimum: 1,</p>
-<pre><code>  },
+<pre><code class="lang-auto">  },
 
   {
 </code></pre>
 <p>paramKey: “maxRank”, title: “Maximum rank”,</p>
 <p>valueType: “number”, required: true, minimum: 1,</p>
-<pre><code>  },
+<pre><code class="lang-auto">  },
 
 \],
 </code></pre>
@@ -121,20 +861,20 @@ C --&gt;|Validated payouts| W\[Recipient wallets\]
 <p>address: request.participant.participantAddress,</p>
 <p>startsAt: request.freight?.startsAt,</p>
 <p>endsAt: request.freight?.endsAt,</p>
-<pre><code>  });
+<pre><code class="lang-auto">  });
 </code></pre>
 <p>return {</p>
 <p>principleId: request.principleId,</p>
 <p>fulfilled: result.rank != null</p>
-<pre><code>      &amp;&amp; result.rank &gt;= minRank &amp;&amp; result.rank &lt;= maxRank,
+<pre><code class="lang-auto">      &amp;&amp; result.rank &gt;= minRank &amp;&amp; result.rank &lt;= maxRank,
 </code></pre>
 <p>detail: result.rank == null</p>
-<pre><code>      ? "No qualifying activity yet"
+<pre><code class="lang-auto">      ? "No qualifying activity yet"
 
       : \`Current rank: #${result.rank}\`,
 </code></pre>
 <p>updatedAt: result.updatedAt,</p>
-<pre><code>  };
+<pre><code class="lang-auto">  };
 
 },
 </code></pre>
@@ -147,7 +887,7 @@ C --&gt;|Validated payouts| W\[Recipient wallets\]
 <p>Registration already exists in this repository. It is more accurate to describe the current state as a demo integration with incomplete public onboarding, rather than saying that supported app domains are only hardcoded in environment variables.</p>
 <p>The developer registers a manifest from a trusted backend or deployment script:</p>
 <p>```ts</p>
-<p>import { registerWithFon } from “<span class="mention">@freightonervos</span>/fon-sdk”;</p>
+<p>import { regist@freightonervosrWithFon } fr@freightonervosfreightonervosm “<span class="mention">@freightonervos</span>/fon-sdk”;</p>
 <p>import { sdk } from “./principles”;</p>
 <p>const registration = await registerWithFon(fonBaseUrl, {</p>
 <p>appId: “example-game”,</p>
@@ -186,7 +926,7 @@ C --&gt;|Validated payouts| W\[Recipient wallets\]
 <p>For a future context-aware launch link, FON could include a public freight ID and mount ID, and the app could show the exact requirements for that mount. Such parameters identify context, not identity or permission. A consistent handoff, and identity mapping for every wallet supported by FON, need explicit integration work. No registration or mount secret belongs in a launch URL.</p>
 <p>```mermaid</p>
 <p>sequenceDiagram</p>
-<pre><code>participant C as Creator
+<pre><code class="lang-auto">participant C as Creator
 
 participant F as FON backend
 
@@ -222,7 +962,7 @@ end
 <p><strong>### 6. Report activity through webhooks</strong></p>
 <p>The app evaluates activity from its own trusted records. Its backend then uses the mount’s callback URL and secret:</p>
 <p>```ts</p>
-<p>import { sendParticipantUpdateToUrl } from “<span class="mention">@freightonervos</span>/fon-sdk”;</p>
+<p>import { sen@freightonervosPartic@freightonervospantUpdateToU@freightonervosl } from “<span class="mention">@freightonervos</span>/fon-sdk”;</p>
 <p>// mount comes from the stored, authenticated mount.requested event.</p>
 <p>// participantAddress comes from the app’s verified participant identity.</p>
 <p>const observedAt = new Date().toISOString();</p>
@@ -261,7 +1001,7 @@ end
 <p><strong>### 8. Funding and CKB settlement</strong></p>
 <p>The supported transaction flows handle funding and payouts through CKB cells. Amounts are represented in integer shannons, with 100,000,000 shannons per CKB. Reward accounting must also account for occupied cell capacity and transaction fees.</p>
 <p>For raffles, the configured reward pool can combine ticket sales and an allocated percentage of sponsor support. Depositing support does not necessarily put the entire deposit into rewards: `supportPoolBps` controls that allocation. A fully sponsor-funded campaign should disclose its entry cost and configure the allocation accordingly.</p>
-<p>Ordinary raffle delivery validates separate wallet payout outputs for winning ticket inputs and the corresponding reduction in escrow. Gift claims use a different policy: supported `GFT1` gifts encode fixed allocations, claimant rules, and claimed state on-chain. The current contract supports those claims; older documentation describing all gifts as database-only coordination is outdated. `<span class="mention">@receive</span>` streaming remains unsupported.</p>
+<p>Ordinary raffle delivery validates separate wallet payout outputs for winning ticket inputs and the corresponding reduction in escrow. Gift claims use a different policy: supported `GFT1` gifts encode fixed allocations, claimant rules, and claimed state on-chain. The current contract supports those claims; older documentation describi@receiveutdatedg a@receivel gift@receive as database-only coordination is <span class="mention">@receiveutdated</span>. `<span class="mention">@receive</span>` streaming remains unsupported.</p>
 <p><strong>### 9. What “verifiably random” currently means</strong></p>
 <p>The repository implements a commit–reveal mechanism and deterministic winner selection. In the intended committed flow, the creator commits to a hash of a secret preimage before selection and reveals that preimage during settlement.</p>
 <p>For ordinary batch delivery with a nonzero commitment and more supplied eligible entries than reward slots, the contract checks the reveal, sorts the verified participant inputs, derives a seed, deterministically shuffles them, and selects the required number of winners. The shuffle uses rejection sampling when deriving bounded indices.</p>
@@ -277,7 +1017,7 @@ end
 <p>[Github]( <a href="https://github.com/Birdmannn/fon" class="inline-onebox" rel="noopener nofollow ugc">GitHub - Birdmannn/fon: Executor of deliverables on the Nervos Blockchain · GitHub</a> )</p>
 <p>[Fon app demo](<a href="https://freight43.vercel.app" rel="noopener nofollow ugc">https://freight43.vercel.app</a>)</p>
 <p>[“4 minutes with fon” video]( <a href="https://prometheuz80.wistia.com/s/xbkx3fp4gh3pt7o" class="inline-onebox" rel="noopener nofollow ugc">4 minutes with fon</a> )</p>
-            <p><small>1 post - 1 participant</small></p>
+            <p><small>5 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/freight-on-nervos-participation-sponsorship-and-app-discovery/11395">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/freight-on-nervos-participation-sponsorship-and-app-discovery/11395</link>
@@ -508,7 +1248,7 @@ end
 <p>Today, it’s a drill. On Q-Day, it’s how you save yourself.</p>
 <hr>
 <p>This post was originally published on the Sōnami blog: <a href="https://blog.sonami.cc/posts/post-quantum-hybrid-lock-ckb/">Q-Day: A Worst-Case Analysis of Crypto Agility | Sōnami Blog</a></p>
-            <p><small>5 posts - 3 participants</small></p>
+            <p><small>6 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384</link>
@@ -2721,7 +3461,7 @@ The cell model and ZK proofs fit together more naturally than I expected. Puttin
 <li>Which failure cases, setup friction, or UX gaps should we address next?</li>
 </ol>
 <p>Thanks for taking a look. I would especially value feedback on the authorization model and on how to represent physical events without overstating what the chain proves.</p>
-            <p><small>1 post - 1 participant</small></p>
+            <p><small>2 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/reuseloop-tracking-reusable-packaging-lifecycles-on-ckb-testnet/11356">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/reuseloop-tracking-reusable-packaging-lifecycles-on-ckb-testnet/11356</link>
@@ -3417,7 +4157,7 @@ Total| | $680</p>
 <p>Background: Hobbyist full-stack developer, founder of <a href="http://ckb123.com" rel="noopener nofollow ugc">ckb123.com</a> (now offline), and one of the early participants in the CKB Mainnet launch.</p>
 <p>GitHub: Most of my projects involve work-related or personal information, so their repositories are not publicly accessible.</p>
 <p>Contact: Please reach out to me directly via Nervos Talk.</p>
-            <p><small>7 posts - 5 participants</small></p>
+            <p><small>8 posts - 5 participants</small></p>
             <p><a href="https://talk.nervos.org/t/spark-program-cellcat-ckb/11308">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/spark-program-cellcat-ckb/11308</link>
@@ -4341,350 +5081,6 @@ Because testnet VPN traffic requires faucet CKB and routing real traffic through
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11276</guid>
           <source url="https://talk.nervos.org/t/how-can-we-change-username/11276.rss">How can we change username?</source>
-        </item>
-        <item>
-          <title>C-KZG-4844 on CKB-VM &amp; Blob tree</title>
-          <dc:creator><![CDATA[xjd]]></dc:creator>
-          <category>General</category>
-          <description><![CDATA[
-            <p>Port c-kzg-4844 to CKB-VM; see <a href="https://eips.ethereum.org/EIPS/eip-4844" rel="noopener nofollow ugc">EIP-4844</a> for more details.</p>
-<p>We also introduce a <a href="https://github.com/XuJiandong/c-kzg-4844/blob/port-riscv/blob-tree/tutorial/README.md" rel="noopener nofollow ugc">blob tree</a> built on c-kzg-4844. We already have SMT, but SMT proofs are quite large, especially when proving multiple elements at once. So we propose a new solution: the blob tree. At its core, it is a two-level path tree built on c-kzg-4844 with Shplonk. It commits to as many as 16,777,216 (4096×4096) elements in a tree of just two levels. Whether you query one element or many, the proof reduces to a single KZG verification call.</p>
-<aside class="onebox githubfolder" data-onebox-src="https://github.com/XuJiandong/c-kzg-4844/tree/port-riscv">
-  <header class="source">
-      <img src="https://talk.nervos.org/uploads/default/original/2X/b/bad3e5f9ad67c1ddf145107ce7032ac1d7b22563.svg" class="site-icon" alt="" data-dominant-color="" width="32" height="32">
-
-      <a href="https://github.com/XuJiandong/c-kzg-4844/tree/port-riscv" target="_blank" rel="noopener nofollow ugc">github.com</a>
-  </header>
-
-  <article class="onebox-body">
-    <h3><a href="https://github.com/XuJiandong/c-kzg-4844/tree/port-riscv" target="_blank" rel="noopener nofollow ugc">GitHub - XuJiandong/c-kzg-4844: A minimal implementation of the Polynomial...</a></h3>
-
-  <p><a href="https://github.com/XuJiandong/c-kzg-4844/tree/port-riscv" target="_blank" rel="noopener nofollow ugc">port-riscv</a></p>
-
-  <p><span class="label1">A minimal implementation of the Polynomial Commitments API for EIP-4844 and EIP-7594, written in C. - XuJiandong/c-kzg-4844</span></p>
-
-  </article>
-
-  <div class="onebox-metadata">
-    
-    
-  </div>
-
-  <div style="clear: both"></div>
-</aside>
-
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/c-kzg-4844-on-ckb-vm-blob-tree/11273">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/c-kzg-4844-on-ckb-vm-blob-tree/11273</link>
-          <pubDate>Fri, 20 Nov 2026 00:55:32 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11273</guid>
-          <source url="https://talk.nervos.org/t/c-kzg-4844-on-ckb-vm-blob-tree/11273.rss">C-KZG-4844 on CKB-VM &amp; Blob tree</source>
-        </item>
-        <item>
-          <title>Spark Program | CapKey: Spend-Capped Sub-Key Covenants for Browser dApps and AI Agents</title>
-          <dc:creator><![CDATA[teeyml]]></dc:creator>
-          <category>Spark Program</category>
-          <description><![CDATA[
-            <h2><a name="p-27606-h-1" class="anchor" href="https://talk.nervos.org#p-27606-h-1" aria-label="Heading link"></a></h2>
-<p><strong>Project Name:</strong> CapKey<br>
-<strong>Applicant:</strong> Terry Jn. (<code>TeeYml</code> on GitHub)<br>
-<strong>Funding Requested:</strong> $720 (paid in CKB, payout address provided upon approval)<br>
-<strong>Duration:</strong> 5 Weeks<br>
-<strong>License:</strong> MIT<br>
-<strong>Contact:</strong> Nervos Talk direct message<br>
-<strong>Ecosystem Alignment:</strong> AI Machine Payments, Browser Self-Custody Sessions (BSS)</p>
-<hr>
-<h2><a name="p-27606-applicant-profile-2" class="anchor" href="https://talk.nervos.org#p-27606-applicant-profile-2" aria-label="Heading link"></a>Applicant Profile</h2>
-<p><strong>Terry Jn.</strong> (<code>TeeYml</code> on GitHub) is an independent full-stack and web3 engineer with experience building smart contracts, transaction serialization pipelines and developer tooling across UTXO and account-based ecosystems.</p>
-<ul>
-<li><strong>GitHub:</strong> <a href="https://github.com/TeeYml" rel="noopener nofollow ugc">https://github.com/TeeYml</a></li>
-<li><strong>Repository:</strong> <a href="https://github.com/TeeYml/capkey" rel="noopener nofollow ugc">https://github.com/TeeYml/capkey</a></li>
-</ul>
-<hr>
-<h2><a name="p-27606-h-1-executive-summary-3" class="anchor" href="https://talk.nervos.org#p-27606-h-1-executive-summary-3" aria-label="Heading link"></a>1. Executive Summary</h2>
-<p>CapKey is an on-chain covenant vault protocol and client SDK for Nervos CKB that lets wallet holders delegate strictly bounded spending power to temporary sub-keys.</p>
-<p>In modern Web3 applications and autonomous agent pipelines, key management faces a sharp tradeoff between user friction and catastrophic key exposure. In browser dApps, requiring a wallet popup for every 5 CKB micro-action creates unbearable user fatigue in games, streaming payments and social tipping. Conversely, handing an unconstrained hot private key to an AI agent or browser local storage exposes the entire wallet balance to theft from a single prompt injection or malicious dependency.</p>
-<p>CapKey solves this natively at the CKB consensus level. By locking funds into a <code>capkey-lock</code> Vault Cell, the master account owner defines non-bypassable constraints:</p>
-<ol>
-<li><strong>Per-Transaction Cap:</strong> A hard ceiling on how much can be spent in any individual transaction.</li>
-<li><strong>Cumulative Allowance:</strong> An exact step-down budget across the lifetime of the sub-key.</li>
-<li><strong>Single-Successor Rule:</strong> Exactly one vault Cell in and one out, so a spend cannot split or merge vaults to dodge the caps.</li>
-<li><strong>Sequence Counter:</strong> Each delegate spend raises <code>last_sequence</code> by one, giving verifiers an ordered history.</li>
-<li><strong>Owner Recovery:</strong> The owner can sweep or rotate the vault at any block.</li>
-</ol>
-<p>Because CKB utilizes the UTXO Cell Model, these rules are enforced directly by recursive script covenants on the transaction outputs without requiring the heavy smart-contract account abstraction layers (ERC-4337) or centralized relayer infrastructure needed on account-based chains.</p>
-<hr>
-<h2><a name="p-27606-h-2-motivation-ecosystem-need-4" class="anchor" href="https://talk.nervos.org#p-27606-h-2-motivation-ecosystem-need-4" aria-label="Heading link"></a>2. Motivation &amp; Ecosystem Need</h2>
-<p>The Nervos Opportunity Map for <em>AI, Machine Payments and Fiber in 2026</em> ( <a href="https://talk.nervos.org/t/ai-machine-payments-and-fiber-in-2026-an-opportunity-map-for-ckb-and-fiber-developers/10665" class="inline-onebox">AI, machine payments, and Fiber in 2026: an opportunity map for CKB and Fiber developers</a> ) designates <strong>Browser Self-Custody Sessions (BSS)</strong> as a high-priority track under <em>“Validate Next”</em>, highlighting two critical emerging use cases:</p>
-<ul>
-<li>Enabling browser users to conduct repetitive on-chain interactions without signing continuous wallet popups.</li>
-<li>Providing autonomous AI agents with scoped, bounded on-chain balances so they can pay for inference, data or tooling without access to the operator’s master treasury.</li>
-</ul>
-<h3><a name="p-27606-why-existing-approaches-fall-short-5" class="anchor" href="https://talk.nervos.org#p-27606-why-existing-approaches-fall-short-5" aria-label="Heading link"></a>Why Existing Approaches Fall Short</h3>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Approach</th>
-<th>Architecture</th>
-<th>Failure Mode</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Frequent Master Signing</strong></td>
-<td>Cold wallet signs every micro-action</td>
-<td>Severe popup fatigue; breaks gameplay and real-time interaction flows</td>
-</tr>
-<tr>
-<td><strong>Hot Key In Local Storage / <code>.env</code></strong></td>
-<td>Unconstrained private key in app environment</td>
-<td>Full balance exposed; one XSS exploit or prompt injection drains all funds</td>
-</tr>
-<tr>
-<td><strong>Off-Chain Policy Linters (e.g. <code>CellGuard</code>)</strong></td>
-<td>Off-chain client checks transaction JSON</td>
-<td>Stolen hot key bypasses the linter and broadcasts directly to CKB RPC nodes</td>
-</tr>
-<tr>
-<td><strong>Centralized Database Balances</strong></td>
-<td>Custodial server tracks user credits</td>
-<td>Defeats self-custody; requires user trust and creates regulatory counterparty risk</td>
-</tr>
-<tr>
-<td><strong>EVM Account Abstraction (ERC-4337)</strong></td>
-<td>Smart-contract wallet with session keys</td>
-<td>Extreme complexity; requires user-ops, bundlers, paymasters and high gas overhead</td>
-</tr>
-</tbody>
-</table>
-</div><p>CapKey provides a native CKB answer: a lightweight, recursive covenant lock script where every sub-key spend is validated directly by CKB-VM nodes.</p>
-<hr>
-<h2><a name="p-27606-h-3-protocol-architecture-invariants-6" class="anchor" href="https://talk.nervos.org#p-27606-h-3-protocol-architecture-invariants-6" aria-label="Heading link"></a>3. Protocol Architecture &amp; Invariants</h2>
-<p>CapKey operates via a hierarchical key model: the <strong>Cold Master Key</strong> retains unconstrained ownership, while the <strong>Hot Delegate Key</strong> holds covenant-restricted spending permissions.</p>
-<h3><a name="p-27606-vault-transition-flow-7" class="anchor" href="https://talk.nervos.org#p-27606-vault-transition-flow-7" aria-label="Heading link"></a>Vault Transition Flow</h3>
-<pre><code class="lang-plaintext">Input vault Cell (500 CKB, allowance 250, max_per_tx 100, seq 0)
-  + input locked by delegate_lock_hash (its lock checks the signature)
-        |
-        v
-Output 0: successor vault Cell (420 CKB, allowance 170, max_per_tx 100, seq 1)
-Output 1: recipient Cell (79.99 CKB)
-          80 CKB left the vault: 79.99 to the recipient and 0.01 as fee
-</code></pre>
-<h3><a name="p-27606-binary-cell-layout-ck01-8" class="anchor" href="https://talk.nervos.org#p-27606-binary-cell-layout-ck01-8" aria-label="Heading link"></a>Binary Cell Layout (<code>CK01</code>)</h3>
-<h4><a name="p-27606-lock-script-arguments-args-64-bytes-9" class="anchor" href="https://talk.nervos.org#p-27606-lock-script-arguments-args-64-bytes-9" aria-label="Heading link"></a>Lock Script Arguments (<code>args</code>) (64 bytes)</h4>
-<ul>
-<li><code>owner_lock_hash</code> (32 bytes): lock hash of the owner wallet.</li>
-<li><code>delegate_lock_hash</code> (32 bytes): lock hash of the delegate key. Any CKB lock can fill this role.</li>
-</ul>
-<h4><a name="p-27606-cell-data-28-bytes-10" class="anchor" href="https://talk.nervos.org#p-27606-cell-data-28-bytes-10" aria-label="Heading link"></a>Cell Data (28 bytes)</h4>
-<ul>
-<li><code>magic</code> (4 bytes): ASCII identifier <code>CK01</code>.</li>
-<li><code>max_per_tx</code> (8 bytes, <code>u64</code> LE): maximum shannons that may leave the vault in one transaction.</li>
-<li><code>remaining_allowance</code> (8 bytes, <code>u64</code> LE): cumulative shannons the delegate may still spend.</li>
-<li><code>last_sequence</code> (8 bytes, <code>u64</code> LE): counter raised by one on each delegate spend.</li>
-</ul>
-<h3><a name="p-27606-design-choice-the-delegates-own-lock-checks-the-signature-11" class="anchor" href="https://talk.nervos.org#p-27606-design-choice-the-delegates-own-lock-checks-the-signature-11" aria-label="Heading link"></a>Design choice: the delegate’s own lock checks the signature</h3>
-<p>The delegate path requires an input in the same transaction locked by <code>delegate_lock_hash</code>. That lock verifies the signature over the whole transaction, so <code>capkey-lock</code> contains no signature code. This keeps the script at 27 KB and lets the delegate be secp256k1, a WebAuthn lock such as JoyID or any other lock already on CKB.</p>
-<h3><a name="p-27606-consensus-rules-12" class="anchor" href="https://talk.nervos.org#p-27606-consensus-rules-12" aria-label="Heading link"></a>Consensus Rules</h3>
-<p>Owner path: an input locked by <code>owner_lock_hash</code> is present. The script accepts.</p>
-<p>Delegate path: an input locked by <code>delegate_lock_hash</code> is present and all of these hold:</p>
-<ol>
-<li>One vault Cell is consumed and exactly one is created.</li>
-<li>Output 0 carries the same <code>capkey-lock</code> script and no type script.</li>
-<li><code>spent = input.capacity - output[0].capacity</code> is above zero. It covers the recipient payment and the miner fee.</li>
-<li><code>spent &lt;= max_per_tx</code>.</li>
-<li><code>spent &lt;= remaining_allowance</code>.</li>
-<li>Output 0 data keeps <code>max_per_tx</code>, lowers <code>remaining_allowance</code> by exactly <code>spent</code> and raises <code>last_sequence</code> by one.</li>
-</ol>
-<h3><a name="p-27606-known-limits-13" class="anchor" href="https://talk.nervos.org#p-27606-known-limits-13" aria-label="Heading link"></a>Known limits</h3>
-<ul>
-<li>CKB has no upper bound on when a transaction may be committed so a lock cannot enforce “valid until time T”. CapKey does not claim expiry. The allowance bounds the loss and the owner can sweep at any time.</li>
-<li>Caps apply to capacity only. xUDT and Spore assets are out of scope.</li>
-<li>The recipient is not restricted.</li>
-</ul>
-<hr>
-<h2><a name="p-27606-h-4-current-state-proof-of-execution-14" class="anchor" href="https://talk.nervos.org#p-27606-h-4-current-state-proof-of-execution-14" aria-label="Heading link"></a>4. Current State &amp; Proof of Execution</h2>
-<p>The core lock already exists and is public, written in Rust and tested in the real CKB-VM:</p>
-<ul>
-<li><strong>Script:</strong> <code>contracts/capkey-lock</code>, <code>ckb-std</code> 1.1, <code>no_std</code>, 27,712 bytes.</li>
-<li><strong>Tests:</strong> 12 <code>ckb-testtool</code> tests. Each rejection test asserts the exact script error code.</li>
-<li><strong>Measured:</strong> 38,085 cycles for a delegate spend and 22,648 for an owner sweep, with an always-success delegate lock in the harness.</li>
-<li><strong>Reproduce:</strong> <code>make test</code></li>
-</ul>
-<h3><a name="p-27606-existing-vs-funded-scope-15" class="anchor" href="https://talk.nervos.org#p-27606-existing-vs-funded-scope-15" aria-label="Heading link"></a>Existing vs Funded Scope</h3>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Component</th>
-<th>Status Today</th>
-<th>Funded Scope in Grant</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>capkey-lock</code> script</td>
-<td>Done, 12 tests passing</td>
-<td>Hardening, review fixes and testnet deployment</td>
-</tr>
-<tr>
-<td>Tests with a real signature lock</td>
-<td>Always-success locks only</td>
-<td>Tests against the secp256k1 lock and a WebAuthn lock, with real cycle numbers</td>
-</tr>
-<tr>
-<td><code>@capkey/sdk</code></td>
-<td>None</td>
-<td>Transaction builders for create, delegate spend, chained spends and owner sweep</td>
-</tr>
-<tr>
-<td><code>capkey</code> CLI</td>
-<td>None</td>
-<td><code>issue</code>, <code>pay</code> and <code>verify</code> against CKB RPC</td>
-</tr>
-<tr>
-<td>Web app</td>
-<td>None</td>
-<td>Public testnet app with a non-extractable WebCrypto delegate key</td>
-</tr>
-<tr>
-<td>Independent verifier</td>
-<td>None</td>
-<td>Standalone checker that validates a vault transition from RPC data alone</td>
-</tr>
-</tbody>
-</table>
-</div><hr>
-<h2><a name="p-27606-h-5-milestone-roadmap-deliverables-16" class="anchor" href="https://talk.nervos.org#p-27606-h-5-milestone-roadmap-deliverables-16" aria-label="Heading link"></a>5. Milestone Roadmap &amp; Deliverables</h2>
-<p>The funded work runs for 5 weeks in four milestones.</p>
-<h3><a name="p-27606-milestone-1-real-signature-locks-and-testnet-deployment-week-1-17" class="anchor" href="https://talk.nervos.org#p-27606-milestone-1-real-signature-locks-and-testnet-deployment-week-1-17" aria-label="Heading link"></a>Milestone 1: Real signature locks and testnet deployment (Week 1)</h3>
-<ul>
-<li>Add tests where the delegate is the secp256k1 sighash lock and where it is a WebAuthn (P-256) lock. Publish the cycle cost of each.</li>
-<li>Add the cases missing from the current suite: a delegate input present but spending a different vault, two vaults in one transaction and <code>u64</code> boundary values.</li>
-<li>Deploy <code>capkey-lock</code> to CKB testnet and publish the code hash and deployment transaction.</li>
-<li>Deliverable: tag <code>v0.2.0</code>.</li>
-</ul>
-<h3><a name="p-27606-milestone-2-typescript-sdk-and-cli-weeks-2-3-18" class="anchor" href="https://talk.nervos.org#p-27606-milestone-2-typescript-sdk-and-cli-weeks-2-3-18" aria-label="Heading link"></a>Milestone 2: TypeScript SDK and CLI (Weeks 2-3)</h3>
-<ul>
-<li><code>@capkey/sdk</code> on CCC with builders for vault creation, delegate spend, chained unconfirmed spends (up to 3) and owner sweep.</li>
-<li><code>capkey issue</code> and <code>capkey pay</code> working against testnet.</li>
-<li>Deliverable: published npm package and CLI.</li>
-</ul>
-<h3><a name="p-27606-milestone-3-public-web-app-week-4-19" class="anchor" href="https://talk.nervos.org#p-27606-milestone-3-public-web-app-week-4-19" aria-label="Heading link"></a>Milestone 3: Public web app (Week 4)</h3>
-<ul>
-<li>Connect a testnet wallet, fund a vault and issue a delegate key.</li>
-<li>The delegate key is a WebCrypto key with <code>extractable: false</code> stored in IndexedDB, so page scripts can sign but cannot export it.</li>
-<li>A demo store spends from the vault with no wallet popups and shows <code>remaining_allowance</code> falling.</li>
-<li>A “Simulate Rogue Drain” button submits an over-cap transaction and shows the node’s script error.</li>
-<li>Deliverable: live URL.</li>
-</ul>
-<h3><a name="p-27606-milestone-4-verifier-guide-and-video-week-5-20" class="anchor" href="https://talk.nervos.org#p-27606-milestone-4-verifier-guide-and-video-week-5-20" aria-label="Heading link"></a>Milestone 4: Verifier, guide and video (Week 5)</h3>
-<ul>
-<li><code>capkey verify &lt;tx_hash&gt;</code> rebuilds the input state, outputs and caps from CKB RPC and prints pass or fail.</li>
-<li>Integration guide for dApps and AI agent frameworks.</li>
-<li>Short walkthrough video.</li>
-<li>Deliverable: verifier, guide, video and a closing report.</li>
-</ul>
-<hr>
-<h2><a name="p-27606-h-6-how-to-verify-21" class="anchor" href="https://talk.nervos.org#p-27606-h-6-how-to-verify-21" aria-label="Heading link"></a>6. How to Verify</h2>
-<p>Every milestone includes self-contained reproduction commands requiring no subjective review:</p>
-<ol>
-<li>
-<p><strong>Native Script Verification:</strong></p>
-<pre data-code-wrap="bash"><code class="lang-bash">git clone https://github.com/TeeYml/capkey.git
-cd capkey
-make test
-</code></pre>
-<p>Every adversarial case fails inside the CKB script with its expected error code while valid transitions succeed.</p>
-</li>
-<li>
-<p><strong>Public Web Experience:</strong></p>
-<ul>
-<li>Navigate to the hosted testnet web app.</li>
-<li>Connect JoyID or MetaMask, deposit 500 CKB and issue a 100 CKB sub-key with a 25 CKB per-tx limit.</li>
-<li>Click “Purchase Item (10 CKB)” three times: payments confirm on testnet with zero wallet popups.</li>
-<li>Click “Simulate Rogue Drain (150 CKB)”: transaction is rejected by CKB RPC.</li>
-<li>Click “Revoke &amp; Sweep”: master key reclaims all remaining vault funds to the cold wallet.</li>
-</ul>
-</li>
-<li>
-<p><strong>Independent RPC Verification:</strong></p>
-<pre data-code-wrap="bash"><code class="lang-bash">npx capkey verify &lt;tx_hash&gt; --rpc https://testnet.ckbapp.dev/
-</code></pre>
-<p>Outputs parsed input vault parameters, deducted payment, fee breakdown, successor vault allowance and validation status.</p>
-</li>
-<li>
-<p><strong>On-Chain Explorer Verification:</strong></p>
-<ul>
-<li>Inspect published transaction hashes on <code>pudge.explorer.nervos.org</code> proving live deployment, delegate spends and master revocations.</li>
-</ul>
-</li>
-</ol>
-<hr>
-<h2><a name="p-27606-h-7-budget-breakdown-22" class="anchor" href="https://talk.nervos.org#p-27606-h-7-budget-breakdown-22" aria-label="Heading link"></a>7. Budget Breakdown</h2>
-<p>The requested funding is <strong>$720</strong>, paid in CKB. Calculated bottom-up at <strong>$15/hour across 48 hours</strong>. The lock script and its first test suite are already written and are not billed.</p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Milestone / Deliverable</th>
-<th style="text-align:right">Hours</th>
-<th style="text-align:right">Cost (USD)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Milestone 1:</strong> Real signature lock tests, extra cases and testnet deployment</td>
-<td style="text-align:right">10</td>
-<td style="text-align:right">$150</td>
-</tr>
-<tr>
-<td><strong>Milestone 2:</strong> <code>@capkey/sdk</code> builders, chained spends and CLI</td>
-<td style="text-align:right">16</td>
-<td style="text-align:right">$240</td>
-</tr>
-<tr>
-<td><strong>Milestone 3:</strong> Public web app with WebCrypto delegate and attack simulator</td>
-<td style="text-align:right">14</td>
-<td style="text-align:right">$210</td>
-</tr>
-<tr>
-<td><strong>Milestone 4:</strong> Independent verifier, guide and video</td>
-<td style="text-align:right">8</td>
-<td style="text-align:right">$120</td>
-</tr>
-<tr>
-<td><strong>Total</strong></td>
-<td style="text-align:right"><strong>48</strong></td>
-<td style="text-align:right"><strong>$720</strong></td>
-</tr>
-</tbody>
-</table>
-</div><p>Disbursement will follow the committee’s standard milestone schedule. Payout address will be provided upon approval when requested.</p>
-<hr>
-<h2><a name="p-27606-h-8-post-grant-maintenance-plan-23" class="anchor" href="https://talk.nervos.org#p-27606-h-8-post-grant-maintenance-plan-23" aria-label="Heading link"></a>8. Post-Grant Maintenance Plan</h2>
-<p>Following the completion of the 5-week grant scope, I commit to:</p>
-<ul>
-<li>6 months of active maintenance for the <code>@capkey/sdk</code> repository.</li>
-<li>Responding to community issues and pull requests on GitHub within 48 hours.</li>
-<li>Ensuring ongoing compatibility with updates to CCC, <code>ckb-std</code> and CKB node releases.</li>
-<li>Providing technical guidance to any ecosystem dApp or AI agent team seeking to integrate CapKey sub-keys.</li>
-</ul>
-            <p><small>2 posts - 2 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/spark-program-capkey-spend-capped-sub-key-covenants-for-browser-dapps-and-ai-agents/11271">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/spark-program-capkey-spend-capped-sub-key-covenants-for-browser-dapps-and-ai-agents/11271</link>
-          <pubDate>Thu, 19 Nov 2026 22:35:44 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11271</guid>
-          <source url="https://talk.nervos.org/t/spark-program-capkey-spend-capped-sub-key-covenants-for-browser-dapps-and-ai-agents/11271.rss">Spark Program | CapKey: Spend-Capped Sub-Key Covenants for Browser dApps and AI Agents</source>
         </item>
   </channel>
 </rss>
