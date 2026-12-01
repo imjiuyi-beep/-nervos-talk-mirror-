@@ -100,7 +100,7 @@
 <li>I have not read it yet / 还没看</li>
 </ul>
 <p><a href="https://talk.nervos.org/t/before-mainnet-20-questions-and-24-ckb-script-bug-classes/11397/1">Click to view the poll.</a></p>
-            <p><small>1 post - 1 participant</small></p>
+            <p><small>2 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/before-mainnet-20-questions-and-24-ckb-script-bug-classes/11397">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/before-mainnet-20-questions-and-24-ckb-script-bug-classes/11397</link>
@@ -799,224 +799,237 @@ Revision (v2): following the committe…
 <p><strong>Technical breakdown</strong></p>
 <p><strong>1. Where the responsibilities live</strong></p>
 <p>FON combines a CKB contract with a Next.js application and MongoDB. Mounted apps run their own frontends, backends, authentication, and activity storage.</p>
-<p>flowchart LR</p>
-<pre><code class="lang-auto">S\[Sponsor / creator\] --&gt;|Configure and fund freight| F\[FON frontend and API\]
-
-P\[Participant\] --&gt;|Inspect and join| F
-
-P --&gt;|Authenticate and perform activity| A\[Hosted app\]
-
-F --&gt;|Mount configuration and activity requests| A
-
-A --&gt;|Authenticated principle results| F
-
-F &lt;--&gt; D\[(MongoDB: metadata and participation)\]
-
-F --&gt;|Wallet-signed transactions| C\[CKB freight contract\]
-
-C --&gt;|Validated payouts| W\[Recipient wallets\]
+<pre data-code-wrap="mermaid"><code class="lang-mermaid">    flowchart LR
+    S[Sponsor / creator] --&gt;|Configure and fund freight| F[FON frontend and API]
+    P[Participant] --&gt;|Inspect and join| F
+    P --&gt;|Authenticate and perform activity| A[Hosted app]
+    F --&gt;|Mount configuration and activity requests| A
+    A --&gt;|Authenticated principle results| F
+    F &lt;--&gt; D[(MongoDB: metadata and participation)]
+    F --&gt;|Wallet-signed transactions| C[CKB freight contract]
+    C --&gt;|Validated payouts| W[Recipient wallets]
 </code></pre>
 <p>The contract validates the on-chain actions implemented for each freight type, including relevant state transitions, approval gates, and payout rules. MongoDB holds profiles, registered-app manifests, freight metadata, and off-chain verification state.</p>
 <p>An app’s statement that someone completed a game task remains an app-provided assertion. Authenticating its webhook identifies the reporting app; it does not independently prove the underlying gameplay to the CKB contract.</p>
 <p><strong>2. Developers expose principles</strong></p>
 <p>A <strong>principle</strong> is a requirement defined and evaluated by an app. FON displays it, lets a creator select and configure it, and tracks its result for a participant.</p>
 <p>For a game, a principle might read:</p>
-<p>&gt; Participant must rank between <span class="hashtag-raw">#1</span> and <span class="hashtag-raw">#5</span> on the leaderboard during this freight.</p>
-<p>Instead of inventing a separate identifier for every rank threshold, the app exposes a stable identifier such as `participant-rank-range` and accepts parameters such as `minRank` and `maxRank`.</p>
-<p>The SDK supports this pattern through `createHostedAppSdk()`, `addPrinciple()`, `listPrinciples()`, and `evaluatePrinciple()`.</p>
-<p>The following is an integration sketch using the repository’s SDK interface. `leaderboard` is an application-owned service, not a function supplied by FON:</p>
-<p>```ts</p>
-<p>import { createHostedAppSdk } from@freightonervosfreightonervo@freightonervos"<span class="mention">@freightonervos</span>/fon-sdk";</p>
-<p>export const sdk = createHostedAppSdk().addPrinciple(</p>
-<p>{</p>
-<p>principleId: “participant-rank-range”,</p>
-<p>title: “Leaderboard rank”,</p>
-<p>description: “Reach the selected rank range during the freight.”,</p>
-<p>supportsTimestampQuery: false,</p>
-<p>paramsSchema: [</p>
-<pre><code class="lang-auto">  {
-</code></pre>
-<p>paramKey: “minRank”, title: “Minimum rank”,</p>
-<p>valueType: “number”, required: true, minimum: 1,</p>
-<pre><code class="lang-auto">  },
+<p>Participant must rank between <span class="hashtag-raw">#1</span> and <span class="hashtag-raw">#5</span> on the leaderboard during this freight.</p>
+<p>Instead of inventing a separate identifier for every rank threshold, the app exposes a stable identifier such as <code>participant-rank-range</code> and accepts parameters such as <code>minRank</code> and <code>maxRank</code>.</p>
+<p>The SDK supports this pattern through <code>createHostedAppSdk()</code>, <code>addPrinciple()</code>, <code>listPrinciples()</code>, and <code>evaluatePrinciple()</code>.</p>
+<p>The following is an integration sketch using the repository’s SDK interface. <code>leaderboard</code> is an application-owned service, not a function supplied by FON:</p>
+<pre data-code-wrap="typescript"><code class="lang-typescript">import { createHostedAppSdk } from "@freightonervos/fon-sdk";
 
+export const sdk = createHostedAppSdk().addPrinciple(
   {
-</code></pre>
-<p>paramKey: “maxRank”, title: “Maximum rank”,</p>
-<p>valueType: “number”, required: true, minimum: 1,</p>
-<pre><code class="lang-auto">  },
+    principleId: "participant-rank-range",
+    title: "Leaderboard rank",
+    description: "Reach the selected rank range during the freight.",
+    supportsTimestampQuery: false,
+    paramsSchema: [
+      {
+        paramKey: "minRank", title: "Minimum rank",
+        valueType: "number", required: true, minimum: 1,
+      },
+      {
+        paramKey: "maxRank", title: "Maximum rank",
+        valueType: "number", required: true, minimum: 1,
+      },
+    ],
+    paramsDefaults: { minRank: 1, maxRank: 5 },
+    readableFormat: "Rank between #{minRank} and #{maxRank}",
+    exampleReadableText: "Rank between #1 and #5",
+  },
+  {
+    async evaluate(request) {
+      const minRank = Number(request.params?.minRank ?? 1);
+      const maxRank = Number(request.params?.maxRank ?? 5);
+      // Also validate parameter bounds/order at mount setup.
+      const result = await leaderboard.rankForWindow({
+        address: request.participant.participantAddress,
+        startsAt: request.freight?.startsAt,
+        endsAt: request.freight?.endsAt,
+      });
 
-\],
+      return {
+        principleId: request.principleId,
+        fulfilled: result.rank != null
+          &amp;&amp; result.rank &gt;= minRank &amp;&amp; result.rank &lt;= maxRank,
+        detail: result.rank == null
+          ? "No qualifying activity yet"
+          : `Current rank: #${result.rank}`,
+        updatedAt: result.updatedAt,
+      };
+    },
+  },
+);
 </code></pre>
-<p>paramsDefaults: { minRank: 1, maxRank: 5 },</p>
-<p>readableFormat: “Rank between #{minRank} and #{maxRank}”,</p>
-<p>exampleReadableText: “Rank between <span class="hashtag-raw">#1</span> and <span class="hashtag-raw">#5</span>”,</p>
-<p>},</p>
-<p>{</p>
-<p>async evaluate(request) {</p>
-<p>const minRank = Number(request.params?.minRank ?? 1);</p>
-<p>const maxRank = Number(request.params?.maxRank ?? 5);</p>
-<p>// Also validate parameter bounds/order at mount setup.</p>
-<p>const result = await leaderboard.rankForWindow({</p>
-<p>address: request.participant.participantAddress,</p>
-<p>startsAt: request.freight?.startsAt,</p>
-<p>endsAt: request.freight?.endsAt,</p>
-<pre><code class="lang-auto">  });
-</code></pre>
-<p>return {</p>
-<p>principleId: request.principleId,</p>
-<p>fulfilled: result.rank != null</p>
-<pre><code class="lang-auto">      &amp;&amp; result.rank &gt;= minRank &amp;&amp; result.rank &lt;= maxRank,
-</code></pre>
-<p>detail: result.rank == null</p>
-<pre><code class="lang-auto">      ? "No qualifying activity yet"
-
-      : \`Current rank: #${result.rank}\`,
-</code></pre>
-<p>updatedAt: result.updatedAt,</p>
-<pre><code class="lang-auto">  };
-
-},
-</code></pre>
-<p>},</p>
-<p>);</p>
-<p>```</p>
 <p>The result includes a boolean, a human-readable explanation, and a timestamp. A principle should only advertise historical-query support if the app can actually reconstruct that history.</p>
-<p>“Reach the top five at any point” and “finish in the top five” also need different evaluation policies. The latter needs an agreed closing snapshot and reporting process; a temporary `true` during play is insufficient. The current event cutoff means an app cannot assume that it can submit an end-of-window result after expiry.</p>
-<p><strong>### 3. Register the hosted app</strong></p>
+<p>“Reach the top five at any point” and “finish in the top five” also need different evaluation policies. The latter needs an agreed closing snapshot and reporting process; a temporary <code>true</code> during play is insufficient. The current event cutoff means an app cannot assume that it can submit an end-of-window result after expiry.</p>
+<p><strong>3. Register the hosted app</strong></p>
 <p>Registration already exists in this repository. It is more accurate to describe the current state as a demo integration with incomplete public onboarding, rather than saying that supported app domains are only hardcoded in environment variables.</p>
 <p>The developer registers a manifest from a trusted backend or deployment script:</p>
-<p>```ts</p>
-<p>import { regist@freightonervosrWithFon } fr@freightonervosfreightonervosm “<span class="mention">@freightonervos</span>/fon-sdk”;</p>
-<p>import { sdk } from “./principles”;</p>
-<p>const registration = await registerWithFon(fonBaseUrl, {</p>
-<p>appId: “example-game”,</p>
-<p>appName: “Example Game”,</p>
-<p>description: “A game with freight-specific activity requirements.”,</p>
-<p>sdkVersion: “0.1.0”,</p>
-<p>appUrl: “<a href="https://game.example" rel="noopener nofollow ugc">https://game.example</a>”,</p>
-<p>logoUrl: “<a href="https://game.example/logo.png" rel="noopener nofollow ugc">https://game.example/logo.png</a>”,</p>
-<p>verifyInstallUrl: “<a href="https://game.example/api/verify-install" rel="noopener nofollow ugc">https://game.example/api/verify-install</a>”,</p>
-<p>activityWebhookUrl: “<a href="https://game.example/api/activity" rel="noopener nofollow ugc">https://game.example/api/activity</a>”,</p>
-<p>syncMode: “webhook”,</p>
-<p>supportsTimestampQuery: false,</p>
-<p>principles: sdk.listPrinciples(),</p>
-<p>configSchema: {},</p>
-<p>configDefaults: {},</p>
-<p>});</p>
-<p>// Application-owned secure storage; never return this to the browser.</p>
-<p>await saveRegistrationSecret(registration.registrationSecret);</p>
-<p>```</p>
+<pre data-code-wrap="typescript"><code class="lang-typescript">import { registerWithFon } from "@freightonervos/fon-sdk";
+import { sdk } from "./principles";
+
+const registration = await registerWithFon(fonBaseUrl, {
+  appId: "example-game",
+  appName: "Example Game",
+  description: "A game with freight-specific activity requirements.",
+  sdkVersion: "0.1.0",
+  appUrl: "https://game.example",
+  logoUrl: "https://game.example/logo.png",
+  verifyInstallUrl: "https://game.example/api/verify-install",
+  activityWebhookUrl: "https://game.example/api/activity",
+  syncMode: "webhook",
+  supportsTimestampQuery: false,
+  principles: sdk.listPrinciples(),
+  configSchema: {},
+  configDefaults: {},
+});
+
+// Application-owned secure storage; never return this to the browser.
+await saveRegistrationSecret(registration.registrationSecret);
+</code></pre>
 <p>The package name above matches the repository, including its spelling. Local package wiring and the separately deployable example are documented in the example guides; this is not a claim that the package is publicly available on npm.</p>
-<p>FON stores the manifest and returns an app-level `registrationSecret`. The app saves it once and reloads it after restarts. Subsequent manifest updates authenticate with the existing credential.</p>
-<p>Initial registration currently does not prove developer ownership or control of the declared endpoints. Public self-service onboarding therefore remains unfinished; the required changes are described in [SECURITY_FIX.md](SECURITY_FIX.md).</p>
-<p><strong>### 4. Mount the app on a freight</strong></p>
-<p>The creator selects an app through `<span class="hashtag-raw">#mounted</span>`, chooses its principles, and supplies their parameters. The complete app catalogue does not automatically become a list of requirements: only the selected principles apply to that mount.</p>
-<p>FON calls the registered `verifyInstallUrl` to validate the selected configuration. Before publication, the canonical freight ID may not exist yet. This setup request should not be confused with the later delivery of mount credentials.</p>
-<p>After publication, FON sends `mount.requested` to the app’s `activityWebhookUrl`. It includes:</p>
-<p>- The canonical freight ID; API payloads also use the compatibility name `campaignId`.</p>
-<p>- A `mountableInstanceId` identifying this specific mount.</p>
-<p>- Selected principles and parameters.</p>
-<p>- The freight’s start and end timestamps.</p>
-<p>- An `eventWebhook` grant containing the callback URL, mount secret, and validity window.</p>
+<p>FON stores the manifest and returns an app-level <code>registrationSecret</code>. The app saves it once and reloads it after restarts. Subsequent manifest updates authenticate with the existing credential.</p>
+<p>Initial registration currently does not prove developer ownership or control of the declared endpoints. Public self-service onboarding therefore remains unfinished; the required changes are described in SECURITY_FIX.md.</p>
+<p><strong>4. Mount the app on a freight</strong></p>
+<p>The creator selects an app through <code>#mounted</code>, chooses its principles, and supplies their parameters. The complete app catalogue does not automatically become a list of requirements: only the selected principles apply to that mount.</p>
+<p>FON calls the registered <code>verifyInstallUrl</code> to validate the selected configuration. Before publication, the canonical freight ID may not exist yet. This setup request should not be confused with the later delivery of mount credentials.</p>
+<p>After publication, FON sends <code>mount.requested</code> to the app’s <code>activityWebhookUrl</code>. It includes:</p>
+<ul>
+<li>The canonical freight ID; API payloads also use the compatibility name <code>campaignId</code>.</li>
+<li>A <code>mountableInstanceId</code> identifying this specific mount.</li>
+<li>Selected principles and parameters.</li>
+<li>The freight’s start and end timestamps.</li>
+<li>An <code>eventWebhook</code> grant containing the callback URL, mount secret, and validity window.</li>
+</ul>
 <p>The app authenticates the request using its registration credential and stores the mount context on its backend. FON retains a hash of the mount secret for checking incoming updates.</p>
-<p><strong>### 5. From FON into the mounted app</strong></p>
-<p>The participant follows the mounted app’s link from the freight and uses the hosted app normally. Current FON links use the configured `appUrl`; they do not establish a universal signed handoff or shared login session.</p>
+<p><strong>5. From FON into the mounted app</strong></p>
+<p>The participant follows the mounted app’s link from the freight and uses the hosted app normally. Current FON links use the configured <code>appUrl</code>; they do not establish a universal signed handoff or shared login session.</p>
 <p>The app must authenticate the participant and associate activity with the correct CKB identity. The checkbox example does this with a JoyID challenge and an HttpOnly session. Its backend derives the participant address from that verified session, rather than trusting an address submitted alongside checkbox values.</p>
 <p>For a future context-aware launch link, FON could include a public freight ID and mount ID, and the app could show the exact requirements for that mount. Such parameters identify context, not identity or permission. A consistent handoff, and identity mapping for every wallet supported by FON, need explicit integration work. No registration or mount secret belongs in a launch URL.</p>
-<p>```mermaid</p>
-<p>sequenceDiagram</p>
-<pre><code class="lang-auto">participant C as Creator
-
-participant F as FON backend
-
-participant U as Participant
-
-participant A as Hosted app backend
-
-C-&gt;&gt;F: Select app principles and publish freight
-
-F-&gt;&gt;A: mount.requested + mount context and grant
-
-A--&gt;&gt;F: Accept mount
-
-U-&gt;&gt;A: Open app and authenticate wallet
-
-U-&gt;&gt;A: Perform required activity
-
-A-&gt;&gt;A: Evaluate selected principles
-
-A-&gt;&gt;F: Authenticated participant update
-
-F-&gt;&gt;F: Recalculate applicable requirements
-
-F--&gt;&gt;U: Updated participation status
-
-opt Participant becomes verified
-
-    F-&gt;&gt;A: participant.finalized
-
-end
+<pre data-code-wrap="mermaid"><code class="lang-mermaid">
+sequenceDiagram
+    participant C as Creator
+    participant F as FON backend
+    participant U as Participant
+    participant A as Hosted app backend
+    C-&gt;&gt;F: Select app principles and publish freight
+    F-&gt;&gt;A: mount.requested + mount context and grant
+    A--&gt;&gt;F: Accept mount
+    U-&gt;&gt;A: Open app and authenticate wallet
+    U-&gt;&gt;A: Perform required activity
+    A-&gt;&gt;A: Evaluate selected principles
+    A-&gt;&gt;F: Authenticated participant update
+    F-&gt;&gt;F: Recalculate applicable requirements
+    F--&gt;&gt;U: Updated participation status
+    opt Participant becomes verified
+        F-&gt;&gt;A: participant.finalized
+    end
 </code></pre>
-<p>```</p>
-<p><strong>### 6. Report activity through webhooks</strong></p>
+<p><strong>6. Report activity through webhooks</strong></p>
 <p>The app evaluates activity from its own trusted records. Its backend then uses the mount’s callback URL and secret:</p>
-<p>```ts</p>
-<p>import { sen@freightonervosPartic@freightonervospantUpdateToU@freightonervosl } from “<span class="mention">@freightonervos</span>/fon-sdk”;</p>
-<p>// mount comes from the stored, authenticated mount.requested event.</p>
-<p>// participantAddress comes from the app’s verified participant identity.</p>
-<p>const observedAt = new Date().toISOString();</p>
-<p>await sendParticipantUpdateToUrl(</p>
-<p>mount.eventWebhook.url,</p>
-<p>{</p>
-<p>appId: “example-game”,</p>
-<p>campaignId: mount.freight.campaignId,</p>
-<p>participantAddress,</p>
-<p>principleStates,</p>
-<p>effectiveAt: observedAt,</p>
-<p>sourceUpdatedAt: observedAt,</p>
-<p>statusMessage: “Game activity evaluated”,</p>
-<p>},</p>
-<p>mount.eventWebhook.secret,</p>
-<p>);</p>
-<p>```</p>
-<p>This snippet assumes `principleStates` were evaluated from the selected requirements and server-verified activity. For historical observations, use the actual source timestamps instead of stamping old activity with the current time.</p>
-<p>The SDK sends the secret through bearer authorization and `X-FON-Installation-Secret`. FON checks the credential, mounted instance, app, freight, timestamps, active window, and principle identifiers before accepting the update.</p>
+<pre data-code-wrap="typescript"><code class="lang-typescript">import { sendParticipantUpdateToUrl } from "@freightonervos/fon-sdk";
+
+// mount comes from the stored, authenticated mount.requested event.
+// participantAddress comes from the app's verified participant identity.
+const observedAt = new Date().toISOString();
+
+await sendParticipantUpdateToUrl(
+  mount.eventWebhook.url,
+  {
+    appId: "example-game",
+    campaignId: mount.freight.campaignId,
+    participantAddress,
+    principleStates,
+    effectiveAt: observedAt,
+    sourceUpdatedAt: observedAt,
+    statusMessage: "Game activity evaluated",
+  },
+  mount.eventWebhook.secret,
+);
+</code></pre>
+<p>This snippet assumes <code>principleStates</code> were evaluated from the selected requirements and server-verified activity. For historical observations, use the actual source timestamps instead of stamping old activity with the current time.</p>
+<p>The SDK sends the secret through bearer authorization and <code>X-FON-Installation-Secret</code>. FON checks the credential, mounted instance, app, freight, timestamps, active window, and principle identifiers before accepting the update.</p>
 <p>The two credentials have different jobs:</p>
-<p>| Credential | Scope | Direction |</p>
-<p>| — | — | — |</p>
-<p>| `registrationSecret` | One registered app | FON-to-app callbacks and authenticated manifest updates |</p>
-<p>| `eventWebhook.secret` | One mounted instance and its active window | App-to-FON participant updates |</p>
-<p>Both stay on trusted backends. The SDK’s secret-bearing network helpers reject browser execution.</p>
-<p><strong>### 7. Pull evaluation, polling, and finalization</strong></p>
-<p>The integration also supports evaluation requests and optional polling. A manifest may use `webhook`, `poll`, or `both`; polling configurations supply `pollUpdatesUrl` and a polling interval.</p>
-<p>Polling is opt-in through `FON_POLLING_ENABLED=true`. A worker or external scheduler must invoke FON’s poll endpoint; setting an interval in a manifest does not start a background scheduler by itself. Production worker requests require the configured cron credential.</p>
-<p>FON can send `participant.updated` and `participant.finalized` to the app’s activity endpoint. These events use the app-level credential. Apps should handle repeated event delivery safely. Durable retries and reliable final snapshots should be designed and tested rather than assumed from the existence of webhooks.</p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Credential</th>
+<th>Scope</th>
+<th>Direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>registrationSecret</td>
+<td>One registered app</td>
+<td>FON-to-app callbacks and authenticated manifest updates</td>
+</tr>
+<tr>
+<td>eventWebhook.secret</td>
+<td>One mounted instance and its active window</td>
+<td>App-to-FON participant updates</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>7. Pull evaluation, polling, and finalization</strong></p>
+<p>The integration also supports evaluation requests and optional polling. A manifest may use <code>webhook</code>, <code>poll</code>, or <code>both</code>; polling configurations supply <code>pollUpdatesUrl</code> and a polling interval.</p>
+<p>Polling is opt-in through <code>FON_POLLING_ENABLED=true</code>. A worker or external scheduler must invoke FON’s poll endpoint; setting an interval in a manifest does not start a background scheduler by itself. Production worker requests require the configured cron credential.</p>
+<p>FON can send <code>participant.updated</code> and <code>participant.finalized</code> to the app’s activity endpoint. These events use the app-level credential. Apps should handle repeated event delivery safely. Durable retries and reliable final snapshots should be designed and tested rather than assumed from the existence of webhooks.</p>
 <p>The backend’s canonical finalization combines base participation, required forms, required principles from every enabled mounted app, and applicable reputation, approval, and freight-dependency requirements. Optional principles do not block completion. A completed task in one app does not automatically clear the entire freight.</p>
 <p>For mount event ingestion, the active window is:</p>
-<p>```text</p>
-<p>validFrom &lt;= current time &lt; validUntil</p>
-<p>```</p>
+<pre data-code-wrap="plaintext"><code class="lang-plaintext">validFrom &lt;= current time &lt; validUntil
+</code></pre>
 <p>FON rejects events before the start and at or after expiry. An old activity timestamp does not provide a general permission to submit late. This is distinct from later on-chain settlement: a freight can finish accepting activity before rewards are distributed.</p>
-<p><strong>### 8. Funding and CKB settlement</strong></p>
+<p><strong>8. Funding and CKB settlement</strong></p>
 <p>The supported transaction flows handle funding and payouts through CKB cells. Amounts are represented in integer shannons, with 100,000,000 shannons per CKB. Reward accounting must also account for occupied cell capacity and transaction fees.</p>
-<p>For raffles, the configured reward pool can combine ticket sales and an allocated percentage of sponsor support. Depositing support does not necessarily put the entire deposit into rewards: `supportPoolBps` controls that allocation. A fully sponsor-funded campaign should disclose its entry cost and configure the allocation accordingly.</p>
-<p>Ordinary raffle delivery validates separate wallet payout outputs for winning ticket inputs and the corresponding reduction in escrow. Gift claims use a different policy: supported `GFT1` gifts encode fixed allocations, claimant rules, and claimed state on-chain. The current contract supports those claims; older documentation describi@receiveutdatedg a@receivel gift@receive as database-only coordination is <span class="mention">@receiveutdated</span>. `<span class="mention">@receive</span>` streaming remains unsupported.</p>
-<p><strong>### 9. What “verifiably random” currently means</strong></p>
+<p>For raffles, the configured reward pool can combine ticket sales and an allocated percentage of sponsor support. Depositing support does not necessarily put the entire deposit into rewards: <code>supportPoolBps</code> controls that allocation. A fully sponsor-funded campaign should disclose its entry cost and configure the allocation accordingly.</p>
+<p>Ordinary raffle delivery validates separate wallet payout outputs for winning ticket inputs and the corresponding reduction in escrow. Gift claims use a different policy: supported <code>GFT1</code> gifts encode fixed allocations, claimant rules, and claimed state on-chain. The current contract supports those claims; older documentation describing all gifts as database-only coordination is outdated. <code>@receive</code> streaming remains unsupported.</p>
+<p><strong>9. What “verifiably random” currently means</strong></p>
 <p>The repository implements a commit–reveal mechanism and deterministic winner selection. In the intended committed flow, the creator commits to a hash of a secret preimage before selection and reveals that preimage during settlement.</p>
 <p>For ordinary batch delivery with a nonzero commitment and more supplied eligible entries than reward slots, the contract checks the reveal, sorts the verified participant inputs, derives a seed, deterministically shuffles them, and selects the required number of winners. The shuffle uses rejection sampling when deriving bounded indices.</p>
 <p>The seed incorporates the revealed preimage, the consumed campaign cell’s outpoint, and the participant count. Anyone examining those same inputs can reproduce the result. If the number of eligible inputs is no greater than the reward count, no random choice is needed.</p>
 <p>These checks are useful, but the complete fairness claim needs more than reproducibility:</p>
-<p>- <strong>**Complete eligibility set:**</strong> the contract collects verified participant inputs supplied to the transaction. Reproducing that draw does not by itself prove that every eligible participant was included.</p>
-<p>- <strong>**Fixed selection context:**</strong> the seed includes the consumed campaign outpoint, which can differ as campaign state changes. Stronger guarantees require fixing the draw context as well as the participant set.</p>
-<p>- <strong>**Reveal availability:**</strong> a creator who knows the secret can withhold it. Commitment alone does not guarantee settlement or remove selective-abort incentives.</p>
-<p>- <strong>**Committed configuration:**</strong> ordinary delivery only invokes the random branch when a nonzero commitment is present and entries exceed slots. A raffle promising random selection must ensure its configuration actually enables that path.</p>
+<ul>
+<li><strong>Complete eligibility set:</strong> the contract collects verified participant inputs supplied to the transaction. Reproducing that draw does not by itself prove that every eligible participant was included.</li>
+<li><strong>Fixed selection context:</strong> the seed includes the consumed campaign outpoint, which can differ as campaign state changes. Stronger guarantees require fixing the draw context as well as the participant set.</li>
+<li><strong>Reveal availability:</strong> a creator who knows the secret can withhold it. Commitment alone does not guarantee settlement or remove selective-abort incentives.</li>
+<li><strong>Committed configuration:</strong> ordinary delivery only invokes the random branch when a nonzero commitment is present and entries exceed slots. A raffle promising random selection must ensure its configuration actually enables that path.</li>
+</ul>
 <p>The minimum-balance policy also needs a precise definition: which wallet identity is measured, which cells count, when the balance is sampled, and whether it must be maintained over time. The initial balance-based FBARS award is not equivalent to a live minimum-holdings gate.</p>
 <p>The checkbox app is an integration demonstration: it shows wallet authentication, mounted requirements, and communication back to FON. Its pretend tasks are not evidence of real email verification, useful gameplay, or resistance to automated participation.</p>
 <p>What I’ve described here is FON’s main use case, alongside other supporting features and interactions such as sharing work, tipping creators, and building participation history. Different perspectives, suggestions, and interpretations are welcome—I’d love to hear your thoughts on the idea and how it could evolve.</p>
-<p>[Github]( <a href="https://github.com/Birdmannn/fon" class="inline-onebox" rel="noopener nofollow ugc">GitHub - Birdmannn/fon: Executor of deliverables on the Nervos Blockchain · GitHub</a> )</p>
-<p>[Fon app demo](<a href="https://freight43.vercel.app" rel="noopener nofollow ugc">https://freight43.vercel.app</a>)</p>
-<p>[“4 minutes with fon” video]( <a href="https://prometheuz80.wistia.com/s/xbkx3fp4gh3pt7o" class="inline-onebox" rel="noopener nofollow ugc">4 minutes with fon</a> )</p>
+<aside class="onebox githubrepo" data-onebox-src="https://github.com/Birdmannn/fon">
+  <header class="source">
+
+      <a href="https://github.com/Birdmannn/fon" target="_blank" rel="noopener nofollow ugc">github.com</a>
+  </header>
+
+  <article class="onebox-body">
+    <div class="github-row" data-github-private-repo="false">
+  <img width="690" height="344" src="https://talk.nervos.org/uploads/default/optimized/2X/d/d3303368cb1061b01f023b4bd68cee3824f4ee65_2_690x344.png" class="thumbnail" data-dominant-color="ECEEF1">
+
+  <h3><a href="https://github.com/Birdmannn/fon" target="_blank" rel="noopener nofollow ugc">GitHub - Birdmannn/fon: Executor of deliverables on the Nervos Blockchain</a></h3>
+
+    <p><span class="github-repo-description">Executor of deliverables on the Nervos Blockchain</span></p>
+</div>
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<p><a href="https://freight43.vercel.app" rel="noopener nofollow ugc">FON app demo</a></p>
+<p><a href="https://prometheuz80.wistia.com/s/xbkx3fp4gh3pt7o" rel="noopener nofollow ugc">4 minutes with fon video</a></p>
             <p><small>5 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/freight-on-nervos-participation-sponsorship-and-app-discovery/11395">Read full topic</a></p>
           ]]></description>
@@ -1248,7 +1261,7 @@ end
 <p>Today, it’s a drill. On Q-Day, it’s how you save yourself.</p>
 <hr>
 <p>This post was originally published on the Sōnami blog: <a href="https://blog.sonami.cc/posts/post-quantum-hybrid-lock-ckb/">Q-Day: A Worst-Case Analysis of Crypto Agility | Sōnami Blog</a></p>
-            <p><small>6 posts - 3 participants</small></p>
+            <p><small>9 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384</link>
@@ -1802,17 +1815,17 @@ While I’…
 <p>I gave him a technical answer and went back to writing code. During the development of Myelin, however, I had already vaguely considered supporting alternative Cell-like UTXO models alongside CKB’s native model. His question gave me a reason to revisit the idea.</p>
 <p>The community has spent seven years learning how to build protocols around the Cell model. But what might we do differently if we were designing the Cell model afresh for off-chain and Layer 2 systems?</p>
 <p>I began looking through some of the older Nervos discussions and found several ideas worth dusting off.</p>
-<p>In August 2019, before CKB mainnet went live, Doitian published his <a href="https://talk.nervos.org/t/cell-model-changes-preview-in-v0-19-0/3349?utm_source=chatgpt.com">Cell Model Changes Preview in v0.19.0</a>, exploring a transaction structure in which Scripts and data were stored in separate collections, with Cells referring to their contents through hashes. Although this representation never made it into the current Cell model, but separating Script descriptions from Cell Outputs could reduce redundant encoding when multiple Cells share the same Script.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/8/83f58577c0e0aa55fcf12ed8ab8b118478d1a11e.png" data-download-href="https://talk.nervos.org/uploads/default/83f58577c0e0aa55fcf12ed8ab8b118478d1a11e" title=""><img src="https://talk.nervos.org/uploads/default/optimized/2X/8/83f58577c0e0aa55fcf12ed8ab8b118478d1a11e_2_690x432.png" alt="" data-base62-sha1="iPmzH2DZM2lWLMH34JyHVBKX1wO" width="690" height="432" role="presentation" srcset="https://talk.nervos.org/uploads/default/optimized/2X/8/83f58577c0e0aa55fcf12ed8ab8b118478d1a11e_2_690x432.png, https://talk.nervos.org/uploads/default/original/2X/8/83f58577c0e0aa55fcf12ed8ab8b118478d1a11e.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/8/83f58577c0e0aa55fcf12ed8ab8b118478d1a11e.png 2x" data-dominant-color="EBEFEF"></a></div><br>
-<em>Figure 1. The 2019 design separated Script descriptions from Cell Outputs.</em><p></p>
+<p>In August 2019, before CKB mainnet went live, Doitian published his <a href="https://talk.nervos.org/t/cell-model-changes-preview-in-v0-19-0/3349?utm_source=chatgpt.com">Cell Model Changes Preview in v0.19.0</a>, exploring a transaction structure in which Scripts and data were stored in separate collections, with Cells referring to their contents through hashes. Although this representation never made it into the current Cell model, separating Script descriptions from Cell Outputs could reduce redundant encoding when multiple Cells share the same Script.<br>
+</p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/1/144e3171c47c71ec50bd987fbcbd4d63c6e297a7.svg" data-download-href="https://talk.nervos.org/uploads/default/144e3171c47c71ec50bd987fbcbd4d63c6e297a7" title="01-script-representation"><img src="https://talk.nervos.org/uploads/default/original/2X/1/144e3171c47c71ec50bd987fbcbd4d63c6e297a7.svg" alt="01-script-representation" data-base62-sha1="2TD4NGXww3LtNWB8fDnrpyLSiQ7" width="690" height="290"></a></div><p></p>
+<p><em>Figure 1. The 2019 design separated Script descriptions from Cell Outputs.</em></p>
 <p>Two years later, Xuejie’s <a href="https://talk.nervos.org/t/rfc-extensible-udt/5337?utm_source=chatgpt.com">Extensible UDT</a> explored a different aspect of the model. An asset could carry additional validation logic through a vector of extension scripts, allowing monetary conservation and supplementary policies to coexist within a single Type implementation.</p>
 <p>Could a Cell directly reference several independently identified validation programmes, with each governing a different aspect of its state?</p>
 <p>In 2022, Doitian’s assert proposal separated the conditions of a partial transaction from its signing mechanism. His subsequent <a href="https://github.com/nervosnetwork/ckb/discussions/3638?utm_source=chatgpt.com">And-Then pattern</a>, drawing upon Xuejie’s earlier Chained Lock work, allowed several validation programmes to share a script slot. The OTX prototype developed by Doitian and Ethan in 2023 encountered some of the subtler security problems arising when independently constructed transactions intersect with existing Script Groups.</p>
 <p>The 2024 article on <a href="https://talk.nervos.org/t/the-challenge-to-implement-ownerless-contracts-working-with-any-type-script/7843?utm_source=chatgpt.com">ownerless contracts</a> is particularly relevant to what I have in mind. <strong>Consider a protocol that wishes to enforce conditions on the creation of an asset whose Type slot is already occupied.</strong> Where should its validation logic reside? How can it work with an asset protocol whose author had no knowledge of its existence?</p>
 <p>During the iCKB discussions in 2025, Jan proposed a common Meta Type capable of dispatching constituent scripts. Phroi went further, questioning the number of script slots altogether, exploring independent data regions and considering the storage implications of such a model.</p>
 <p>Phroi also raised a similar question with me in April 2026, shortly after I introduced CellScript publicly. My answer at the time involved nothing more than companion Cells, receipts and explicit dependencies. I still consider these useful abstractions, particularly where separate state and independent lifecycles are desirable. Yet this left me wondering how much of this machinery we would need if the underlying Cell could express a richer set of relationships.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/0/0ec36a472b7f194ae5991f0a1b30baa369996718.png" data-download-href="https://talk.nervos.org/uploads/default/0ec36a472b7f194ae5991f0a1b30baa369996718" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/0/0ec36a472b7f194ae5991f0a1b30baa369996718_2_556x500.png" alt="image" data-base62-sha1="26BmilmuvpXY9FHRrMwTz2UChHq" width="556" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/0/0ec36a472b7f194ae5991f0a1b30baa369996718_2_556x500.png, https://talk.nervos.org/uploads/default/optimized/2X/0/0ec36a472b7f194ae5991f0a1b30baa369996718_2_834x750.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/0/0ec36a472b7f194ae5991f0a1b30baa369996718.png 2x" data-dominant-color="EEF0EF"></a></div><br>
-<em>Figure 2. Selected historical explorations of script representation, validation, attachment and protocol composition.</em><p></p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/6/68c3a4b75be3785b943da84133ba7dc095641d2b.svg" data-download-href="https://talk.nervos.org/uploads/default/68c3a4b75be3785b943da84133ba7dc095641d2b" title="02-historical-explorations"><img src="https://talk.nervos.org/uploads/default/original/2X/6/68c3a4b75be3785b943da84133ba7dc095641d2b.svg" alt="02-historical-explorations" data-base62-sha1="eWMOU1Ig30tWiRF5iFF6rE4WgIj" width="690" height="377"></a></div><p></p>
+<p><em>Figure 2. Selected historical explorations of script representation, validation, attachment and protocol composition.</em></p>
 <p>Looking back through these discussions, I began to recognise two dimensions of composability.</p>
 <p>One concerns how independent protocols discover one another, communicate their requirements and collaborate in constructing a transaction. Much of our work on CKB has been devoted to making this easier.</p>
 <p>The other concerns the object itself. Can an asset become subject to several independently developed protocols, with each retaining its own identity, validation context and authority over its particular concerns?</p>
@@ -1827,19 +1840,19 @@ While I’…
 <p>The appropriate choice depends on the application. Nevertheless, the author of a new protocol must often accommodate architectural decisions made by the author of an earlier one.</p>
 <p>Suppose an asset could retain its original monetary rules whilst acquiring additional, independently identified constraints throughout its lifetime. Each constraint would be explicitly represented in the ledger.</p>
 <p>I am tentatively calling this proposed model Polytype.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/2/2fb4fe1abec63ee98b9acb7634d903239ddead34.png" data-download-href="https://talk.nervos.org/uploads/default/2fb4fe1abec63ee98b9acb7634d903239ddead34" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/2/2fb4fe1abec63ee98b9acb7634d903239ddead34_2_557x500.png" alt="image" data-base62-sha1="6O2do91tUTWMQ0O9cqEOwpaXSrG" width="557" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/2/2fb4fe1abec63ee98b9acb7634d903239ddead34_2_557x500.png, https://talk.nervos.org/uploads/default/optimized/2X/2/2fb4fe1abec63ee98b9acb7634d903239ddead34_2_835x750.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/2/2fb4fe1abec63ee98b9acb7634d903239ddead34.png 2x" data-dominant-color="EEEEEE"></a></div><p></p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/f/f2b4c7ca7ced8ae02a53454d6ccbba786a80af09.svg" data-download-href="https://talk.nervos.org/uploads/default/f2b4c7ca7ced8ae02a53454d6ccbba786a80af09" title="03-independent-constraints"><img src="https://talk.nervos.org/uploads/default/original/2X/f/f2b4c7ca7ced8ae02a53454d6ccbba786a80af09.svg" alt="03-independent-constraints" data-base62-sha1="yD4RP8kjSmoNjmeeKdJbCyOzIPT" width="690" height="288"></a></div><p></p>
 <p><em>Figure 3. Independent constraints attached to a common Cell. Companion Cells remain useful wherever separate state or independent concurrency is required.</em></p>
 <p>A Polytype Cell retains one Lock and an atomic unit of state, together with a collection of independently identified Types. Each attached Type contributes its own conditions for the legitimacy of a transaction.</p>
 <p>For three Types, A, B and C, the admissible transactions satisfy:</p>
-<p><img src="https://talk.nervos.org/uploads/default/original/2X/8/82fe325278c96db476f4666617737926a675c093.png" alt="image" data-base62-sha1="iGOGsmYyKdYoK2UXrxnIFqCxOLh" width="333" height="73"></p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/6/6a906c931214aff46aba5ed3cea12d4ca9276a3f.png" data-download-href="https://talk.nervos.org/uploads/default/6a906c931214aff46aba5ed3cea12d4ca9276a3f" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/6/6a906c931214aff46aba5ed3cea12d4ca9276a3f_2_690x473.png" alt="image" data-base62-sha1="fcI2qmntbexokErnO0fHeypL3un" width="690" height="473" srcset="https://talk.nervos.org/uploads/default/optimized/2X/6/6a906c931214aff46aba5ed3cea12d4ca9276a3f_2_690x473.png, https://talk.nervos.org/uploads/default/original/2X/6/6a906c931214aff46aba5ed3cea12d4ca9276a3f.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/6/6a906c931214aff46aba5ed3cea12d4ca9276a3f.png 2x" data-dominant-color="ECEEED"></a></div><p></p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/c/cf9df97feb7ff5387a9a7eac92e351d844bfb839.svg" data-download-href="https://talk.nervos.org/uploads/default/cf9df97feb7ff5387a9a7eac92e351d844bfb839" title="insert-a-conjunctive-validation"><img src="https://talk.nervos.org/uploads/default/original/2X/c/cf9df97feb7ff5387a9a7eac92e351d844bfb839.svg" alt="insert-a-conjunctive-validation" data-base62-sha1="tCFijAQFJuWlC6jhKYZeJE4vfqF" width="690" height="98"></a></div><br>
+<div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/b/b00c18aabb07da51698333b6bdc7b2e544617da6.svg" data-download-href="https://talk.nervos.org/uploads/default/b00c18aabb07da51698333b6bdc7b2e544617da6" title="insert-b-admissible-space"><img src="https://talk.nervos.org/uploads/default/original/2X/b/b00c18aabb07da51698333b6bdc7b2e544617da6.svg" alt="insert-b-admissible-space" data-base62-sha1="p7nWY6CBVlvntSF8tWIcstSZiDk" width="690" height="315"></a></div><p></p>
 <p><em>The admissible transaction space is the intersection of the attached validators’ conditions.</em></p>
 <p>Of course, the intersection may be empty. Three perfectly respectable protocols, each behaving exactly as intended, could collectively produce an asset that nobody can ever spend. We would have invented a very sophisticated brick.</p>
 <h1><a name="p-27844-iii-polytype-3" class="anchor" href="https://talk.nervos.org#p-27844-iii-polytype-3" aria-label="Heading link"></a><strong>III. Polytype</strong></h1>
 <h2><a name="p-27844-a-cell-and-its-relationships-4" class="anchor" href="https://talk.nervos.org#p-27844-a-cell-and-its-relationships-4" aria-label="Heading link"></a><strong>A Cell and its relationships</strong></h2>
 <p>Returning to Doitian’s 2019 proposal, we might find some practical advantages in separating Script descriptions from the Cells that reference them.</p>
 <p>A transaction containing many Cells governed by the same protocol has little reason to encode its complete Script description repeatedly. A transaction-level Script Dictionary could provide a compact representation, whilst the persistent ledger retains independently verifiable Script identities.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/4/47d717602756f8407213151a6470485b917cffab.png" data-download-href="https://talk.nervos.org/uploads/default/47d717602756f8407213151a6470485b917cffab" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/4/47d717602756f8407213151a6470485b917cffab_2_690x499.png" alt="image" data-base62-sha1="afwJlxxrtLLBniiUPEYgOyvLRWj" width="690" height="499" srcset="https://talk.nervos.org/uploads/default/optimized/2X/4/47d717602756f8407213151a6470485b917cffab_2_690x499.png, https://talk.nervos.org/uploads/default/original/2X/4/47d717602756f8407213151a6470485b917cffab.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/4/47d717602756f8407213151a6470485b917cffab.png 2x" data-dominant-color="EBECED"></a></div><p></p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/4/451882b856b8288a53b457cafc0d21fb8656fcc5.svg" data-download-href="https://talk.nervos.org/uploads/default/451882b856b8288a53b457cafc0d21fb8656fcc5" title="04-script-dictionary"><img src="https://talk.nervos.org/uploads/default/original/2X/4/451882b856b8288a53b457cafc0d21fb8656fcc5.svg" alt="04-script-dictionary" data-base62-sha1="9Rfstic2C9d1eGxrlV1s2fSZcz3" width="690" height="292"></a></div><p></p>
 <p>*Figure 4. A possible Polytype encoding inspired by the 2019 Script collection. *</p>
 <p>The choice between hashes, indices and other forms of reference is largely a matter of representation. We could explore any of these without altering the fundamental validation semantics of Polytype.</p>
 <p>What matters semantically is that the relationship between Cells and Types becomes many-to-many. Each Cell can participate in several protocols, and each protocol can govern arbitrarily many Cells.</p>
@@ -1849,7 +1862,7 @@ While I’…
 <p>Under Polytype, a Cell may belong to several Type Groups simultaneously.</p>
 <p>Consider two token Cells governed by the same monetary validator, A. One carries an additional vesting constraint, B, whilst the other carries a lending constraint, C.</p>
 <p>Both belong to the conservation group of A. Their respective obligations are examined independently by B and C.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/5/5b6f1cac3309ac7e42b29f1f4d2b70394b0cda70.png" data-download-href="https://talk.nervos.org/uploads/default/5b6f1cac3309ac7e42b29f1f4d2b70394b0cda70" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/5/5b6f1cac3309ac7e42b29f1f4d2b70394b0cda70_2_629x500.png" alt="image" data-base62-sha1="d2RvnKuzDnqNXpveNkKT1bPvjPO" width="629" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/5/5b6f1cac3309ac7e42b29f1f4d2b70394b0cda70_2_629x500.png, https://talk.nervos.org/uploads/default/original/2X/5/5b6f1cac3309ac7e42b29f1f4d2b70394b0cda70.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/5/5b6f1cac3309ac7e42b29f1f4d2b70394b0cda70.png 2x" data-dominant-color="F4F4F4"></a></div><p></p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/c/ce988475fdd56b747f4c83f158388fdfc35caf16.svg" data-download-href="https://talk.nervos.org/uploads/default/ce988475fdd56b747f4c83f158388fdfc35caf16" title="05-overlapping-type-groups"><img src="https://talk.nervos.org/uploads/default/original/2X/c/ce988475fdd56b747f4c83f158388fdfc35caf16.svg" alt="05-overlapping-type-groups" data-base62-sha1="ttD7OiNP4AW4J25JHMFRA7pikSi" width="690" height="351"></a></div><p></p>
 <p><em>Figure 5. One proposed transaction induces three overlapping Type Groups. Monetary conservation is evaluated across all three Cells; the additional validators evaluate their respective groups. Acceptance depends upon the actual rules of B and C.</em></p>
 <p>This is perhaps the most interesting property of the proposed model. An asset could acquire an additional policy without thereby acquiring a different monetary identity or becoming separated from its original conservation domain.</p>
 <p>Validator A sees the Cells relevant to its monetary rules. B sees those participating in the vesting arrangement. C sees those participating in the lending agreement.</p>
@@ -1858,8 +1871,8 @@ While I’…
 <h2><a name="p-27844-the-evolution-of-constraints-6" class="anchor" href="https://talk.nervos.org#p-27844-the-evolution-of-constraints-6" aria-label="Heading link"></a><strong>The evolution of constraints</strong></h2>
 <p>An interesting consequence of Polytype is that the relationships between a Cell and its governing protocols can themselves evolve.</p>
 <p>An asset may acquire a collateral constraint when pledged against a loan and discharge it upon repayment. An immutable-content validator might forbid its own removal, whilst a governance validator might permit its replacement under certain conditions.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/7/7d2e9236231227c96417d2536e77ae0f596eafab.png" data-download-href="https://talk.nervos.org/uploads/default/7d2e9236231227c96417d2536e77ae0f596eafab" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/7/7d2e9236231227c96417d2536e77ae0f596eafab_2_685x500.png" alt="image" data-base62-sha1="hRpsDXZWB25HAyFdfD5qnLHQaHF" width="685" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/7/7d2e9236231227c96417d2536e77ae0f596eafab_2_685x500.png, https://talk.nervos.org/uploads/default/optimized/2X/7/7d2e9236231227c96417d2536e77ae0f596eafab_2_1027x750.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/7/7d2e9236231227c96417d2536e77ae0f596eafab.png 2x" data-dominant-color="EDEEEC"></a></div><br>
-<em>Figure 6. The attachment and removal of a constraint are themselves validated state transitions. The asset retains its original logical Type identity throughout.</em><p></p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/d/d1b1f5622631f2646ec7bbfb20c91661a1f085a1.svg" data-download-href="https://talk.nervos.org/uploads/default/d1b1f5622631f2646ec7bbfb20c91661a1f085a1" title="06-evolution-of-constraints"><img src="https://talk.nervos.org/uploads/default/original/2X/d/d1b1f5622631f2646ec7bbfb20c91661a1f085a1.svg" alt="06-evolution-of-constraints" data-base62-sha1="tV344BnSki7Ao77VTov654czyUx" width="690" height="292"></a></div><p></p>
+<p><em>Figure 6. The attachment and removal of a constraint are themselves validated state transitions. The asset retains its original logical Type identity throughout.</em></p>
 <p>Subject to its existing validation rules and compatible interfaces, an asset issued today could acquire obligations under a protocol developed years later, without its original developer having anticipated that particular arrangement.</p>
 <p>I call this open-world composability.</p>
 <h1><a name="p-27844-iv-metatype-an-experiment-on-ckb-7" class="anchor" href="https://talk.nervos.org#p-27844-iv-metatype-an-experiment-on-ckb-7" aria-label="Heading link"></a><strong>IV. Metatype: an experiment on CKB</strong></h1>
@@ -1867,21 +1880,22 @@ While I’…
 <p>Building on Jan’s earlier Meta Type proposal, I am experimenting with a common dispatcher occupying CKB’s existing Type Script slot. A Metatype Cell commits to a collection of logical Types, whose validation is enforced by the dispatcher within CKB’s existing consensus rules.</p>
 <p>Suppose two CKB Cells use Metatype, one carrying logical Types A and B, the other carrying A and C. Depending on their physical Script representation, they may belong to different CKB Type Script Groups.</p>
 <p>Yet A must be able to reason about both Cells together.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/b/b107b22c4d6491ebd0256745e797696fac146006.png" data-download-href="https://talk.nervos.org/uploads/default/b107b22c4d6491ebd0256745e797696fac146006" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/b/b107b22c4d6491ebd0256745e797696fac146006_2_526x500.png" alt="image" data-base62-sha1="pg503gi874rSFcYYTx44uhgRS62" width="526" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/b/b107b22c4d6491ebd0256745e797696fac146006_2_526x500.png, https://talk.nervos.org/uploads/default/optimized/2X/b/b107b22c4d6491ebd0256745e797696fac146006_2_789x750.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/b/b107b22c4d6491ebd0256745e797696fac146006.png 2x" data-dominant-color="EDEEEE"></a></div><p></p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/4/4607469027da3f434be83720e7eedbc973ce3c12.svg" data-download-href="https://talk.nervos.org/uploads/default/4607469027da3f434be83720e7eedbc973ce3c12" title="07-metatype-logical-groups"><img src="https://talk.nervos.org/uploads/default/original/2X/4/4607469027da3f434be83720e7eedbc973ce3c12.svg" alt="07-metatype-logical-groups" data-base62-sha1="9Zv0FWF6XJwBZjBbQxhWYeVQPBw" width="690" height="322"></a></div><p></p>
 <p><em>Figure 7. Metatype reconstructs logical Type Groups across differently composed physical CKB Cells. M₁ and M₂ denote distinct physical Script identities in this example.</em></p>
 <p>Simply spawning the constituent validators would leave this problem unresolved. A validator invoked through spawn does not automatically acquire a new understanding of its Script identity or the boundaries of its logical group.</p>
 <p>Metatype must reconstruct the relevant groups across the transaction, deriving their membership from authenticated manifests and verifying that each participating Cell is subject to the appropriate enforcement mechanism. Each validator must then be provided with an execution context consistent with its logical Type identity and group membership.</p>
 <p>The research objective can be expressed rather simply:</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/6/60ef3e4faf46ce3588af16d63440f6e8f03c86cf.png" data-download-href="https://talk.nervos.org/uploads/default/60ef3e4faf46ce3588af16d63440f6e8f03c86cf" title="image"><img src="https://talk.nervos.org/uploads/default/original/2X/6/60ef3e4faf46ce3588af16d63440f6e8f03c86cf.png" alt="image" data-base62-sha1="dPwpEBXkSYpNveoSL2Iwh46QvbF" width="501" height="107"></a></div><p></p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/a/a0d3c309db19228ae804e61cc7f5d4537cf9decb.svg" data-download-href="https://talk.nervos.org/uploads/default/a0d3c309db19228ae804e61cc7f5d4537cf9decb" title="insert-c-equivalence"><img src="https://talk.nervos.org/uploads/default/original/2X/a/a0d3c309db19228ae804e61cc7f5d4537cf9decb.svg" alt="insert-c-equivalence" data-base62-sha1="mWK5LqHvpJd9Df185f0pv9ifB5V" width="690" height="98"></a></div><p></p>
 <p><strong>(Here, E translates a supported logical transaction into its physical CKB representation.)</strong></p>
-<p>Within the supported domain, the two environments ought to agree on the validity of the same proposed transition. Establishing this equivalence also requires Metatype to reject malformed representations and attempts to conceal or discard existing validation obligations.</p>
+<p>Within the supported domain, the two environments ought to agree on the validity of the same proposed transition. Establishing this equivalence also requires Metatype to reject malformed representations and attempts to conceal or discard existing validation obligations.<br>
+</p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/f/f62d6fc480e6547cb7915b08afcce5584e71c800.svg" data-download-href="https://talk.nervos.org/uploads/default/f62d6fc480e6547cb7915b08afcce5584e71c800" title="08-logical-validation-model"><img src="https://talk.nervos.org/uploads/default/original/2X/f/f62d6fc480e6547cb7915b08afcce5584e71c800.svg" alt="08-logical-validation-model" data-base62-sha1="z7MNV6Z9Uwa5Asu3AVDdnE2HsPK" width="690" height="301"></a></div><p></p>
 <p>Polytype and Metatype as two implementations of a common logical validation model. Establishing semantic equivalence between the two would itself be a worthwhile research objective.</p>
 <p><em>There is a pleasant research opportunity here for a DSL such as CellScript as well.</em> Contracts compiled against a sufficiently precise logical validation interface could potentially target both environments.</p>
 <p>I am particularly keen to explore Metatype independently on CKB. Even if the native Polytype experiment never leaves the laboratory, there may be useful things we can learn and put into production on L1.</p>
 <h1><a name="p-27844-v-an-open-world-of-cells-8" class="anchor" href="https://talk.nervos.org#p-27844-v-an-open-world-of-cells-8" aria-label="Heading link"></a><strong>V. An open world of Cells</strong></h1>
 <p>This brings me back to <a class="mention" href="https://talk.nervos.org/u/jm9k">@jm9k</a>’s question about Myelin.</p>
 <p>A Myelin session or an altenative cell-based L2 system might offer a different environment to investigate some of the same validation semantics, albeit with different assumptions about state progression and settlement.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/5/569dd85e4d9172c3e863965f9e0f87eb575395da.png" data-download-href="https://talk.nervos.org/uploads/default/569dd85e4d9172c3e863965f9e0f87eb575395da" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/5/569dd85e4d9172c3e863965f9e0f87eb575395da_2_501x500.png" alt="image" data-base62-sha1="cmff8LzAXbNilvDfdoBujm0tnGW" width="501" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/5/569dd85e4d9172c3e863965f9e0f87eb575395da_2_501x500.png, https://talk.nervos.org/uploads/default/optimized/2X/5/569dd85e4d9172c3e863965f9e0f87eb575395da_2_751x750.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/5/569dd85e4d9172c3e863965f9e0f87eb575395da.png 2x" data-dominant-color="EAEEED"></a></div><p></p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/9/94d57f816795df15430159c844a38e0b79cad968.svg" data-download-href="https://talk.nervos.org/uploads/default/94d57f816795df15430159c844a38e0b79cad968" title="09-cross-layer-continuity"><img src="https://talk.nervos.org/uploads/default/original/2X/9/94d57f816795df15430159c844a38e0b79cad968.svg" alt="09-cross-layer-continuity" data-base62-sha1="leE59xMy85kOMhxjMw9WsMxXS1q" width="690" height="357"></a></div><p></p>
 <p><em>Figure 9. Native Polytype execution and Metatype enforcement on CKB. State authentication, settlement and exclusive spending authority require their own cross-layer mechanisms.</em></p>
 <p>An asset might undergo thousands of state transitions in another execution environment before returning to CKB. I would like its logical Type identities and outstanding obligations to survive the journey, even as its physical representation changes.</p>
 <p>This is one of the reasons I am keen to give Metatype and Polytype independent utility. Experimental execution environments could serve as somewhere to investigate more ambitious architectural ideas, the useful ones could find their way back into CKB through mechanisms available to us today.</p>
@@ -3975,7 +3989,7 @@ that CKB/Fiber builders and reviewers can keep reusing after this grant.</li>
 </ul>
 </li>
 </ul>
-            <p><small>2 posts - 2 participants</small></p>
+            <p><small>3 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/spark-program-ckb-whitehat/11346">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/spark-program-ckb-whitehat/11346</link>
