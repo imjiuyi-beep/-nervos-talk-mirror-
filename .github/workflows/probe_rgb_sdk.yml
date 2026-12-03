@@ -13,9 +13,9 @@ jobs:
         run: |
           mkdir -p /tmp/probe && cd /tmp/probe
           npm init -y >/dev/null
-          npm install @utexo/wdk-wallet-rgb@3.0.0-rc.4 --legacy-peer-deps --no-audit --no-fund 2>&1 | tail -3
-          cp "$GITHUB_WORKSPACE/scripts/send_btc_to_test.mjs" .
-      - name: send
+          npm install @utexo/wdk-wallet-rgb@3.0.0-rc.4 --legacy-peer-deps --no-audit --no-fund 2>&1 | tail -2
+          cp "$GITHUB_WORKSPACE/scripts/diag_btc.mjs" .
+      - name: diag
         run: |
           cd /tmp/probe
-          node send_btc_to_test.mjs 2>&1 | grep -v DeprecationWarning | tail -15
+          node diag_btc.mjs 2>&1 | grep -v DeprecationWarning | tail -15
