@@ -1,0 +1,14 @@
+name: ckb-faucet
+on: workflow_dispatch
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - name: claim
+        run: |
+          A=ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqvdlkvanypq95ky6ecng7ez5um779jnxvserp5a2
+          echo "=== faucet-api.nervos.org ==="
+          curl -s -m 30 -X POST "https://faucet-api.nervos.org/claim_events" -H "Content-Type: application/json" -d "{\"address\":\"$A\"}" -w "\n[%{http_code}]\n" | head -c 500
+          echo
+          echo "=== faucet.nervos.org ==="
+          curl -s -m 30 -X POST "https://faucet.nervos.org/api/claim_events" -H "Content-Type: application/json" -d "{\"address\":\"$A\"}" -w "\n[%{http_code}]\n" | head -c 500
