@@ -6,6 +6,7 @@ import { writeFileSync, mkdirSync } from 'node:fs'
 const SEED = process.env.RGB_SEED || 'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about'
 
 function ok(d) { return { ok: true, data: d } }
+const J = (o, n) => JSON.stringify(o, (k, v) => (typeof v === 'bigint' ? v.toString() : v), n)
 
 async function main() {
   const wallet = new WalletManagerRgb(SEED, {
@@ -43,13 +44,13 @@ async function main() {
   try { out.balance = await acct.getBalance?.() } catch (e) { out.balanceError = String(e?.message || e) }
 
   mkdirSync('data', { recursive: true })
-  writeFileSync('data/usdt.json', JSON.stringify(ok(out), null, 2))
-  console.log('snapshot written:', JSON.stringify(out).slice(0, 400))
+  writeFileSync('data/usdt.json', J(ok(out), 2))
+  console.log('snapshot written:', J(out).slice(0, 400))
 }
 
 main().catch((e) => {
   console.error('SNAPSHOT FAILED', e)
   mkdirSync('data', { recursive: true })
-  writeFileSync('data/usdt.json', JSON.stringify({ ok: false, error: String(e?.message || e), ts: Date.now() }, null, 2))
+  writeFileSync('data/usdt.json', J({ ok: false, error: String(e?.message || e), ts: Date.now() }, 2))
   process.exit(1)
 })
