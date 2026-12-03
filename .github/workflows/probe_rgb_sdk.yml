@@ -6,14 +6,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - name: install
-        run: |
-          mkdir -p /tmp/probe && cd /tmp/probe
-          npm init -y >/dev/null
-          npm install @utexo/wdk-wallet-rgb@3.0.0-rc.4 --legacy-peer-deps --no-audit --no-fund 2>&1 | tail -2
-          cp "$GITHUB_WORKSPACE/scripts/create_utxos.mjs" .
-      - name: run
-        run: cd /tmp/probe && node create_utxos.mjs 2>&1 | grep -v DeprecationWarning | tail -12
+      - name: hunt
+        run: bash "$GITHUB_WORKSPACE/scripts/faucet_hunt.sh" 2>&1 | head -30
