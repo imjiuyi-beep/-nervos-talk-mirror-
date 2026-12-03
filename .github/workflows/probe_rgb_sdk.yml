@@ -14,8 +14,8 @@ jobs:
           mkdir -p /tmp/probe && cd /tmp/probe
           npm init -y >/dev/null
           npm install @utexo/wdk-wallet-rgb@3.0.0-rc.4 --legacy-peer-deps --no-audit --no-fund 2>&1 | tail -3
-          cp "$GITHUB_WORKSPACE/scripts/utexo_issue_test.mjs" .
-      - name: run issue test
+          cp "$GITHUB_WORKSPACE/scripts/utexo_issue_test2.mjs" .
+      - name: run issue2
         run: |
           cd /tmp/probe
-          node utexo_issue_test.mjs 2>&1 | grep -v DeprecationWarning | tail -20
+          node utexo_issue_test2.mjs 2>&1 | grep -v DeprecationWarning | tail -15
