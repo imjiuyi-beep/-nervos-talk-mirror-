@@ -23,14 +23,15 @@ jobs:
           node src/server.mjs > /tmp/bff.log 2>&1 &
           for i in $(seq 1 50); do sleep 3; grep -q "warmup ready" /tmp/bff.log && break; done
           echo "=== log ==="; head -5 /tmp/bff.log
+          B=http://localhost:18081
           mkdir -p data
           echo "{" > data/usdt.json
           echo "\"ts\": $(date +%s)," >> data/usdt.json
-          echo "\"info\": $(curl -s -m 40 http://localhost:7860/api/rgb/info || echo null)," >> data/usdt.json
-          echo "\"assets\": $(curl -s -m 40 http://localhost:7860/api/rgb/assets || echo null)," >> data/usdt.json
-          echo "\"balance\": $(curl -s -m 40 http://localhost:7860/api/rgb/balance || echo null)" >> data/usdt.json
+          echo "\"info\": $(curl -s -m 40 $B/api/rgb/info || echo null)," >> data/usdt.json
+          echo "\"assets\": $(curl -s -m 40 $B/api/rgb/assets || echo null)," >> data/usdt.json
+          echo "\"balance\": $(curl -s -m 40 $B/api/rgb/balance || echo null)" >> data/usdt.json
           echo "}" >> data/usdt.json
-          head -c 800 data/usdt.json
+          echo "=== captured ==="; head -c 1000 data/usdt.json
       - name: commit
         run: |
           git config user.name bot
