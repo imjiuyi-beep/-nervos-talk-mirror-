@@ -1,0 +1,38 @@
+name: fetch_pdf2
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: url
+        required: true
+      name:
+        description: name
+        required: true
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Fetch
+        run: |
+          python scripts/fetch_pdf_pw.py "${{ inputs.url }}" /tmp/out.pdf
+          ls -l /tmp/out.pdf
+          file /tmp/out.pdf || true
+          mkdir -p data
+          cp /tmp/out.pdf "data/${{ inputs.name }}.pdf"
+      - name: Commit
+        run: |
+          git config user.email bot@example.com
+          git config user.name bot
+          git add data
+          git commit -m "pdf2 ${{ inputs.name }}" || echo noc
+          git push
