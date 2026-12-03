@@ -1,0 +1,15 @@
+name: t1-check
+on: workflow_dispatch
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - name: check
+        run: |
+          T=1f85d05b2c3f194a75078adcf7504aa9216d2bbf91a3aa28d647bdc42e41b458
+          echo "=== blockstream tx status ==="
+          curl -s -m 25 "https://blockstream.info/signet/api/tx/$T/status"
+          echo
+          echo "=== tip height ==="
+          curl -s -m 25 "https://blockstream.info/signet/api/blocks/tip/height"
+          echo
