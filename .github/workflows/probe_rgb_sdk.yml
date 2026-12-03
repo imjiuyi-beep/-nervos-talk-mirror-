@@ -14,11 +14,8 @@ jobs:
           mkdir -p /tmp/probe && cd /tmp/probe
           npm init -y >/dev/null
           npm install @utexo/wdk-wallet-rgb@3.0.0-rc.4 --legacy-peer-deps --no-audit --no-fund 2>&1 | tail -3
-          cp "$GITHUB_WORKSPACE/scripts/utexo_rgb_client.mjs" .
-      - name: run client test
+          cp "$GITHUB_WORKSPACE/scripts/utexo_issue_test.mjs" .
+      - name: run issue test
         run: |
           cd /tmp/probe
-          node utexo_rgb_client.mjs 2>&1 | grep -v DeprecationWarning | tail -30
-      - name: retry faucet
-        run: |
-          curl -s -m 20 -o /dev/null -w "signetfaucet.com=%{http_code}\n" https://signetfaucet.com/ || true
+          node utexo_issue_test.mjs 2>&1 | grep -v DeprecationWarning | tail -20
