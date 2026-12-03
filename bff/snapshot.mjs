@@ -8,7 +8,17 @@ const SEED = process.env.RGB_SEED || 'abandon abandon abandon abandon abandon ab
 function ok(d) { return { ok: true, data: d } }
 const J = (o, n) => JSON.stringify(o, (k, v) => (typeof v === 'bigint' ? v.toString() : v), n)
 
+const T0 = Date.now()
+const log = (m) => console.log(`[${((Date.now()-T0)/1000).toFixed(1)}s] ${m}`)
+function withTimeout(p, ms, tag) {
+  return Promise.race([
+    p,
+    new Promise((_, rej) => setTimeout(() => rej(new Error(`${tag} timeout ${ms}ms`)), ms)),
+  ])
+}
+
 async function main() {
+  log('creating wallet manager...')
   const wallet = new WalletManagerRgb(SEED, {
     network: 'signet',
     profile: 'staging',
@@ -19,19 +29,24 @@ async function main() {
     maxFeeSats: '10000',
     authorize: () => true,
   })
-  const acct = await wallet.getAccount(0)
-  await acct.connect()
+  log('getAccount...')
+  const acct = await withTimeout(wallet.getAccount(0), 60000, 'getAccount')
+  log('connect (timeout 150s)...')
+  await withTimeout(acct.connect(), 150000, 'connect')
+  log('connected')
 
   const out = { ts: Date.now(), tsISO: new Date().toISOString() }
 
+  log('getInfo...')
   try {
-    const info = await acct.getInfo?.()
+    const info = await withTimeout(acct.getInfo?.() ?? Promise.resolve(null), 30000, 'getInfo')
     out.info = info
     out.address = info?.address || info?.receiveAddress
   } catch (e) { out.infoError = String(e?.message || e) }
 
+  log('listAssets...')
   try {
-    const assets = await acct.listAssets?.()
+    const assets = await withTimeout(acct.listAssets?.() ?? Promise.resolve(null), 60000, 'listAssets')
     out.assets = assets
   } catch (e) { out.assetsError = String(e?.message || e) }
 
