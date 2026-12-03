@@ -2,10 +2,11 @@ name: usdt-snapshot
 on:
   workflow_dispatch:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '0 * * * *'
 jobs:
   snap:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
@@ -13,15 +14,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: install & run
+      - name: install
+        working-directory: bff
+        run: npm install --omit=dev --legacy-peer-deps --no-audit --no-fund
+      - name: run server and capture
         working-directory: bff
         run: |
-          npm install --omit=dev --legacy-peer-deps --no-audit --no-fund
-          node snapshot.mjs
-      - name: commit snapshot
+          node src/server.mjs > /tmp/bff.log 2>&1 &
+          for i in $(seq 1 50); do sleep 3; grep -q "warmup ready" /tmp/bff.log && break; done
+          echo "=== log ==="; head -5 /tmp/bff.log
+          mkdir -p data
+          echo "{" > data/usdt.json
+          echo "\"ts\": $(date +%s)," >> data/usdt.json
+          echo "\"info\": $(curl -s -m 40 http://localhost:7860/api/rgb/info || echo null)," >> data/usdt.json
+          echo "\"assets\": $(curl -s -m 40 http://localhost:7860/api/rgb/assets || echo null)," >> data/usdt.json
+          echo "\"balance\": $(curl -s -m 40 http://localhost:7860/api/rgb/balance || echo null)" >> data/usdt.json
+          echo "}" >> data/usdt.json
+          head -c 800 data/usdt.json
+      - name: commit
         run: |
-          git config user.name "snapshot-bot"
-          git config user.email "bot@local"
-          git add bff/data/usdt.json || true
-          git commit -m "usdt snapshot $(date -u +%FT%TZ)" || echo "no change"
-          git push || echo "push skip"
+          git config user.name bot
+          git config user.email bot@local
+          git add bff/data/usdt.json
+          git commit -m "usdt snapshot $(date -u +%FT%TZ)" || echo none
+          git push || echo skip
