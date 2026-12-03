@@ -6,10 +6,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - name: run faucet probe
-        run: |
-          cp "$GITHUB_WORKSPACE/scripts/probe_faucet.mjs" /tmp/
-          cd /tmp && node probe_faucet.mjs 2>&1 | tail -20
+      - name: find bc2 api
+        run: bash "$GITHUB_WORKSPACE/scripts/find_bc2_api.sh" 2>&1 | head -40
