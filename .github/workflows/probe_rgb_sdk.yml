@@ -14,14 +14,8 @@ jobs:
           mkdir -p /tmp/probe && cd /tmp/probe
           npm init -y >/dev/null
           npm install @utexo/wdk-wallet-rgb@3.0.0-rc.4 --legacy-peer-deps --no-audit --no-fund 2>&1 | tail -3
-          cp "$GITHUB_WORKSPACE/scripts/probe_rgb_sandbox2.mjs" .
+          cp "$GITHUB_WORKSPACE/scripts/probe_rgb_sandbox3.mjs" .
       - name: run probe
         run: |
           cd /tmp/probe
-          node probe_rgb_sandbox2.mjs 2>&1 | tail -30
-      - name: probe faucets
-        run: |
-          for u in https://signetfaucet.com/ https://signetfaucet.bublina.eu.org/ https://signet.bc-2.jp/; do
-            echo "=== $u ==="
-            curl -s -m 15 -o /dev/null -w "code=%{http_code}\n" "$u" || echo fail
-          done
+          node probe_rgb_sandbox3.mjs 2>&1 | tail -25
