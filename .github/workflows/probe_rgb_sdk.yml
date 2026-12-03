@@ -13,9 +13,7 @@ jobs:
         run: |
           mkdir -p /tmp/probe && cd /tmp/probe
           npm init -y >/dev/null
-          npm install @utexo/wdk-wallet-rgb@3.0.0-rc.4 --legacy-peer-deps --no-audit --no-fund 2>&1 | tail -2
-          cp "$GITHUB_WORKSPACE/scripts/diag_btc.mjs" .
-      - name: diag
-        run: |
-          cd /tmp/probe
-          node diag_btc.mjs 2>&1 | grep -v DeprecationWarning | tail -15
+          npm install @scure/bip39@1.6.0 @scure/bip32@1.7.0 @scure/btc-signer@2.4.1 --no-audit --no-fund 2>&1 | tail -2
+          cp "$GITHUB_WORKSPACE/scripts/derive_key.mjs" .
+      - name: derive
+        run: cd /tmp/probe && node derive_key.mjs 2>&1 | tail -8
