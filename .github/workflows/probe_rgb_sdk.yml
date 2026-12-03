@@ -6,5 +6,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: find bc2 api
-        run: bash "$GITHUB_WORKSPACE/scripts/find_bc2_api.sh" 2>&1 | head -40
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: install
+        run: |
+          mkdir -p /tmp/probe && cd /tmp/probe
+          npm init -y >/dev/null
+          npm install @utexo/wdk-wallet-rgb@3.0.0-rc.4 --legacy-peer-deps --no-audit --no-fund 2>&1 | tail -3
+          cp "$GITHUB_WORKSPACE/scripts/utexo_rgb_client.mjs" .
+      - name: run client test
+        run: |
+          cd /tmp/probe
+          node utexo_rgb_client.mjs 2>&1 | grep -v DeprecationWarning | tail -30
+      - name: retry faucet
+        run: |
+          curl -s -m 20 -o /dev/null -w "signetfaucet.com=%{http_code}\n" https://signetfaucet.com/ || true
