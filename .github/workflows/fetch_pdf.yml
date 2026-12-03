@@ -1,0 +1,33 @@
+name: fetch_pdf
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: url
+        required: true
+      name:
+        description: name
+        required: true
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          curl -sSL -m 120 -A "$UA" -H "Accept: application/pdf,*/*" -H "Referer: https://www.defense.gov/" -o /tmp/f.bin "${{ inputs.url }}"
+          ls -l /tmp/f.bin
+          file /tmp/f.bin
+          mkdir -p data
+          cp /tmp/f.bin "data/${{ inputs.name }}.pdf"
+          echo "size=$(stat -c%s /tmp/f.bin)" >> $GITHUB_OUTPUT
+      - name: Commit
+        run: |
+          git config user.email bot@example.com
+          git config user.name bot
+          git add data
+          git commit -m "pdf ${{ inputs.name }}" || echo noc
+          git push
