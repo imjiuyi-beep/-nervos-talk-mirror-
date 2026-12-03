@@ -1,0 +1,27 @@
+name: usdt-snapshot
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: install & run
+        working-directory: bff
+        run: |
+          npm install --omit=dev --legacy-peer-deps --no-audit --no-fund
+          node snapshot.mjs
+      - name: commit snapshot
+        run: |
+          git config user.name "snapshot-bot"
+          git config user.email "bot@local"
+          git add bff/data/usdt.json || true
+          git commit -m "usdt snapshot $(date -u +%FT%TZ)" || echo "no change"
+          git push || echo "push skip"
