@@ -1,0 +1,102 @@
+URL: https://quantumcomputingreport.com/nsa-advises-immediate-acceleration-of-post-quantum-cryptography-transition-ahead-of-2027-cnsa-2-0-procurement-mandate/
+STATUS: 200
+
+Skip to content
+Quantum Computing Report
+by
+About
+Newsletter
+Sign in
+Subscribe
+News
+Analysis
+Qnalysis
+Resources
+Podcasts
+Search
+Intelligence Portal
+Search QCR
+QCR has a new lookPlayers and Scorecards are in the GQI Portal.
+What’s new
+NEWS
+NSA Advises Immediate Acceleration of Post-Quantum Cryptography Transition Ahead of 2027 CNSA 2.0 Procurement Mandate
+
+December 2, 2026·2 min read
+
+Share
+Copy link
+
+The U.S. National Security Agency (NSA) has issued an urgent cybersecurity press release and technical advisory (Immediate Actions to Push Toward Post-Quantum, PP-26-4956) instructing National Security Systems (NSS) owners, operators, and vendors to immediately accelerate migration to post-quantum cryptography (PQC). Citing ongoing “Harvest Now, Decrypt Later” (HNDL) and “Trust Now, Forge Later” (TNFL) collection alongside newly disclosed cryptographic discoveries affecting systems currently in use, the NSA warns that delaying modernization risks locking vulnerable firmware signatures and hardware roots of trust into long-lifecycle infrastructure—paralleling enterprise execution roadmaps such as IBM’s three-wave PQC transition plan.
+
+NSA CNSA 2.0 Approved Algorithms & Federal Transition Milestones (CNSSP 15 / EO 14412)
+Cryptographic Function / Milestone	Approved Standard & Parameters	Operational Scope & Deadline
+Key Establishment & Encryption	ML-KEM-1024 (FIPS 203); AES-256 (FIPS 197)	General-purpose asymmetric key exchange and symmetric bulk encryption across all classification levels
+Digital Signatures & Firmware	ML-DSA-87 (FIPS 204); LMS / XMSS (NIST SP 800-208); SHA-384/512	General-purpose signing (ML-DSA-87) and stateful hash-based firmware/software root-of-trust validation
+New NSS Acquisitions	CNSA 2.0 compliance & NIAP Protection Profiles	January 1, 2027: Required for all new NSS acquisitions; NIAP begins archiving legacy certificates in late 2027
+Fielded Equipment & Full QR	Phased retirement of RSA-3072 / ECC P-384 (CNSA 1.0)	December 31, 2030: Non-CNSA 2.0 equipment phased out; December 31, 2031: Full quantum resistance mandated
+
+To deliver immediate risk reduction ahead of full hardware refreshes, the NSA’s December advisory outlines six operational priorities: (1) inventorying cryptographic algorithms and dependencies across TLS, IPsec, SSH, PKI, and code signing; (2) upgrading servers to TLS 1.3 with approved post-quantum or hybrid key-exchange profiles (IETF RFC 10024); (3) standing up PQC-capable Certificate Authorities and roots of trust; (4) reissuing X.509 certificates and re-signing firmware packages; (5) applying vendor software and firmware updates to disable legacy defaults; and (6) isolating non-upgradable systems while deploying live network detection for residual weak cryptography. The guidance builds on joint procurement recommendations published in November 2026 by the Australian Signals Directorate’s ACSC, CISA, and the NSA to help buyers audit vendor Cryptographic Bills of Materials (CBOMs) and firmware updateability prior to acquisition—a procurement push also cited by hardware entropy vendors such as Quantum eMotion, which submitted its eCore-Q quantum random number generator for NIST SP 800-90B validation earlier this year. Alongside its updated October 2026 CNSA 2.0 FAQ (PP-26-3194) and PQC Resource Hub—which reiterates that the NSA does not recommend quantum key distribution (QKD) for NSS due to hardware, authentication, and trusted-relay constraints—the agency continues to steer National Security Systems toward software-deployable, standards-based PQC primitives.
+
+Read the NSA’s December 2 press release here, download the Immediate Actions to Push Toward Post-Quantum advisory here, and explore the NSA’s Post-Quantum Cryptography Resource Hub here, CNSA 2.0 FAQ (v2.2) here, QKD vs. PQC Technical Assessment here, PQC Primer here, and Digital Armor Overview here. You can also access the joint ASD/CISA/NSA vendor procurement guide here, its quick-reference checklist here, and the foundational CISA/NSA/NIST quantum-readiness factsheet here.
+
+IN GQI PORTAL
+
+The players behind the news
+
+The team that writes QCR tracks every company, deal and technology in the GQI Factory, GQI's verified database of the quantum industry. Next up: every story linked to its players, coming to QCR's paid plans.
+
+Players →
+Companies and institutions across the quantum industry, by segment.
+Scorecards →
+How the players compare on hardware, software, funding and more.
+
+NEWSLETTER
+
+QCR Alerts in your inbox
+
+The latest reporting and analysis from Quantum Computing Report. Free, unsubscribe any time.
+
+Sign up for QCR Alerts
+LEAVE A COMMENT
+
+All fields are required. Your email address will not be published.
+
+Comment
+
+Name
+
+Email
+
+MORE IN NEWS
+2 Dec 2026
+Qarakal Quantum Demonstrates Unconditional 68 ns Superconducting Qubit Reset, Cutting QEC Reset Time 45×
+2 Dec 2026
+NEC Demonstrates Japan’s First Outdoor Daytime Free-Space Quantum Key Distribution Over 340 Meters Using CV-QKD
+2 Dec 2026
+IBM Details Three-Wave Post-Quantum Cryptography Migration Roadmap Targeting 2029 Enterprise Resilience
+2 Dec 2026
+C12 and Isentroniq Launch €3.7 Million ($4.01 Million USD) SPINSCALE Project to Cut Cryogenic Wiring Heat Load 100×
+2 Dec 2026
+Sparrow Quantum Demonstrates Deterministic Spin–Photon Entanglement Above 90% Fidelity Across All Key Device Metrics
+All news →
+Quantum Computing Report
+by
+
+Tracking the companies, people, science and capital shaping quantum technology since 2015.
+
+About
+Sign-in and access
+Contact
+Privacy
+Newsletter
+Subscribe
+
+Global Quantum Intelligence provides decision intelligence for strategic stakeholders in quantum. Its team writes Quantum Computing Report.
+
+global-qi.com →
+
+Nexus, powered by GQI, connects quantum startups and investors through verified profiles and strategic matchmaking.
+
+nexus-hub.com →
+© 2026 Global Quantum Intelligence
+Advertise with QCR
