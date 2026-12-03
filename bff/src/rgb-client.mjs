@@ -12,7 +12,7 @@ export async function getClient() {
     transportEndpoint: 'rpcs://sandbox.rgb-proxy.utexo.com/json-rpc',
     evmRpcUrls: { '42161': 'https://arb1.arbitrum.io/rpc' },
     indexerUrl: 'ssl://electrum.iriswallet.com:50033',
-    dataDir: process.env.RGB_DATA_DIR || '/tmp/tessera-bff-rgb',
+    dataDir: process.env.RGB_DATA_DIR || `/tmp/tessera-bff-rgb-${process.pid}`,
     maxFeeSats: '10000',
     authorize: () => true,
   })
