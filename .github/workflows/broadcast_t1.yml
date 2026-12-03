@@ -1,0 +1,16 @@
+name: broadcast_t1
+on:
+  workflow_dispatch:
+jobs:
+  bc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: broadcast
+        run: |
+          HEX=$(base64 -d "$GITHUB_WORKSPACE/scripts/t1_hex.txt")
+          echo "len=${#HEX}"
+          echo "=== mempool ==="
+          curl -s -m 30 -X POST "https://mempool.space/signet/api/tx" -d "$HEX" -w "\ncode=%{http_code}\n" | head -c 300
+          echo "=== blockstream ==="
+          curl -s -m 30 -X POST "https://blockstream.info/signet/api/tx" -d "$HEX" -w "\ncode=%{http_code}\n" | head -c 300
