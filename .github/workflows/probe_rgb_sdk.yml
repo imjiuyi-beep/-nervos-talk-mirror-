@@ -7,4 +7,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: hunt
-        run: bash "$GITHUB_WORKSPACE/scripts/faucet_hunt.sh" 2>&1 | head -30
+        run: bash "$GITHUB_WORKSPACE/scripts/hunt_utxo.sh" 2>&1 | head -30
