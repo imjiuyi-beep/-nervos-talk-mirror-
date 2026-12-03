@@ -8,9 +8,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: broadcast
         run: |
-          HEX=$(base64 -d "$GITHUB_WORKSPACE/scripts/t1_hex.txt")
+          HEX=$(tr -d ' \n\r' < "$GITHUB_WORKSPACE/scripts/t1_hex.txt")
           echo "len=${#HEX}"
+          echo "head=${HEX:0:40}"
           echo "=== mempool ==="
-          curl -s -m 30 -X POST "https://mempool.space/signet/api/tx" -d "$HEX" -w "\ncode=%{http_code}\n" | head -c 300
+          curl -s -m 30 -X POST "https://mempool.space/signet/api/tx" --data-binary "$HEX" -w "\ncode=%{http_code}\n" | head -c 300
           echo "=== blockstream ==="
-          curl -s -m 30 -X POST "https://blockstream.info/signet/api/tx" -d "$HEX" -w "\ncode=%{http_code}\n" | head -c 300
+          curl -s -m 30 -X POST "https://blockstream.info/signet/api/tx" --data-binary "$HEX" -w "\ncode=%{http_code}\n" | head -c 300
