@@ -9,13 +9,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: install
+      - name: run faucet probe
         run: |
-          mkdir -p /tmp/probe && cd /tmp/probe
-          npm init -y >/dev/null
-          npm install @utexo/wdk-wallet-rgb@3.0.0-rc.4 --legacy-peer-deps --no-audit --no-fund 2>&1 | tail -3
-          cp "$GITHUB_WORKSPACE/scripts/probe_rgb_fund.mjs" .
-      - name: run probe
-        run: |
-          cd /tmp/probe
-          node probe_rgb_fund.mjs 2>&1 | tail -15
+          cp "$GITHUB_WORKSPACE/scripts/probe_faucet.mjs" /tmp/
+          cd /tmp && node probe_faucet.mjs 2>&1 | tail -20
