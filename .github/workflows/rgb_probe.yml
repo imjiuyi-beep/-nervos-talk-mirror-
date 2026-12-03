@@ -1,0 +1,16 @@
+name: rgb-probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: install
+        working-directory: bff
+        run: npm install --omit=dev --legacy-peer-deps --no-audit --no-fund
+      - name: probe
+        working-directory: bff
+        run: node probe.mjs
