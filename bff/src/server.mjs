@@ -62,3 +62,11 @@ app.get('/api/rgb/transfers', async (req, res) => {
 
 const PORT = process.env.PORT || 18081
 app.listen(PORT, () => console.log(`tessera-bff listening :${PORT}`))
+// 启动预热：初始化钱包 + 等同步完成，避免首个请求触发长操作
+;(async () => {
+  try {
+    const { acct } = await getClient()
+    const ni = await acct.getNetworkInfo()
+    console.log('warmup ready:', JSON.stringify(ni))
+  } catch (e) { console.log('warmup failed:', e.message) }
+})()
