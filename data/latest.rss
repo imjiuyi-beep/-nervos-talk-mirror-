@@ -5,8 +5,216 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Wed, 02 Dec 2026 13:28:51 +0000</lastBuildDate>
+      <lastBuildDate>Thu, 03 Dec 2026 13:42:56 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>CKAutomata update: What changed after the DAO Harvest reviews</title>
+          <dc:creator><![CDATA[Hallab]]></dc:creator>
+          <category>Infrastructure</category>
+          <description><![CDATA[
+            <h1><a name="p-28046-h-1" class="anchor" href="https://talk.nervos.org#p-28046-h-1" aria-label="Heading link"></a></h1>
+<p>Hello everyone,</p>
+<p>When I <a href="https://talk.nervos.org/t/introducing-ckautomata-payment-automation-and-nervos-dao-harvest-on-ckb/10813">first introduced CKAutomata</a>, the idea was to let Nervos DAO depositors collect earned compensation without manually tracking every withdrawal step. CKAutomata sends compensation to the address the depositor chooses and puts the original CKB amount back into Nervos DAO. It also supports one-time scheduled payments and recurring payments with a fixed number of runs.</p>
+<p>Since then, the CKBuilder and NervDAO reviews pushed me to answer a practical question. If an operator is unavailable, a harvest gets stuck, or CKAutomata’s own services go offline, what can the depositor actually do? That feedback shaped DAO Harvest V3 and the updates below. <a href="https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/43" rel="noopener nofollow ugc">CKBuilder review</a> · <a href="https://github.com/ckb-devrel/NervDAO/issues/30" rel="noopener nofollow ugc">NervDAO design discussion</a></p>
+<h2><a name="p-28046-what-changed-after-the-ckbuilder-review-2" class="anchor" href="https://talk.nervos.org#p-28046-what-changed-after-the-ckbuilder-review-2" aria-label="Heading link"></a>What changed after the CKBuilder review</h2>
+<p><strong>A compensation estimate can no longer block a prepared harvest.</strong> Once a Nervos DAO withdrawal is prepared, that cycle’s compensation is fixed. The original design could still reject a mature claim if the amount fell below a configured minimum. I moved that check into the operator’s scheduling logic, where it can inform the decision to prepare while allowing a valid claim to complete. I also added a wallet-approved way to change the operator set without abandoning the position.</p>
+<p><strong>Small compensation amounts can accumulate, and service charges follow completed work.</strong> I added a dedicated compensation cell so amounts too small for a separate CKB output can accumulate. Harvest service charges come from realized compensation, and the preparation and claim stages account for operator work separately. The original deposit is protected from those charges. I also kept operations as separate, bounded transactions and added checks for transaction size, cycles, fees, and live inputs before submission. Once a transaction has been broadcast, an operator change cannot reliably cancel it.</p>
+<p><strong>Depositors can choose who gets the first opportunity to act.</strong> A user can select a preferred operator or leave the choice unset. Approved backups can take over under the configured timing rules. The owner can rotate the operator set and has separate wallet-authorized exit and recovery paths. I documented external operator setup and had an external executor successfully register. A full Harvest cycle run independently of CKAutomata’s hosted services is a separate test.</p>
+<p>The CKBuilder review also prompted a documented migration path toward a dedicated scheduled-payment policy that preserves existing jobs, an updated contract specification, clearer documentation of which executor fee-key protections are enforced by the runtime, and an MIT license. <a href="https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/43#issuecomment-6493505005" rel="noopener nofollow ugc">Implementation follow-up</a> · <a href="https://github.com/Hallab7/ckb-automata/blob/main/LICENSE" rel="noopener nofollow ugc">MIT license</a></p>
+<h2><a name="p-28046-why-the-nervdao-review-led-to-v3-3" class="anchor" href="https://talk.nervos.org#p-28046-why-the-nervdao-review-led-to-v3-3" aria-label="Heading link"></a>Why the NervDAO review led to V3</h2>
+<p><strong>Owner exit now follows the real Nervos DAO rules.</strong> The review exposed a gap between the V2 recovery tests and the behavior of the real DAO system script. I disabled new V2 setup, blocked the affected V2 recovery route, and released V3 under new immutable contract hashes. Existing V2 positions are still readable under their original rules. In V3, the owner can initiate a normal DAO withdrawal directly from a deposited position, then claim after the DAO maturity period. The final automated cycle returns the original amount to a normal DAO deposit controlled by the owner’s wallet. The test harness now exercises the real DAO script, and the adversarial review records the boundary checks and regressions. <a href="https://github.com/ckb-devrel/NervDAO/issues/30#issuecomment-6791139816" rel="noopener nofollow ugc">NervDAO review</a> · <a href="https://github.com/Hallab7/ckb-automata/blob/main/docs/protocol/dao-harvest-v3.md" rel="noopener nofollow ugc">V3 protocol</a> · <a href="https://github.com/Hallab7/ckb-automata/blob/main/docs/security/dao-harvest-v3-adversarial-review.md" rel="noopener nofollow ugc">Adversarial review</a></p>
+<p><strong>The wallet review is tied to the testnet deployment.</strong> The signing flow binds the review to the wallet’s chain identity and the published deployment manifest. Changing networks or changing the reviewed transaction invalidates the approval. The API also checks the deployed code cells against the manifest. For future integration work, I isolated a browser package with zero runtime dependencies so it does not introduce the flagged <code>elliptic</code> dependency into another app. <a href="https://github.com/ckb-devrel/NervDAO/issues/30#issuecomment-6833809911" rel="noopener nofollow ugc">V3 implementation follow-up</a></p>
+<p><strong>The recovery command and final Close action now work with the published interfaces.</strong> A follow-up review found that the recovery command rejected the actual release manifest and that the completed-position Close response could not be read by the web app. The command now accepts the published manifest and calculates its digest from the file. Close now returns the same response format as other wallet actions. I added regressions using the real manifest and the production web response parser. The reviewer confirmed both source fixes with focused offline tests. <a href="https://github.com/ckb-devrel/NervDAO/issues/30#issuecomment-6834288325" rel="noopener nofollow ugc">Reviewer follow-up</a> · <a href="https://github.com/Hallab7/ckb-automata/blob/main/docs/operations/dao-harvest-v3-recovery.md" rel="noopener nofollow ugc">Recovery guide</a></p>
+<h2><a name="p-28046-what-changed-in-the-app-4" class="anchor" href="https://talk.nervos.org#p-28046-what-changed-in-the-app-4" aria-label="Heading link"></a>What changed in the app</h2>
+<p>I redesigned the CKAutomata frontend around Nervos DAO Harvest, with clearer navigation and more consistent layouts across the app. The redesign also makes the app easier to use on mobile and keeps scheduled and recurring payments accessible.</p>
+<p>I also hardened the V3 setup review against wallet-added change and refreshed chain data, and updated how the indexer reconciles V3 jobs so the dashboard can reflect the canonical position.</p>
+<h2><a name="p-28046-what-the-public-testnet-evidence-shows-5" class="anchor" href="https://talk.nervos.org#p-28046-what-the-public-testnet-evidence-shows-5" aria-label="Heading link"></a>What the public testnet evidence shows</h2>
+<ul>
+<li>V3 contracts were deployed and two setup transactions were recorded on CKB Testnet. One setup was completed through the web app with MetaMask. <a href="https://github.com/Hallab7/ckb-automata/blob/main/deploy/manifests/dao-harvest-v3-testnet-v0.3.0.json" rel="noopener nofollow ugc">Release manifest</a> · <a href="https://pudge.explorer.nervos.org/transaction/0xb346d51ad64ec9464e2449a500c065dc6c266afee209f86e9c7e1efe5b3a5ad5" rel="noopener nofollow ugc">Contract deployment</a> · <a href="https://pudge.explorer.nervos.org/transaction/0x2aa67bd17e6469c87ffe78631eee9b604f7aaf0d5f2742e71105859ccc199f14" rel="noopener nofollow ugc">First setup</a> · <a href="https://pudge.explorer.nervos.org/transaction/0x84086aa968bfbf75b2ee6740c72dabbbb5f5b08df81d4782c412815ef9f1134f" rel="noopener nofollow ugc">MetaMask setup</a></li>
+<li>In a recovery drill, I used the release manifest and public testnet RPC to build an unsigned owner-exit transaction against a real V3 position without relying on CKAutomata’s API or hosted operators. The transaction was left unsigned and unbroadcast. <a href="https://github.com/ckb-devrel/NervDAO/issues/30#issuecomment-6868180454" rel="noopener nofollow ugc">Recovery drill report</a></li>
+</ul>
+<p>Thanks to everyone who reviewed the project. If you try it on testnet, I’d especially like to hear whether the review screen makes three things clear before wallet approval: where your compensation goes, how service charges are paid, and what you can do if an operator misses the withdrawal window. <a href="https://ckb-automata.vercel.app/" rel="noopener nofollow ugc">Try CKAutomata on testnet</a> · <a href="https://github.com/Hallab7/ckb-automata" rel="noopener nofollow ugc">Repository</a></p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/ckautomata-update-what-changed-after-the-dao-harvest-reviews/11420">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/ckautomata-update-what-changed-after-the-dao-harvest-reviews/11420</link>
+          <pubDate>Thu, 03 Dec 2026 13:42:56 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11420</guid>
+          <source url="https://talk.nervos.org/t/ckautomata-update-what-changed-after-the-dao-harvest-reviews/11420.rss">CKAutomata update: What changed after the DAO Harvest reviews</source>
+        </item>
+        <item>
+          <title>Title: CKB DeFi – Current yield opportunities, iCKB, Fiber Network and combined strategies</title>
+          <dc:creator><![CDATA[NCKB1]]></dc:creator>
+          <category>User Support</category>
+          <description><![CDATA[
+            <p>Hello everyone,</p>
+<p>I am a CKB holder looking to generate passive income from my existing holdings while maintaining my exposure to CKB.</p>
+<p>Over the past few weeks, I have been researching the Nervos DeFi ecosystem, reading technical documentation, security audits and various discussions on this forum.</p>
+<p>Beyond the traditional Nervos DAO deposit, I am particularly interested in strategies that could combine multiple sources of yield without introducing excessive risks.</p>
+<p>I would appreciate feedback from both developers and community members who have practical experience with these protocols.</p>
+<p><strong>1. Current DeFi opportunities</strong></p>
+<ul>
+<li>
+<p>What are the most interesting DeFi yield opportunities currently available to CKB holders?</p>
+</li>
+<li>
+<p>Are there any operational protocols or strategies beyond the Nervos DAO and iCKB that deserve particular attention?</p>
+</li>
+<li>
+<p>Are there any opportunities to combine multiple sources of yield while maintaining exposure to CKB?</p>
+</li>
+</ul>
+<p><strong>2. iCKB and liquidity</strong></p>
+<p>I have read the discussions regarding the February 2025 liquidity shortage, the May 2026 security review and the November 2026 infrastructure upgrade.</p>
+<ul>
+<li>
+<p>Has the recent upgrade significantly improved withdrawal times and liquidity management?</p>
+</li>
+<li>
+<p>How would the protocol handle a substantial increase in withdrawal requests during a strong market rally?</p>
+</li>
+<li>
+<p>Can users independently recover their funds if the web application and execution bots become unavailable?</p>
+</li>
+<li>
+<p>Does the known Limit Order vulnerability affect ordinary iCKB holders, or primarily liquidity providers and order participants?</p>
+</li>
+</ul>
+<p><strong>3. iCKB + Fiber Network: double yield</strong></p>
+<p>I came across an earlier discussion mentioning the possibility of earning both the Nervos DAO yield through iCKB and additional income by providing liquidity to Fiber Network.</p>
+<p>This strategy is particularly interesting to me.</p>
+<ul>
+<li>
+<p>Is this combination currently operational on mainnet?</p>
+</li>
+<li>
+<p>Is it possible to provide liquidity passively without operating and maintaining a dedicated node?</p>
+</li>
+<li>
+<p>Are there any reliable figures regarding actual net returns, after operating and channel rebalancing costs?</p>
+</li>
+<li>
+<p>Are there any additional risks specific to using iCKB within Fiber?</p>
+</li>
+</ul>
+<p><strong>4. Market making and liquidity provision</strong></p>
+<ul>
+<li>
+<p>Is providing liquidity directly through the iCKB protocol currently profitable for individual investors?</p>
+</li>
+<li>
+<p>Are there any meaningful statistics regarding transaction volumes, fees and actual returns?</p>
+</li>
+<li>
+<p>Are there any operational or upcoming DEXs offering CKB/iCKB liquidity pools?</p>
+</li>
+</ul>
+<p><strong>5. Security and hardware wallets</strong></p>
+<p>Security is a major consideration for me.</p>
+<ul>
+<li>
+<p>Which of these strategies can currently be implemented using a Ledger Nano S Plus or another hardware wallet?</p>
+</li>
+<li>
+<p>Can users retain full control of their private keys throughout the entire process?</p>
+</li>
+<li>
+<p>Can deposits and withdrawals be performed independently of a centralized operator?</p>
+</li>
+</ul>
+<p><strong>6. Upcoming DeFi projects</strong></p>
+<p>I have also been following recent discussions regarding CKBSwap, MoniMkt and Cellula Wallet.</p>
+<p>Are there any other promising projects or upcoming integrations that could significantly expand the yield opportunities available to CKB holders?</p>
+<p>My objective is not necessarily to chase the highest possible APY, but rather to identify the best balance between yield, security, liquidity and maintenance requirements.</p>
+<p>I would be particularly interested in hearing from community members who are already implementing combined yield strategies with their own funds.</p>
+<p>Actual returns, practical experience, limitations and even negative experiences would be extremely valuable.</p>
+<p>Thank you in advance for your time and feedback!</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/title-ckb-defi-current-yield-opportunities-ickb-fiber-network-and-combined-strategies/11418">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/title-ckb-defi-current-yield-opportunities-ickb-fiber-network-and-combined-strategies/11418</link>
+          <pubDate>Wed, 02 Dec 2026 16:24:28 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11418</guid>
+          <source url="https://talk.nervos.org/t/title-ckb-defi-current-yield-opportunities-ickb-fiber-network-and-combined-strategies/11418.rss">Title: CKB DeFi – Current yield opportunities, iCKB, Fiber Network and combined strategies</source>
+        </item>
+        <item>
+          <title>Twine update: non-custodial P2P for Nervos CKB on Nostr and Fiber</title>
+          <dc:creator><![CDATA[ebubedev]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>Buying and selling CKB for local currency is still too difficult.</p>
+<p>Even when an exchange lists CKB, it can still lock out entire countries. Binance restricts users in the US, Canada, the Netherlands, and several sanctioned regions. KuCoin blocks the US, mainland China, and Singapore. MEXC blocks the US, Canada, the UK, and mainland China. The market is right there on the screen, yet the app tells you the service isn’t available where you live. A listing you can’t access doesn’t help you trade.</p>
+<p>Listings also disappear. Coinmerce delisted CKB in June 2025. Phemex removed the CKB/USDT market in July 2026 and shut down deposits and withdrawals. <a href="http://CEX.IO" rel="noopener nofollow ugc">CEX.IO</a> delisted CKB in November 2026 and converted remaining balances to USDC. When a coin is delisted, trading stops and you get a deadline to withdraw. Miss it, and your balance is converted at the exchange’s rate or left stranded. You didn’t change anything. Your way in and your way out were simply removed.</p>
+<p>Selling on centralized exchanges also means giving up custody and privacy. You have to deposit your CKB into the exchange’s wallet first. If your account is flagged or frozen, your coins stay locked until they decide to release them. Meanwhile, most platforms that remain require a passport, face scan, and proof of address just to trade. Some people won’t hand that over, and others do only to get rejected. Coin-to-coin swaps don’t fix this either. They can’t pay out to a bank account, mobile money, or cash.</p>
+<p>I built <strong>Twine</strong> to solve this.</p>
+<p><strong>How it works</strong></p>
+<p>Twine is a peer-to-peer order book for trading CKB for local currency, built on Fiber and Nostr. CKB moves over Fiber, while Twine coordinates the order book without taking custody of your funds or your account.</p>
+<ol>
+<li><strong>Post an offer.</strong> A seller lists CKB for sale with a price, any local currency they choose, the total amount, trade limits, and the name of the payment method.</li>
+<li><strong>Take the offer.</strong> A buyer accepts the listing and pastes a Fiber invoice from the wallet where they want to receive the CKB. The secret behind that invoice never leaves the buyer’s wallet.</li>
+<li><strong>Lock the CKB.</strong> Twine creates a hold invoice using the hash from the buyer’s invoice, and the seller pays it from their own Fiber wallet. Twine never knows the secret.</li>
+<li><strong>Pay directly.</strong> The buyer sends local currency directly to the seller outside of Twine. Twine only stores the name of the payment method. It never holds the cash and never stores account numbers. Payment details are shared privately in the encrypted trade chat.</li>
+<li><strong>Settle.</strong> Twine settles the seller’s hold invoice only after the payment to the buyer’s invoice succeeds. That payment is what reveals the secret. If the buyer isn’t paid, Twine doesn’t settle the hold.</li>
+</ol>
+<p><strong>No accounts to freeze</strong></p>
+<p>Nostr is why there is no Twine account to ban or lock. The app stores a Nostr key, and that key is your account. No username and no identity documents.</p>
+<p>Listings are public messages signed by the coordinator and carried by Nostr relays. The app reads the order book from the relays you enter, rather than from a private database on one website. Trade chats are encrypted to the other trader. A relay can see that two keys are talking, but it cannot read the messages, and the coordinator does not subscribe to the chat.</p>
+<p><strong>Try it on testnet</strong></p>
+<p>Grab some testnet CKB, try a trade, and tell me what makes sense and what breaks.</p>
+<p>Download the app for macOS, Windows, Linux, and Android. There is no iPhone build.</p>
+<aside class="onebox allowlistedgeneric" data-onebox-src="https://twine-web-alpha.vercel.app/">
+  <header class="source">
+      <img src="https://twine-web-alpha.vercel.app/favicon.ico?favicon.25n8d1r8h_-0v.ico" class="site-icon" alt="" width="48" height="48">
+
+      <a href="https://twine-web-alpha.vercel.app/" target="_blank" rel="noopener nofollow ugc">twine-web-alpha.vercel.app</a>
+  </header>
+
+  <article class="onebox-body">
+    
+
+<h3><a href="https://twine-web-alpha.vercel.app/" target="_blank" rel="noopener nofollow ugc">Twine — Non-custodial P2P for Nervos CKB on Nostr and Fiber</a></h3>
+
+  <p>Twine is a non-custodial peer-to-peer (P2P) desk for buying and selling CKB with local fiat. Orders, encrypted chat, and trade actions run over Nostr.</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<p><strong>Open source</strong></p>
+<p>The code is MIT licensed.</p>
+<ul>
+<li>Coordinator: <a href="https://github.com/chukwuma619/twine" class="inline-onebox" rel="noopener nofollow ugc">GitHub - chukwuma619/twine: Coordinator for Twine, a non-custodial peer-to-peer market for Nervos CKB. Orders run over Nostr. CKB locks in Fiber hold invoices on each trader's own node. · GitHub</a></li>
+<li>App: <a href="https://github.com/chukwuma619/twine_app" class="inline-onebox" rel="noopener nofollow ugc">GitHub - chukwuma619/twine_app: Flutter app for buying and selling Nervos CKB person to person. Fiat stays outside the app. CKB stays in your Fiber wallet. · GitHub</a></li>
+</ul>
+<p><strong>Stay in touch</strong></p>
+<ul>
+<li>X: <a href="https://x.com/twineckb" class="inline-onebox" rel="noopener nofollow ugc">Twine P2P (@twineckb) / X</a></li>
+<li>Telegram: <a href="https://t.me/twineckb" class="inline-onebox" rel="noopener nofollow ugc">Telegram: View @twineckb</a></li>
+</ul>
+            <p><small>3 posts - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/twine-update-non-custodial-p2p-for-nervos-ckb-on-nostr-and-fiber/11416">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/twine-update-non-custodial-p2p-for-nervos-ckb-on-nostr-and-fiber/11416</link>
+          <pubDate>Wed, 02 Dec 2026 14:38:46 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11416</guid>
+          <source url="https://talk.nervos.org/t/twine-update-non-custodial-p2p-for-nervos-ckb-on-nostr-and-fiber/11416.rss">Twine update: non-custodial P2P for Nervos CKB on Nostr and Fiber</source>
+        </item>
         <item>
           <title>Update: Stealth Address Extension for CCC — full testnet cycle working, and a proposed identifier format</title>
           <dc:creator><![CDATA[U-Iriamuzu]]></dc:creator>
@@ -702,7 +910,7 @@ for p in sys.argv[1:]:
 <li>Ideally, check once that a fresh build on another machine gives the same hash.</li>
 </ol>
 <p>The system scripts already do this. It would be good to know how many third-party scripts deployed on mainnet do too. If anyone has looked into that, I’d be interested to hear.</p>
-            <p><small>1 post - 1 participant</small></p>
+            <p><small>2 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/rebuilding-ckbs-genesis-system-scripts-from-source-they-match-byte-for-byte/11413">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/rebuilding-ckbs-genesis-system-scripts-from-source-they-match-byte-for-byte/11413</link>
@@ -3027,7 +3235,7 @@ await sendParticipantUpdateToUrl(
 
 <p><a href="https://freight43.vercel.app" rel="noopener nofollow ugc">FON app demo</a></p>
 <p><a href="https://prometheuz80.wistia.com/s/xbkx3fp4gh3pt7o" rel="noopener nofollow ugc">4 minutes with fon video</a></p>
-            <p><small>5 posts - 2 participants</small></p>
+            <p><small>6 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/freight-on-nervos-participation-sponsorship-and-app-discovery/11395">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/freight-on-nervos-participation-sponsorship-and-app-discovery/11395</link>
@@ -3258,7 +3466,7 @@ await sendParticipantUpdateToUrl(
 <p>Today, it’s a drill. On Q-Day, it’s how you save yourself.</p>
 <hr>
 <p>This post was originally published on the Sōnami blog: <a href="https://blog.sonami.cc/posts/post-quantum-hybrid-lock-ckb/">Q-Day: A Worst-Case Analysis of Crypto Agility | Sōnami Blog</a></p>
-            <p><small>10 posts - 4 participants</small></p>
+            <p><small>11 posts - 5 participants</small></p>
             <p><a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384</link>
@@ -5190,298 +5398,6 @@ As this standard is still a work in progress, several challenges remain to be ad
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11360</guid>
           <source url="https://talk.nervos.org/t/design-patterns-utxo-transfers-using-the-cell-model/11360.rss">Design Patterns: UTXO Transfers Using the Cell Model</source>
-        </item>
-        <item>
-          <title>CKBA Presents: Question Time with Xiaomao and Noir CKB</title>
-          <dc:creator><![CDATA[JackyLHH]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/2/253a2f1c37165f76bc3138301ba63661ddc1421e.jpeg" data-download-href="https://talk.nervos.org/uploads/default/253a2f1c37165f76bc3138301ba63661ddc1421e" title="Question Time Xiaomao noir"><img src="https://talk.nervos.org/uploads/default/optimized/2X/2/253a2f1c37165f76bc3138301ba63661ddc1421e_2_690x388.jpeg" alt="Question Time Xiaomao noir" data-base62-sha1="5jkk9HjIlZSifeHrgfZicnLHGrQ" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/2/253a2f1c37165f76bc3138301ba63661ddc1421e_2_690x388.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/2/253a2f1c37165f76bc3138301ba63661ddc1421e_2_1035x582.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/2/253a2f1c37165f76bc3138301ba63661ddc1421e_2_1380x776.jpeg 2x" data-dominant-color="5F5F5F"></a></div><p></p>
-<p>Noir CKB is a developer toolchain that connects the Noir programming language (for writing zero-knowledge proofs) with the Nervos CKB blockchain.</p>
-<p><strong>In simple terms:</strong></p>
-<p>Imagine you want to keep a secret number (like a private score or balance) stored on a blockchain, where only you should be able to update it, without ever revealing the number itself.</p>
-<p>Noir CKB is an experimental way to write private logic in the relatively friendly Noir language, and safely enforce it on CKB. The Private Tally is the current live demo, you can try on testnet if you want to experiment.</p>
-<ul>
-<li>Noir is a programming language made for zero-knowledge (ZK) proofs. ZK proofs let you prove “I followed the rules correctly” (e.g., “I added 5 to my secret number”) without showing the secret. Noir has a clean, Rust-like syntax, so it’s more approachable than older ZK languages. <a href="https://noir-lang.org/">Noir</a> was created by <a href="https://aztec.network/">Aztec</a> Network.</li>
-<li>CKB (Common Knowledge Base) is the Layer 1 blockchain of the Nervos Network. It is Bitcoin-inspired (Proof-of-Work, UTXO-style) but flexible and highly programmable. Data lives in “cells,” and small programs called scripts decide how those cells can be updated. Scripts run in CKB-VM (a RISC-V virtual machine).</li>
-</ul>
-<p><strong>Noir CKB lets you:</strong></p>
-<ul>
-<li>Write the rule in Noir (e.g. “new secret = old secret + amount I add”).</li>
-<li>Generate a ZK proof on your own computer.</li>
-<li>Submit a transaction on CKB. A Type Script on-chain verifies the proof and checks that the proof is specifically about this cell and this exact state change (right network, right old commitment, right new commitment, etc.).</li>
-</ul>
-<p><strong>The key idea of the project is:</strong></p>
-<p>“A proof that verifies is not the same as a proof that authorizes this cell transition.”</p>
-<p><em><strong>Xiaomao.</strong></em></p>
-<p>A mathematically perfect proof could still be about the wrong cell or update. Noir CKB binds the proof tightly to the actual transaction so it can’t be reused incorrectly.</p>
-<p>The Private Tally is a cell that holds a hidden number.</p>
-<ul>
-<li>Only the person with the secret key can add to it.</li>
-<li>Every update is authorized by a zero-knowledge proof generated on their machine.</li>
-<li>The cell stores only a commitment (a fingerprint of the number + fresh randomness), so the real value stays private.</li>
-<li>You can add any amount, including 0.</li>
-<li>There is no normal signature lock; the proof itself is the authority.</li>
-</ul>
-<p>On-chain the updates look the same whether you added something or nothing. What stays private is the actual value and the amounts added. Transaction metadata (existence of the tally, timing, who paid fees) is still visible.</p>
-<p><strong>It is research / experimental software (pre-audit, testnet only). Not for production or mainnet use yet.</strong></p>
-<p>Below is a set of questions targeting the core design trade-offs (binding correctness, performance, trust, tooling, and privacy limits) rather than surface-level features.</p>
-<p>We want to pick Xiaomao’s brain on Noir CKB so here it goes:</p>
-<p><strong>Hello hello Xiaomao, how’s things? Let’s start with a personal statement, shall we? Who are you, and what is your background?</strong></p>
-<p>“My name is Xiaomao, and I’m a ZK and privacy engineer.”</p>
-<p>“Most of my work sits in the zero-knowledge and privacy space, what pulls me in is the idea that you can prove something is true without revealing the data behind it. I think privacy is one of the most important problems in this industry. As more of our lives move on-chain, everything being public by default stops being acceptable, and I want to build the tooling that lets people keep private what should stay private, while still proving they followed the rules.”</p>
-<p>“For about a year, I worked with Base as a developer in East Africa, where I helped developers get started, ran workshops, and supported the local builder community. These days my focus has gone deeper into the ZK and cryptography side, and I’m building on CKB. If I had to put my focus in one line, it’s privacy, and the practical side of it: bridging the gap between what protocols can do and what builders can actually ship. A lot of powerful cryptography never reaches developers because the distance between the research and a working build is too wide, and closing that gap is the work I care about most.”</p>
-<p>“Outside of engineering, community is a big part of what I do. I co-founded LedgerLady, a women-led developer community that trains and equips women to become strong Web3 developers, and we run cohorts and university workshops across East Africa. I’m also an open-source enthusiast and contributor, so a lot of what I build and learn happens in the open.”</p>
-<p><strong>Wonderful, I can see you’ve been busy. How did you find out about CKBuilders and what is it like working around other CKBuilders? What interests you about CKB?</strong></p>
-<p>“I found CKB through a friend, to be honest. We were just chatting and he told me about a protocol called CKB, which had a builders program, and they asked if I wanted to join. I said sure, and he referred me to Neon, who leads CKBuilders. After talking with Neon I was onboarded, and that’s really when I started learning what CKB is. I hadn’t come across it on my own before that.”</p>
-<p>“It’s been a really good experience. Beyond learning CKB itself, the part I didn’t expect to enjoy so much is watching other builders grow and seeing the range of things people are shipping in the CKB space. One thing I found fascinating is that most of us coming in as new CKB devs, came from somewhere else first. Some came from Ethereum, some from Polkadot, some from Bitcoin. A lot of people wrote about that transition, coming from Ethereum, or from Polkadot, and I <a href="https://talk.nervos.org/t/where-is-the-abi-also-why-is-my-cell-dead/10423">wrote one too</a>. Watching people make that shift and document it is genuinely beautiful to see.”</p>
-<p>“I’ve learned a lot from people in the community, and the thing I appreciate most is that everyone is rooting for each other. There are channels for technical discussion and for reviews, where people actually give you feedback on your work. Something I’ve realized is that it’s not easy to get someone to sit down, use your product, and tell you what they think. So when another builder takes their time to test what you built and give you a real review, that means a lot, and that kind of support is one of the best things about the community.”</p>
-<p>“The cell model, and specifically what it does to the way you think about programs. Coming in, I expected smart contracts on CKB to work more or less the way they do on Ethereum. What CKB taught me instead was to think in verifiers. A type script isn’t a function you call to mutate storage. It looks at the old state, the new state, and the evidence, and decides whether that transition is allowed. So instead of thinking in accounts, balances, and function calls, I started thinking in state transitions that have to be verified rather than executed. That shift connected directly to how I already think. While I was learning CKB, I kept coming back to ZK in my head. The verifier mindset made it easy to plug the ZK knowledge I already had straight into CKB, and that’s actually one of the reasons I’m building what I’m building now.<br>
-The cell model and ZK proofs fit together more naturally than I expected. Putting a zero knowledge proof inside a type script stops feeling exotic once you see that the script is already a verifier, and the proof is just one more thing it checks before it accepts a transition.”</p>
-<p><strong>What advice would you give to anyone looking to build on CKB, and what AI tools would you advise to help anyone on their journey to build on the cell model?</strong></p>
-<p>“If you’re a beginner, learn the cell model from first principles before you write anything. If you’re coming from another ecosystem, the important thing is to separate what you already know from how CKB actually works, because they aren’t the same. The cell model is the fundamental thing to understand. Get clear on what a cell is, what capacity means, the difference between lock and type scripts, and what a transaction really is, which is a proposed state transition rather than a function call. Once those are solid, everything else builds on top of them.”</p>
-<p>“On AI, I lean on it hard, but as a research and review partner, not as an autopilot. I won’t name specific tools, because I don’t want to push anyone toward one in particular, but in general some models are stronger for research and reasoning through a design, and others are better for coding. I use them to move faster and to pressure test my ideas, and I check everything myself, especially anything new or anything that touches correctness or security.”</p>
-<p><strong>Regarding binding and replay protection: the type script rebuilds the public statement from the live transaction before verifying the Groth16 proof.</strong></p>
-<p><strong>How do you guarantee that this reconstruction is complete and cannot be gamed by clever transaction construction?</strong></p>
-<p><strong>Have you formalized the binding predicate, and what is the strongest attacker model you’ve tested against?</strong></p>
-<p>“Honestly, I haven’t formally verified the binding predicate, and I wouldn’t claim it’s provably complete. What I’ve done is make it explicit, and then attack it hard.”</p>
-<p>“The type script rebuilds a context digest from the live transaction. That includes the network domain, the consumed cell’s outpoint, the old and new commitments, the successor lock, the capacity, and the action. It hashes that and feeds it in as part of the proof’s public inputs, so the proof only verifies if the statement it was made for matches the transaction it’s actually sitting in. A valid proof for one cell, one network, or one transition won’t be verified anywhere else.”</p>
-<p>“The strongest attacker model I’ve tested is someone who can build arbitrary transactions and replay proofs they’ve observed. The Private Tally’s type script runs against a 49-case adversarial CKB-VM matrix plus mutation tests, and the cases that matter here are exactly the kind you’d worry about: multiple same-type inputs in a group, a proof replayed on a different outpoint, a proof replayed on a different tally cell, a capacity change on update, a proof made for a different network, and a creation proof reused as an update. All of them are rejected. The mutation tests then remove each check one at a time and confirm that the attack the check exists to stop gets through without it, so I know each check is doing real work and not just sitting there.”</p>
-<p>“The honest limits: the binding is per state transition, not per whole transaction. Fee inputs and change are deliberately left open, which means a third party can pay the fee or relay the exact transition the key holder authorized. They can’t change what it does, but that’s a real property people should know about. And testing against a set of adversarial transactions is not the same as proving no adversarial transaction exists. It’s pre-audit software. Part of why I’m building the generator, which is the next question, is to make the binding predicate come from a small, reviewable spec instead of hand-written script logic, so that the thing you’d formally verify is small and explicit.”</p>
-<p><strong>There are CKB-VM cycle costs and practical limits, right?</strong></p>
-<p><strong>Groth16 verification is currently landing in the ~100–120 million cycle range on CKB-VM.</strong></p>
-<p><strong>What is the realistic upper bound on circuit size / public inputs before a proof becomes uneconomical or hits the cycle limit, and have you profiled the dominant costs (pairing, multi-scalar multiplication, Molecule decoding)?</strong></p>
-<p><strong>Are there planned optimizations (precompiles, different curves, batching, or a switch away from Groth16) that could bring this down by an order of magnitude?</strong></p>
-<p>“The accepted transaction lands around 100 to 120 million cycles, and the pairing check dominates by a wide margin. Multi-scalar multiplication comes next, and Molecule decoding is small next to those two.”</p>
-<p>“Public inputs are the cost you scale directly. It’s roughly 0.28 million cycles for a small input, up to about 2.8 million for a full-width one, and there’s a practical ceiling around six public inputs that comes from the 512-byte witness buffers. Against the 3.5 billion block cycle limit, one verification at around 115 million means you fit on the order of 30 proofs in a block before anything else runs. So the real constraint is throughput, not a single proof hitting the limit.”</p>
-<p>“On optimizations, I’ve been de-risking three. The first is batch verification, checking many proofs under one key in a single run with a randomized check. In the research spike it comes out to roughly a 79 million fixed cost plus about 19.9 million per proof, which moves you toward around 170 proofs in a block instead of 30. The second is a single-product rewrite of the on-chain verifier that saves a flat 20 million cycles or so per verification. The third is moving, proving fully into the browser, so the expensive part runs on the user’s machine instead of on-chain. The tally circuit proves in about a tenth of a second on a laptop and under two seconds on an entry-level Android phone.”</p>
-<p>“An honest order-of-magnitude drop probably needs batching together with a cheaper verifier, and past that you’re into curve-level precompiles in CKB-VM, which is an ecosystem decision rather than something I can do alone. I’m on Groth16 largely because a working CKB verifier already exists. A different proof system is on the table long term, but it’s a bigger move.”</p>
-<h3><a name="p-27778-trusted-setup-and-authority-model-1" class="anchor" href="https://talk.nervos.org#p-27778-trusted-setup-and-authority-model-1" aria-label="Heading link"></a><strong>Trusted setup and authority model</strong></h3>
-<p><strong>The Private Tally treats the proof as the sole authority (no additional signature lock). You also ran a multi-party phase-2 ceremony and sealed it to a mainnet block.</strong></p>
-<p><strong>What is the exact trust assumption today (how many honest contributors are required), and what is the migration path if you later want to remove the trusted setup entirely (e.g., switching to a transparent or universal SNARK that Noir can target)?</strong></p>
-<p>“Groth16 needs a trusted setup per circuit. For the Private Tally I ran a phase-2 ceremony with four contributors and sealed it to a public beacon, the hash of a specific CKB mainnet block (number 20,870,000) that didn’t exist when the ceremony started. The trust assumption is the standard one. The setup is sound as long as at least one of those four contributors actually discarded their secret. One honest participant is enough. I want to be clear that it’s sound if one is honest, and it isn’t an audited production ceremony.”</p>
-<p>“Removing the trusted setup entirely means moving off per-circuit Groth16 to either a universal or updatable setup, or a fully transparent system with no setup at all. The catch cuts both ways. You need a system that Noir can target, and you need a verifier for it that’s efficient inside CKB-VM. The transparent systems tend to have larger proofs or heavier verifiers, which runs straight back into the cycle costs from the last question.”</p>
-<p>“So it’s a real research direction rather than a committed next step. The per-circuit ceremony is the honest cost of the current design, and I’d rather be upfront that removing it isn’t free.”</p>
-<h3><a name="p-27778-tooling-direction-and-generated-type-scripts-2" class="anchor" href="https://talk.nervos.org#p-27778-tooling-direction-and-generated-type-scripts-2" aria-label="Heading link"></a><strong>Tooling direction and generated Type Scripts</strong></h3>
-<p><strong>What is the current scope of the generator for the type scripts (which public inputs and ell patterns are supported), and how do you plan to keep the generated binding logic auditable rather than becoming an opaque compiler output?</strong></p>
-<p>“That last decision is the whole auditability answer. The moment you let a spec drop into arbitrary code, the generated script becomes an opaque compiler output, and you’re back to auditing generated code line by line. By keeping the binding to a few declarative primitives, the thing a reviewer actually reads is the spec, which is short and explicit, and the generated type script follows directly from it. A linter checks the spec for unsafe patterns before anything is generated, and the generated test matrix is there to catch a binding that’s missing a check.”</p>
-<p>“However, this is still at the research stage and the prototype has rough edges. An outside review of the spec and the linter turned up gaps that I’m fixing, which is exactly why it’s being reviewed before anything gets built on top of it. The goal isn’t to trust the generator. It’s to make the part you do have to trust small enough to actually read.”</p>
-<h3><a name="p-27778-privacy-boundaries-and-application-surface-3" class="anchor" href="https://talk.nervos.org#p-27778-privacy-boundaries-and-application-surface-3" aria-label="Heading link"></a><strong>Privacy boundaries and application surface</strong></h3>
-<p><strong>Which additional privacy properties are realistically achievable on CKB with the current architecture (e.g., unlinkable updates, private ownership transfer, or shielded multi-party state), and which ones would require fundamental changes to the cell model or the proof system?</strong></p>
-<p>“What the tally hides today is the value and every amount added, including whether an update added anything at all. What leaks is the existence of the tally, the timing of the updates, who pays the fee, and the fact that one cell’s updates are linkable to each other.”</p>
-<p>“Taking it beyond the tally, to what the full Noir CKB architecture could realistically support once it’s built out: the core capability is private, proof-authorized state on CKB. A developer writes their rule in Noir, and the chain enforces a hidden state transition with no signature, just a proof bound to that exact transition. On top of that, the realistic next property is unlinkable updates. That needs a shielded pool, a commitment tree plus nullifiers, instead of a single cell you keep respending, so that a series of updates can’t be tied together through the cell’s history. That’s the direction I’ve been researching, and it’s also what a private ballot box needs. From there, things like private ownership transfer and shielded multi-party state become reachable on the same machinery, though they’re meaningfully harder, and I’d want the pool solid first.”</p>
-<p>“What needs fundamental change, rather than just more circuits, is the L1 metadata. Fee payment, timing, and the existence of a transaction are visible at the chain level, and no amount of script logic hides that. You’d need network level changes, not cell  model changes. So full transaction graph privacy is the wrong thing to promise on this architecture.”</p>
-<p>“The sweet spot, for the whole thing, is any application where you want to hide a value or a state but you’re fine with the existence of the activity being public. Private counters and tallies, ballot boxes, private membership and allow lists, confidential state that a specific party updates under proof, those all fit CKB well. What I’d build elsewhere is anything that needs a large and cheap anonymity set, very high-frequency activity, or full metadata privacy. The cycle costs and the public L1 metadata make CKB the wrong tool for those, at least today. The way I think about it is that Noir CKB is for making specific pieces of state private and provably correct, not for making an entire system invisible.”</p>
-<p><strong>Great answers, Xiaomao! Thank you for taking the time to answer these questions. What are your next steps or plans for continued development on CKB?</strong></p>
-<p>“In the short term, I’m finishing the research that de-risks the hard parts, so the next things I build stand on tested ground rather than hope. The first real application I want to ship on top of that is a private ballot box, where each vote is a hidden update that the chain can count and verify without ever seeing who voted for what. Alongside that, I’m hardening the proof-to-transition binding with the generator and its test matrix.”</p>
-<p>“I’m also contributing improvements back upstream to the Groth16 verifier that Cecilia Mulandi built, which is the on-chain verifier my whole project depends on. The main improvement is a single-product rewrite of the pairing check that cuts a flat 20 million cycles or so off every verification, along with the tighter checks that came out of reviewing it. The reason that matters is that it isn’t only my project that gets cheaper. Anyone doing Groth16 verification on CKB uses less of the block’s cycle budget, so the whole ZK stack on CKB gets a little more practical, not just Noir CKB.”</p>
-<p>“The bigger vision is this. Right now, building a private, proof-authorized application on CKB means being both a ZK engineer and a CKB script engineer, and hand-writing the binding logic that ties a proof to an exact state transition, which is the part that’s easiest to get subtly wrong. I want to collapse that. The goal is a toolkit where a developer brings their own Noir circuit and a small, readable spec, and gets back a correct, auditable CKB type script, the artifacts, and the adversarial tests, generated for them. If that works, privacy on CKB stops being something only a handful of specialists can build, and becomes something any capable developer can reach for. That’s the thread running through everything I do, closing the gap between what the cryptography can do and what builders can actually ship. The Nervos community DAO grant work I gained after, is me building that bridge for privacy on CKB. Longer term, I want this to grow into a broader base of open privacy and ZK infrastructure and research on CKB that other people build on, not a single app that stops with me.”</p>
-<p>Thank you, Xiaomao, for all your answers and your work among the CKB community and through the CKBuilders initiative. These interviews and projects are vital for ecosystem growth, and to help others understand CKB and the possibilities around ZK proofs.</p>
-<p><strong>The Common Knowledge Base Association (CKBA) does not endorse, recommend, or promote any projects mentioned. We simply highlight them for informational, educational, and awareness purposes only. Coverage does not imply partnership, affiliation, approval, or any form of endorsement. Always do your own research and exercise independent judgment.</strong></p>
-<p><strong>Main project:</strong></p>
-<ul>
-<li><a href="https://github.com/wamimi/noir-ckb-verifier">GitHub repository</a></li>
-<li><a href="https://talk.nervos.org/t/noir-ckb-the-private-tally-is-live-on-ckb-testnet-try-it-yourself/11132">Latest announcement (Private Tally live on testnet)</a></li>
-<li><a href="https://talk.nervos.org/t/noir-ckb-update-what-i-decided-after-the-direction-check-what-you-can-try-today-and-where-this-is-going/10968">Detailed update post</a></li>
-<li><a href="http://Nervos.org">Nervos.org</a> / <a href="https://docs.nervos.org/">Nervos docs</a></li>
-<li><a href="https://github.com/CECILIA-MULANDI/groth16-ckb">Underlying Groth16 verifier for CKB (by Cecilia Mulandi)</a></li>
-</ul>
-<p><strong>Developer:</strong></p>
-<ul>
-<li><a href="https://github.com/wamimi">GitHub</a></li>
-<li><a href="https://x.com/nellycyberpro">X Account</a></li>
-</ul>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/ckba-presents-question-time-with-xiaomao-and-noir-ckb/11359">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/ckba-presents-question-time-with-xiaomao-and-noir-ckb/11359</link>
-          <pubDate>Tue, 24 Nov 2026 00:46:40 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11359</guid>
-          <source url="https://talk.nervos.org/t/ckba-presents-question-time-with-xiaomao-and-noir-ckb/11359.rss">CKBA Presents: Question Time with Xiaomao and Noir CKB</source>
-        </item>
-        <item>
-          <title>Crossfire Loop: You Are the Bottleneck</title>
-          <dc:creator><![CDATA[jm9k]]></dc:creator>
-          <category>General</category>
-          <description><![CDATA[
-            <p>How we do agentic engineering at Sōnami has evolved over the last few months. We wanted to share the “Crossfire Loop”, a method proven to yield the most favorable results for us.</p>
-<hr>
-<h1><a name="p-27777-crossfire-loop-you-are-the-bottleneck-1" class="anchor" href="https://talk.nervos.org#p-27777-crossfire-loop-you-are-the-bottleneck-1" aria-label="Heading link"></a>Crossfire Loop: You Are the Bottleneck</h1>
-<p>Software engineering used to operate at a slower pace. Difficult architectural decisions were followed by an extended period of implementation and testing. AI is taking over the implementation and testing. Now the job of a software engineer is only the difficult parts, condensed into a non-stop, mentally taxing stream.</p>
-<p>You are the bottleneck.</p>
-<p>Human intellect is still required for any serious engineering task, and it is the scarcest resource. Scaling means minimizing human involvement to only what is absolutely essential.</p>
-<p>The Crossfire Loop is the agentic engineering solution we use at Sōnami. A panel of different AI models reviews the work. The models attack each other’s findings and work together to push the work as far as it can go before a human ever looks at it.</p>
-<h2><a name="p-27777-different-models-different-blind-spots-2" class="anchor" href="https://talk.nervos.org#p-27777-different-models-different-blind-spots-2" aria-label="Heading link"></a>Different Models, Different Blind Spots</h2>
-<p>Every model has strengths and weaknesses. One model is good at finding race conditions, another notices a missing test, and a third reads the spec more closely. When one model reviews its own work, it misses the same things it missed while writing.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/7/7f4aefeb3e3debf159220a04272d6132d12a01c0.png" data-download-href="https://talk.nervos.org/uploads/default/7f4aefeb3e3debf159220a04272d6132d12a01c0" title="Six bugs in one change. Each of three models catches three bugs, but different ones. Together they catch five of the six."><img src="https://talk.nervos.org/uploads/default/optimized/2X/7/7f4aefeb3e3debf159220a04272d6132d12a01c0_2_690x355.png" alt="Six bugs in one change. Each of three models catches three bugs, but different ones. Together they catch five of the six." data-base62-sha1="ia5bPTZKVdeUywIe5ltLVFtb4Yg" width="690" height="355" srcset="https://talk.nervos.org/uploads/default/optimized/2X/7/7f4aefeb3e3debf159220a04272d6132d12a01c0_2_690x355.png, https://talk.nervos.org/uploads/default/optimized/2X/7/7f4aefeb3e3debf159220a04272d6132d12a01c0_2_1035x532.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/7/7f4aefeb3e3debf159220a04272d6132d12a01c0.png 2x" data-dominant-color="F0F4F6"></a></div><p></p>
-<p>Their blind spots differ, so a panel from different model families catches more. That has a cost. A panel uses several times the tokens of a single reviewer.</p>
-<h2><a name="p-27777-the-loop-3" class="anchor" href="https://talk.nervos.org#p-27777-the-loop-3" aria-label="Heading link"></a>The Loop</h2>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/8/8cbd888469e8c9ee8ef85a8c4388ed4f12fd2e83.png" data-download-href="https://talk.nervos.org/uploads/default/8cbd888469e8c9ee8ef85a8c4388ed4f12fd2e83" title="One model builds. Models from three companies review the change on their own. They look for bugs, scope creep, and over-engineering. Then the same models attack each other's findings, and two of five findings fall. One judge model asks of each remaining issue: is it real, is it in scope, and is the fix over-engineered? Then it rules fix, reject, or defer. Fixes go back to the implementer and the loop repeats. When nothing serious is left, the work goes to human review."><img src="https://talk.nervos.org/uploads/default/optimized/2X/8/8cbd888469e8c9ee8ef85a8c4388ed4f12fd2e83_2_397x500.png" alt="One model builds. Models from three companies review the change on their own. They look for bugs, scope creep, and over-engineering. Then the same models attack each other's findings, and two of five findings fall. One judge model asks of each remaining issue: is it real, is it in scope, and is the fix over-engineered? Then it rules fix, reject, or defer. Fixes go back to the implementer and the loop repeats. When nothing serious is left, the work goes to human review." data-base62-sha1="k52UYIGQ8DEYXEdOPnvFTyuFU0b" width="397" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/8/8cbd888469e8c9ee8ef85a8c4388ed4f12fd2e83_2_397x500.png, https://talk.nervos.org/uploads/default/optimized/2X/8/8cbd888469e8c9ee8ef85a8c4388ed4f12fd2e83_2_595x750.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/8/8cbd888469e8c9ee8ef85a8c4388ed4f12fd2e83_2_794x1000.png 2x" data-dominant-color="F3F5F7"></a></div><p></p>
-<ol>
-<li><strong>Build.</strong> The implementer writes the change. Tests must pass before any review.</li>
-<li><strong>Review.</strong> The panel reviews the change, each model with a fresh context. They look for bugs, scope creep, and over-engineering. Extra complexity counts as a defect.</li>
-<li><strong>Refute.</strong> More reviewers also mean more false alarms. So the same panel tries to prove each finding wrong.</li>
-<li><strong>Judge.</strong> One judge model checks each finding against the code. Is it real? Is it in scope? Is the proposed fix over-engineered? Then it rules: fix, reject, or defer. Deferred items go to human review.</li>
-<li><strong>Fix.</strong> The implementer fixes each accepted issue and runs the tests again.</li>
-</ol>
-<p>The loop repeats until a round finds nothing serious.</p>
-<h2><a name="p-27777-who-builds-who-reviews-4" class="anchor" href="https://talk.nervos.org#p-27777-who-builds-who-reviews-4" aria-label="Heading link"></a>Who Builds, Who Reviews</h2>
-<p>The loop has two jobs, and they need different models. The <strong>implementer</strong> writes and fixes the code. It does most of the work, so it uses most of the tokens. It must be capable, but depending on the task, a premium model can be overkill. The <strong>panel</strong> reviews. Its models must be strong, and they must come from different companies, so their blind spots differ.</p>
-<p><strong>Implementers</strong></p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Work</th>
-<th>Model</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Most Issues</td>
-<td>Most of the work is everyday features, bug fixes, and refactors. Use Claude Opus, GPT Sol, or Grok. Open-weight models also work well here: Kimi, GLM, DeepSeek, Qwen, MiniMax, etc.</td>
-</tr>
-<tr>
-<td>Complex or Difficult Issues</td>
-<td>Architecture changes and hard-to-find bugs need the strongest implementer. Use Claude Opus or GPT Sol.</td>
-</tr>
-<tr>
-<td>UI and Visual Work</td>
-<td>Use Claude Opus.</td>
-</tr>
-<tr>
-<td>Long-Form Writing</td>
-<td>This includes blog posts and page content. Use Claude Opus.</td>
-</tr>
-<tr>
-<td>Small, Non-Functional Fixes</td>
-<td>Labels, comments, and typos need little skill. Use a smaller model, such as GPT Luna or Claude Sonnet.</td>
-</tr>
-</tbody>
-</table>
-</div><p><strong>Panel</strong></p>
-<p>A normal panel has three seats: one each from Anthropic, OpenAI, and SpaceXAI. One seat goes to a premium model. A hard problem gets all five.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/2/234b13c54faa6ca5a74e736283dcd34c648325a0.png" data-download-href="https://talk.nervos.org/uploads/default/234b13c54faa6ca5a74e736283dcd34c648325a0" title="Three panels. The Astra Panel has three seats: Claude Opus at high effort, GPT Astra at low effort, and Grok at high effort. The Fable Panel has three seats: Claude Fable at low effort, GPT Sol at high effort, and Grok at high effort. The Hard Problems panel has all five seats: Claude Opus, GPT Sol, and Grok at high effort, plus Claude Fable and GPT Astra at low effort. Claude Fable and GPT Astra are the premium models."><img src="https://talk.nervos.org/uploads/default/optimized/2X/2/234b13c54faa6ca5a74e736283dcd34c648325a0_2_690x384.png" alt="Three panels. The Astra Panel has three seats: Claude Opus at high effort, GPT Astra at low effort, and Grok at high effort. The Fable Panel has three seats: Claude Fable at low effort, GPT Sol at high effort, and Grok at high effort. The Hard Problems panel has all five seats: Claude Opus, GPT Sol, and Grok at high effort, plus Claude Fable and GPT Astra at low effort. Claude Fable and GPT Astra are the premium models." data-base62-sha1="52dyWODNTEKh2IVzr4eB7TqRcgU" width="690" height="384" srcset="https://talk.nervos.org/uploads/default/optimized/2X/2/234b13c54faa6ca5a74e736283dcd34c648325a0_2_690x384.png, https://talk.nervos.org/uploads/default/optimized/2X/2/234b13c54faa6ca5a74e736283dcd34c648325a0_2_1035x576.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/2/234b13c54faa6ca5a74e736283dcd34c648325a0.png 2x" data-dominant-color="EEF0F2"></a></div><p></p>
-<p>Premium models are stronger but cost much more, so they run at low effort. Even at low effort, they offer significant benefit because their baseline knowledge is much higher. The other models run at high effort. If the panel still disagrees after three rounds, another premium model joins the debate to break the tie. If the disagreement survives that, it goes to human review.</p>
-<p><strong>Why not only premium models?</strong> Premium models are the strongest, so one premium model, or a panel of only premium models, seems like enough. Testing shows otherwise. The lighter models still sometimes catch issues that the premium models miss, often enough to earn their seats.</p>
-<p><strong>Why these three companies?</strong> Open-weight models from Chinese labs add little to a panel. On reviews and hard problems, they rarely find anything that the OpenAI, Anthropic, and SpaceXAI models have not already found. This may be because they were distilled from models produced by these three frontier companies.</p>
-<h2><a name="p-27777-not-just-code-5" class="anchor" href="https://talk.nervos.org#p-27777-not-just-code-5" aria-label="Heading link"></a>Not Just Code</h2>
-<p>The same loop works for design. One model drafts a plan, a design, or a recommendation. The panel attacks it and works toward the best version. The draft reaches a human only once nothing serious is left. The next chart started this way. Three models each proposed a design, then debated the best approach until they agreed unanimously.</p>
-<h2><a name="p-27777-what-reaches-human-review-6" class="anchor" href="https://talk.nervos.org#p-27777-what-reaches-human-review-6" aria-label="Heading link"></a>What Reaches Human Review</h2>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/3/3b17f3dc2cedf59519b932c0296dd5091dce339d.png" data-download-href="https://talk.nervos.org/uploads/default/3b17f3dc2cedf59519b932c0296dd5091dce339d" title="Both setups start with the same 6 bugs and 4 decisions. One model reviewing itself resolves 3 bugs and 1 decision, but its fixes add 4 new bugs, so 7 bugs and 3 decisions go to human review. Crossfire resolves 5 bugs and 2 decisions, and its fixes add 1 new bug, so 2 bugs and 2 decisions go to human review."><img src="https://talk.nervos.org/uploads/default/optimized/2X/3/3b17f3dc2cedf59519b932c0296dd5091dce339d_2_690x493.png" alt="Both setups start with the same 6 bugs and 4 decisions. One model reviewing itself resolves 3 bugs and 1 decision, but its fixes add 4 new bugs, so 7 bugs and 3 decisions go to human review. Crossfire resolves 5 bugs and 2 decisions, and its fixes add 1 new bug, so 2 bugs and 2 decisions go to human review." data-base62-sha1="8qLujp4MIAhIkrCDGmbELExAC9D" width="690" height="493" srcset="https://talk.nervos.org/uploads/default/optimized/2X/3/3b17f3dc2cedf59519b932c0296dd5091dce339d_2_690x493.png, https://talk.nervos.org/uploads/default/optimized/2X/3/3b17f3dc2cedf59519b932c0296dd5091dce339d_2_1035x739.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/3/3b17f3dc2cedf59519b932c0296dd5091dce339d.png 2x" data-dominant-color="F0F1F4"></a></div><p></p>
-<p>The last column is what goes to human review. Crossfire cannot resolve everything, but the combined panel leaves far less behind. Humans still set the project direction and make the difficult decisions. Most other issues are resolved before the work reaches them.</p>
-<h2><a name="p-27777-counting-the-real-cost-7" class="anchor" href="https://talk.nervos.org#p-27777-counting-the-real-cost-7" aria-label="Heading link"></a>Counting the Real Cost</h2>
-<p>Crossfire is more expensive than the usual method, where one model writes the code and a human reviews every change. Running multiple frontier models on every change means paying for multiple subscriptions, and that cost adds up fast. But the cost is a tradeoff. In return, you get fewer bugs and better code, and you move significantly faster.</p>
-<p>An engineer’s time costs more than subscriptions. At Sōnami, the loop removes many days of unnecessary review each month for every engineer. Put a price on those days, and the subscriptions look small. In most cases, the extra cost is easily justified.</p>
-<p>You are still the bottleneck. Crossfire makes sure your time is used only for the work that actually needs you.</p>
-<p>The subscriptions cost money. The reviews you never have to do are worth more.</p>
-<hr>
-<p><em>This post was originally published on the Sōnami blog: <a href="https://blog.sonami.cc/posts/crossfire-loop-multi-model-review/" class="inline-onebox">Crossfire Loop: You Are the Bottleneck | Sōnami Blog</a></em></p>
-            <p><small>3 posts - 2 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/crossfire-loop-you-are-the-bottleneck/11358">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/crossfire-loop-you-are-the-bottleneck/11358</link>
-          <pubDate>Tue, 24 Nov 2026 00:42:04 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11358</guid>
-          <source url="https://talk.nervos.org/t/crossfire-loop-you-are-the-bottleneck/11358.rss">Crossfire Loop: You Are the Bottleneck</source>
-        </item>
-        <item>
-          <title>ReuseLoop: Tracking reusable packaging lifecycles on CKB Testnet</title>
-          <dc:creator><![CDATA[ptt2908]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>What happens to a reusable package as it moves through borrowing, return, and reuse—and what can CKB actually verify about that journey? <strong>ReuseLoop</strong> is a CKB Testnet prototype that records an item’s administrator-authorized state changes: AVAILABLE → BORROWED → RETURNED → AVAILABLE.</p>
-<p>CKB records application state and authorized transitions. Physical handoffs, returns, cleaning, and inspections happen off-chain and are not proven by the chain.</p>
-<h2><a name="p-27775-workflow-overview-1" class="anchor" href="https://talk.nervos.org#p-27775-workflow-overview-1" aria-label="Heading link"></a>Workflow overview</h2>
-<p>The diagram separates the current read-only walkthrough from the lifecycle modeled by the prototype.</p>
-<pre data-code-wrap="mermaid"><code class="lang-mermaid">flowchart TD
-  subgraph Demo["Current walkthrough: read-only"]
-    Item["Existing CKB Testnet item"] --&gt; Read["ReuseLoop reads item state and confirmed history"]
-    Read --&gt; View["Operator sees current status and available action"]
-  end
-
-  subgraph Lifecycle["Lifecycle represented"]
-    Available["AVAILABLE"] --&gt;|Borrow| Borrowed["BORROWED"]
-    Borrowed --&gt;|Confirm return| Returned["RETURNED"]
-    Returned --&gt;|Make available| Available
-  end
-
-  Physical["Handoff, return, cleaning, inspection"] -.-&gt; Offchain["Off-chain events are not proven by CKB state"]
-</code></pre>
-<h2><a name="p-27775-how-the-transaction-path-works-2" class="anchor" href="https://talk.nervos.org#p-27775-how-the-transaction-path-works-2" aria-label="Heading link"></a>How the transaction path works</h2>
-<p>An operator selects an allowed state transition and reviews its preview. One configured administrator approves it in JoyID. The app submits the signed transaction to CKB Testnet, tracks confirmation, then refreshes the item state and history.</p>
-<p>The current walkthrough is read-only: it reuses an existing Registry and item and submits no new lifecycle transaction. CKB Lock Scripts verify the administrator’s signature; Type Scripts enforce Registry membership and valid transitions. The MVP has no separate borrower or store keys and no multi-party authorization.</p>
-<h2><a name="p-27775-testnet-evidence-3" class="anchor" href="https://talk.nervos.org#p-27775-testnet-evidence-3" aria-label="Heading link"></a>Testnet evidence</h2>
-<p>The demo item completed a full lifecycle on CKB Testnet. Each link opens its confirmed transaction.</p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Action</th>
-<th>State</th>
-<th style="text-align:right">Confirmed block</th>
-<th>Transaction</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Item registered</td>
-<td>AVAILABLE</td>
-<td style="text-align:right">22,999,622</td>
-<td><a href="https://pudge.explorer.nervos.org/transaction/0x851d6f428defd2871b0124ea3893249a24a2a30a09970463c4d2953381d71660" rel="noopener nofollow ugc">Transaction</a></td>
-</tr>
-<tr>
-<td>Borrow</td>
-<td>BORROWED</td>
-<td style="text-align:right">22,999,649</td>
-<td><a href="https://pudge.explorer.nervos.org/transaction/0xd88b93213ffcacac9ba691dae189f77c5a631380549246df2a8afb9fa4aa51a1" rel="noopener nofollow ugc">Transaction</a></td>
-</tr>
-<tr>
-<td>Confirm return</td>
-<td>RETURNED</td>
-<td style="text-align:right">22,999,692</td>
-<td><a href="https://pudge.explorer.nervos.org/transaction/0x3ac18f18c7831e44c369bae00282255adbfaa7f7b05e3bb572d062e0e5be2a1c" rel="noopener nofollow ugc">Transaction</a></td>
-</tr>
-<tr>
-<td>Make available</td>
-<td>AVAILABLE</td>
-<td style="text-align:right">22,999,731</td>
-<td><a href="https://pudge.explorer.nervos.org/transaction/0x71574211cc4a674571b330ca9de6a1beb4215971d2e9911369e9e4865137a482" rel="noopener nofollow ugc">Transaction</a></td>
-</tr>
-</tbody>
-</table>
-</div><h2><a name="p-27775-repository-and-walkthrough-4" class="anchor" href="https://talk.nervos.org#p-27775-repository-and-walkthrough-4" aria-label="Heading link"></a>Repository and walkthrough</h2>
-<ul>
-<li><a href="https://github.com/ptt2908/ReuseLoop" rel="noopener nofollow ugc">GitHub repository</a></li>
-<li><a href="https://github.com/ptt2908/ReuseLoop/blob/main/docs/week12-demo.md" rel="noopener nofollow ugc">Read-only Testnet walkthrough</a></li>
-</ul>
-<p>The app currently runs locally; the project documentation does not list a hosted demo.</p>
-<h2><a name="p-27775-verification-5" class="anchor" href="https://talk.nervos.org#p-27775-verification-5" aria-label="Heading link"></a>Verification</h2>
-<p>On 24 November 2026, the application suite passed all 62 tests across 9 files, and the production build succeeded. The minified JavaScript bundle is 799.26 kB (250.05 kB gzipped), above Vite’s 500 kB warning threshold. npm run lint currently reports three errors: synchronous state updates inside an effect in ItemLifecyclePanel.tsx and an unused err variable in ItemLookupPanel.tsx.</p>
-<p>The Rust contract suite passed all 77 tests with no failures on 24 November 2026 (99.43 seconds). The make test helper still reports a Clang version detection warning; this run does not verify a fresh RISC-V binary build or its hash. Browser-level JoyID and RPC failure tests remain outstanding.</p>
-<h2><a name="p-27775-feedback-welcome-6" class="anchor" href="https://talk.nervos.org#p-27775-feedback-welcome-6" aria-label="Heading link"></a>Feedback welcome</h2>
-<ol>
-<li>Is a single configured administrator a reasonable authorization model for this MVP? Which roles should be added next?</li>
-<li>Is the distinction clear between on-chain state transitions and off-chain physical handling?</li>
-<li>Which failure cases, setup friction, or UX gaps should we address next?</li>
-</ol>
-<p>Thanks for taking a look. I would especially value feedback on the authorization model and on how to represent physical events without overstating what the chain proves.</p>
-            <p><small>2 posts - 2 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/reuseloop-tracking-reusable-packaging-lifecycles-on-ckb-testnet/11356">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/reuseloop-tracking-reusable-packaging-lifecycles-on-ckb-testnet/11356</link>
-          <pubDate>Tue, 24 Nov 2026 00:37:29 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11356</guid>
-          <source url="https://talk.nervos.org/t/reuseloop-tracking-reusable-packaging-lifecycles-on-ckb-testnet/11356.rss">ReuseLoop: Tracking reusable packaging lifecycles on CKB Testnet</source>
         </item>
   </channel>
 </rss>
