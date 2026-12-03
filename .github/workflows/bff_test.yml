@@ -13,11 +13,10 @@ jobs:
         run: |
           mkdir -p /tmp/bff && cd /tmp/bff
           cp -r "$GITHUB_WORKSPACE/bff/"* .
-          npm install --legacy-peer-deps --no-audit --no-fund 2>&1 | tail -3
+          npm install --legacy-peer-deps --no-audit --no-fund 2>&1 | tail -2
           (PORT=18081 node src/server.mjs > /tmp/bff.log 2>&1 &)
-          for i in $(seq 1 30); do sleep 2; curl -s -m 3 -o /dev/null http://localhost:18081/api/rgb/info && break; done
-          echo "=== info ==="; curl -s -m 40 http://localhost:18081/api/rgb/info | head -c 600
-          echo; echo "=== balance ==="; curl -s -m 20 http://localhost:18081/api/rgb/balance | head -c 300
+          for i in $(seq 1 40); do sleep 3; grep -q "warmup ready" /tmp/bff.log && break; done
+          echo "=== warmup log ==="; cat /tmp/bff.log | head -3
+          echo "=== info ==="; curl -s -m 40 http://localhost:18081/api/rgb/info | head -c 500
           echo; echo "=== assets ==="; curl -s -m 20 http://localhost:18081/api/rgb/assets | head -c 300
           echo; echo "=== invoice ==="; curl -s -m 30 -X POST http://localhost:18081/api/rgb/invoice -H 'Content-Type: application/json' -d '{"amount":"500000"}' | head -c 300
-          echo; echo "=== server log ==="; tail -5 /tmp/bff.log
