@@ -1,0 +1,13 @@
+name: cors-check
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe cors
+        run: |
+          P=https://sandbox.rgb-proxy.utexo.com/json-rpc
+          echo "=== OPTIONS ==="
+          curl -s -i -m 25 -X OPTIONS "$P" -H "Origin: https://example.com" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: content-type" | head -20
+          echo "=== POST with Origin ==="
+          curl -s -i -m 25 -X POST "$P" -H "Origin: https://example.com" -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"networkInfo","params":{}}' | head -25
