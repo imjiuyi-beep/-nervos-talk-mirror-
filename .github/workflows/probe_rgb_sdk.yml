@@ -1,0 +1,21 @@
+name: probe_rgb_sdk
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: install
+        run: |
+          mkdir -p /tmp/probe && cd /tmp/probe
+          npm init -y >/dev/null
+          npm install @utexo/wdk-wallet-rgb@3.0.0-rc.4 --legacy-peer-deps --no-audit --no-fund 2>&1 | tail -5
+          cp "$GITHUB_WORKSPACE/scripts/probe_rgb_sandbox.mjs" .
+      - name: run probe
+        run: |
+          cd /tmp/probe
+          node probe_rgb_sandbox.mjs 2>&1 | tail -40
