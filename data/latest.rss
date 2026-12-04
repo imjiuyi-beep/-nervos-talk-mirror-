@@ -5,8 +5,397 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Fri, 04 Dec 2026 07:44:23 +0000</lastBuildDate>
+      <lastBuildDate>Fri, 04 Dec 2026 13:10:29 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Spark Program | validating-fiber-signer — An External Policy Signer for Fiber Channels</title>
+          <dc:creator><![CDATA[ebubedev]]></dc:creator>
+          <category>Spark Program</category>
+          <description><![CDATA[
+            <h2><a name="p-28081-h-1-project-overview-1" class="anchor" href="https://talk.nervos.org#p-28081-h-1-project-overview-1" aria-label="Heading link"></a>1. Project Overview</h2>
+<p><strong>Name:</strong> validating-fiber-signer</p>
+<p><strong>One sentence:</strong> A separate Rust signer process holds a Fiber channel seed and signs real v2 CKB commitment and revocation transactions only after independently verifying the transition, preimage, commitment-lock hash, and nonce rules.</p>
+<p><strong>Type:</strong> Developer tool (security prototype)</p>
+<p><strong>Length:</strong> 3 weeks. <strong>Funding:</strong> $900, paid in CKB.</p>
+<h2><a name="p-28081-h-2-team-profile-2" class="anchor" href="https://talk.nervos.org#p-28081-h-2-team-profile-2" aria-label="Heading link"></a>2. Team Profile</h2>
+<p><strong>Applicant:</strong> Chukwuma Ebube (ebubedev) — design and implementation</p>
+<p>Software engineer with five years of experience. I have been building on Nervos CKB for the past year. The Community Fund funded Fiber Studio under the Fiber Desktop v1 grant and the app is still maintained at <a href="https://getfiberstudio.com" rel="noopener nofollow ugc">getfiberstudio.com</a>. The same Fiber work continues in <a href="https://talk.nervos.org/t/twine-update-non-custodial-p2p-for-nervos-ckb-on-nostr-and-fiber/11416">Twine</a>, a non-custodial CKB market on Nostr and Fiber, and also <a href="https://talk.nervos.org/t/receive-ckb-on-fiber-without-a-channel-or-inbound-liquidity/11375">Studio LSP</a></p>
+<p>This proposal comes directly from that Fiber work. Channel v2 already enforces commitment ordering, nonce context binding in <code>guarded_sign</code>, and stored snapshot checks in <code>commitment_snapshot</code>. However, the channel keys still live inside <code>ChannelActorData.signer</code> as an <code>InMemorySigner</code>—whose own doc comment notes: <em>“This implementation performs no policy checks and is insufficient by itself as a secure external signer.”</em> This prototype moves that channel seed and commitment policy enforcement into a separate process.</p>
+<p><strong>Contact</strong></p>
+<ul>
+<li>Discord: ebubedev</li>
+<li>Email: <a href="mailto:chukwuma619@gmail.com">chukwuma619@gmail.com</a></li>
+<li>GitHub: <a href="https://github.com/chukwuma619" rel="noopener nofollow ugc">https://github.com/chukwuma619</a></li>
+<li>Telegram: ebubedev</li>
+</ul>
+<h2><a name="p-28081-h-3-project-background-3" class="anchor" href="https://talk.nervos.org#p-28081-h-3-project-background-3" aria-label="Heading link"></a>3. Project Background</h2>
+<p>A Fiber node signs commitment transactions that spend the 2-of-2 MuSig2 funding cell. For a CKB channel, a v2 commitment transaction has one input (the funding outpoint) and one output (the commitment cell, with capacity equal to total channel CKB minus the commitment fee).</p>
+<p>The local balance, remote balance, and active TLCs are not plaintext fields on the transaction. Instead, <code>build_settlement_data</code> computes a <code>SettlementData</code> struct, <code>settlement_data_witness</code> encodes it, and its 20-byte <code>blake160</code> hash is embedded inside the 58-byte v2 commitment-lock script args alongside the aggregated pubkey hash, delay epoch, commitment number, and v2 feature byte (<code>0x01</code>).</p>
+<p>For one offered TLC on a CKB channel, <code>build_settlement_data</code> produces three outcomes:</p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>TLC state</th>
+<th>Local amount</th>
+<th>Remote amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pending</td>
+<td>Reduced by the TLC amount</td>
+<td>Unchanged</td>
+</tr>
+<tr>
+<td>Fulfilled</td>
+<td>Reduced by the TLC amount</td>
+<td>Increased by the TLC amount</td>
+</tr>
+<tr>
+<td>Failed</td>
+<td>Unchanged</td>
+<td>Unchanged</td>
+</tr>
+</tbody>
+</table>
+</div><p>Reserved CKB is added after those amounts and does not move with the TLC.</p>
+<p>Channel v2 already enforces important in-process invariants: it rejects out-of-order commitment numbers, binds each MuSig2 nonce to <code>(keys, agg_nonce, message)</code> in <code>guarded_sign</code>, releases a revocation partial signature only after the new local commitment is installed, and verifies stored snapshots via <code>commitment_snapshot</code>.</p>
+<p><strong>The remaining gap:</strong> Because <code>ChannelActorData.signer</code> (<code>InMemorySigner</code>) holds <code>funding_key</code>, <code>tlc_base_key</code>, and <code>commitment_seed</code> in the same process and database as the node, a compromised node can bypass those checks—signing a commitment that steals the channel balance, faking a TLC fulfillment without a preimage, reusing a MuSig2 nonce (leaking the private key), or releasing an early revocation that triggers a penalty sweep.</p>
+<p>The wallet key is separate: external funding already lets another wallet sign the funding inputs. This proposal addresses the <strong>channel seed</strong> and moves v2 commitment and revocation policy checks outside the node.</p>
+<h2><a name="p-28081-h-4-solution-4" class="anchor" href="https://talk.nervos.org#p-28081-h-4-solution-4" aria-label="Heading link"></a>4. Solution</h2>
+<p><code>validating-fiber-signer</code> is a standalone process that owns one channel seed and exposes only public keys, nonces, and policy-approved signatures over a structured stdin/stdout JSON protocol. A local test harness sends requests representing real Fiber v2 commitment and revocation steps; the signer returns a MuSig2 partial signature (or full v2 revocation payload) or rejects the request.</p>
+<p><strong>What the signer persists across runs:</strong></p>
+<ul>
+<li>Channel setup accepted once: funding outpoint, local/remote opening balances and reserved CKB, commitment fee, delay epoch, remote funding/TLC pubkeys, and remote shutdown script.</li>
+<li>Active offered TLC state: TLC ID, amount, <code>payment_hash</code>, <code>hash_algorithm</code>, expiry, and lifecycle status (<code>Pending</code>, <code>Fulfilled</code>, <code>Failed</code>).</li>
+<li>Independent local and remote commitment cursors (tracking <code>for_remote = true</code> outgoing commitments and <code>for_remote = false</code> local commitments separately, matching Fiber v2).</li>
+<li>Allocated MuSig2 nonces and their bound <code>(keys, agg_nonce, message)</code> contexts and cached signatures.</li>
+<li>Released revocations.</li>
+</ul>
+<p><strong>Policy rules enforced before signing:</strong></p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>What the signer verifies before signing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sign remote commitment (<code>Add</code>)</td>
+<td>Commitment number advances by 1; local balance reduced by TLC amount, remote unchanged, TLC present in <code>settlement_data_witness</code>; candidate CKB tx matches funding outpoint, capacity minus fee, and exact 58-byte v2 lock args</td>
+</tr>
+<tr>
+<td>Sign remote commitment (<code>Fulfill</code>)</td>
+<td>Provided <code>payment_preimage</code> hashes to the stored <code>payment_hash</code> under <code>hash_algorithm</code>; TLC removed and amount moved to remote balance; candidate CKB tx matches recomputed v2 lock args</td>
+</tr>
+<tr>
+<td>Sign remote commitment (<code>Fail</code>)</td>
+<td>TLC removed and amount restored to local balance; candidate CKB tx matches recomputed v2 lock args</td>
+</tr>
+<tr>
+<td>Idempotent retry</td>
+<td>Same commitment number, nonce, and identical signing context returns the cached signature</td>
+</tr>
+<tr>
+<td>Install local commitment <code>N+1</code> &amp; revoke <code>N</code></td>
+<td>Peer’s partial signature on local commitment <code>N+1</code> verifies against the signer’s recomputed tx message and v2 lock args; only after <code>N+1</code> is verified and persisted does the signer sign the v2 revocation digest (paying to <code>remote_shutdown_script</code>) for <code>N</code> and return <code>(revocation_partial_signature, revocation_nonce, next_per_commitment_point, next_commitment_nonce)</code></td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>Always rejected:</strong></p>
+<ul>
+<li>Older or skipped commitment numbers.</li>
+<li>Reusing a MuSig2 nonce on any different message or aggregate nonce.</li>
+<li>Any balance delta that disagrees with the signer’s own transition calculation.</li>
+<li>A <code>Fulfill</code> with a missing or wrong preimage.</li>
+<li>A CKB transaction whose funding outpoint, output capacity, or 58-byte v2 commitment-lock args do not match the approved settlement.</li>
+<li>Revoking local commitment <code>N</code> before a peer-signed local commitment <code>N+1</code> is verified and stored.</li>
+</ul>
+<p>For these three weeks, the local harness drives the signer over offline fixtures. The message schema and verification logic are aligned directly with Fiber v2’s signing call sites (<code>prepare_outgoing_v2</code>, <code>accept_commitment_v2</code>, <code>accept_ack_v2</code>) so a future Fiber PR can swap <code>InMemorySigner</code> behind a signer trait without redesigning the protocol. The Fiber node repository itself remains unchanged at the end of week 3.</p>
+<h2><a name="p-28081-h-5-technical-approach-5" class="anchor" href="https://talk.nervos.org#p-28081-h-5-technical-approach-5" aria-label="Heading link"></a>5. Technical Approach</h2>
+<p><strong>Stack:</strong> Rust, <code>secp256k1</code>, <code>musig2</code>, <code>ckb-types</code>, <code>ckb-hash</code>, <code>serde</code>. Inter-process communication uses newline-delimited JSON over stdin/stdout. All tests run offline with no CKB node, wallet, or network dependency.</p>
+<p><strong>Fiber v2 compatibility:</strong> All fixtures construct real CKB <code>packed::Transaction</code> structures, exact 58-byte v2 commitment-lock args, <code>settlement_data_witness</code> encodings, <code>compute_tx_message</code> digests (raw tx with empty <code>cell_deps</code>), v2 revocation digests, and MuSig2 partial signatures verified with <code>musig2::verify_partial</code> (using sorted keys for funding spends and directional key order <code>[local, remote]</code> / <code>[remote, local]</code> for commitment-lock args and revocations).</p>
+<p><strong>Modules:</strong></p>
+<ul>
+<li><strong>Key store:</strong> Holds one 32-byte channel seed and derives <code>funding_key</code>, <code>tlc_base_key</code>, and <code>commitment_seed</code> using Fiber’s derivation scheme; never exports secret material.</li>
+<li><strong>Channel record:</strong> Durable state file written atomically by the signer and reloaded across process restarts; opening parameters are immutable once accepted.</li>
+<li><strong>Settlement &amp; tx verifier:</strong> Independently computes the next <code>SettlementData</code> for one offered TLC (<code>Add</code>, <code>Fulfill</code> with preimage verification, <code>Fail</code>), encodes <code>settlement_data_witness</code>, rebuilds the 58-byte v2 commitment-lock args, checks the funding outpoint and output capacity, and computes <code>compute_tx_message</code> itself.</li>
+<li><strong>Signing &amp; revocation engine:</strong> Allocates purpose-scoped MuSig2 nonces (<code>Commitment</code>, <code>Revocation</code>), enforces one-context-per-nonce binding, verifies peer partial signatures before installing local commitment <code>N+1</code>, and gates revocation of <code>N</code> on that persisted state.</li>
+<li><strong>Verification runner:</strong> <code>make verify</code> executes the 9 offline fixtures across process boundaries and verifies every returned partial signature cryptographically.</li>
+</ul>
+<p>Scope: one CKB-only v2 channel, one offered TLC lifecycle, English documentation.</p>
+<h2><a name="p-28081-h-6-execution-plan-6" class="anchor" href="https://talk.nervos.org#p-28081-h-6-execution-plan-6" aria-label="Heading link"></a>6. Execution Plan</h2>
+<p>Each week ends with verifiable code and tests in the repository.</p>
+<p><strong>Week 1 — Key store, durable record, and signing/revocation invariants.</strong><br>
+Protocol messages, seed derivation, immutable channel setup, nonce allocation/context binding, commitment monotonicity, peer partial-signature verification for local commitment <code>N+1</code>, and gated v2 revocation release. Rejects old commitments, reused nonces, and early revocations; accepts idempotent retries.</p>
+<p><strong>Week 2 — Pending settlement and CKB v2 transaction verification.</strong><br>
+<code>Add</code> transition for one offered TLC, <code>settlement_data_witness</code> encoding, 58-byte v2 commitment-lock args and funding outpoint/capacity verification, and internal <code>compute_tx_message</code> hashing. <code>make verify</code> passes cases 1 through 6.</p>
+<p><strong>Week 3 — Fulfill (with preimage verification), Fail, and delivery.</strong><br>
+<code>Fulfill</code> (preimage check + remote credit) and <code>Fail</code> (local refund) outcomes matching <code>build_settlement_data</code>, cases 7 through 9, English operator &amp; integration note (mapping the RPC/IPC boundary to Fiber’s <code>channel.rs</code> call sites), terminal recording of <code>make verify</code>, and completion report on Nervos Talk.</p>
+<p>Estimated completion: 3 weeks from approval.</p>
+<h2><a name="p-28081-h-7-required-funding-7" class="anchor" href="https://talk.nervos.org#p-28081-h-7-required-funding-7" aria-label="Heading link"></a>7. Required Funding</h2>
+<p><strong>Total:</strong> $900 USD, paid 100% in CKB. The CKB amount is fixed at the rate the committee uses on approval. Disbursement follows the program schedule.</p>
+<p>100% of the budget covers engineering time. Week 2 carries the largest share because it implements the full Fiber v2 settlement witness encoding and CKB commitment transaction verification.</p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Work</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Key store, durable record, commitment order, nonce binding, gated v2 revocation</td>
+<td>$250</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Pending settlement (<code>Add</code>), v2 commitment-lock &amp; tx verification, cases 1–6</td>
+<td>$350</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>Fulfill</code> (preimage check) &amp; <code>Fail</code>, cases 7–9, integration note, recording, report</td>
+<td>$300</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total</strong></td>
+<td><strong>$900</strong></td>
+</tr>
+</tbody>
+</table>
+</div><h2><a name="p-28081-h-8-deliverables-and-verification-8" class="anchor" href="https://talk.nervos.org#p-28081-h-8-deliverables-and-verification-8" aria-label="Heading link"></a>8. Deliverables and Verification</h2>
+<p><strong>Deliverables</strong></p>
+<ol>
+<li>Public MIT-licensed repository containing <code>validating-fiber-signer</code>, the harness, 9 offline Fiber v2 fixtures, and <code>make verify</code>.</li>
+<li>Process-isolated signer that persists the seed and channel state across runs; the harness cannot read secret keys or mutate opening balances.</li>
+<li>All 9 fixture outcomes verified below, including cryptographic verification (<code>musig2::verify_partial</code>) of every approved commitment and revocation partial signature.</li>
+<li>Concise English documentation covering the threat model, the three <code>build_settlement_data</code> transitions, exact Fiber v2 transaction/revocation checks, and the trait/IPC integration map for wiring into <code>fiber-lib</code> later.</li>
+<li>Terminal recording of <code>make verify</code> and completion report on Nervos Talk.</li>
+</ol>
+<p><strong>How to verify</strong></p>
+<ol>
+<li>Clone the repository.</li>
+<li>Install Rust with <code>rustup</code> (stable).</li>
+<li>Run <code>make verify</code>.</li>
+</ol>
+<pre><code class="lang-plaintext">case 1 opening plus one offered TLC add (valid v2 tx): APPROVE
+case 2 old commitment number: REJECT
+case 3 reused musig2 nonce on different context: REJECT
+case 4 add amount differs from pending delta: REJECT
+case 5 tampered commitment-lock args / wrong outpoint: REJECT
+case 6 early revocation before local commitment N+1 is installed: REJECT
+case 7 fulfill with valid preimage moves TLC amount to remote: APPROVE
+case 8 fulfill with invalid preimage: REJECT
+case 9 fail pays the remote instead of refunding local: REJECT
+9 passed, 0 failed
+</code></pre>
+<p>The command exits <code>0</code> only if all 9 cases match (and all <code>APPROVE</code> partial signatures pass <code>musig2::verify_partial</code>). Works on macOS and Linux with no CKB node or network access.</p>
+<h2><a name="p-28081-h-9-current-state-vs-funded-work-9" class="anchor" href="https://talk.nervos.org#p-28081-h-9-current-state-vs-funded-work-9" aria-label="Heading link"></a>9. Current State vs. Funded Work</h2>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Now</th>
+<th>After week 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Channel seed</td>
+<td>Stored in <code>ChannelActorData.signer</code> (<code>InMemorySigner</code>) inside the node</td>
+<td>Held in a separate <code>validating-fiber-signer</code> process</td>
+</tr>
+<tr>
+<td>Settlement &amp; tx policy</td>
+<td>Computed and trusted in-process by the node</td>
+<td>Independently recomputed and verified against real v2 CKB tx bytes &amp; preimages by the signer</td>
+</tr>
+<tr>
+<td>Fiber node</td>
+<td>Signs with in-process <code>InMemorySigner</code></td>
+<td>Unchanged (integration interface documented for follow-up)</td>
+</tr>
+<tr>
+<td>Repository</td>
+<td>Identity-proof repo, no signer yet</td>
+<td>Signer binary, harness, 9 v2 fixtures, <code>make verify</code>, docs</td>
+</tr>
+</tbody>
+</table>
+</div><p>Explicitly left for a follow-up phase: integrating a <code>ChannelSigner</code> trait into <code>fiber-lib</code> to remove <code>InMemorySigner</code> from persisted channel records, covering the remaining <code>funding_key</code> sites (reconnect nonces, channel announcements, cooperative shutdown), supporting multiple concurrent/received TLCs and UDT channels, and redesigning watchtower settlement key handling (since <code>SettlementTlc</code> and <code>ChannelData</code> currently embed private keys).</p>
+<h2><a name="p-28081-h-10-ckb-alignment-10" class="anchor" href="https://talk.nervos.org#p-28081-h-10-ckb-alignment-10" aria-label="Heading link"></a>10. CKB Alignment</h2>
+<p>Fiber channel funds sit in a 2-of-2 MuSig2 CKB funding cell and unwind through v2 commitment cells carrying a 58-byte commitment-lock script. This prototype validates the exact CKB transaction bytes spending that funding cell—verifying the funding outpoint, commitment output capacity, <code>settlement_data_witness</code> hash in the lock args, and <code>compute_tx_message</code> digest—before emitting a MuSig2 partial signature or v2 revocation. Because the fixtures use Fiber’s actual CKB v2 transaction and signature layouts offline, anyone can verify the security properties directly without running a CKB node.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/spark-program-validating-fiber-signer-an-external-policy-signer-for-fiber-channels/11426">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/spark-program-validating-fiber-signer-an-external-policy-signer-for-fiber-channels/11426</link>
+          <pubDate>Fri, 04 Dec 2026 13:10:29 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11426</guid>
+          <source url="https://talk.nervos.org/t/spark-program-validating-fiber-signer-an-external-policy-signer-for-fiber-channels/11426.rss">Spark Program | validating-fiber-signer — An External Policy Signer for Fiber Channels</source>
+        </item>
+        <item>
+          <title>Introducing Trycove: What happens after a CKB project ships?</title>
+          <dc:creator><![CDATA[Ticoworld]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>While building QuotaCell and other projects on CKB, I’ve experienced how difficult it can be to get people to try an application and provide useful feedback.</p>
+<p>A recent conversation about DevRel and collaboration within the CKB ecosystem also got me thinking about how products could discover and complement each other.</p>
+<p>That’s what led me to build <strong>Trycove</strong>.</p>
+<aside class="onebox allowlistedgeneric" data-onebox-src="https://trycove.netlify.app">
+  <header class="source">
+
+      <a href="https://trycove.netlify.app" target="_blank" rel="noopener nofollow ugc">trycove.netlify.app</a>
+  </header>
+
+  <article class="onebox-body">
+    
+
+<h3><a href="https://trycove.netlify.app" target="_blank" rel="noopener nofollow ugc">Trycove — CKB product connections</a></h3>
+
+  <p>Browse source-backed problem groups, explore product needs and capabilities, and inspect saved connection evidence.</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<p>Trycove focuses on two things.</p>
+<h2><a name="p-28080-h-1-product-to-product-1" class="anchor" href="https://talk.nervos.org#p-28080-h-1-product-to-product-1" aria-label="Heading link"></a>1. Product to Product</h2>
+<p>The Problem Map groups CKB projects by what they help users and developers accomplish, making it easier to discover relevant applications and tools.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/2/231ec6d4bd219c30c2ef04780feb21fb2eada61d.jpeg" data-download-href="https://talk.nervos.org/uploads/default/231ec6d4bd219c30c2ef04780feb21fb2eada61d" title="01-trycove-problem-map"><img src="https://talk.nervos.org/uploads/default/optimized/2X/2/231ec6d4bd219c30c2ef04780feb21fb2eada61d_2_657x500.jpeg" alt="01-trycove-problem-map" data-base62-sha1="50GEjomMsRfF5Hm94c9s793hnad" width="657" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/2/231ec6d4bd219c30c2ef04780feb21fb2eada61d_2_657x500.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/2/231ec6d4bd219c30c2ef04780feb21fb2eada61d_2_985x750.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/2/231ec6d4bd219c30c2ef04780feb21fb2eada61d_2_1314x1000.jpeg 2x" data-dominant-color="CDD1C6"></a></div><p></p>
+<p>The Connections section goes a little further by documenting product needs, existing relationships and potential collaborations.</p>
+<p>Some examples already on Trycove:</p>
+<ul>
+<li>
+<p>Crowns’ existing use of ckb-cycle-tools to profile its game scripts.</p>
+</li>
+<li>
+<p>Sigsheet’s request for feedback on its multisig specification.</p>
+</li>
+<li>
+<p>ShareCut identifying FiberFlow as a possible option for checkout invoices and payment events. FiberFlow is also one of my projects.</p>
+</li>
+</ul>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/d/d8a21a6b159a48e41b6ac27c64f683635a1c53f4.jpeg" data-download-href="https://talk.nervos.org/uploads/default/d8a21a6b159a48e41b6ac27c64f683635a1c53f4" title="02-trycove-connections"><img src="https://talk.nervos.org/uploads/default/optimized/2X/d/d8a21a6b159a48e41b6ac27c64f683635a1c53f4_2_656x499.jpeg" alt="02-trycove-connections" data-base62-sha1="uUqra6LdkMzAakLTnA6G2ZXcPRy" width="656" height="499" srcset="https://talk.nervos.org/uploads/default/optimized/2X/d/d8a21a6b159a48e41b6ac27c64f683635a1c53f4_2_656x499.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/d/d8a21a6b159a48e41b6ac27c64f683635a1c53f4_2_984x748.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/d/d8a21a6b159a48e41b6ac27c64f683635a1c53f4_2_1312x998.jpeg 2x" data-dominant-color="F3EAD3"></a></div><p></p>
+<p>These are documented opportunities and relationships, not necessarily collaborations facilitated by Trycove.</p>
+<h2><a name="p-28080-h-2-product-to-people-2" class="anchor" href="https://talk.nervos.org#p-28080-h-2-product-to-people-2" aria-label="Heading link"></a>2. Product to People</h2>
+<p>Instead of simply sharing an application link and hoping someone figures out what to test, builders can create guided trials through Trycove.</p>
+<p>Testers follow defined steps, record what works or where they get stuck, and choose which feedback to share with the builder.</p>
+<h2><a name="p-28080-trying-it-with-quotacell-3" class="anchor" href="https://talk.nervos.org#p-28080-trying-it-with-quotacell-3" aria-label="Heading link"></a>Trying it with QuotaCell</h2>
+<p>I’ve set up a trial for <a href="https://talk.nervos.org/t/11002/23">QuotaCell</a>, where anyone can explore a live Pudge testnet Pocket without installing a wallet or obtaining testnet CKB.</p>
+<p><strong>Try it here:</strong></p>
+<aside class="onebox allowlistedgeneric" data-onebox-src="https://trycove.netlify.app/trials/rooms/quotacell-pocket-walkthrough">
+  <header class="source">
+
+      <a href="https://trycove.netlify.app/trials/rooms/quotacell-pocket-walkthrough" target="_blank" rel="noopener nofollow ugc">trycove.netlify.app</a>
+  </header>
+
+  <article class="onebox-body">
+    
+
+<h3><a href="https://trycove.netlify.app/trials/rooms/quotacell-pocket-walkthrough" target="_blank" rel="noopener nofollow ugc">Trycove — CKB product connections</a></h3>
+
+  <p>Browse source-backed problem groups, explore product needs and capabilities, and inspect saved connection evidence.</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<p>The trial covers the shared budget, delegate permissions and payment history. On supported desktop browsers, you can open a floating testing guide alongside the application.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/9/9d62703e3aa93d6db21b032658ea9d19ec44acb6.jpeg" data-download-href="https://talk.nervos.org/uploads/default/9d62703e3aa93d6db21b032658ea9d19ec44acb6" title="03-trycove-guided-testing"><img src="https://talk.nervos.org/uploads/default/optimized/2X/9/9d62703e3aa93d6db21b032658ea9d19ec44acb6_2_690x329.jpeg" alt="03-trycove-guided-testing" data-base62-sha1="mshRHVr0e8J1VsU2FniF5YGumCW" width="690" height="329" srcset="https://talk.nervos.org/uploads/default/optimized/2X/9/9d62703e3aa93d6db21b032658ea9d19ec44acb6_2_690x329.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/9/9d62703e3aa93d6db21b032658ea9d19ec44acb6_2_1035x493.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/9/9d62703e3aa93d6db21b032658ea9d19ec44acb6_2_1380x658.jpeg 2x" data-dominant-color="F0F2F4"></a></div><p></p>
+<p>This is a read-only trial using the existing QuotaCell application. No changes to QuotaCell were required to set it up.</p>
+<p>Builders can receive shared feedback, respond and manage their trials from their workspace.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/c/c5034ecef7e1768e2bd8e85b4c6e18f3331aa52c.jpeg" data-download-href="https://talk.nervos.org/uploads/default/c5034ecef7e1768e2bd8e85b4c6e18f3331aa52c" title="04-trycove-builder-workspace"><img src="https://talk.nervos.org/uploads/default/optimized/2X/c/c5034ecef7e1768e2bd8e85b4c6e18f3331aa52c_2_568x500.jpeg" alt="04-trycove-builder-workspace" data-base62-sha1="s6R9dCyetPithm87OX9KX47OuLO" width="568" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/c/c5034ecef7e1768e2bd8e85b4c6e18f3331aa52c_2_568x500.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/c/c5034ecef7e1768e2bd8e85b4c6e18f3331aa52c_2_852x750.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/c/c5034ecef7e1768e2bd8e85b4c6e18f3331aa52c_2_1136x1000.jpeg 2x" data-dominant-color="E9EEE2"></a></div><p></p>
+<p>Here’s an example report from my own walkthrough:</p>
+<aside class="onebox allowlistedgeneric" data-onebox-src="https://trycove.netlify.app/share/%5C_bU0j34-8dryorg127XOCTSJ5MGB1m6CrJE5v3I0Jag">
+  <header class="source">
+
+      <a href="https://trycove.netlify.app/share/%5C_bU0j34-8dryorg127XOCTSJ5MGB1m6CrJE5v3I0Jag" target="_blank" rel="noopener nofollow ugc">trycove.netlify.app</a>
+  </header>
+
+  <article class="onebox-body">
+    
+
+<h3><a href="https://trycove.netlify.app/share/%5C_bU0j34-8dryorg127XOCTSJ5MGB1m6CrJE5v3I0Jag" target="_blank" rel="noopener nofollow ugc">Trycove — CKB product connections</a></h3>
+
+  <p>Browse source-backed problem groups, explore product needs and capabilities, and inspect saved connection evidence.</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<h2><a name="p-28080-whats-next-4" class="anchor" href="https://talk.nervos.org#p-28080-whats-next-4" aria-label="Heading link"></a>What’s next?</h2>
+<p>Trycove is an early public beta. Prepared testnet access for applications requiring wallet signing and transactions is still being worked on.</p>
+<p>Rather than continue building in isolation, I’d like to get it into the hands of other CKB builders and see where it can genuinely help.</p>
+<p>If you’re building on CKB and would like people to try your application, drop your app link below. I’d be happy to help set up a trial.</p>
+<p>You can also try the QuotaCell walkthrough and let me know what feels unclear or cumbersome.</p>
+<aside class="onebox allowlistedgeneric" data-onebox-src="https://trycove.netlify.app">
+  <header class="source">
+
+      <a href="https://trycove.netlify.app" target="_blank" rel="noopener nofollow ugc">trycove.netlify.app</a>
+  </header>
+
+  <article class="onebox-body">
+    
+
+<h3><a href="https://trycove.netlify.app" target="_blank" rel="noopener nofollow ugc">Trycove — CKB product connections</a></h3>
+
+  <p>Browse source-backed problem groups, explore product needs and capabilities, and inspect saved connection evidence.</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+            <p><small>2 posts - 2 participants</small></p>
+            <p><a href="https://talk.nervos.org/t/introducing-trycove-what-happens-after-a-ckb-project-ships/11425">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/introducing-trycove-what-happens-after-a-ckb-project-ships/11425</link>
+          <pubDate>Fri, 04 Dec 2026 12:44:09 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11425</guid>
+          <source url="https://talk.nervos.org/t/introducing-trycove-what-happens-after-a-ckb-project-ships/11425.rss">Introducing Trycove: What happens after a CKB project ships?</source>
+        </item>
         <item>
           <title>UTXOPlay - A Community-led Future: Looking for Co-founders</title>
           <dc:creator><![CDATA[ArthurZhang]]></dc:creator>
@@ -56,7 +445,7 @@
 <p>总的来说，在各大公链未完成抗量子升级之前，可以让所有人实现稳定币的抗量子。</p>
 <p>再者，抗量子极大可能成为本轮叙事的主题，建议官方 社区把握机会，积极构建抗量子叙事的行动。</p>
 <p>随笔几句，不成章法，望多包涵。</p>
-            <p><small>1 post - 1 participant</small></p>
+            <p><small>2 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/topic/11422">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/topic/11422</link>
@@ -364,7 +753,7 @@ npm run build
 <p>I would be particularly interested in hearing from community members who are already implementing combined yield strategies with their own funds.</p>
 <p>Actual returns, practical experience, limitations and even negative experiences would be extremely valuable.</p>
 <p>Thank you in advance for your time and feedback!</p>
-            <p><small>2 posts - 2 participants</small></p>
+            <p><small>3 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/title-ckb-defi-current-yield-opportunities-ickb-fiber-network-and-combined-strategies/11418">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/title-ckb-defi-current-yield-opportunities-ickb-fiber-network-and-combined-strategies/11418</link>
@@ -3171,7 +3560,7 @@ Revision (v2): following the committe…
 <p>I will provide weekly progress updates on Nervos Talk and publish a final report comparing proposed and completed deliverables, actual funding usage, reproducibility results, and developer feedback.</p>
 <p>The objective is to establish one verified browser recovery workflow that other Fiber developers can inspect, reproduce, and evaluate before considering more complex channel-recovery scenarios.</p>
 <p>Thank you for considering the proposal. I particularly welcome feedback from Fiber maintainers and developers of browser-based Fiber applications on whether this recovery workflow would be useful and appropriately scoped for Spark.</p>
-            <p><small>1 post - 1 participant</small></p>
+            <p><small>2 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/spark-program-fibercontinuity-browser-based-fiber-node-backup-and-recovery/11396">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/spark-program-fibercontinuity-browser-based-fiber-node-backup-and-recovery/11396</link>
@@ -3754,7 +4143,7 @@ The Spark Program and the Community Fund DAO have three years of funding history
 <p>- week 4: closing report, handover to the community</p>
 <p>Repo: <a href="https://github.com/thenotespublisher/ckb-funding-tracker" class="inline-onebox" rel="noopener nofollow ugc">GitHub - thenotespublisher/ckb-funding-tracker · GitHub</a> (MIT, public from day one)</p>
 <p>Contact: DM here on Nervos Talk.</p>
-            <p><small>3 posts - 2 participants</small></p>
+            <p><small>4 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381</link>
@@ -4830,7 +5219,7 @@ While I’…
 <li><strong>Email:</strong> <a href="mailto:contact@ilelabs.org">contact@ilelabs.org</a></li>
 <li><strong>Discord:</strong> emmzy_code01</li>
 </ul>
-            <p><small>1 post - 1 participant</small></p>
+            <p><small>2 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/spark-program-sigsheet-a-unified-standard-for-signing-ckb-multisig-transactions/11369">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/spark-program-sigsheet-a-unified-standard-for-signing-ckb-multisig-transactions/11369</link>
@@ -4909,115 +5298,6 @@ While I’…
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11368</guid>
           <source url="https://talk.nervos.org/t/oracell-contention-free-witness-oracle-for-nervos-ckb-phase-1-mvp-live-on-pudge-feedback-welcome/11368.rss">Oracell: Contention-Free Witness Oracle for Nervos CKB (Phase 1 MVP Live on Pudge — Feedback Welcome)</source>
-        </item>
-        <item>
-          <title>Crowns: a live 3D car race on CKB where the chain is the referee</title>
-          <dc:creator><![CDATA[Kaylah]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>Hi everyone <img src="https://talk.nervos.org/images/emoji/apple/waving_hand.png?v=15" title=":waving_hand:" class="emoji" alt=":waving_hand:" loading="lazy" width="20" height="20"> I’m Chioma, a builder in the CKBuilders program. I’ve been building <strong>Crowns</strong>, a real-time 3D car race where players put CKB on the line and the chain decides who won. It’s live on testnet, and I’d love for you to race it and tell me what you think.</p>
-<p><strong>Play:</strong> <a href="https://keepers-relay.vercel.app" rel="noopener nofollow ugc">https://keepers-relay.vercel.app</a> (testnet)<br>
-<strong>Code:</strong> <a href="https://github.com/Kaylahray/keepers_relay" class="inline-onebox" rel="noopener nofollow ugc">GitHub - Kaylahray/keepers_relay: Crowns: live 3D car races on Nervos CKB. 2–5 players race 3 laps for a shared pot; each phone signs its own moves, and the chain replays the whole race before paying the winner. Rust rules on CKB-VM and in WebAssembly, Spore trophies, testnet. · GitHub</a><br>
-<strong>Build thread:</strong> <a href="https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/45" class="inline-onebox" rel="noopener nofollow ugc">Crowns: a live multiplayer skill game where CKB-VM replays every run · Issue #45 · Nervos-Community-Catalyst/CKBuilder-projects · GitHub</a></p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/b/b19e2a2ace5ed363e677ddf14c3ddd79ec040598.jpeg" data-download-href="https://talk.nervos.org/uploads/default/b19e2a2ace5ed363e677ddf14c3ddd79ec040598" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/b/b19e2a2ace5ed363e677ddf14c3ddd79ec040598_2_690x287.jpeg" alt="image" data-base62-sha1="plhntnm85T63lI6wLbAh5VpkXJS" width="690" height="287" srcset="https://talk.nervos.org/uploads/default/optimized/2X/b/b19e2a2ace5ed363e677ddf14c3ddd79ec040598_2_690x287.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/b/b19e2a2ace5ed363e677ddf14c3ddd79ec040598_2_1035x430.jpeg 1.5x, https://talk.nervos.org/uploads/default/original/2X/b/b19e2a2ace5ed363e677ddf14c3ddd79ec040598.jpeg 2x" data-dominant-color="34261B"></a></div><p></p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/b/bafd9761c0496ef27e276b67b392b70987531956.jpeg" data-download-href="https://talk.nervos.org/uploads/default/bafd9761c0496ef27e276b67b392b70987531956" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/b/bafd9761c0496ef27e276b67b392b70987531956_2_690x326.jpeg" alt="image" data-base62-sha1="qGc7Q0GzNmfS5VzOJfH8sULsEnk" width="690" height="326" srcset="https://talk.nervos.org/uploads/default/optimized/2X/b/bafd9761c0496ef27e276b67b392b70987531956_2_690x326.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/b/bafd9761c0496ef27e276b67b392b70987531956_2_1035x489.jpeg 1.5x, https://talk.nervos.org/uploads/default/original/2X/b/bafd9761c0496ef27e276b67b392b70987531956.jpeg 2x" data-dominant-color="141617"></a></div><p></p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/d/de42b120cb32ac71442c11aae56d39eb9f59b86e.png" data-download-href="https://talk.nervos.org/uploads/default/de42b120cb32ac71442c11aae56d39eb9f59b86e" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/d/de42b120cb32ac71442c11aae56d39eb9f59b86e_2_690x348.png" alt="image" data-base62-sha1="vIcSSFIZnky6u1MvhdvrHeVsVT8" width="690" height="348" srcset="https://talk.nervos.org/uploads/default/optimized/2X/d/de42b120cb32ac71442c11aae56d39eb9f59b86e_2_690x348.png, https://talk.nervos.org/uploads/default/optimized/2X/d/de42b120cb32ac71442c11aae56d39eb9f59b86e_2_1035x522.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/d/de42b120cb32ac71442c11aae56d39eb9f59b86e.png 2x" data-dominant-color="282A1B"></a></div><p></p>
-<h2><a name="p-27812-why-i-built-it-1" class="anchor" href="https://talk.nervos.org#p-27812-why-i-built-it-1" aria-label="Heading link"></a>Why I built it</h2>
-<p>In most online games with money on them, you have to trust the server. It holds the money, it decides who won, and you can’t check either. I wanted a fast, real-time game where <strong>nobody</strong> has to be trusted: not me, not the server. The chain holds the money and replays the race itself before it pays anyone.</p>
-<h2><a name="p-27812-what-it-is-2" class="anchor" href="https://talk.nervos.org#p-27812-what-it-is-2" aria-label="Heading link"></a>What it is</h2>
-<p>A race for 2 to 5 players: 3 laps, everyone driving at the same time, with items, boosts and crashes. Races come in two kinds:</p>
-<ul>
-<li><strong>Entry races:</strong> everyone puts in the same entry fee in CKB, and the winner takes the whole pot.</li>
-<li><strong>Sponsored races:</strong> the host puts up the prize and <strong>you join free</strong>. You only lock a deposit for your seat, and it all comes back after the race.</li>
-</ul>
-<p>In the game:</p>
-<ul>
-<li><strong>3 tracks:</strong> Harbour Loop (the fast one), Switchback Hill (tight hairpins) and Old Town (narrow streets), each with its own scenery.</li>
-<li><strong>8 items</strong> from pads on the road: Ram, Slick, Jolt, Barricade, Crown Rush, Ward, Patch and Draft. Crashes and hits cost health, and a wrecked car stops for a moment before it rejoins.</li>
-<li><strong>Phone or computer:</strong> on a phone, touch the left or right side of the screen to steer, with buttons for boost and brake. On a computer, use the keyboard.</li>
-<li><strong>Free practice</strong> against two bots on the same rules, with no wallet.</li>
-<li><strong>Trophies:</strong> win a race and claim a trophy, a Spore you own. You can only get one for a race you really won, and the CKB inside it stays yours.</li>
-<li><strong>Profiles:</strong> claim an <span class="mention">@username</span>, which is a cell you own on chain. Upload a picture or pick a ready-made look, and it’s minted as a Spore you own and set as your profile picture. Your trophies, wins and crown shards show on your profile and on the leaderboard.</li>
-<li><strong>Replays:</strong> anyone can open a finished race, see each driver’s time, shards and moves, and watch it again in 3D, rebuilt from the moves stored on chain.</li>
-</ul>
-<h2><a name="p-27812-how-a-race-works-3" class="anchor" href="https://talk.nervos.org#p-27812-how-a-race-works-3" aria-label="Heading link"></a>How a race works</h2>
-<ol>
-<li><strong>Host:</strong> someone opens a race and picks the track, the number of seats and when it starts (5 to 60 minutes). They either set an entry fee, or sponsor a prize and let players in free.</li>
-<li><strong>Join:</strong> players take a seat. Each player who joins takes a fifth off the time left.</li>
-<li><strong>Start:</strong> when the clock reaches zero, everyone is taken into the race at the same moment, with a 10-second countdown.</li>
-<li><strong>Payout:</strong> when the race ends, the winner is paid automatically. If nobody finishes, everyone gets their money back, and a sponsor gets their prize back.</li>
-</ol>
-<p>Your wallet only asks you once, when you join. While you race, your browser signs your moves with a temporary session key, so there are no popups mid-race.</p>
-<h2><a name="p-27812-how-ckb-makes-it-fair-4" class="anchor" href="https://talk.nervos.org#p-27812-how-ckb-makes-it-fair-4" aria-label="Heading link"></a>How CKB makes it fair</h2>
-<ul>
-<li><strong>No one holds the money.</strong> The host’s CKB sits in a match cell and each player’s in their own seat cell, all locked by the match script, <code>live-match</code>. Not me, not the server.</li>
-<li><strong>The chain is the referee.</strong> The finish transaction carries every car’s moves. <code>live-match</code> <strong>spawns the game script</strong> with <code>ckb-script-ipc</code> and calls it like a function: <code>judge(record)</code> replays the whole race tick by tick and returns each car’s place. Only then does <code>live-match</code> pay out.</li>
-<li><strong>Nobody can fake a win.</strong> Each player’s moves are signed by their own session key, and the script checks the winner’s signature. The race server (a small relay) passes moves between phones in real time, but it can’t invent them.</li>
-<li><strong>Money can’t get stuck.</strong> If the relay disappears, every entry can go back to its owner after a timeout the chain enforces, with nobody else’s signature.</li>
-<li><strong>Sponsored races can’t be farmed.</strong> Joining one needs a username cell in your wallet, which the chain checks through a cell dep, and the chain refuses one wallet taking two seats in a prize race.</li>
-<li><strong>One set of rules everywhere.</strong> The race rules are one Rust crate with integer maths only, compiled to RISC-V for CKB-VM and to WebAssembly for the browser and the relay, so all three always agree on who won.</li>
-<li><strong>Anyone can check it.</strong> The results page reads the moves from the finish transaction, replays the race in your browser and checks it against who the chain paid.</li>
-</ul>
-<h2><a name="p-27812-status-on-testnet-5" class="anchor" href="https://talk.nervos.org#p-27812-status-on-testnet-5" aria-label="Heading link"></a>Status on testnet</h2>
-<ul>
-<li>live-match (type ID): <code>0xcf2c00c07441a48baeb76284e8edb8d10c6e016865c3eb6b1f87ad3b57a146b7</code></li>
-<li>Latest upgrade, sponsored races (22 Nov): <a href="https://testnet.explorer.nervos.org/transaction/0x4e13e90fccc84eed10f25a749daf0a14beb27566fd575ab66f292827d2b557d4" rel="noopener nofollow ugc">0x4e13e90f…57d4</a></li>
-<li>First sponsored race: a 100 CKB prize, and the winner got their deposit back plus the prize. <strong>70,475,122 cycles</strong>: <a href="https://testnet.explorer.nervos.org/transaction/0x8e3bca4466a106ec3196aa2aa9877262cd1f1c774c3215f12f5a69935b0af623" rel="noopener nofollow ugc">0x8e3bca44…f623</a></li>
-<li>A close entry race on 23 Nov: won by 1.5 seconds with 251 signed moves, and the whole race was replayed on chain before paying 200 CKB. <strong>65,322,821 cycles</strong>: <a href="https://testnet.explorer.nervos.org/transaction/0xcef2e225ff74fc17a19020de74a58ba166324b3412f85f579a42a34c316ad515" rel="noopener nofollow ugc">0xcef2e225…d515</a></li>
-<li>49 transaction tests in <code>ckb-testtool</code> on the real RISC-V binaries, plus an OffCKB devnet test of seven full races with a real relay and bot drivers.</li>
-</ul>
-<p>The cycle counts above are the chain’s own. You can check them yourself: paste either hash into <a href="https://ckb-cycle-tools.vercel.app/?tx=0xcef2e225ff74fc17a19020de74a58ba166324b3412f85f579a42a34c316ad515" rel="noopener nofollow ugc">ckb-cycle-tools</a>. It replays the finish in your browser and splits it per script: for the 23 Nov race, <code>live-match</code> and the game it spawns are 63.5M of the 65.3M (97.3%), and the replay matches the node’s total exactly. The worst case (5 cars, full 3 minutes, twistiest track) is about 141M in my tests.</p>
-<h2><a name="p-27812-things-i-learned-on-ckb-6" class="anchor" href="https://talk.nervos.org#p-27812-things-i-learned-on-ckb-6" aria-label="Heading link"></a>Things I learned on CKB</h2>
-<ul>
-<li><strong>Spawn and IPC make a game a library.</strong> <code>live-match</code> doesn’t know anything about racing. It only asks a game script “who won?”. Any game that serves the same trait could use the same match script and its money rules.</li>
-<li><strong>Same result everywhere needs integer maths.</strong> One float anywhere and the phone and the chain would disagree. Fixed ticks and integer maths keep the browser, the relay and CKB-VM in step.</li>
-<li><strong>Profile the spawned script on its own.</strong> In a spawn, the match script is the parent (VM 0) and the game is a child (VM 1), so a plain profile only sees the parent. With <code>ckb-debugger --vm-id 1</code> and <a href="https://github.com/luongthanhtung03/ckb-cycle-tools" rel="noopener nofollow ugc">ckb-cycle-tools</a>, which can profile a spawned script on its own, I found that about half of the game’s cycles go to one function that finds the nearest point on the track. That’s where my next cut goes.</li>
-<li><strong>A cell dep is a free check.</strong> The sponsored-race username pass is read as a cell dep, so it costs the player nothing and the cell isn’t spent.</li>
-<li><strong>Signing live moves needs ordering.</strong> I found that key presses sent as separate web requests could reach the relay out of order. The phone then refused to sign a list it didn’t recognise, and a winner could lose the prize. Now each phone has one WebSocket, and every press is numbered.</li>
-</ul>
-<h2><a name="p-27812-what-it-doesnt-do-yet-7" class="anchor" href="https://talk.nervos.org#p-27812-what-it-doesnt-do-yet-7" aria-label="Heading link"></a>What it doesn’t do yet</h2>
-<ul>
-<li><strong>One relay.</strong> Only my relay runs races today. It can’t cheat, but if it’s down, races wait for the timeout refund.</li>
-<li><strong>Reload mid-race:</strong> a driver who reloads gets back into the race, but can’t sign the moves made before the reload yet.</li>
-<li><strong>Usernames</strong> are checked as free by the app before you claim one. Making that fully on chain is next.</li>
-<li><strong>Looks:</strong> each car is just its seat’s colour. Car skins you own as Spores, richer environments and real car models are next.</li>
-</ul>
-<h2><a name="p-27812-what-id-love-feedback-on-8" class="anchor" href="https://talk.nervos.org#p-27812-what-id-love-feedback-on-8" aria-label="Heading link"></a>What I’d love feedback on</h2>
-<ul>
-<li>How does racing feel on your phone? Is the steering responsive, and is the lag OK?</li>
-<li>Is anything confusing for someone new to CKB?</li>
-<li>About half the replay is a nearest-point search on the track. Has anyone made a search like this cheaper in CKB-VM?</li>
-<li>Each phone signs its moves with a session key, and the chain checks only the winner’s signature before paying. Do you see a gap in that, or a more CKB-native way to do it?</li>
-</ul>
-<p>It’s on <strong>testnet</strong>. Look for the gold <strong>Free entry</strong> races: you can join those without paying anything. Or grab some testnet CKB from the faucet and host your own, and share the link with friends: it shows a preview card of the race.</p>
-<p>Thanks for reading! <img src="https://talk.nervos.org/images/emoji/apple/chequered_flag.png?v=15" title=":chequered_flag:" class="emoji" alt=":chequered_flag:" loading="lazy" width="20" height="20"></p>
-            <p><small>7 posts - 4 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/crowns-a-live-3d-car-race-on-ckb-where-the-chain-is-the-referee/11367">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/crowns-a-live-3d-car-race-on-ckb-where-the-chain-is-the-referee/11367</link>
-          <pubDate>Tue, 24 Nov 2026 16:04:46 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11367</guid>
-          <source url="https://talk.nervos.org/t/crowns-a-live-3d-car-race-on-ckb-where-the-chain-is-the-referee/11367.rss">Crowns: a live 3D car race on CKB where the chain is the referee</source>
-        </item>
-        <item>
-          <title>Dao提案的价值</title>
-          <dc:creator><![CDATA[hao_zhang]]></dc:creator>
-          <category>CKB Community Fund DAO</category>
-          <description><![CDATA[
-            <p>随着AI开发的发展，构建代码工作量的价值到底怎么衡量的，dao的这些提案，除了没有人用以外，代码开发的工作量本身真的值他们提案想要的那些钱吗？</p>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/dao/11365">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/dao/11365</link>
-          <pubDate>Tue, 24 Nov 2026 09:05:17 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11365</guid>
-          <source url="https://talk.nervos.org/t/dao/11365.rss">Dao提案的价值</source>
         </item>
   </channel>
 </rss>
