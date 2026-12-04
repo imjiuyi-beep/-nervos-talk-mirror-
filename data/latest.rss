@@ -5,8 +5,240 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Thu, 03 Dec 2026 13:42:56 +0000</lastBuildDate>
+      <lastBuildDate>Fri, 04 Dec 2026 07:44:23 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>UTXOPlay - A Community-led Future: Looking for Co-founders</title>
+          <dc:creator><![CDATA[ArthurZhang]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>Hi, community</p>
+<p>During its brief initial launch, UTXOPlay hosted 16 games and recorded over 200 plays.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/2/2c24133baab36e69335cf9320e2f1b338ce8bd1c.jpeg" data-download-href="https://talk.nervos.org/uploads/default/2c24133baab36e69335cf9320e2f1b338ce8bd1c" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/2/2c24133baab36e69335cf9320e2f1b338ce8bd1c_2_690x388.jpeg" alt="image" data-base62-sha1="6iuiyxnzQHakuqF79VbYAozeYuE" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/2/2c24133baab36e69335cf9320e2f1b338ce8bd1c_2_690x388.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/2/2c24133baab36e69335cf9320e2f1b338ce8bd1c_2_1035x582.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/2/2c24133baab36e69335cf9320e2f1b338ce8bd1c_2_1380x776.jpeg 2x" data-dominant-color="5D5D82"></a></div><p></p>
+<p>However, with my growing commitments to CellScript and protocol development, I am considering handing over much of UTXOPlay’s governance and development to the wider community. I am therefore looking for co-founders to take the lead and share the workload.</p>
+<p>My only essential requirement is a genuine passion for games.</p>
+<p>The vision for UTXOPlay remains unchanged:</p>
+<ul>
+<li><strong>From the community, by the community, for the community.</strong></li>
+<li><strong>Community-driven rather than profit-driven.</strong></li>
+<li><strong>Both a blockchain gaming platform and a testing ground for emerging technologies.</strong></li>
+</ul>
+<p>Should UTXOPlay generate profits, 100% of its net profits will be allocated to two funds: a Development Fund (DevFund) and an Ecosystem Fund (EcoFund).</p>
+<p>I will remain actively involved and continue providing technical support, including:</p>
+<ul>
+<li>Overall architectural design.</li>
+<li>Stateful NFT channels powered by Spore V3 (coming soon) and Morph, with potential Fiber routing integration further down the line.</li>
+<li>Myelin integration and the technological possibilities outlined in my <a href="https://talk.nervos.org/t/myelin-is-in-production-where-could-it-take-us-next/11090">Myelin roadmap</a>.</li>
+</ul>
+<p>Also, please note that UTXOPlay is currently offline, as my personal cloud resources have expired. The domain is currently under my personal ownership and can be transferred to community custody at any time. The source code is publicly available on <a href="https://github.com/UTXOPlay/UTXOPlay?utm_source=chatgpt.com">GitHub</a>.</p>
+<p>Going forward, we will likely need dedicated cloud infrastructure to operate UTXOPlay. If anyone in the community would be willing to sponsor or provide cloud resources, that would be greatly appreciated.</p>
+<p>If you share this vision, I’d love to hear from you and build alongside you.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/6/6f5e6b03512532b6e155e78ea2b067fb1380c25d.jpeg" data-download-href="https://talk.nervos.org/uploads/default/6f5e6b03512532b6e155e78ea2b067fb1380c25d" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/6/6f5e6b03512532b6e155e78ea2b067fb1380c25d_2_666x500.jpeg" alt="image" data-base62-sha1="fTdhUvnEuIOK05nN4wxU977JV8x" width="666" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/6/6f5e6b03512532b6e155e78ea2b067fb1380c25d_2_666x500.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/6/6f5e6b03512532b6e155e78ea2b067fb1380c25d_2_999x750.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/6/6f5e6b03512532b6e155e78ea2b067fb1380c25d_2_1332x1000.jpeg 2x" data-dominant-color="5B5C8C"></a></div><p></p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/utxoplay-a-community-led-future-looking-for-co-founders/11423">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/utxoplay-a-community-led-future-looking-for-co-founders/11423</link>
+          <pubDate>Fri, 04 Dec 2026 07:44:23 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11423</guid>
+          <source url="https://talk.nervos.org/t/utxoplay-a-community-led-future-looking-for-co-founders/11423.rss">UTXOPlay - A Community-led Future: Looking for Co-founders</source>
+        </item>
+        <item>
+          <title>稳定币抗量子应对</title>
+          <dc:creator><![CDATA[imjiuyi]]></dc:creator>
+          <category>Infrastructure</category>
+          <description><![CDATA[
+            <p>近日，关于抗量子的话题，热度甚嚣尘上，尤其是BTC ETH受到了极大的影响。公链升级抗量子是一个过程，很难一蹴而就。</p>
+<p>但是，对于稳定币方面来讲，Nervos是否可以借此机会，积极主动一些，和Tether Circle这两个稳定币发型方，进行沟通，实现在Nervos发型稳定币。这不仅仅是对Nervos大有益处，更是对行业所有人 所有主体，都有好处的一件事情。</p>
+<p>当然，这其中肯定会面临一些问题，发型商的顾虑 各大平台的兼容 等等，</p>
+<p>总的来说，在各大公链未完成抗量子升级之前，可以让所有人实现稳定币的抗量子。</p>
+<p>再者，抗量子极大可能成为本轮叙事的主题，建议官方 社区把握机会，积极构建抗量子叙事的行动。</p>
+<p>随笔几句，不成章法，望多包涵。</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/topic/11422">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/topic/11422</link>
+          <pubDate>Fri, 04 Dec 2026 05:56:30 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11422</guid>
+          <source url="https://talk.nervos.org/t/topic/11422.rss">稳定币抗量子应对</source>
+        </item>
+        <item>
+          <title>Spark Program | PayMOD: Top-Down Action-Adventure Extraction Game on CKB</title>
+          <dc:creator><![CDATA[hardik]]></dc:creator>
+          <category>Spark Program</category>
+          <description><![CDATA[
+            <h1><a name="p-28051-paymod-top-down-action-adventure-extraction-game-with-on-ckb-1" class="anchor" href="https://talk.nervos.org#p-28051-paymod-top-down-action-adventure-extraction-game-with-on-ckb-1" aria-label="Heading link"></a>PayMOD: top-down action-adventure extraction game with on CKB</h1>
+<h2><a name="p-28051-project-paymod-2" class="anchor" href="https://talk.nervos.org#p-28051-project-paymod-2" aria-label="Heading link"></a><strong>Project:</strong> PayMOD</h2>
+<p><strong>Applicant:</strong> Hardik Azmi (<code>DegenerateAlchemist</code> on GitHub: <a href="https://github.com/DegenerateAlchemist" class="inline-onebox" rel="noopener nofollow ugc">DegenerateAlchemist (Yugi) · GitHub</a> )<br>
+<strong>Category:</strong> CKB Application / Gaming &amp; State Primitives<br>
+<strong>Live Demo:</strong> <a href="https://paymod.xyz" rel="noopener nofollow ugc">https://paymod.xyz</a><br>
+<strong>Repository:</strong> <a href="https://github.com/DegenerateAlchemist/paymod" class="inline-onebox" rel="noopener nofollow ugc">GitHub - DegenerateAlchemist/paymod · GitHub</a><br>
+<strong>License:</strong> MIT<br>
+<strong>Funding requested:</strong> $800 USD equivalent in CKB<br>
+<strong>Timeline:</strong> 4 weeks<br>
+<strong>Contact:</strong> Nervos Talk</p>
+<h2><a name="p-28051-team-3" class="anchor" href="https://talk.nervos.org#p-28051-team-3" aria-label="Heading link"></a>Team</h2>
+<ul>
+<li><strong>Applicant:</strong> Hardik Azmi (<code>DegenerateAlchemist</code> on GitHub: <a href="https://github.com/DegenerateAlchemist" class="inline-onebox" rel="noopener nofollow ugc">DegenerateAlchemist (Yugi) · GitHub</a> )</li>
+<li><strong>Role:</strong> Full-stack and smart contract developer</li>
+<li><strong>Contact:</strong> Nervos Talk</li>
+<li><strong>Background:</strong> I built Stellar Kit, an open-source tool for building, deploying and simulating smart contracts on Stellar that was funded by Stellar WA. I have also built solutions across Solana, Stellar/Soroban, Sui and EVM. On CKB, I built the ServiceSeal Type Script and TypeScript core ( <a href="https://github.com/DegenerateAlchemist/service-seal" class="inline-onebox" rel="noopener nofollow ugc">GitHub - DegenerateAlchemist/service-seal · GitHub</a> ) as well as PayMOD (<code>paymod-street-lock</code> in Rust and the live Spore web app at <code>https://paymod.xyz</code>).</li>
+</ul>
+<hr>
+<h2><a name="p-28051-overview-4" class="anchor" href="https://talk.nervos.org#p-28051-overview-4" aria-label="Heading link"></a>Overview</h2>
+<p>PayMOD is a top-down action-adventure extraction game on Nervos CKB where player gear lives as native Spore DOBs backed by real CKB capacity (<code>200</code>, <code>400</code> or <code>650 CKB</code>). Players run three maps, loot chests for reputation and avoid patrolling Men of Darkness (MOD). When a player sells gear in Stash or gets caught and sells an item to cover street tax (<code>65 / 85 / 120 CKB</code>), they do not wait on a marketplace buyer: CKB melts the Spore cell on-chain and returns the underlying CKBytes directly to their wallet (or splits tax to the Mod treasury and change back to the player in one atomic transaction). This grant funds wiring our deployed <code>paymod-street-lock</code> Rust script into live browser run-escrow transactions, expanding adversarial CKB-VM tests, running a public Pudge Testnet playtest and publishing a verifiable walkthrough report.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/c/cefcbab22d73cd334b6359d839fa57d0ab8bcd69.jpeg" data-download-href="https://talk.nervos.org/uploads/default/cefcbab22d73cd334b6359d839fa57d0ab8bcd69" title="paymod"><img src="https://talk.nervos.org/uploads/default/optimized/2X/c/cefcbab22d73cd334b6359d839fa57d0ab8bcd69_2_690x487.jpeg" alt="paymod" data-base62-sha1="tx5PoiaPFEF0NdryKzYY88I7d6V" width="690" height="487" srcset="https://talk.nervos.org/uploads/default/optimized/2X/c/cefcbab22d73cd334b6359d839fa57d0ab8bcd69_2_690x487.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/c/cefcbab22d73cd334b6359d839fa57d0ab8bcd69_2_1035x730.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/c/cefcbab22d73cd334b6359d839fa57d0ab8bcd69_2_1380x974.jpeg 2x" data-dominant-color="908B58"></a></div><p></p>
+<hr>
+<h2><a name="p-28051-why-ckb-and-spore-protocol-5" class="anchor" href="https://talk.nervos.org#p-28051-why-ckb-and-spore-protocol-5" aria-label="Heading link"></a>Why CKB and Spore Protocol</h2>
+<p>In most web3 games, “on-chain gear” is a static token ID whose value depends entirely on secondary market liquidity. On CKB, every Spore cell physically holds CKBytes:</p>
+<ul>
+<li><strong>Selling = Melting back to CKB (Guaranteed Floor):</strong> Every PayMOD item (<code>Burner Phone 200 CKB</code>, <code>Gold Chain 400 CKB</code>, <code>Loaded Case 650 CKB</code>) stores real CKB capacity inside its Spore cell. Selling an item in Stash melts the Spore via <code>@ckb-ccc/spore</code> and unlocks 100% of its CKB back to the player with zero counterparty or liquidity pool required.</li>
+<li><strong>Non-Custodial Ownership &amp; Tradable Gear:</strong> Because each minted phone, gold chain or loaded case is a standard native Spore DOB living in the player’s own wallet, items can be freely transferred or traded across any Spore-compatible CKB wallet or marketplace while still keeping their meltable CKB floor.</li>
+<li><strong>Atomic Melt-to-Pay and <code>POCKET_SHAVE</code>:</strong> When caught by a Mod, a player can melt a <code>400 CKB</code> or <code>650 CKB</code> Spore in one CKB transaction to pay the street tax (<code>65 / 85 / 120 CKB</code>) and keep the remaining CKB; otherwise they can risk a timed Bolt escape where <code>paymod-street-lock</code> shaves only the surplus above <code>200 CKB</code> while preserving the base Spore NFT.</li>
+<li><strong>Single-Transaction Run Escrow and <code>TIMEOUT_RESCUE</code>:</strong> CKB’s Cell model lets <code>paymod-street-lock</code> inspect inputs, outputs, capacities and relative block-height <code>since</code> locks in one deterministic transaction. Even if a player closes their browser mid-run, <code>TIMEOUT_RESCUE</code> (<code>50</code> blocks via <code>since</code>) lets the owner reclaim their locked Spore cell without platform permission.</li>
+</ul>
+<hr>
+<h2><a name="p-28051-live-today-vs-grant-scope-6" class="anchor" href="https://talk.nervos.org#p-28051-live-today-vs-grant-scope-6" aria-label="Heading link"></a>Live Today vs Grant Scope</h2>
+<h3><a name="p-28051-already-built-and-live-before-this-request-7" class="anchor" href="https://talk.nervos.org#p-28051-already-built-and-live-before-this-request-7" aria-label="Heading link"></a>Already Built and Live Before This Request</h3>
+<ol>
+<li><strong>Live Web Game (<code>https://paymod.xyz</code>):</strong>
+<ul>
+<li>Top-down Canvas engine with three maps (<code>Summer Turf</code>, <code>Crystal Plains</code>, <code>Poison Swamp</code>), vision-cone stealth detection, timed Bolt escape mini-game, audio synthesizer and responsive desktop plus mobile portrait/landscape controls (D-pad and joystick).</li>
+<li>Wallet integration via <code>@ckb-ccc/connector-react</code> and <code>@ckb-ccc/spore</code> supporting live Pudge Testnet Spore minting, Spore melting and street tax transfers.</li>
+</ul>
+</li>
+<li><strong>Rust Smart Contract (<code>contracts/paymod-street-lock</code>):</strong>
+<ul>
+<li>Compiled <code>no_std</code> CKB Lock Script implementing four unlock paths (<code>TIMEOUT_RESCUE</code>, <code>CLEAN_ESCAPE</code>, <code>PAY_MOD</code> and <code>POCKET_SHAVE</code>) plus cross-group double-counting prevention.</li>
+<li>Deployed on Pudge Testnet (<code>deployments.testnet.json</code>):
+<ul>
+<li><code>txHash</code>: <code>0x340ced3764f394e18657b278ca426a0a4646ecce744ad263ef616870f0c85db5</code></li>
+<li><code>codeHash</code>: <code>0xbc1e44831a415d7baced7f25a741ff433f881d6049c1500c131ac54fa00c44d9</code> (<code>hashType: data2</code>, <code>30,592</code> bytes)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>CKB-VM Integration Tests (<code>tests/src/tests.rs</code>):</strong>
+<ul>
+<li>3 passing <code>ckb-testtool</code> tests covering <code>PAY_MOD</code>, atomic Melt-to-Pay, <code>POCKET_SHAVE</code> floor preservation, <code>TIMEOUT_RESCUE</code> and unauthorized rejection.</li>
+</ul>
+</li>
+</ol>
+<h3><a name="p-28051-what-this-grant-funds-4-weeks-8" class="anchor" href="https://talk.nervos.org#p-28051-what-this-grant-funds-4-weeks-8" aria-label="Heading link"></a>What This Grant Funds (4 Weeks)</h3>
+<p>Right now, the live browser app executes standard <code>@ckb-ccc/spore</code> mint/melt and treasury tax transfers, while <code>paymod-street-lock</code> is verified in <code>ckb-testtool</code> and deployed on Testnet. The grant funds closing that gap and validating real player runs on Pudge Testnet:</p>
+<ol>
+<li><strong>Week 1: Live Run-Lock &amp; Atomic Settlement Integration (<code>web</code> + <code>paymod-street-lock</code>)</strong>
+<ul>
+<li>Build CCC transaction builders in the frontend to lock equipped Spore gear under <code>paymod-street-lock</code> when starting a run.</li>
+<li>Wire all four on-chain exits (<code>CLEAN_ESCAPE</code>, <code>PAY_MOD</code>, atomic Melt-to-Pay and <code>POCKET_SHAVE</code>) plus a UI button to trigger <code>TIMEOUT_RESCUE</code> if a previous run cell was left locked past <code>50</code> blocks.</li>
+</ul>
+</li>
+<li><strong>Week 2: Adversarial CKB-VM Test Expansion &amp; Explorer Telemetry</strong>
+<ul>
+<li>Expand <code>ckb-testtool</code> tests for cross-group replay attempts, under-floor <code>POCKET_SHAVE</code> outputs, malformed <code>since</code> values and short tax payments.</li>
+<li>Measure and document CKB-VM cycle counts and occupied CKB capacity per transition in <code>CONTRACT_NOTES.md</code>.</li>
+<li>Surface direct Pudge Testnet Explorer links for every run-lock, pay, melt and rescue transaction in the in-game UI.</li>
+</ul>
+</li>
+<li><strong>Week 3: Public Pudge Testnet Playtest (15 to 25 Testers)</strong>
+<ul>
+<li>Run an open Testnet playtest across desktop and mobile browsers (including JoyID passkey signing), publishing a simple faucet-to-first-run guide.</li>
+<li>Collect real Testnet transaction hashes and UX drop-off data (wallet connect, mint, lock, shakedown signing) and fix friction discovered during live testing.</li>
+</ul>
+</li>
+<li><strong>Week 4: Final Verification Package &amp; Demo Video</strong>
+<ul>
+<li>Record an unedited 2-minute screen walkthrough showing JoyID connect, Spore mint, <code>paymod-street-lock</code> run lock, Mod shakedown settlement, <code>TIMEOUT_RESCUE</code> and Explorer verification.</li>
+<li>Publish the closing report on Nervos Talk with Testnet transaction hashes, cycle measurements and playtest results.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2><a name="p-28051-verification-pudge-testnet-proofs-9" class="anchor" href="https://talk.nervos.org#p-28051-verification-pudge-testnet-proofs-9" aria-label="Heading link"></a>Verification &amp; Pudge Testnet Proofs</h2>
+<p>Reviewers can inspect both the live game and the local Rust contract today:</p>
+<ol>
+<li>
+<p><strong>Play the live Testnet build:</strong> Open <a href="https://paymod.xyz" rel="noopener nofollow ugc">https://paymod.xyz</a>, connect a Pudge Testnet wallet (such as JoyID), mint a <code>Burner Phone (200 CKB)</code> in Stash, start a run and trigger a Mod encounter to pay or melt on-chain.</p>
+</li>
+<li>
+<p><strong>Check the deployed contract on Pudge Testnet Explorer:</strong></p>
+<ul>
+<li>Deployment tx: <code>0x340ced3764f394e18657b278ca426a0a4646ecce744ad263ef616870f0c85db5</code></li>
+<li>Code hash (<code>data2</code>): <code>0xbc1e44831a415d7baced7f25a741ff433f881d6049c1500c131ac54fa00c44d9</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Reproduce Rust contract build, tests and lint locally:</strong></p>
+<pre data-code-wrap="bash"><code class="lang-bash">git clone https://github.com/DegenerateAlchemist/paymod.git
+cd paymod
+make test
+make lint
+</code></pre>
+</li>
+<li>
+<p><strong>Reproduce the frontend build locally:</strong></p>
+<pre data-code-wrap="bash"><code class="lang-bash">cd web
+npm install
+npm run build
+</code></pre>
+</li>
+</ol>
+<hr>
+<h2><a name="p-28051-deliverable-milestones-800-total-10" class="anchor" href="https://talk.nervos.org#p-28051-deliverable-milestones-800-total-10" aria-label="Heading link"></a>Deliverable Milestones ($800 Total)</h2>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Milestone</th>
+<th>Scope &amp; Deliverables</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>M1 (Week 1)</strong></td>
+<td>Frontend <code>paymod-street-lock</code> run-lock, <code>CLEAN_ESCAPE</code>, <code>PAY_MOD</code>, atomic Melt-to-Pay, <code>POCKET_SHAVE</code> and <code>TIMEOUT_RESCUE</code> tx builders</td>
+<td>$250</td>
+</tr>
+<tr>
+<td><strong>M2 (Week 2)</strong></td>
+<td>Adversarial <code>ckb-testtool</code> suite, cycle/capacity benchmarks in <code>CONTRACT_NOTES.md</code> and live Explorer tx links in UI</td>
+<td>$200</td>
+</tr>
+<tr>
+<td><strong>M3 (Week 3)</strong></td>
+<td>Public Pudge Testnet playtest (15 to 25 testers across desktop/mobile), UX fixes and Testnet tx log</td>
+<td>$200</td>
+</tr>
+<tr>
+<td><strong>M4 (Week 4)</strong></td>
+<td>Unedited 2-minute demo video, final documentation and Spark closing verification report</td>
+<td>$150</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>$800</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/spark-program-paymod-top-down-action-adventure-extraction-game-on-ckb/11421">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/spark-program-paymod-top-down-action-adventure-extraction-game-on-ckb/11421</link>
+          <pubDate>Fri, 04 Dec 2026 00:24:38 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11421</guid>
+          <source url="https://talk.nervos.org/t/spark-program-paymod-top-down-action-adventure-extraction-game-on-ckb/11421.rss">Spark Program | PayMOD: Top-Down Action-Adventure Extraction Game on CKB</source>
+        </item>
         <item>
           <title>CKAutomata update: What changed after the DAO Harvest reviews</title>
           <dc:creator><![CDATA[Hallab]]></dc:creator>
@@ -132,7 +364,7 @@
 <p>I would be particularly interested in hearing from community members who are already implementing combined yield strategies with their own funds.</p>
 <p>Actual returns, practical experience, limitations and even negative experiences would be extremely valuable.</p>
 <p>Thank you in advance for your time and feedback!</p>
-            <p><small>1 post - 1 participant</small></p>
+            <p><small>2 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/title-ckb-defi-current-yield-opportunities-ickb-fiber-network-and-combined-strategies/11418">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/title-ckb-defi-current-yield-opportunities-ickb-fiber-network-and-combined-strategies/11418</link>
@@ -204,7 +436,7 @@
 <li>X: <a href="https://x.com/twineckb" class="inline-onebox" rel="noopener nofollow ugc">Twine P2P (@twineckb) / X</a></li>
 <li>Telegram: <a href="https://t.me/twineckb" class="inline-onebox" rel="noopener nofollow ugc">Telegram: View @twineckb</a></li>
 </ul>
-            <p><small>3 posts - 1 participant</small></p>
+            <p><small>4 posts - 1 participant</small></p>
             <p><a href="https://talk.nervos.org/t/twine-update-non-custodial-p2p-for-nervos-ckb-on-nostr-and-fiber/11416">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/twine-update-non-custodial-p2p-for-nervos-ckb-on-nostr-and-fiber/11416</link>
@@ -2305,7 +2537,7 @@ Contact: Discord <code>&lt;your handle&gt;</code> · Email <code>&lt;your email&
 <li>I have not read it yet / 还没看</li>
 </ul>
 <p><a href="https://talk.nervos.org/t/before-mainnet-20-questions-and-24-ckb-script-bug-classes/11397/1">Click to view the poll.</a></p>
-            <p><small>2 posts - 2 participants</small></p>
+            <p><small>4 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/before-mainnet-20-questions-and-24-ckb-script-bug-classes/11397">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/before-mainnet-20-questions-and-24-ckb-script-bug-classes/11397</link>
@@ -4786,618 +5018,6 @@ While I’…
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11365</guid>
           <source url="https://talk.nervos.org/t/dao/11365.rss">Dao提案的价值</source>
-        </item>
-        <item>
-          <title>Using the CKBHash Function in CKB Development</title>
-          <dc:creator><![CDATA[jm9k]]></dc:creator>
-          <category>Infrastructure</category>
-          <description><![CDATA[
-            <p>CKBHash is a term you might see within the various CKB libraries, and for basic usage it’s abstracted away for you. For more advanced lock design you need to understand what it is and where it is commonly applied. We put together a quick guide to explain how these conventions work.</p>
-<h1><a name="p-27781-using-the-ckbhash-function-in-ckb-development-1" class="anchor" href="https://talk.nervos.org#p-27781-using-the-ckbhash-function-in-ckb-development-1" aria-label="Heading link"></a>Using the CKBHash Function in CKB Development</h1>
-<p>When building smart contracts on CKB you are free to use any cryptographic function that you wish to use. However, many of the system scripts and within the commonly used libraries rely on Blake2b.</p>
-<p>In this post we describe some of the specific CKB conventions on how to use it properly with the existing foundations. In most cases, you will rely on libraries that handle all of these details for you. However, advanced smart contract designs might benefit from understanding the specifics of how it is commonly used on CKB.</p>
-<h2><a name="p-27781-the-ckb-blake2b-standard-ckbhash-2" class="anchor" href="https://talk.nervos.org#p-27781-the-ckb-blake2b-standard-ckbhash-2" aria-label="Heading link"></a>The CKB Blake2b Standard (ckbhash)</h2>
-<p>Within the libraries you will find a function called “<strong>ckbhash</strong>”. This is the a specific configuration of Blake2b:</p>
-<ul>
-<li><strong>Algorithm</strong>: blake2b-256 (outputs 32 bytes).</li>
-<li><strong>Personalization</strong>: “ckb-default-hash”.</li>
-<li><strong>Common Variant</strong>: blake160 (blake2b-256 truncated to first 20 bytes (160 bits)).</li>
-</ul>
-<p>Blake2b-256 is always used for the ckbhash function. However, you will see some places that reference “blake160”. This is still blake2b-256, but the hash hash been truncated to the first 20 byptes (160 bits).</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/c/cc68d69c228825db58ea81cb9f080b0135122f0c.png" data-download-href="https://talk.nervos.org/uploads/default/cc68d69c228825db58ea81cb9f080b0135122f0c" title="Ckbhash always outputs 32 bytes. Blake160 keeps the first 20 bytes and drops the last 12. Example: the ckbhash of a public key is c8328aabcd9b9e8e64fbc566c4385c3bdeb219d7c82c5c82651aa688cf6dee26. The first 20 bytes, c8328aabcd9b9e8e64fbc566c4385c3bdeb219d7, become the lock arg."><img src="https://talk.nervos.org/uploads/default/optimized/2X/c/cc68d69c228825db58ea81cb9f080b0135122f0c_2_690x313.png" alt="Ckbhash always outputs 32 bytes. Blake160 keeps the first 20 bytes and drops the last 12. Example: the ckbhash of a public key is c8328aabcd9b9e8e64fbc566c4385c3bdeb219d7c82c5c82651aa688cf6dee26. The first 20 bytes, c8328aabcd9b9e8e64fbc566c4385c3bdeb219d7, become the lock arg." data-base62-sha1="tai1baQqy7QxjBTIrip1hisFtne" width="690" height="313" srcset="https://talk.nervos.org/uploads/default/optimized/2X/c/cc68d69c228825db58ea81cb9f080b0135122f0c_2_690x313.png, https://talk.nervos.org/uploads/default/optimized/2X/c/cc68d69c228825db58ea81cb9f080b0135122f0c_2_1035x469.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/c/cc68d69c228825db58ea81cb9f080b0135122f0c.png 2x" data-dominant-color="DFECF4"></a></div><p></p>
-<p>The ckbhash function automatically applies the “ckb-default-hash” personalization, so you never need to manually configure the blake2b parameters when using library functions.</p>
-<h2><a name="p-27781-common-uses-in-ckb-3" class="anchor" href="https://talk.nervos.org#p-27781-common-uses-in-ckb-3" aria-label="Heading link"></a>Common Uses in CKB</h2>
-<p>The ckbhash function is used throughout CKB for:</p>
-<ol>
-<li><strong>Secp256k1 Lock Arg (Blake160)</strong> - The Secp256k1 lock requires a ckbhash of the public key truncated to the first 20 bytes.</li>
-<li><strong>Script Hash Calculation</strong> - Hashing serialized script structures for identification.</li>
-<li><strong>Transaction Hashing</strong> - Creating transaction identifiers (excluding witnesses).</li>
-<li><strong>Transaction Witness Hash</strong> - Hashing the complete serialized transaction including witnesses for block headers.</li>
-<li><strong>Cell Data Hashing</strong> - Generating data hashes for type scripts and cell references.</li>
-<li><strong>Signing Message Construction</strong> - Creating the message to sign by hashing tx hash plus witness data.</li>
-</ol>
-<h3><a name="p-27781-h-1-public-key-to-secp256k1-lock-arg-blake160-4" class="anchor" href="https://talk.nervos.org#p-27781-h-1-public-key-to-secp256k1-lock-arg-blake160-4" aria-label="Heading link"></a>1. Public Key to Secp256k1 Lock Arg (Blake160)</h3>
-<p>Converts an secp256k1 public key into the required arg for the commonly used secp256k1_blake160_sighash_all lock, which is used in most wallets.</p>
-<pre data-code-wrap="javascript"><code class="lang-javascript">import { SignerCkbPrivateKey, ccc } from "@ckb-ccc/core";
-
-const signer = new SignerCkbPrivateKey(new ccc.ClientPublicTestnet(), privateKey);
-const lockArg = (await signer.getAddressObjSecp256k1()).script.args;  // Internally: ckbhash(publicKey).slice(0, 20)
-</code></pre>
-<h3><a name="p-27781-h-2-script-hash-calculation-5" class="anchor" href="https://talk.nervos.org#p-27781-h-2-script-hash-calculation-5" aria-label="Heading link"></a>2. Script Hash Calculation</h3>
-<p>Generates a unique identifier for any script by hashing its serialized structure, which is used for script identification and locating cells.</p>
-<pre data-code-wrap="javascript"><code class="lang-javascript">import { Script } from "@ckb-ccc/core";
-
-const script = new Script(
-	"0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8",	// codeHash
-	"type",																	// hashType
-	"0xb39bbc0b3673c7d36450bc14cfcdad2d559c6c64"							// args
-);
-
-const scriptHash = script.hash();  // Internally: ckbhash(molecule_encode(script))
-</code></pre>
-<h3><a name="p-27781-h-3-transaction-hashing-6" class="anchor" href="https://talk.nervos.org#p-27781-h-3-transaction-hashing-6" aria-label="Heading link"></a>3. Transaction Hashing</h3>
-<p>Creates a unique identifier for transactions by hashing the raw transaction data, which excludes witnesses and is used for transaction references.</p>
-<pre data-code-wrap="javascript"><code class="lang-javascript">import { Transaction } from "@ckb-ccc/core";
-
-const tx = new Transaction(/* ... */);
-const txHash = tx.hash();  // Internally: ckbhash(molecule_encode(raw_transaction))
-</code></pre>
-<h3><a name="p-27781-h-4-transaction-witness-hash-7" class="anchor" href="https://talk.nervos.org#p-27781-h-4-transaction-witness-hash-7" aria-label="Heading link"></a>4. Transaction Witness Hash</h3>
-<p>Computes the complete transaction hash including all witness data, which is used in block headers for the witness merkle tree.</p>
-<pre data-code-wrap="javascript"><code class="lang-javascript">import { Transaction } from "@ckb-ccc/core";
-
-const tx = new Transaction(/* ... */);
-const witnessHash = tx.hashFull();  // Internally: ckbhash(molecule_encode(full_transaction))
-</code></pre>
-<h3><a name="p-27781-h-5-cell-data-hashing-8" class="anchor" href="https://talk.nervos.org#p-27781-h-5-cell-data-hashing-8" aria-label="Heading link"></a>5. Cell Data Hashing</h3>
-<p>Generates a hash of cell data content, which is used by type scripts for data integrity verification and locating cells.</p>
-<pre data-code-wrap="javascript"><code class="lang-javascript">import { HasherCkb } from "@ckb-ccc/core";
-
-const hasher = new HasherCkb();
-hasher.update(cellData);
-const dataHash = hasher.digest();  // Internally: ckbhash(cellData)
-</code></pre>
-<h3><a name="p-27781-h-6-signing-message-construction-9" class="anchor" href="https://talk.nervos.org#p-27781-h-6-signing-message-construction-9" aria-label="Heading link"></a>6. Signing Message Construction</h3>
-<p>Builds the final message to be signed by combining transaction hash with witness data, which ensures signatures cover the complete transaction context.</p>
-<pre data-code-wrap="javascript"><code class="lang-javascript">import { Signer } from "@ckb-ccc/core";
-
-const signature = await signer.signTransaction(tx);  // Internally: sign(ckbhash(txHash + witnessData))
-</code></pre>
-<h2><a name="p-27781-complete-example-with-ccc-10" class="anchor" href="https://talk.nervos.org#p-27781-complete-example-with-ccc-10" aria-label="Heading link"></a>Complete Example with CCC</h2>
-<p>This example demonstrates the complete workflow from private key to script hash, showing how ckbhash is used at multiple stages: first to generate the blake160 lock arg from a public key, then to create a unique script identifier.</p>
-<pre data-code-wrap="javascript"><code class="lang-javascript">import { Script, SignerCkbPrivateKey, ccc } from "@ckb-ccc/core";
-
-// Create signer from private key
-const client = new ccc.ClientPublicTestnet();
-const signer = new SignerCkbPrivateKey(client, "0xd00c06bfd800d27397002dca6fb0993d5ba6399b4238b2f29ee9deb97593d2bc");
-
-// Get blake160 lock arg
-const lockArg = (await signer.getAddressObjSecp256k1()).script.args;
-
-// Create lock script
-const lockScript = new Script(
-	"0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8",  // mainnet secp256k1
-	"type",
-	lockArg
-);
-
-// Get script hash
-const scriptHash = lockScript.hash();
-</code></pre>
-<h2><a name="p-27781-further-reading-11" class="anchor" href="https://talk.nervos.org#p-27781-further-reading-11" aria-label="Heading link"></a>Further Reading</h2>
-<ul>
-<li><strong><a href="https://docs.nervos.org/docs/how-tos/how-to-sign-a-tx">How to Sign a Transaction</a></strong> - Detailed explanation of transaction signing process.</li>
-<li><strong><a href="https://docs.nervos.org/docs/sdk-and-devtool/ccc">CCC Documentation</a></strong> - Official CCC usage guide.</li>
-<li><strong><a href="https://github.com/nervosnetwork/ckb-system-scripts">CKB System Scripts Repository</a></strong> - Source code for all CKB system scripts.</li>
-<li><strong><a href="https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0022-transaction-structure/0022-transaction-structure.md">CKB RFCs - Transaction Structure (RFC 0022)</a></strong> - Defines the official ckbhash function specification.</li>
-<li><strong><a href="https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0024-ckb-genesis-script-list/0024-ckb-genesis-script-list.md">CKB RFCs - Genesis Script List (RFC 0024)</a></strong> - Lists all system scripts including secp256k1_blake160_sighash_all.</li>
-</ul>
-<hr>
-<p><em>This post was originally published on the Sōnami blog: <a href="https://blog.sonami.cc/posts/using-the-ckbhash-function-in-ckb-development/" class="inline-onebox">Using the CKBHash Function in CKB Development | Sōnami Blog</a></em></p>
-            <p><small>3 posts - 3 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/using-the-ckbhash-function-in-ckb-development/11362">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/using-the-ckbhash-function-in-ckb-development/11362</link>
-          <pubDate>Tue, 24 Nov 2026 01:50:17 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11362</guid>
-          <source url="https://talk.nervos.org/t/using-the-ckbhash-function-in-ckb-development/11362.rss">Using the CKBHash Function in CKB Development</source>
-        </item>
-        <item>
-          <title>Understanding CKB Lock Value Relationships</title>
-          <dc:creator><![CDATA[jm9k]]></dc:creator>
-          <category>Infrastructure</category>
-          <description><![CDATA[
-            <p>When you work with the CKB Cell Model, there are a lot of different lock values and the terminology can be confusing at first. Even for a seasoned developer, how all these values fit together is often overlooked. This is why we are sharing this guide to explain it in simple terms.</p>
-<hr>
-<h1><a name="p-27780-understanding-ckb-lock-value-relationships-1" class="anchor" href="https://talk.nervos.org#p-27780-understanding-ckb-lock-value-relationships-1" aria-label="Heading link"></a>Understanding CKB Lock Value Relationships</h1>
-<p>In CKB smart contract development, it is important to understand how different lock-related values connect to each other. These values form a chain of cryptographic relationships that are used throughout smart contract development for purposes such as ownership verification, address generation, and cross-referencing between different scripts.</p>
-<h2><a name="p-27780-the-value-derivation-chain-2" class="anchor" href="https://talk.nervos.org#p-27780-the-value-derivation-chain-2" aria-label="Heading link"></a>The Value Derivation Chain</h2>
-<p>Here’s how all lock-related values connect in CKB at a high level:</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/2/248edfee22b615182d7873e44759e849be477830.png" data-download-href="https://talk.nervos.org/uploads/default/248edfee22b615182d7873e44759e849be477830" title="A private key (32 bytes, secret) makes a public key (33 bytes) with the secp256k1 curve. Blake160, the first 20 bytes of ckbhash, turns the public key into a lock arg (20 bytes). Adding code_hash and hash_type to the lock arg makes a lock script. The lock script splits two ways. Ckbhash of its molecule bytes gives a lock hash (32 bytes), which is one-way. Bech32m encoding gives an address, which decodes back to the lock script."><img src="https://talk.nervos.org/uploads/default/optimized/2X/2/248edfee22b615182d7873e44759e849be477830_2_471x500.png" alt="A private key (32 bytes, secret) makes a public key (33 bytes) with the secp256k1 curve. Blake160, the first 20 bytes of ckbhash, turns the public key into a lock arg (20 bytes). Adding code_hash and hash_type to the lock arg makes a lock script. The lock script splits two ways. Ckbhash of its molecule bytes gives a lock hash (32 bytes), which is one-way. Bech32m encoding gives an address, which decodes back to the lock script." data-base62-sha1="5dpioeJmPDHeLybIL3dQQA1oJfa" width="471" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/2/248edfee22b615182d7873e44759e849be477830_2_471x500.png, https://talk.nervos.org/uploads/default/optimized/2X/2/248edfee22b615182d7873e44759e849be477830_2_706x750.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/2/248edfee22b615182d7873e44759e849be477830_2_942x1000.png 2x" data-dominant-color="F4F5F6"></a></div><p></p>
-<h2><a name="p-27780-understanding-each-value-3" class="anchor" href="https://talk.nervos.org#p-27780-understanding-each-value-3" aria-label="Heading link"></a>Understanding Each Value</h2>
-<p>Below we will explain each of the values and their relationships with each other in more detail. On CKB you can use any cryptographic algorithm you want, but most wallets rely on <code>secp256k1</code> because that is what is used for the fallback lock <code>secp256k1-blake160-sighash-all</code>. Our descriptions and examples will all assume this lock.</p>
-<h3><a name="p-27780-private-key-32-bytes-4" class="anchor" href="https://talk.nervos.org#p-27780-private-key-32-bytes-4" aria-label="Heading link"></a>Private Key (32 bytes)</h3>
-<p>The chain starts with a secret private key that is never shared but used to prove ownership. This is your fundamental credential for controlling CKB cells and assets.</p>
-<pre data-code-wrap="javascript"><code class="lang-javascript">// Private keys are represented as hex strings in CCC.
-const privateKey = "0xd00c06bfd800d27397002dca6fb0993d5ba6399b4238b2f29ee9deb97593d2bc";
-</code></pre>
-<p><strong>Why it matters:</strong> Your private key is the root of all ownership verification in CKB. During transaction validation, you use this key to create digital signatures that prove you control specific cells without revealing the key itself.</p>
-<p><strong>Further Learning:</strong></p>
-<ul>
-<li><a href="https://www.youtube.com/watch?v=AQDCe585Lnc">Public Key Cryptography (YouTube Video)</a></li>
-</ul>
-<h3><a name="p-27780-public-key-33-bytes-5" class="anchor" href="https://talk.nervos.org#p-27780-public-key-33-bytes-5" aria-label="Heading link"></a>Public Key (33 bytes)</h3>
-<p>The public key is derived from the private key using <code>secp256k1</code> elliptic curve cryptography. This is the shareable counterpart to your private key that enables others to verify your signatures.</p>
-<pre data-code-wrap="javascript"><code class="lang-javascript">import {SignerCkbPrivateKey, ccc} from "@ckb-ccc/core";
-
-// Initialize CCC client (testnet example).
-const client = new ccc.ClientPublicTestnet();
-
-// Create a signer from the private key.
-const signer = new SignerCkbPrivateKey(client, privateKey);
-const publicKey = signer.publicKey;
-// Example: 0x03fe6c6d09d1a0f70255cddf25c5ed57d41b5c08822ae710dc10f8c88290e0acdf (33 bytes).
-
-// Or derive manually using secp256k1.
-// const secp256k1 = require('secp256k1');
-// const publicKey = "0x" + Buffer.from(secp256k1.publicKeyCreate(Buffer.from(privateKey.slice(2), 'hex'), true)).toString('hex');
-</code></pre>
-<p><strong>Why it matters:</strong> Your public key enables signature verification without exposing your private key. It’s also the starting point for generating your unique account identifier (lock arg) that distinguishes your cells from all other users.</p>
-<p><strong>Further Learning:</strong></p>
-<ul>
-<li><a href="https://www.youtube.com/watch?v=AQDCe585Lnc">Public Key Cryptography (YouTube Video)</a></li>
-</ul>
-<h3><a name="p-27780-lock-arg-20-bytes-6" class="anchor" href="https://talk.nervos.org#p-27780-lock-arg-20-bytes-6" aria-label="Heading link"></a>Lock Arg (20 bytes)</h3>
-<p>The lock arg is generated by applying <code>ckbhash</code> to the public key and taking the first 20 bytes (<code>blake160</code>). This is the same length as both Bitcoin and Ethereum.</p>
-<pre data-code-wrap="javascript"><code class="lang-javascript">import {hashCkb, ccc} from "@ckb-ccc/core";
-
-// Derive from public key to show the transformation.
-const lockArg = hashCkb(publicKey).slice(0, 42);
-// Example: "0xc8328aabcd9b9e8e64fbc566c4385c3bdeb219d7" (20 bytes).
-
-// Or get it from an address object.
-// const addressObj = await signer.getAddressObjSecp256k1();
-// const lockArg = addressObj.script.args;
-</code></pre>
-<p><strong>Why it matters:</strong> This value uniquely identifies your “account” when placed in the <code>args</code> field of the <code>secp256k1-blake160-sighash-all</code> lock script. The <code>args</code> value is how the code knows who owns the cell. It serves as an identifier for the basis of authentication, and also a label on cells that can be searched for when building transactions.</p>
-<p><strong>Further Learning:</strong></p>
-<ul>
-<li><a href="https://blog.sonami.cc/posts/using-the-ckbhash-function-in-ckb-development/">Using the CKBHash Function in CKB Development</a></li>
-<li><a href="https://github.com/nervosnetwork/ckb-system-scripts/blob/master/c/secp256k1_blake160_sighash_all.c">secp256k1_blake160_sighash_all Script Implementation</a></li>
-</ul>
-<h3><a name="p-27780-lock-script-structure-7" class="anchor" href="https://talk.nervos.org#p-27780-lock-script-structure-7" aria-label="Heading link"></a>Lock Script (Structure)</h3>
-<p>The complete script structure that defines cell ownership. This identifies the script code that is executed with your unique identifier to create a lock that is only accessible with your private key.</p>
-<pre data-code-wrap="javascript"><code class="lang-javascript">import {Script, ccc} from "@ckb-ccc/core";
-
-// Create a lock script using CCC.
-const lockScript = ccc.Script.from({
-	codeHash: "0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8",
-	hashType: "type",
-	args: "0xc8328aabcd9b9e8e64fbc566c4385c3bdeb219d7"
-});
-
-// Or get it from an address object.
-// const addressObj = await signer.getAddressObjSecp256k1();
-// const lockScript = addressObj.script;
-</code></pre>
-<p><strong>Key components:</strong></p>
-<ul>
-<li><strong><code>codeHash</code></strong>: The hash that identifies the script code to execute.</li>
-<li><strong><code>hashType</code></strong>: Used to indicate how to interpret the code hash.</li>
-<li><strong><code>args</code></strong>: Your unique identifier (the lock arg derived from your public key).</li>
-</ul>
-<p><strong>Why it matters:</strong> A lock script is a structure that defines ownership rules for cells. It specifies script code (smart contract) that will execute to validate ownership and arguments provided to the code (lock arg) that determine who can access it.</p>
-<p><strong>Further Learning:</strong></p>
-<ul>
-<li><a href="https://docs.nervos.org/docs/script/intro-to-script">Introduction to CKB Script Programming</a></li>
-<li><a href="https://docs-new.nervos.org/docs/dapp/simple-lock">Build a Simple Lock Script</a></li>
-</ul>
-<h3><a name="p-27780-lock-hash-32-bytes-8" class="anchor" href="https://talk.nervos.org#p-27780-lock-hash-32-bytes-8" aria-label="Heading link"></a>Lock Hash (32 bytes)</h3>
-<p>A unique identifier for the complete lock script structure, calculated by hashing the script structure after being serialized with <code>molecule</code>.</p>
-<pre data-code-wrap="javascript"><code class="lang-javascript">import {hashCkb, ccc} from "@ckb-ccc/core";
-
-// Manual calculation to show the transformation.
-const lockHash = hashCkb(lockScript.toBytes());
-// Example: "0x32e555f3ff8e135cece1351a6a2971518392c1e30375c1e006ad0ce8eac07947".
-
-// Or use the built-in method (more common).
-// const lockHash = lockScript.hash();
-// This performs: hashCkb(molecule_encode(lockScript)).
-</code></pre>
-<p><strong>Why it matters:</strong> A lock script is a structure comprised of a code hash, hash type, and lock args. This complete component structure is what determines ownership of cells, but it’s not easily referenced since it is three long fields. By serializing and hashing the lock script into a lock hash we end up with a space-efficient identifier that can be easily referenced by smart contracts.</p>
-<p><strong>Further Learning:</strong></p>
-<ul>
-<li><a href="https://docs.nervos.org/docs/serialization/serialization-molecule-in-ckb">Serialization and Molecule in CKB</a></li>
-<li><a href="https://github.com/nervosnetwork/molecule">Molecule Serialization Specification</a></li>
-<li><a href="https://docs.nervos.org/docs/serialization/tools-molecule">Molecule Tools Documentation</a></li>
-<li><a href="https://docs.ckb.dev/docs/rfcs/0022-transaction-structure/0022-transaction-structure">Script Hash Calculation in CKB</a></li>
-</ul>
-<h3><a name="p-27780-address-human-readable-9" class="anchor" href="https://talk.nervos.org#p-27780-address-human-readable-9" aria-label="Heading link"></a>Address (Human-Readable)</h3>
-<p>The single line representation of your lock script that encodes all the data about the lock script structure in a human-readable format that’s easy to share and has checksum validation to prevent mistakes.</p>
-<pre data-code-wrap="javascript"><code class="lang-javascript">import {ccc} from "@ckb-ccc/core";
-
-// Create address from lock script to show the transformation.
-const address = ccc.Address.fromScript(lockScript, client).toString();
-// Example: "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqwgx292hnvmn68xf779vmzrshpmm6epn4c0cgwga".
-
-// Or get it directly from the signer (more common).
-// const address = (await signer.getAddressObjSecp256k1()).toString();
-</code></pre>
-<p><strong>Why it matters:</strong> Addresses provide a standardized way to share the complete lock script structure in a way that is human-readable and also reversible. A lock hash is similar in that it provides a more concise way to reference a lock script, but since it uses one-way hashing the full lock script structure cannot be extracted. When transferring funds to someone the full lock script is needed, which is why addresses must be used instead of lock hashes.</p>
-<p><strong>Further Learning:</strong></p>
-<ul>
-<li><a href="https://docs-new.nervos.org/docs/tech-explanation/ckb-address">CKB Address Technical Explanation</a></li>
-<li><a href="https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0021-ckb-address-format/0021-ckb-address-format.md">CKB RFC 0021: CKB Address Format</a></li>
-</ul>
-<h2><a name="p-27780-acquiring-values-with-ccc-10" class="anchor" href="https://talk.nervos.org#p-27780-acquiring-values-with-ccc-10" aria-label="Heading link"></a>Acquiring Values with CCC</h2>
-<p>Here’s how to obtain each lock-related value using CCC as the library was designed to be used. Rather than manually calculating each transformation, CCC provides high-level methods that handle the derivation chain internally:</p>
-<pre data-code-wrap="javascript"><code class="lang-javascript">import {SignerCkbPrivateKey, Script, ccc} from "@ckb-ccc/core";
-
-// Initialize CCC client.
-const client = new ccc.ClientPublicTestnet(); // Use ClientPublicMainnet() for mainnet.
-
-// 1. Start with a private key.
-const privateKey = "0xd00c06bfd800d27397002dca6fb0993d5ba6399b4238b2f29ee9deb97593d2bc";
-
-// Create signer from private key.
-const signer = new SignerCkbPrivateKey(client, privateKey);
-
-// 2. Get public key from signer.
-const publicKey = signer.publicKey;
-
-// Get complete address object (contains all derived values).
-const addressObj = await signer.getAddressObjSecp256k1();
-
-// 3. Extract lock arg from address object.
-const lockArg = addressObj.script.args;
-
-// 4. Extract lock script from address object.
-const lockScript = addressObj.script;
-
-// 5. Calculate lock hash from lock script.
-const lockHash = lockScript.hash();
-
-// 6. Get human-readable address.
-const address = addressObj.toString();
-
-console.log("Lock Value Chain:");
-console.log(`1. Private Key: ${privateKey}`);
-console.log(`2. Public Key: ${publicKey}`);
-console.log(`3. Lock Arg: ${lockArg}`);
-console.log(`4. Lock Script:`, lockScript);
-console.log(`5. Lock Hash: ${lockHash}`);
-console.log(`6. Address: ${address}`);
-</code></pre>
-<p>For a complete working example with both CCC and Lumos implementations, see the <a href="https://github.com/sonami-tech/lock-value-relationships-demo">Lock Value Relationships Demo (GitHub)</a>.</p>
-<h2><a name="p-27780-further-learning-11" class="anchor" href="https://talk.nervos.org#p-27780-further-learning-11" aria-label="Heading link"></a>Further Learning</h2>
-<p>Additional resources and learning materials are available for those interested in deepening their understanding of CKB development.</p>
-<ul>
-<li><a href="https://docs.nervos.org/">Nervos Developer Documentation</a></li>
-<li><a href="https://university.nervos.org/">Nervos University</a></li>
-<li><a href="https://github.com/sonami-tech/lock-value-relationships-demo">Lock Value Relationships Demo (GitHub)</a></li>
-</ul>
-<hr>
-<p><em>This post was originally published on the Sōnami blog: <a href="https://blog.sonami.cc/posts/understanding-ckb-lock-value-relationships/" class="inline-onebox">Understanding CKB Lock Value Relationships | Sōnami Blog</a></em></p>
-            <p><small>2 posts - 2 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/understanding-ckb-lock-value-relationships/11361">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/understanding-ckb-lock-value-relationships/11361</link>
-          <pubDate>Tue, 24 Nov 2026 01:41:18 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11361</guid>
-          <source url="https://talk.nervos.org/t/understanding-ckb-lock-value-relationships/11361.rss">Understanding CKB Lock Value Relationships</source>
-        </item>
-        <item>
-          <title>Design Patterns: UTXO Transfers Using the Cell Model</title>
-          <dc:creator><![CDATA[jm9k]]></dc:creator>
-          <category>Infrastructure</category>
-          <description><![CDATA[
-            <p>How to transfer assets with the Cell Model is a surprisingly complex subject because of the state rent requirements. We wanted to share a guide on seven patterns (both current and future) that developers should understand.</p>
-<h1><a name="p-27779-design-patterns-utxo-transfers-using-the-cell-model-1" class="anchor" href="https://talk.nervos.org#p-27779-design-patterns-utxo-transfers-using-the-cell-model-1" aria-label="Heading link"></a>Design Patterns: UTXO Transfers Using the Cell Model</h1>
-<p>This document explores different patterns for transferring digital assets between two parties using the Nervos CKB Cell Model. While focused on the CKB blockchain, these patterns may also apply to other UTXO blockchains that implement state rent.</p>
-<p>State rent is essential because it ensures sustainable network economics and prevents out of control cost spirals. However, it introduces unique challenges that require innovative design patterns to maintain usability.</p>
-<p>Some of the transfer patterns mentioned in this document are tied directly to specific asset protocols. This document aims to focus specifically on the transfer patterns introduced, not the details of the asset protocols themselves.</p>
-<h2><a name="p-27779-challenges-of-state-rent-2" class="anchor" href="https://talk.nervos.org#p-27779-challenges-of-state-rent-2" aria-label="Heading link"></a>Challenges of State Rent</h2>
-<p>State rent presents unique obstacles for UTXO-based token transfers that don’t exist in traditional blockchain models. Understanding these challenges is essential for designing effective transfer patterns.</p>
-<p>CKB implements state rent through a simple economic model: <strong>1 CKB token equals 1 byte of permanent on-chain storage capacity</strong>. When you create a cell containing smart contracts, assets such as tokens and NFTs, or any other data, the cell’s capacity must cover the storage cost of all these components. This capacity remains locked the entire time the asset exists on-chain. When the assets are destroyed and the cell is consumed, the locked CKB is returned.</p>
-<p>The amount of CKB that must be locked depends on the amount of required on-chain data, which can vary from asset to asset. For the most basic asset, the CKB native token, the cost is 61 CKB. For an SUDT token, the cost is 142 CKB. For assets such as NFTs, the cost varies but is usually in the 150-200 CKB range. For fully on-chain DOBs, the cost can easily exceed thousands of CKB.</p>
-<p>The challenge is that when you send an asset to someone else, a cell must be created to hold it. This introduces additional costs to the sender if they pay the state rent for the receiver. However, there are multiple patterns to mitigate this depending on the situation.</p>
-<h2><a name="p-27779-cell-model-asset-transfer-design-patterns-3" class="anchor" href="https://talk.nervos.org#p-27779-cell-model-asset-transfer-design-patterns-3" aria-label="Heading link"></a>Cell Model Asset Transfer Design Patterns</h2>
-<p>Several patterns can be used to address state rent costs for asset transfers. Each pattern balances simplicity, cost distribution, and trust requirements differently.</p>
-<p>In the diagrams below, each box is a cell that holds assets and CKB capacity. A blue border marks a cell that is new or changed in that step. A yellow box is a cell with special rules, such as an ACP cell. Transaction fees are left out for simplicity.</p>
-<h3><a name="p-27779-sender-pays-state-rent-pattern-4" class="anchor" href="https://talk.nervos.org#p-27779-sender-pays-state-rent-pattern-4" aria-label="Heading link"></a>Sender Pays State Rent Pattern</h3>
-<p>The sender covers all state rent costs for the receiver’s new cell. The asset transfer creates a cell owned by the receiver with capacity paid entirely by the sender.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/2/2b810bc0d963430c42987afaf6e67b5b2976f8a3.png" data-download-href="https://talk.nervos.org/uploads/default/2b810bc0d963430c42987afaf6e67b5b2976f8a3" title="Sender Pays State Rent Pattern. The task is to send 50 CAT coin to the receiver. Initial State: The sender has a regular cell with 200 CAT coin and 500 CKB. The receiver has no cells. After Transfer: The sender has a regular cell with 150 CAT coin and 358 CKB. The sender keeps the rest. The receiver has a regular cell with 50 CAT coin and 142 CKB. The sender paid for this cell."><img src="https://talk.nervos.org/uploads/default/optimized/2X/2/2b810bc0d963430c42987afaf6e67b5b2976f8a3_2_689x500.png" alt="Sender Pays State Rent Pattern. The task is to send 50 CAT coin to the receiver. Initial State: The sender has a regular cell with 200 CAT coin and 500 CKB. The receiver has no cells. After Transfer: The sender has a regular cell with 150 CAT coin and 358 CKB. The sender keeps the rest. The receiver has a regular cell with 50 CAT coin and 142 CKB. The sender paid for this cell." data-base62-sha1="6cR0FAyxcb1SLbel4cSudRLQm5B" width="689" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/2/2b810bc0d963430c42987afaf6e67b5b2976f8a3_2_689x500.png, https://talk.nervos.org/uploads/default/optimized/2X/2/2b810bc0d963430c42987afaf6e67b5b2976f8a3_2_1033x750.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/2/2b810bc0d963430c42987afaf6e67b5b2976f8a3.png 2x" data-dominant-color="EDF2F7"></a></div><p></p>
-<p><strong>Pros:</strong></p>
-<ul>
-<li>Most simple and compatible method to implement.</li>
-<li>No CKB requirements for receiver.</li>
-<li>Single step process.</li>
-</ul>
-<p><strong>Cons:</strong></p>
-<ul>
-<li>Sender must pay extra CKB for the receiver’s cell.</li>
-<li>Scales poorly as CKB price increases.</li>
-<li>Costs create high barriers for frequent transfers.</li>
-</ul>
-<h3><a name="p-27779-send-and-refund-pattern-5" class="anchor" href="https://talk.nervos.org#p-27779-send-and-refund-pattern-5" aria-label="Heading link"></a>Send and Refund Pattern</h3>
-<p>The sender pays state rent initially, then the receiver refunds the CKB capacity back to the sender. This requires trust on the part of the sender, and the receiver must actively participate after receiving the asset.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/2/2ca3eef104f9a0320f96d3aba790303f0ae234dd.png" data-download-href="https://talk.nervos.org/uploads/default/2ca3eef104f9a0320f96d3aba790303f0ae234dd" title="Send and Refund Pattern. The task is to send 50 DOG coin to the receiver. Initial State: The sender has a regular cell with 200 DOG coin and 500 CKB. The receiver has a regular cell with 300 CKB. After Transfer: The sender has a regular cell with 150 DOG coin and 358 CKB. The sender keeps the rest. The receiver has a regular cell with 50 DOG coin and 142 CKB. The sender paid for this cell. The receiver has a regular cell with 300 CKB. The sender now trusts the receiver to pay back 142 CKB. After Refund (Receiver Chooses to Pay Back): The sender has a regular cell with 150 DOG coin and 358 CKB. The sender has a regular cell with 142 CKB. The receiver refunded 142 CKB. The receiver has a regular cell with 50 DOG coin and 142 CKB. The receiver has a regular cell with 158 CKB. The receiver keeps the rest."><img src="https://talk.nervos.org/uploads/default/optimized/2X/2/2ca3eef104f9a0320f96d3aba790303f0ae234dd_2_380x500.png" alt="Send and Refund Pattern. The task is to send 50 DOG coin to the receiver. Initial State: The sender has a regular cell with 200 DOG coin and 500 CKB. The receiver has a regular cell with 300 CKB. After Transfer: The sender has a regular cell with 150 DOG coin and 358 CKB. The sender keeps the rest. The receiver has a regular cell with 50 DOG coin and 142 CKB. The sender paid for this cell. The receiver has a regular cell with 300 CKB. The sender now trusts the receiver to pay back 142 CKB. After Refund (Receiver Chooses to Pay Back): The sender has a regular cell with 150 DOG coin and 358 CKB. The sender has a regular cell with 142 CKB. The receiver refunded 142 CKB. The receiver has a regular cell with 50 DOG coin and 142 CKB. The receiver has a regular cell with 158 CKB. The receiver keeps the rest." data-base62-sha1="6mUewHM2OqHv9ueAiWpUtkMnUZL" width="380" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/2/2ca3eef104f9a0320f96d3aba790303f0ae234dd_2_380x500.png, https://talk.nervos.org/uploads/default/optimized/2X/2/2ca3eef104f9a0320f96d3aba790303f0ae234dd_2_570x750.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/2/2ca3eef104f9a0320f96d3aba790303f0ae234dd_2_760x1000.png 2x" data-dominant-color="EDF2F7"></a></div><p></p>
-<p><strong>Pros:</strong></p>
-<ul>
-<li>Sender does not pay the CKB for the receiver’s cell.</li>
-<li>Conceptually simple process that is easy to implement.</li>
-</ul>
-<p><strong>Cons:</strong></p>
-<ul>
-<li>Receiver must have CKB to pay the refund.</li>
-<li>Receiver must be trusted to send back the CKB.</li>
-<li>Requires automated bots for receiving applications.</li>
-<li>No automated solutions exist for user to user transfers.</li>
-</ul>
-<h3><a name="p-27779-anyone-can-pay-acp-pattern-6" class="anchor" href="https://talk.nervos.org#p-27779-anyone-can-pay-acp-pattern-6" aria-label="Heading link"></a>Anyone-Can-Pay (ACP) Pattern</h3>
-<p>The receiver creates a special cell which unlocks for any user when it detects that it is receiving additional assets, but remains securely locked in other scenarios. This is similar to a mail drop box, where anyone can make a deposit but it’s not possible to take anything back out.</p>
-<p>The receiver must create an ACP cell ahead of time to hold the specific asset they want to receive. This only needs to be done once per asset, and then it can receive indefinitely.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/d/d1b86bba8206032dbbf51f056bf6b603a51270bd.png" data-download-href="https://talk.nervos.org/uploads/default/d1b86bba8206032dbbf51f056bf6b603a51270bd" title="Anyone-Can-Pay (ACP) Pattern. The task is to send 50 PIG coin to the receiver. Initial State: The sender has a regular cell with 200 PIG coin and 500 CKB. The receiver has a regular cell with 300 CKB. After ACP Cell Creation (One Time): The sender has a regular cell with 200 PIG coin and 500 CKB. The receiver has an ACP cell with 142 CKB. Anyone can add PIG coin. Only the receiver can take it. The receiver has a regular cell with 158 CKB. The receiver keeps the rest. After Transfer: The sender has a regular cell with 150 PIG coin and 500 CKB. The sender keeps all 500 CKB. The receiver has an ACP cell with 50 PIG coin and 142 CKB. The sender added the coins. The receiver did not sign. The receiver has a regular cell with 158 CKB."><img src="https://talk.nervos.org/uploads/default/optimized/2X/d/d1b86bba8206032dbbf51f056bf6b603a51270bd_2_360x500.png" alt="Anyone-Can-Pay (ACP) Pattern. The task is to send 50 PIG coin to the receiver. Initial State: The sender has a regular cell with 200 PIG coin and 500 CKB. The receiver has a regular cell with 300 CKB. After ACP Cell Creation (One Time): The sender has a regular cell with 200 PIG coin and 500 CKB. The receiver has an ACP cell with 142 CKB. Anyone can add PIG coin. Only the receiver can take it. The receiver has a regular cell with 158 CKB. The receiver keeps the rest. After Transfer: The sender has a regular cell with 150 PIG coin and 500 CKB. The sender keeps all 500 CKB. The receiver has an ACP cell with 50 PIG coin and 142 CKB. The sender added the coins. The receiver did not sign. The receiver has a regular cell with 158 CKB." data-base62-sha1="tVgUufUqyDoNkgG62o0zhVvEAMZ" width="360" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/d/d1b86bba8206032dbbf51f056bf6b603a51270bd_2_360x500.png, https://talk.nervos.org/uploads/default/optimized/2X/d/d1b86bba8206032dbbf51f056bf6b603a51270bd_2_540x750.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/d/d1b86bba8206032dbbf51f056bf6b603a51270bd_2_720x1000.png 2x" data-dominant-color="F0F3F5"></a></div><p></p>
-<p><strong>Pros:</strong></p>
-<ul>
-<li>Sender does not pay the CKB for the receiver’s cell (after refund).</li>
-<li>Mature and tested pattern and implementation.</li>
-<li>No trust requirements.</li>
-</ul>
-<p><strong>Cons:</strong></p>
-<ul>
-<li>Receiver must have CKB to create the ACP cell.</li>
-<li>ACP cells must be pre-deployed by receivers for each asset.</li>
-<li>Limited wallet and tooling support.</li>
-<li>More complex smart contract logic.</li>
-</ul>
-<p><strong>Resources:</strong></p>
-<ul>
-<li><a href="https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0026-anyone-can-pay/0026-anyone-can-pay.md">Anyone-Can-Pay Lock Script RFC</a> - Official specification for ACP lock script.</li>
-<li><a href="https://github.com/cryptape/anyone-can-pay">Anyone-Can-Pay Repository</a> - Current implementation and documentation.</li>
-<li><a href="https://github.com/cryptape/omnilock">OmniLock Repository</a> - Advanced lock script that also supports anyone-can-pay functionality.</li>
-</ul>
-<h3><a name="p-27779-cheque-cell-pattern-7" class="anchor" href="https://talk.nervos.org#p-27779-cheque-cell-pattern-7" aria-label="Heading link"></a>Cheque Cell Pattern</h3>
-<p>Implements a mechanism similar to a bank cheque where the sender creates a special cell that can be “cashed” by the receiver. The receiver must provide their own CKB capacity to claim the asset, and the CKB used for the cheque cell is returned to the sender. If the cheque remains unclaimed after 6 epochs, the sender can withdraw the assets and reclaim the capacity.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/c/c36c8602fa27d562804bfbed9df2e3a82290b895.png" data-download-href="https://talk.nervos.org/uploads/default/c36c8602fa27d562804bfbed9df2e3a82290b895" title="Cheque Cell Pattern. The task is to send 50 DUCK coin to the receiver. Initial State: The sender has a regular cell with 200 DUCK coin and 500 CKB. The receiver has a regular cell with 300 CKB. After Cheque Creation: The sender has a regular cell with 150 DUCK coin and 338 CKB. The sender keeps the rest. The receiver has a regular cell with 300 CKB. A new cheque cell holds 50 DUCK coin and 162 CKB. The receiver can claim it at any time. The sender can withdraw it only after 6 epochs (about 24 hours). Then one of two outcomes happens. Outcome A: Receiver Claims: The claim spends the cheque cell. The sender has a regular cell with 150 DUCK coin and 338 CKB. The sender has a regular cell with 162 CKB. The sender gets back 162 CKB. The receiver has a regular cell with 50 DUCK coin and 142 CKB. The receiver paid for this cell. The receiver has a regular cell with 158 CKB. The receiver keeps the rest. Outcome B: No Claim After 6 Epochs: The sender's withdrawal spends the cheque cell. The sender has a regular cell with 150 DUCK coin and 338 CKB. The sender has a regular cell with 50 DUCK coin and 162 CKB. The sender controls it again. The receiver has a regular cell with 300 CKB."><img src="https://talk.nervos.org/uploads/default/optimized/2X/c/c36c8602fa27d562804bfbed9df2e3a82290b895_2_245x500.png" alt="Cheque Cell Pattern. The task is to send 50 DUCK coin to the receiver. Initial State: The sender has a regular cell with 200 DUCK coin and 500 CKB. The receiver has a regular cell with 300 CKB. After Cheque Creation: The sender has a regular cell with 150 DUCK coin and 338 CKB. The sender keeps the rest. The receiver has a regular cell with 300 CKB. A new cheque cell holds 50 DUCK coin and 162 CKB. The receiver can claim it at any time. The sender can withdraw it only after 6 epochs (about 24 hours). Then one of two outcomes happens. Outcome A: Receiver Claims: The claim spends the cheque cell. The sender has a regular cell with 150 DUCK coin and 338 CKB. The sender has a regular cell with 162 CKB. The sender gets back 162 CKB. The receiver has a regular cell with 50 DUCK coin and 142 CKB. The receiver paid for this cell. The receiver has a regular cell with 158 CKB. The receiver keeps the rest. Outcome B: No Claim After 6 Epochs: The sender's withdrawal spends the cheque cell. The sender has a regular cell with 150 DUCK coin and 338 CKB. The sender has a regular cell with 50 DUCK coin and 162 CKB. The sender controls it again. The receiver has a regular cell with 300 CKB." data-base62-sha1="rSNCgCzCFNYZQN8BMpj0CyModk9" width="245" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/c/c36c8602fa27d562804bfbed9df2e3a82290b895_2_245x500.png, https://talk.nervos.org/uploads/default/optimized/2X/c/c36c8602fa27d562804bfbed9df2e3a82290b895_2_367x750.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/c/c36c8602fa27d562804bfbed9df2e3a82290b895_2_490x1000.png 2x" data-dominant-color="EEF2F4"></a></div><p></p>
-<p><strong>Pros:</strong></p>
-<ul>
-<li>Sender does not pay the CKB for the receiver’s cell.</li>
-<li>Does not require the receiver to pre-deploy asset receiver cells.</li>
-<li>No trust requirements.</li>
-</ul>
-<p><strong>Cons:</strong></p>
-<ul>
-<li>Receiver must have CKB to claim assets to a cell they own.</li>
-<li>Unclaimed assets require the sender to undergo another step to recover.</li>
-<li>Very limited wallet and tooling support.</li>
-<li>More complex smart contract logic.</li>
-</ul>
-<p><strong>Resources:</strong></p>
-<ul>
-<li><a href="https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0039-cheque/0039-cheque.md">Cheque Lock RFC</a> - Official RFC specification for cheque lock, including example transactions.</li>
-<li><a href="https://github.com/nervosnetwork/ckb-cheque-script">Cheque Lock Script</a> - Official cheque script implementation and documentation.</li>
-</ul>
-<h3><a name="p-27779-cota-compact-token-aggregator-pattern-8" class="anchor" href="https://talk.nervos.org#p-27779-cota-compact-token-aggregator-pattern-8" aria-label="Heading link"></a>CoTA (Compact Token Aggregator) Pattern</h3>
-<p>CoTA is an NFT protocol which uses Sparse Merkle Trees (SMT) to manage large amounts of data off-chain while maintaining security guarantees on-chain. CoTA can be thought of as a layer 1.5 protocol that operates internally using the account-model, storing both data and ownership information in a distributed cell structure on top of UTXOs.</p>
-<p>Each user creates a single permanent CoTA cell that becomes part of the distributed asset registry. Inside of each CoTA cell is a single SMT root hash consisting of exactly 32 bytes that provide provable information about the assets contained within the cell. The amount of data remains the same in a CoTA cell regardless of how many NFTs or how much data is associated with the user. An unlimited amount of NFTs can be created and held without increasing state rent costs.</p>
-<p>CoTA builds on its distributed cell structure to add an innovative transfer mechanism that eliminate the immediate onboarding costs for new users to receive assets. CoTA assets operate on layer 1.5, which uses internal ownership tracking that is separate from the cell model. When assets are transferred on CoTA, they are marked for recipients without leaving the sender’s cell. This means that CoTA NFTs effectively bypass the state rent requirements, allowing NFTs to be minted for near-zero cost and can be sent to new users who hold no CKB. The caveat being that the receiver cannot transfer an NFT again until they complete the one-time CoTA cell registration process and complete the claim process which moves the NFT from the original sender’s CoTA cell to their own CoTA cell.</p>
-<p>The CoTA transfer process involves four distinct stages:</p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th style="text-align:left">Stage</th>
-<th style="text-align:left">Sender</th>
-<th style="text-align:left">Receiver</th>
-<th style="text-align:left">Transfer&nbsp;Capability</th>
-<th style="text-align:left">Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">Initial</td>
-<td style="text-align:left">Owns NFT</td>
-<td style="text-align:left">No NFT</td>
-<td style="text-align:left">Transferable</td>
-<td style="text-align:left">The NFT is in the sender’s cell.</td>
-</tr>
-<tr>
-<td style="text-align:left">After Transfer</td>
-<td style="text-align:left">No NFT</td>
-<td style="text-align:left">Owns Unclaimed NFT</td>
-<td style="text-align:left">Not Transferable</td>
-<td style="text-align:left">Ownership is marked, and the NFT stays in the sender’s cell.</td>
-</tr>
-<tr>
-<td style="text-align:left">After Registration</td>
-<td style="text-align:left">No NFT</td>
-<td style="text-align:left">Owns Unclaimed NFT</td>
-<td style="text-align:left">Not Transferable</td>
-<td style="text-align:left">The receiver creates a CoTA cell to claim with. This step is optional.</td>
-</tr>
-<tr>
-<td style="text-align:left">After Claim</td>
-<td style="text-align:left">No NFT</td>
-<td style="text-align:left">Owns Claimed NFT</td>
-<td style="text-align:left">Transferable</td>
-<td style="text-align:left">The NFT is now in the receiver’s cell. This step is optional.</td>
-</tr>
-</tbody>
-</table>
-</div><p>The registration process has a one-time fee of 150CKB, which is non-refundable since the cell that is created effectively becomes part of CoTA’s distributed cell structure. Registration is required to claim an NFT that has been marked for transfer, but it is not a requirement. Recipients will see unclaimed NFTs in their wallets just like normal NFTs, but they must register and claim if they want to send the NFT to someone else.</p>
-<p>The following diagram illustrates how these stages work in practice with specific CKB capacity movements:</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/4/4373505b52053f933140729a851d3a7219cfbe28.png" data-download-href="https://talk.nervos.org/uploads/default/4373505b52053f933140729a851d3a7219cfbe28" title="CoTA (Compact Token Aggregator) Pattern. The task is to send 1 FISH NFT to the receiver. Initial State: The sender has a CoTA cell with 150 CKB. It holds 1 FISH NFT. The receiver has a regular cell with 150 CKB. Aggregator: The sender owns 1 FISH NFT and can transfer it. After Transfer (Ownership Marked): The sender has a CoTA cell with 150 CKB. It records 1 FISH NFT as sent. The record stays as proof. The receiver has a regular cell with 150 CKB. No CKB is needed to receive. Aggregator: The receiver owns 1 FISH NFT but cannot transfer it yet. After Registration (Required to Claim; Optional): The sender has a CoTA cell with 150 CKB. It records 1 FISH NFT as sent. The receiver has a CoTA cell with 150 CKB. It was a regular cell before. Aggregator: The receiver owns 1 FISH NFT but cannot transfer it yet. After Claim (Optional): The sender has a CoTA cell with 150 CKB. It records 1 FISH NFT as sent. The claim used this record. The receiver has a CoTA cell with 150 CKB. It holds 1 FISH NFT. Aggregator: The receiver owns 1 FISH NFT and can transfer it."><img src="https://talk.nervos.org/uploads/default/optimized/2X/4/4373505b52053f933140729a851d3a7219cfbe28_2_285x500.png" alt="CoTA (Compact Token Aggregator) Pattern. The task is to send 1 FISH NFT to the receiver. Initial State: The sender has a CoTA cell with 150 CKB. It holds 1 FISH NFT. The receiver has a regular cell with 150 CKB. Aggregator: The sender owns 1 FISH NFT and can transfer it. After Transfer (Ownership Marked): The sender has a CoTA cell with 150 CKB. It records 1 FISH NFT as sent. The record stays as proof. The receiver has a regular cell with 150 CKB. No CKB is needed to receive. Aggregator: The receiver owns 1 FISH NFT but cannot transfer it yet. After Registration (Required to Claim; Optional): The sender has a CoTA cell with 150 CKB. It records 1 FISH NFT as sent. The receiver has a CoTA cell with 150 CKB. It was a regular cell before. Aggregator: The receiver owns 1 FISH NFT but cannot transfer it yet. After Claim (Optional): The sender has a CoTA cell with 150 CKB. It records 1 FISH NFT as sent. The claim used this record. The receiver has a CoTA cell with 150 CKB. It holds 1 FISH NFT. Aggregator: The receiver owns 1 FISH NFT and can transfer it." data-base62-sha1="9CH33SLV8sONYlJhV52KtJy6Zf2" width="285" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/4/4373505b52053f933140729a851d3a7219cfbe28_2_285x500.png, https://talk.nervos.org/uploads/default/optimized/2X/4/4373505b52053f933140729a851d3a7219cfbe28_2_427x750.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/4/4373505b52053f933140729a851d3a7219cfbe28_2_570x1000.png 2x" data-dominant-color="F1F2F0"></a></div><p></p>
-<p><strong>Pros:</strong></p>
-<ul>
-<li>Sender does not pay the CKB for the receiver’s CoTA cell.</li>
-<li>Does not require the receiver to pre-deploy asset receiver cells.</li>
-<li>Zero state rent cost for unclaimed transfers; claiming is not strictly required.</li>
-<li>No trust requirements.</li>
-</ul>
-<p><strong>Cons:</strong></p>
-<ul>
-<li>Receiver must have CKB to register a CoTA cell before claiming.</li>
-<li>CoTA’s layer 1.5 protocol has some incompatibilities with other protocols.</li>
-<li>Requires an off-chain aggregator service for interpreting data.</li>
-<li>Limited wallet and tooling support.</li>
-<li>Transactions are more complex and must be generated using the CoTA SDK in conjunction with an aggregator.</li>
-</ul>
-<p><strong>Resources:</strong></p>
-<ul>
-<li><a href="https://www.cotadev.io/docs/protocols/cota_main">CoTA Protocol Overview</a> - Official protocol documentation.</li>
-<li><a href="https://github.com/nervina-labs/cota-sdk-js">CoTA SDK JavaScript</a> - JavaScript SDK for CoTA integration.</li>
-<li><a href="https://github.com/nervina-labs/cota-sdk-js/tree/develop/example">CoTA SDK Examples</a> - Usage examples and integration guides.</li>
-</ul>
-<h3><a name="p-27779-public-relay-cells-pattern-acp-enhancement-experimental-9" class="anchor" href="https://talk.nervos.org#p-27779-public-relay-cells-pattern-acp-enhancement-experimental-9" aria-label="Heading link"></a>Public Relay Cells Pattern (ACP Enhancement; Experimental)</h3>
-<p>Public relay cells are an optional enhancement to the Anyone-Can-Pay pattern that address the concurrency limitations by introducing public storage cells that act as temporary holding areas for token transfers. This pattern solves the collision problem where multiple simultaneous transfers to the same ACP cell would fail due to the deterministic nature of transfers on CKB.</p>
-<p>In addition to increasing throughput to a single address by allowing parallel deposits, relay cells can serve as temporary holding areas for new users who haven’t yet deployed their own ACP cells. This allows new users to receive tokens without any upfront CKB requirement, dramatically lowering the barrier to entry into the ecosystem.</p>
-<p>The relay cells are serviced by a decentralized network of fulfillment bots that monitor deposits and deliver tokens to their final destinations. These bots compete to process transfers, earning small fees for providing this collection and delivery service. This creates a permissionless marketplace where anyone can operate a fulfillment bot, ensuring system resilience without single points of failure while creating earning opportunities for operators providing fulfillment services.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/b/b4cdfc04c771d8eb711619c15e0b294482a1285d.png" data-download-href="https://talk.nervos.org/uploads/default/b4cdfc04c771d8eb711619c15e0b294482a1285d" title="Public Relay Cells Pattern. The task is to send 50 BIRD coin to the receiver. Initial State: The sender has a regular cell with 200 BIRD coin and 500 CKB. The receiver has an ACP cell with 142 CKB. It is empty. Anyone can deposit to any relay cell, and service bots deliver. Relay cell 1 has 142 CKB. Relay cell 2 has 142 CKB. Relay cell 3 has 142 CKB. After Deposit to Relay: The sender has a regular cell with 150 BIRD coin and 500 CKB. The sender keeps the rest. The receiver has an ACP cell with 142 CKB. Relay cell 1 has 50 BIRD coin and 142 CKB. It is marked for the receiver. Relay cell 2 has 142 CKB. Relay cell 3 has 142 CKB. After a Service Bot Delivers: The sender has a regular cell with 150 BIRD coin and 500 CKB. The receiver has an ACP cell with 50 BIRD coin and 142 CKB. A bot delivered the coins. Relay cell 1 has 142 CKB. It is empty again. Relay cell 2 has 142 CKB. Relay cell 3 has 142 CKB."><img src="https://talk.nervos.org/uploads/default/optimized/2X/b/b4cdfc04c771d8eb711619c15e0b294482a1285d_2_285x500.png" alt="Public Relay Cells Pattern. The task is to send 50 BIRD coin to the receiver. Initial State: The sender has a regular cell with 200 BIRD coin and 500 CKB. The receiver has an ACP cell with 142 CKB. It is empty. Anyone can deposit to any relay cell, and service bots deliver. Relay cell 1 has 142 CKB. Relay cell 2 has 142 CKB. Relay cell 3 has 142 CKB. After Deposit to Relay: The sender has a regular cell with 150 BIRD coin and 500 CKB. The sender keeps the rest. The receiver has an ACP cell with 142 CKB. Relay cell 1 has 50 BIRD coin and 142 CKB. It is marked for the receiver. Relay cell 2 has 142 CKB. Relay cell 3 has 142 CKB. After a Service Bot Delivers: The sender has a regular cell with 150 BIRD coin and 500 CKB. The receiver has an ACP cell with 50 BIRD coin and 142 CKB. A bot delivered the coins. Relay cell 1 has 142 CKB. It is empty again. Relay cell 2 has 142 CKB. Relay cell 3 has 142 CKB." data-base62-sha1="pNtgo45nxORl4BWnUeDE6dAQbff" width="285" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/b/b4cdfc04c771d8eb711619c15e0b294482a1285d_2_285x500.png, https://talk.nervos.org/uploads/default/optimized/2X/b/b4cdfc04c771d8eb711619c15e0b294482a1285d_2_427x750.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/b/b4cdfc04c771d8eb711619c15e0b294482a1285d_2_570x1000.png 2x" data-dominant-color="F3F3EE"></a></div><p></p>
-<p><strong>Pros:</strong></p>
-<ul>
-<li>Sender does not pay the CKB for the receiver’s cell.</li>
-<li>Does not require the receiver to pre-deploy asset receiver cells (ACP cells).</li>
-<li>No trust requirements.</li>
-</ul>
-<p><strong>Cons:</strong></p>
-<ul>
-<li>Receiver must eventually have CKB to claim assets to a cell they own.</li>
-<li>Unclaimed assets may be returned or forfeited.</li>
-<li>Emerging incomplete standard with no implementation.</li>
-</ul>
-<p><strong>Challenges:</strong><br>
-As this standard is still a work in progress, several challenges remain to be addressed. One concern is the potential for relay cell clogging if tokens remain unclaimed for extended periods. Proposed solutions include implementing asset forfeiture mechanisms after certain timeframes, which would incentivize timely claiming while preventing permanent blockage of relay resources.</p>
-<p><strong>Resources:</strong></p>
-<ul>
-<li><a href="https://talk.nervos.org/t/a-ckb-efficient-and-anti-collision-xudt-transfer-scheme-on-ckb-l1/8765">Public Relay Cells Discussion</a> - Original proposal and community discussion on Nervos Talk.</li>
-</ul>
-<h3><a name="p-27779-harbor-pattern-fractal-standard-experimental-10" class="anchor" href="https://talk.nervos.org#p-27779-harbor-pattern-fractal-standard-experimental-10" aria-label="Heading link"></a>Harbor Pattern (Fractal Standard; Experimental)</h3>
-<p>Harbor is a pattern within the Fractal token standard which is currently in early development stages. The Fractal standard takes inspiration from CoTA, using Sparse Merkle Trees (SMT) to manage asset data off-chain while maintaining security guarantees on-chain. However, Fractal utilizes the Cell Model for ownership designation instead of a layer 1.5 account model structure. Harbors have similarities to public relay cells in being publicly available areas for asset storage, but Harbors can be used both as temporary storage and permanent storage.</p>
-<p>A Fractal cell contains a single SMT root hash consisting of exactly 32 bytes, similar to a CoTA cell. The amount of data always remains the same regardless of how many assets are associated with the user, allowing for an unlimited amount of assets to be held without increasing state rent costs. A Fractal cell uses normal locks and allows the owner to control all assets within the cell.</p>
-<p>A Harbor cell is a special kind of Fractal cell, which is created by anyone for public use. Anyone can store a Fractal asset in any Harbor by paying a small “parking fee” to the operator. Multiple Harbors can be created by anyone to create a competitive marketplace that keeps fees reasonable while providing parallelism for concurrent transfers. Should an operator wish to close their Harbor to recoup the CKB being used for state rent, they are free to do so at any time. However, if there are any Fractal assets stored within the harbor they are trying to close, they must migrate them to another open harbor and pay the parking fee for each asset.</p>
-<p>Harbor cells can serve as holding areas for new users who haven’t yet acquired any CKB to create their own Fractal cell, allowing them to bypass the state rent requirements. Since Fractal cells can hold any number of assets, they never will experience a “clogging” scenario that could happen with a public relay cell. For this reason, a Fractal cell is suitable for permanent storage. However, some smart contracts may not be able to operate normally with assets in a Harbor, and may still require withdrawal to a normal Fractal cell.</p>
-<p><strong>Note:</strong> The Fractal standard and Harbor pattern are in very early development and specifications may change significantly.</p>
-<p>The Harbor transfer process involves up to four distinct stages:</p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th style="text-align:left">Stage</th>
-<th style="text-align:left">Sender</th>
-<th style="text-align:left">Receiver</th>
-<th style="text-align:left">Transfer&nbsp;Capability</th>
-<th style="text-align:left">Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">Initial</td>
-<td style="text-align:left">Owns Assets</td>
-<td style="text-align:left">No Assets</td>
-<td style="text-align:left">Transferable</td>
-<td style="text-align:left">The assets are in the sender’s cell or a Harbor cell.</td>
-</tr>
-<tr>
-<td style="text-align:left">After Transfer</td>
-<td style="text-align:left">No Assets</td>
-<td style="text-align:left">Owns Assets in&nbsp;Harbor</td>
-<td style="text-align:left">Transferable</td>
-<td style="text-align:left">Ownership is marked, and the assets move to a Harbor cell.</td>
-</tr>
-<tr>
-<td style="text-align:left">After Registration</td>
-<td style="text-align:left">No Assets</td>
-<td style="text-align:left">Owns Assets in&nbsp;Harbor</td>
-<td style="text-align:left">Transferable</td>
-<td style="text-align:left">The receiver creates a Fractal cell to claim with. This step is optional.</td>
-</tr>
-<tr>
-<td style="text-align:left">After Claim</td>
-<td style="text-align:left">No Assets</td>
-<td style="text-align:left">Owns Assets</td>
-<td style="text-align:left">Transferable</td>
-<td style="text-align:left">The assets move to the receiver’s cell. This step is optional.</td>
-</tr>
-</tbody>
-</table>
-</div><p>The registration process requires 150CKB to create a Fractal cell, which is refundable if the cell is later destroyed. Registration is required to claim assets that have been stored in a Harbor, but it is not strictly necessary for ownership. Recipients use Harbor-stored assets as if they were holding them directly and can transfer them to other users as needed.</p>
-<p>The following diagram illustrates how these stages work in practice with specific CKB capacity movements:</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/1/1b99ffe8f14343e00b902f778108b06e54564409.png" data-download-href="https://talk.nervos.org/uploads/default/1b99ffe8f14343e00b902f778108b06e54564409" title="Harbor Pattern (Fractal Standard). The task is to send 75 WOLF coin to the receiver. Initial State: The sender has a Fractal cell with 150 CKB. It holds 75 WOLF coin. The receiver has a regular cell with 150 CKB. A Harbor cell has 150 CKB. The Harbor operator owns this cell. It holds no assets yet. Anyone can park assets here for a small fee. Aggregator: The sender owns 75 WOLF coin and can transfer it. After Transfer to Harbor: The sender has a Fractal cell with 150 CKB. It holds 0 WOLF coin. The assets moved to the Harbor. The receiver has a regular cell with 150 CKB. No CKB is needed to receive. A Harbor cell has 150 CKB. The Harbor operator owns this cell. It holds 75 WOLF coin for the receiver. Aggregator: The receiver can transfer 75 WOLF coin in the Harbor. After Registration (Required to Claim; Optional): The sender has a Fractal cell with 150 CKB. It holds 0 WOLF coin. The receiver has a Fractal cell with 150 CKB. It holds 0 WOLF coin. It was a regular cell before. A Harbor cell has 150 CKB. The Harbor operator owns this cell. It holds 75 WOLF coin for the receiver. Aggregator: The receiver can transfer 75 WOLF coin in the Harbor. After Claim (Optional): The sender has a Fractal cell with 150 CKB. It holds 0 WOLF coin. The receiver has a Fractal cell with 150 CKB. It holds 75 WOLF coin. The coins came from the Harbor. A Harbor cell has 150 CKB. The Harbor operator owns this cell. It holds no assets. Aggregator: The receiver owns 75 WOLF coin and can transfer it."><img src="https://talk.nervos.org/uploads/default/optimized/2X/1/1b99ffe8f14343e00b902f778108b06e54564409_2_180x500.png" alt="Harbor Pattern (Fractal Standard). The task is to send 75 WOLF coin to the receiver. Initial State: The sender has a Fractal cell with 150 CKB. It holds 75 WOLF coin. The receiver has a regular cell with 150 CKB. A Harbor cell has 150 CKB. The Harbor operator owns this cell. It holds no assets yet. Anyone can park assets here for a small fee. Aggregator: The sender owns 75 WOLF coin and can transfer it. After Transfer to Harbor: The sender has a Fractal cell with 150 CKB. It holds 0 WOLF coin. The assets moved to the Harbor. The receiver has a regular cell with 150 CKB. No CKB is needed to receive. A Harbor cell has 150 CKB. The Harbor operator owns this cell. It holds 75 WOLF coin for the receiver. Aggregator: The receiver can transfer 75 WOLF coin in the Harbor. After Registration (Required to Claim; Optional): The sender has a Fractal cell with 150 CKB. It holds 0 WOLF coin. The receiver has a Fractal cell with 150 CKB. It holds 0 WOLF coin. It was a regular cell before. A Harbor cell has 150 CKB. The Harbor operator owns this cell. It holds 75 WOLF coin for the receiver. Aggregator: The receiver can transfer 75 WOLF coin in the Harbor. After Claim (Optional): The sender has a Fractal cell with 150 CKB. It holds 0 WOLF coin. The receiver has a Fractal cell with 150 CKB. It holds 75 WOLF coin. The coins came from the Harbor. A Harbor cell has 150 CKB. The Harbor operator owns this cell. It holds no assets. Aggregator: The receiver owns 75 WOLF coin and can transfer it." data-base62-sha1="3WaPJxew4NGEHgKHSwOh6hwng2B" width="180" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/1/1b99ffe8f14343e00b902f778108b06e54564409_2_180x500.png, https://talk.nervos.org/uploads/default/optimized/2X/1/1b99ffe8f14343e00b902f778108b06e54564409_2_270x750.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/1/1b99ffe8f14343e00b902f778108b06e54564409_2_360x1000.png 2x" data-dominant-color="F2F2ED"></a></div><p></p>
-<p><strong>Pros:</strong></p>
-<ul>
-<li>Sender does not pay the CKB for the receiver’s cell.</li>
-<li>Does not require the receiver to pre-deploy asset receiver cells.</li>
-<li>No trust requirements.</li>
-</ul>
-<p><strong>Cons:</strong></p>
-<ul>
-<li>Receiver must eventually have CKB to claim assets to a cell they own.</li>
-<li>Requires an off-chain aggregator service for interpreting data.</li>
-<li>Transactions are more complex and must be generated using the Fractal SDK in conjunction with an aggregator.</li>
-<li>Emerging incomplete standard with no implementation.</li>
-</ul>
-<h2><a name="p-27779-closing-11" class="anchor" href="https://talk.nervos.org#p-27779-closing-11" aria-label="Heading link"></a>Closing</h2>
-<p>The Cell Model’s state rent requirement creates unique challenges for asset transfers that have sparked innovative design patterns that offer different trade-offs between simplicity, cost, trust, and user experience.</p>
-<p>This document explores seven distinct transfer patterns for addressing state rent challenges in UTXO-based asset transfers:</p>
-<ol>
-<li>
-<p><strong>Sender Pays State Rent</strong> - The most straightforward approach where senders cover all capacity costs for receivers’ new cells. While simple to implement and requiring no CKB from receivers, it scales poorly as CKB prices increase and creates barriers for frequent transfers.</p>
-</li>
-<li>
-<p><strong>Send and Refund</strong> - A trust-based pattern where senders initially pay state rent, then receivers refund the capacity. Conceptually simple but requires active receiver participation and trust, with limited automated solutions for user-to-user transfers.</p>
-</li>
-<li>
-<p><strong>Anyone-Can-Pay (ACP)</strong> - A mature, trustless solution using special cells that unlock when receiving assets. Requires receivers to pre-deploy cells for each asset type and has concurrency limitations, but offers proven reliability for users.</p>
-</li>
-<li>
-<p><strong>Cheque Cell</strong> - Implements a bank cheque-like mechanism where senders create claimable cells with automatic withdrawal after timeout. Provides trustless transfers without pre-deployment requirements but adds complexity for managing unclaimed assets.</p>
-</li>
-<li>
-<p><strong>CoTA (Compact Token Aggregator)</strong> - An innovative layer 1.5 protocol using Sparse Merkle Trees for off-chain data management. Virtually eliminates state rent for unclaimed transfers and allows near zero-cost minting, but requires off-chain aggregator infrastructure and has protocol incompatibilities.</p>
-</li>
-<li>
-<p><strong>Public Relay Cells (Experimental)</strong> - An ACP enhancement using intermediate public storage cells to address concurrency limitations. Enables parallel deposits and serves new users without upfront CKB requirements, but relies on decentralized fulfillment bots and remains in experimental stages.</p>
-</li>
-<li>
-<p><strong>Harbor (Fractal Standard; Experimental)</strong> - An emerging pattern within the Fractal token standard that combines the use of Sparse Merkle Trees for off-chain data management with decentralized public cells for asset storage. Allows for near zero-cost minting and eliminates state rent for newly onboarded users. However, the standard is in very early development with no current implementation.</p>
-</li>
-</ol>
-<h3><a name="p-27779-which-pattern-to-use-12" class="anchor" href="https://talk.nervos.org#p-27779-which-pattern-to-use-12" aria-label="Heading link"></a>Which Pattern to Use?</h3>
-<p><strong>For Simple Applications:</strong></p>
-<ul>
-<li>Use “Sender Pays State Rent” for low-volume transfers where simplicity matters most.</li>
-<li>Consider “Send and Refund” for applications which inherently require trust and the pattern offers few drawbacks.</li>
-</ul>
-<p><strong>For Production Applications:</strong></p>
-<ul>
-<li>Choose “Anyone-Can-Pay” for mature applications where deposits are made to an application where pre-deploying ACP cells is possible.</li>
-<li>Select “Cheque Cell” when receivers cannot pre-deploy cells but trustless transfers are essential.</li>
-<li>Consider “CoTA” for NFT applications where low-cost NFTs and unclaimed transfers provide significant user experience benefits.</li>
-</ul>
-<p><strong>For Future Applications:</strong></p>
-<ul>
-<li>Evaluate “Public Relay Cells” as a solution to scale ACP’s concurrency limitations.</li>
-<li>Monitor “Harbor” development for future ultra-low-cost asset solutions.</li>
-</ul>
-<hr>
-<p><em>This post was originally published on the Sōnami blog: <a href="https://blog.sonami.cc/posts/design-patterns-utxo-transfers-cell-model/" class="inline-onebox">Design Patterns: UTXO Transfers Using the Cell Model | Sōnami Blog</a></em></p>
-            <p><small>2 posts - 2 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/design-patterns-utxo-transfers-using-the-cell-model/11360">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/design-patterns-utxo-transfers-using-the-cell-model/11360</link>
-          <pubDate>Tue, 24 Nov 2026 01:21:21 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11360</guid>
-          <source url="https://talk.nervos.org/t/design-patterns-utxo-transfers-using-the-cell-model/11360.rss">Design Patterns: UTXO Transfers Using the Cell Model</source>
         </item>
   </channel>
 </rss>
