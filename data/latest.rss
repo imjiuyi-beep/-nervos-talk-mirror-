@@ -5,8 +5,207 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Sat, 05 Dec 2026 05:19:12 +0000</lastBuildDate>
+      <lastBuildDate>Sat, 05 Dec 2026 14:26:33 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Ckb吸引注意力！</title>
+          <dc:creator><![CDATA[hao_zhang]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>ckb这波能通过抗量子攻击去吸引到注意力推动自己的发展吗？  吸引注意力不是目的，只是手段，但是不做不行！</p>
+            <p><small>2 posts - 2 participants</small></p>
+            <p><a href="https://talk.nervos.org/t/ckb/11433">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/ckb/11433</link>
+          <pubDate>Sat, 05 Dec 2026 14:26:33 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11433</guid>
+          <source url="https://talk.nervos.org/t/ckb/11433.rss">Ckb吸引注意力！</source>
+        </item>
+        <item>
+          <title>Compiling for the Post-Quantum Era - Semantic Cryptographic Optimisation in CellScript</title>
+          <dc:creator><![CDATA[ArthurZhang]]></dc:creator>
+          <category>Infrastructure</category>
+          <description><![CDATA[
+            <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/4/4526916d8a8a626e80186cb35550a2c5248e0cd9.svg" data-download-href="https://talk.nervos.org/uploads/default/4526916d8a8a626e80186cb35550a2c5248e0cd9" title="cellscript-pqc-cover"><img src="https://talk.nervos.org/uploads/default/original/2X/4/4526916d8a8a626e80186cb35550a2c5248e0cd9.svg" alt="cellscript-pqc-cover" data-base62-sha1="9RJzMHG8vLyJ4LcFjx0KZEuxe6l" width="690" height="322"></a></div><p></p>
+<p>We can see that the discussion around post-quantum cryptography has gathered pace again. On 2 December, the US National Security Agency (NSA) <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">urged national security systems to accelerate their transition</a>. The Ethereum Foundation had already published the <a href="https://blog.ethereum.org/en/2026/11/23/pqai-0">first article in its PQAI series</a> on 23 November, bringing the potential impact of AI on cryptography into its post-quantum research and expressing a preference for hash-based approaches. Taken together, these developments suggest that waiting for a reliable timetable for quantum computing is becoming an increasingly precarious engineering strategy.</p>
+<p>Of course, the <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/">joint US government statement</a> of 2 December did not announce the failure of existing elliptic-curve signatures. I’ve been actively involved in community discussions over the past few days, and one question in particular has stayed with me: will we necessarily recognise Q-Day when it arrives?</p>
+<p>That uncertainty is precisely why I want to start addressing the engineering challenges of migration, whilst we still have room to do so. The ability to introduce a new cryptographic algorithm is immensely valuable, but its adoption may still be impeded if complex applications cannot afford to use it.</p>
+<p>It so happens that I have been working on zero-cost abstractions in CellScript. The discussion about post-quantum migration led me to a rather more specific question:</p>
+<p><strong>In the post-quantum era,on-chain signatures are growing from tens of bytes to several thousand. Could a compiler that understands ledger semantics eliminate cryptographic overhead that developers would otherwise have to discover and remove by hand?</strong></p>
+<h2><a name="p-28098-h-01-a-new-algorithm-is-only-useful-if-applications-can-afford-it-1" class="anchor" href="https://talk.nervos.org#p-28098-h-01-a-new-algorithm-is-only-useful-if-applications-can-afford-it-1" aria-label="Heading link"></a>01 / A new algorithm is only useful if applications can afford it</h2>
+<p>CKB lets developers implement signature verification as ordinary on-chain code. A Lock Script controls how a Cell can be spent; a Type Script can enforce the rules governing its state transitions. This gives individual applications considerable freedom to adopt new cryptography without waiting for a network-wide protocol change, within the limits of CKB-VM.</p>
+<p>Other ecosystems are taking different routes. <a href="https://docs.fuel.network/docs/fuel-book/the-architecture/the-fuelvm/">FuelVM predicates</a> support programmable spending conditions. NEAR’s <a href="https://github.com/near/NEPs/blob/master/neps/nep-0645.md">NEP-645</a> brings ML-DSA-65 into its transaction and access-key model; support has shipped with neard 2.13, with mainnet activation to be confirmed separately. <a href="https://pq.ethereum.org/">Ethereum’s post-quantum roadmap</a> explores account abstraction and native verification support.</p>
+<p>CKB’s flexibility helps with the deployment of a new algorithm. The economics of using it are a separate challenge. Compare these standard signature sizes:</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/9/9fe9f9e3eb00b922a855fa35fa69189c4038b295.svg" data-download-href="https://talk.nervos.org/uploads/default/9fe9f9e3eb00b922a855fa35fa69189c4038b295" title="pqc-signature-sizes"><img src="https://talk.nervos.org/uploads/default/original/2X/9/9fe9f9e3eb00b922a855fa35fa69189c4038b295.svg" alt="pqc-signature-sizes" data-base62-sha1="mOFcYLwZdWdjOhgXcGxGfBFr6HX" width="690" height="322"></a></div><br>
+<em>Figure 1. Raw signature sizes, excluding transaction encoding overhead. Source: NIST FIPS 204 and BIP340. Signature size does not directly determine verification speed.</em><p></p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Public key</th>
+<th>Signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BIP340 Schnorr</td>
+<td>32 B</td>
+<td>64 B</td>
+</tr>
+<tr>
+<td>ML-DSA-44</td>
+<td>1,312 B</td>
+<td>2,420 B</td>
+</tr>
+<tr>
+<td>ML-DSA-65</td>
+<td>1,952 B</td>
+<td>3,309 B</td>
+</tr>
+<tr>
+<td>ML-DSA-87</td>
+<td>2,592 B</td>
+<td>4,627 B</td>
+</tr>
+</tbody>
+</table>
+</div><p>An ML-DSA-65 signature is <strong>51.7 times the size of a BIP340 Schnorr signature</strong>. Add the full public key and the raw cryptographic material comes to 5,261 bytes. Every additional copy placed in a transaction increases its size, with consequences for network propagation and historical storage.</p>
+<h2><a name="p-28098-h-02-what-does-a-compiler-know-that-a-cryptographic-library-doesnt-2" class="anchor" href="https://talk.nervos.org#p-28098-h-02-what-does-a-compiler-know-that-a-cryptographic-library-doesnt-2" aria-label="Heading link"></a>02 / What does a compiler know that a cryptographic library doesn’t?</h2>
+<p>Engineering improvements have repeatedly changed the economics of cryptography. <a href="https://doi.org/10.1090/S0025-5718-1985-0777282-X">Montgomery multiplication</a> made modular arithmetic cheaper; <a href="https://www.intel.com/content/www/us/en/developer/articles/tool/intel-advanced-encryption-standard-aes-instructions-set.html">AES-NI</a> accelerated AES in hardware. The AVX2 implementation of <a href="https://pq-crystals.org/dilithium/">CRYSTALS-Dilithium</a> uses vector instructions to speed up polynomial arithmetic. On Ethereum, <a href="https://eips.ethereum.org/EIPS/eip-1108">EIP-1108</a> reduced the price of an elliptic-curve scalar multiplication precompile from 40,000 to 6,000 gas, helping lower the cost of certain zero-knowledge proof applications.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/b/b1cfcf2dacdfd5240774f10b30cae54b346cc0d8.svg" data-download-href="https://talk.nervos.org/uploads/default/b1cfcf2dacdfd5240774f10b30cae54b346cc0d8" title="pqc-cryptography-history"><img src="https://talk.nervos.org/uploads/default/original/2X/b/b1cfcf2dacdfd5240774f10b30cae54b346cc0d8.svg" alt="pqc-cryptography-history" data-base62-sha1="pmZJYN9rs0Tv4ZkqGqr3Vwl9s2A" width="690" height="276"></a></div><br>
+<em>Figure 2. Selected milestones in the history of cryptographic implementation.</em><p></p>
+<p>For CellScript, I want to build on audited cryptographic libraries and find ways to reduce the amount of work that applications ask them to do.</p>
+<p>Return to the lending transaction. A signature verifier receives a public key, a message and a signature. It can tell us whether the signature is valid. The lending protocol knows something else: which operation the user has authorised, and which parts of the transaction rely on that evidence.</p>
+<p>LLVM can already eliminate repeated computations when it can establish that their inputs and effects are equivalent. But by the time a program reaches LLVM, many of the original state transitions and authorisation requirements may have been expressed as low-level instructions. CellScript can analyse those relationships earlier, when they are still explicit.</p>
+<p>CellScript already has two useful starting points. Its Effect System records what a program may read or do. ProofPlan describes the conditions a contract needs to establish for a transition to be valid. I want to extend them so the compiler can track which pieces of cryptographic evidence satisfy those conditions.</p>
+<h2><a name="p-28098-h-03-one-verification-several-proof-obligations-3" class="anchor" href="https://talk.nervos.org#p-28098-h-03-one-verification-several-proof-obligations-3" aria-label="Heading link"></a>03 / One verification, several proof obligations</h2>
+<p>Suppose a user adjusts a collateralised position in a transaction that also updates the liquidity pool and transfers assets. For the moment, assume that all three checks run within the same script execution context and that the message signed by the user already covers the relevant operations.</p>
+<p>In a modular implementation, the same call might appear in several independently written check functions:</p>
+<pre data-code-wrap="rust"><code class="lang-rust">verify(public_key, message, signature);
+</code></pre>
+<p>If the verifier is deterministic, the actual inputs are equivalent and the execution environment remains unchanged in all relevant respects, <strong>the compiler has a basis for reducing the three calls to one</strong>.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/6/6d5b4e7f9f08670df782a31b4efc7ffcc08b2096.svg" data-download-href="https://talk.nervos.org/uploads/default/6d5b4e7f9f08670df782a31b4efc7ffcc08b2096" title="pqc-verification-dedup"><img src="https://talk.nervos.org/uploads/default/original/2X/6/6d5b4e7f9f08670df782a31b4efc7ffcc08b2096.svg" alt="pqc-verification-dedup" data-base62-sha1="fBpFpbqg5Z5IL9sLU6HzZETUDmS" width="690" height="401"></a></div><br>
+<em>Figure 3. An idealised example of verification deduplication within one execution context. The reduction from three calls to one represents 66.7% fewer verification calls.</em><p></p>
+<p>The difficulty is proving when that transformation is safe. Imagine a check that is only required in a particular if branch. Moving it outside the branch could reject a transaction that was previously valid. The compiler must respect execution paths, failure behaviour and any other observable effects of the verifier.</p>
+<p>There is another interesting complication. The pool module might receive a wrapped authorisation object, while the position module reads signature bytes directly from the transaction. The code looks different, but both may lead back to the same evidence. By tracing where these values come from (data-flow analysis), CellScript could find opportunities for reuse even across library boundaries, while preserving the original interfaces.</p>
+<h2><a name="p-28098-h-04-when-witnesses-become-expensive-4" class="anchor" href="https://talk.nervos.org#p-28098-h-04-when-witnesses-become-expensive-4" aria-label="Heading link"></a>04 / When witnesses become expensive</h2>
+<p>The same transaction may also contain unnecessary copies of evidence. Bitcoin encountered a related problem years ago. <a href="https://github.com/bitcoin/bips/blob/master/bip-0143.mediawiki">BIP143</a>, introduced with SegWit, allowed intermediate transaction hashes to be reused. This reduced the quadratic component of signature-hashing work to linear complexity, while independent signatures still required independent verification.</p>
+<p>For post-quantum signatures, consider five modules that need to read exactly the same signature. If the transaction format allows a shared reference, four copies are redundant.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/0/085d280c5bbb3358d98d62e2ef61930c05bed37a.svg" data-download-href="https://talk.nervos.org/uploads/default/085d280c5bbb3358d98d62e2ef61930c05bed37a" title="pqc-witness-layout"><img src="https://talk.nervos.org/uploads/default/original/2X/0/085d280c5bbb3358d98d62e2ef61930c05bed37a.svg" alt="pqc-witness-layout" data-base62-sha1="1bZpcDmZQykyfTY1JyIU4OE6yoi" width="690" height="350"></a></div><br>
+<em>Figure 4. Five logical checks refer to a single signature. The theoretical raw signature saving is 13,236 bytes (80%), before accounting for references, authentication relations and additional encoding overhead.</em><p></p>
+<p>With Schnorr, removing four copies saves 256 bytes. With ML-DSA-65, it saves <strong>13,236 bytes</strong>. That is an 80% reduction in the raw signature bytes in this example, not in the size of the entire transaction.</p>
+<p>In CKB, Witness data carries signatures and other evidence used during transaction verification. I want CellScript’s compiler and transaction-building tools to work together: assign a shared reference to repeated evidence, generate compatible reading logic and avoid unnecessary memory copies.</p>
+<p>The witness layout and the signing rules must agree before the user signs. If a subsequent encoding change alters what the signature commits to, the transaction needs to be signed again.</p>
+<p>This shares existing evidence; the underlying signature scheme stays the same. Aggregating several independent signatures is a different cryptographic technique. CellScript aims to generate compatible witness layouts and verification logic together, so developers need not design these conventions by hand. Existing deployments can adopt them through compatible protocol upgrades where necessary.</p>
+<h2><a name="p-28098-h-05-when-the-checks-run-in-different-scripts-5" class="anchor" href="https://talk.nervos.org#p-28098-h-05-when-the-checks-run-in-different-scripts-5" aria-label="Heading link"></a>05 / When the checks run in different scripts</h2>
+<p>CKB already has a form of verification reuse. Input Cells with identical Lock Scripts belong to the same Script Group. The lock executes once for that group, and a conventional signature lock can authenticate it with one verification. We should count this as an existing property of CKB when measuring any compiler improvement.</p>
+<p>Our lending example becomes more interesting if the liquidity pool and collateral position have different Type Scripts. Their execution contexts are separate. One script cannot read another script’s temporary verification result.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/2/21c82b2207c3f5d42324b3adc419594be00dba42.svg" data-download-href="https://talk.nervos.org/uploads/default/21c82b2207c3f5d42324b3adc419594be00dba42" title="pqc-cross-script"><img src="https://talk.nervos.org/uploads/default/original/2X/2/21c82b2207c3f5d42324b3adc419594be00dba42.svg" alt="pqc-cross-script" data-base62-sha1="4OQCa6D94fgoCbiXQD1IX8CY4sG" width="690" height="409"></a></div><br>
+<em>Figure 5. Existing verification reuse within a homogeneous Script Group, followed by a candidate authorisation relation between heterogeneous state transitions.</em><p></p>
+<p>There is another way to share the work. For a CKB transaction to be valid, all of its required scripts must succeed. The <a href="https://docs-old.nervos.org/docs/essays/mint-sudt-via-contract">Owner Mode of sUDT</a> and some xUDT authorisation mechanisms already make use of this property.</p>
+<p>We could design a common post-quantum authorisation lock for the lending protocol. It would verify the signature once. The pool and position scripts would establish that the required lock must execute as part of this transaction and that its rules authorise their particular changes. They would then check their own business invariants, such as the validity of a collateral adjustment.</p>
+<p>They do not need to know whether the lock ran before or after them. The transaction is accepted only if every required check succeeds.</p>
+<p>The security of this design rests on what the lock actually guarantees. Its identity must bind the trusted verifier and parameters; every successful authorisation path must establish the required permission. The signing rules must also cover any witness data that affects that permission. Simply finding a lock with the expected identity would be insufficient if its rules allow a weaker form of authorisation.</p>
+<p>CellScript could help generate and check these relationships across compatible contracts. This is a proposed protocol-level optimisation, distinct from eliminating repeated calls within one script.</p>
+<h2><a name="p-28098-h-06-making-cryptographic-evidence-visible-to-the-compiler-6" class="anchor" href="https://talk.nervos.org#p-28098-h-06-making-cryptographic-evidence-visible-to-the-compiler-6" aria-label="Heading link"></a>06 / Making cryptographic evidence visible to the compiler</h2>
+<p>A Boolean result alone tells us very little about what has been authorised. For the proposed optimisations, the compiler needs to know what evidence it is looking at, how that evidence is verified and where it may be used.</p>
+<p>I plan to extend ProofPlan’s intermediate representation (the structured form the compiler uses before generating code) with explicit descriptions of cryptographic evidence:</p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Algorithm</td>
+<td>Cryptographic algorithm and parameter set</td>
+</tr>
+<tr>
+<td>Verifier</td>
+<td>Verifier code identity, version and ABI</td>
+</tr>
+<tr>
+<td>Principal</td>
+<td>Authenticated public key or principal</td>
+</tr>
+<tr>
+<td>Message</td>
+<td>Canonical message or digest, including its algorithm</td>
+</tr>
+<tr>
+<td>Signature</td>
+<td>Signature evidence and encoding identity</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td>Protocol and chain context</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>Authorised state transitions</td>
+</tr>
+<tr>
+<td>Lifetime</td>
+<td>Validity scope and replay-protection conditions</td>
+</tr>
+<tr>
+<td>Effects</td>
+<td>Read dependencies, failure behaviour and observable effects</td>
+</tr>
+</tbody>
+</table>
+</div><p>Two verifications can be mathematically identical while the modules consuming them have different authorisation requirements. Keeping those questions separate is essential.</p>
+<p>The same description could help the compiler reuse parts of a computation even when the signatures themselves differ.</p>
+<p>For example, under <a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204</a>, ML-DSA-65 expands a seed ρ from the public key into a 6 × 5 polynomial matrix. Separate signatures using the same seed may share this matrix, while each signature retains its own message-dependent checks. Precomputing the matrix is already a known technique; the compiler research lies in deciding when and where to use it automatically.</p>
+<p>Keeping that matrix takes memory. At 256 coefficients per polynomial and four bytes per coefficient, its 30 polynomials occupy about 30 KiB, before other intermediate data. If memory is tight or the matrix is rarely reused, it may be cheaper to compute it again. A cost model could help the compiler choose between recomputation and storage based on measurements on CKB-VM.</p>
+<h2><a name="p-28098-h-07-the-correctness-boundary-7" class="anchor" href="https://talk.nervos.org#p-28098-h-07-the-correctness-boundary-7" aria-label="Heading link"></a>07 / The correctness boundary</h2>
+<p>Consider two calls:</p>
+<pre data-code-wrap="rust"><code class="lang-rust">verify(owner_key, withdraw_message, signature)
+verify(owner_key, upgrade_message, signature)
+</code></pre>
+<p>The public key is the same, but the messages differ. One concerns a withdrawal; the other concerns a contract upgrade. Whether a person entitled to withdraw funds may also upgrade the protocol is a question of its authorisation rules. Reusing the verification result must never silently conflate those rights.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/d/d7211b58c03246a53f5866a7b70aa87a8300ae3b.svg" data-download-href="https://talk.nervos.org/uploads/default/d7211b58c03246a53f5866a7b70aa87a8300ae3b" title="pqc-safety-boundary"><img src="https://talk.nervos.org/uploads/default/original/2X/d/d7211b58c03246a53f5866a7b70aa87a8300ae3b.svg" alt="pqc-safety-boundary" data-base62-sha1="uH7Ap9fZIXVgiurSuP9qWfa8IHx" width="690" height="313"></a></div><p></p>
+<p>For an optimisation that leaves the transaction representation unchanged, the original program P and the optimised program P’ must give the same logical validity decision for every transaction t and its validation context:</p>
+<div class="math">
+\forall t\in\mathcal{T},\quad \operatorname{Valid}{P}(t)=\operatorname{Valid}{P'}(t)
+</div>
+<p>Resource exhaustion needs separate treatment: an optimisation may make an otherwise authorised transaction fit within the cycle limit. Any execution cost that a program can observe and use in its validity decision must still be treated as an effect. We should also measure the worst-case cost of rejecting invalid transactions; a faster success path should not conceal an expensive failure path.</p>
+<p>If an optimisation changes the witness layout, we must compare the business operations represented by the old and new transactions. Every operation accepted by the new representation must be authorised under the original rules, and every originally permitted operation must still have a valid representation.</p>
+<p>When the compiler cannot establish the semantics of an external verifier, it should keep the original call. An auditor should be able to see why each removed verification was redundant.</p>
+<h1><a name="p-28098-h-08-beyond-zero-cost-abstractions-8" class="anchor" href="https://talk.nervos.org#p-28098-h-08-beyond-zero-cost-abstractions-8" aria-label="Heading link"></a>08 / Beyond Zero-Cost Abstractions</h1>
+<p>Over the past few weeks, I have been drawing on Rust’s approach to zero-cost abstractions whilst pursuing a similar line of research in CellScript, using handwritten implementations as a baseline. Rust’s monomorphisation of generics is a familiar example: generating specialised code for concrete types at compile time can avoid certain forms of runtime dispatch.</p>
+<p>I would like to take the idea a little further. If the structure expressed by a domain-specific language contains knowledge that would be difficult to recover from low-level code, could that knowledge itself become a source of optimisation?</p>
+<p>A skilled Rust or C programmer could, in principle, easily and proficiently implement the same transformations by hand. I therefore see no inherent performance advantage over an expert’s carefully optimised, fixed implementation. <strong>The stronger case for a compiler emerges when we consider how a protocol changes over time.</strong></p>
+<p>A lending protocol might begin with simple deposits and withdrawals, then introduce liquidations and collateral from other protocols. As its functionality evolves, so might the scope of the messages that users sign. If verification sharing was established by hand, the developer must remember to re-examine its security assumptions after each such change. A single oversight can become a vulnerability. Where those assumptions are represented as explicit proof obligations, the compiler can instead re-examine them whenever the program is rebuilt.</p>
+<p><strong>I would like developers to be able to change a contract without having to remember every optimisation they made several months ago.</strong> If the compiler can check those assumptions afresh, auditors will also have a clearer trail to follow. There is a saving in engineering time here, too.</p>
+<h2><a name="p-28098-research-references-9" class="anchor" href="https://talk.nervos.org#p-28098-research-references-9" aria-label="Heading link"></a>Research references</h2>
+<ul>
+<li><a href="https://csrc.nist.gov/pubs/fips/204/final">NIST FIPS 204 — Module-Lattice-Based Digital Signature Standard</a></li>
+<li><a href="https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki">BIP340 — Schnorr Signatures for secp256k1</a></li>
+<li><a href="https://docs.nervos.org/docs/tech-explanation/script-group-exe">CKB — Script Group Execution</a></li>
+<li><a href="https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0052-extensible-udt/0052-extensible-udt.md">CKB RFC 0052 — Extensible UDT</a></li>
+<li><a href="https://llvm.org/docs/LangRef.html">LLVM — Language Reference Manual</a></li>
+<li><a href="https://bitcoin.org/bip/143/">BIP143 — Transaction Signature Verification for Version 0 Witness Program</a></li>
+<li><a href="https://eips.ethereum.org/EIPS/eip-1108">EIP-1108 — Reduce alt_bn128 Precompile Gas Costs</a></li>
+</ul>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/compiling-for-the-post-quantum-era-semantic-cryptographic-optimisation-in-cellscript/11432">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/compiling-for-the-post-quantum-era-semantic-cryptographic-optimisation-in-cellscript/11432</link>
+          <pubDate>Sat, 05 Dec 2026 09:02:18 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11432</guid>
+          <source url="https://talk.nervos.org/t/compiling-for-the-post-quantum-era-semantic-cryptographic-optimisation-in-cellscript/11432.rss">Compiling for the Post-Quantum Era - Semantic Cryptographic Optimisation in CellScript</source>
+        </item>
         <item>
           <title>Spark Program | FiberStream Pay — Drop-In HTTP 402 Fiber Micropayment SDK, Merchant Checkout &amp; Developer Pitfalls Guide</title>
           <dc:creator><![CDATA[Tam_Minh]]></dc:creator>
@@ -159,7 +358,7 @@
           <category>Applications &amp; Ecosystem</category>
           <description><![CDATA[
             <p>ckb的抗量子计算钱包有做充分的测试和审计了吗？（不能再出现又一个RGB++漏洞了）</p>
-            <p><small>2 posts - 2 participants</small></p>
+            <p><small>3 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/ckb/11427">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/ckb/11427</link>
@@ -548,7 +747,7 @@ case 9 fail pays the remote instead of refunding local: REJECT
   <div style="clear: both"></div>
 </aside>
 
-            <p><small>2 posts - 2 participants</small></p>
+            <p><small>5 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/introducing-trycove-what-happens-after-a-ckb-project-ships/11425">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/introducing-trycove-what-happens-after-a-ckb-project-ships/11425</link>
@@ -586,7 +785,7 @@ case 9 fail pays the remote instead of refunding local: REJECT
 <p>Going forward, we will likely need dedicated cloud infrastructure to operate UTXOPlay. If anyone in the community would be willing to sponsor or provide cloud resources, that would be greatly appreciated.</p>
 <p>If you share this vision, I’d love to hear from you and build alongside you.</p>
 <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/6/6f5e6b03512532b6e155e78ea2b067fb1380c25d.jpeg" data-download-href="https://talk.nervos.org/uploads/default/6f5e6b03512532b6e155e78ea2b067fb1380c25d" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/6/6f5e6b03512532b6e155e78ea2b067fb1380c25d_2_666x500.jpeg" alt="image" data-base62-sha1="fTdhUvnEuIOK05nN4wxU977JV8x" width="666" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/6/6f5e6b03512532b6e155e78ea2b067fb1380c25d_2_666x500.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/6/6f5e6b03512532b6e155e78ea2b067fb1380c25d_2_999x750.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/6/6f5e6b03512532b6e155e78ea2b067fb1380c25d_2_1332x1000.jpeg 2x" data-dominant-color="5B5C8C"></a></div><p></p>
-            <p><small>2 posts - 2 participants</small></p>
+            <p><small>6 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/utxoplay-a-community-led-future-looking-for-co-founders/11423">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/utxoplay-a-community-led-future-looking-for-co-founders/11423</link>
@@ -608,7 +807,7 @@ case 9 fail pays the remote instead of refunding local: REJECT
 <p>总的来说，在各大公链未完成抗量子升级之前，可以让所有人实现稳定币的抗量子。</p>
 <p>再者，抗量子极大可能成为本轮叙事的主题，建议官方 社区把握机会，积极构建抗量子叙事的行动。</p>
 <p>随笔几句，不成章法，望多包涵。</p>
-            <p><small>2 posts - 2 participants</small></p>
+            <p><small>6 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/topic/11422">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/topic/11422</link>
@@ -4341,7 +4540,7 @@ The Spark Program and the Community Fund DAO have three years of funding history
 <p>- week 4: closing report, handover to the community</p>
 <p>Repo: <a href="https://github.com/thenotespublisher/ckb-funding-tracker" class="inline-onebox" rel="noopener nofollow ugc">GitHub - thenotespublisher/ckb-funding-tracker · GitHub</a> (MIT, public from day one)</p>
 <p>Contact: DM here on Nervos Talk.</p>
-            <p><small>4 posts - 3 participants</small></p>
+            <p><small>6 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381</link>
@@ -4653,288 +4852,6 @@ While I’…
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11372</guid>
           <source url="https://talk.nervos.org/t/spark-community-fund-dao/11372.rss">Spark 和 Community Fund DAO 资助的差异浅析</source>
-        </item>
-        <item>
-          <title>Show Me the Use Case: Fiber Network Product Hackathon announcement!</title>
-          <dc:creator><![CDATA[neon.bit]]></dc:creator>
-          <category>Announcements &amp; Meta</category>
-          <description><![CDATA[
-            <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/d/d74499a50ab26134d53185b57c7deea83cb16d85.jpeg" data-download-href="https://talk.nervos.org/uploads/default/d74499a50ab26134d53185b57c7deea83cb16d85" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/d/d74499a50ab26134d53185b57c7deea83cb16d85_2_690x388.jpeg" alt="image" data-base62-sha1="uIlD8SEJ9YMI3H4uBGLnuiFK86h" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/d/d74499a50ab26134d53185b57c7deea83cb16d85_2_690x388.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/d/d74499a50ab26134d53185b57c7deea83cb16d85_2_1035x582.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/d/d74499a50ab26134d53185b57c7deea83cb16d85_2_1380x776.jpeg 2x" data-dominant-color="8D6697"></a></div><p></p>
-<h1><a name="p-27845-show-me-the-use-case-fiber-network-product-hackathon-1" class="anchor" href="https://talk.nervos.org#p-27845-show-me-the-use-case-fiber-network-product-hackathon-1" aria-label="Heading link"></a><strong>Show Me the Use Case: Fiber Network Product Hackathon</strong></h1>
-<h2><a name="p-27845-build-products-for-the-next-stage-of-fiber-2" class="anchor" href="https://talk.nervos.org#p-27845-build-products-for-the-next-stage-of-fiber-2" aria-label="Heading link"></a><strong>Build products for the next stage of Fiber</strong></h2>
-<p>Registration for <strong>Show Me the Use Case: Fiber Product Hackathon</strong> opens soon!</p>
-<p>This is the follow-up to the<a href="https://talk.nervos.org/t/gone-in-60ms-fiber-network-infrastructure-hackathon-announcement"> <strong>Fiber Network Infrastructure Hackathon</strong></a>. Where that hackathon explored gaps in Fiber’s supporting infrastructure, this one focuses on building compelling products on<a href="https://www.fiber.world/" rel="noopener nofollow ugc"> <strong>Fiber Network</strong></a> that address real user needs.</p>
-<p>As a peer-to-peer payment network, Fiber offers a <strong>fast, low-cost alternative payment rail</strong> to traditional systems. It could support products across many areas, including regional and cross-border payments, gaming, social media, commerce and metered services.</p>
-<p>We’re asking developers to think like entrepreneurs: <strong>connect their technical expertise with real-world challenges and business opportunities</strong>. Strong projects will identify a specific audience, make a case for user demand and product-market fit, and show how they will reach, engage and onboard users. User experience and a credible path to market are central to this hackathon. In order to help guide developers in this respect, we’ve partnered with <strong><a href="https://x.com/blockdev_org" rel="noopener nofollow ugc">BlockDev</a></strong> to provide access to seasoned experts from <strong>MDI Venture</strong> and <strong>BRI Venture</strong>.</p>
-<blockquote>
-<h2><strong>Key details</strong></h2>
-<p><strong>Registration opens:</strong> 27 November<br>
-<strong>Pre-hackathon preparation and advice sessions:</strong> 30 November–4 December<br>
-<strong>Hackathon:</strong> 4–18 December<br>
-<strong>Duration:</strong> 2 weeks<br>
-<strong>All dates and deadlines:</strong> UTC<br>
-<strong>Platform:</strong> CKBoost<br>
-<strong>Prize pool:</strong> $20,000<br>
-<strong>Participation:</strong> Individuals and teams may enter; teams are strongly encouraged<br>
-<strong>AI tooling:</strong> Successful submissions may claim up to $20 as an AI tooling allowance<br>
-<strong>Registration:</strong> <a href="https://ckboost.netlify.app/campaign/0x279c0e333974713deec12ddb210bb787ae07ae54b884cbc141d26fe9f03ca450" rel="noopener nofollow ugc"><strong>Now live on CKBoost!</strong></a></p>
-</blockquote>
-<h2><a name="p-27845-introduction-3" class="anchor" href="https://talk.nervos.org#p-27845-introduction-3" aria-label="Heading link"></a><strong>Introduction</strong></h2>
-<p><strong><a href="https://www.nervos.org/" rel="noopener nofollow ugc">Nervos CKB</a></strong> is a proof-of-work Layer 1 blockchain built for flexibility, decentralisation and long-term extensibility. Its Cell model supports smart contracts, custom assets, ownership and verification logic, while its RISC-V-based virtual machine gives developers flexibility in choosing the cryptography and protocols they use.</p>
-<p><strong><a href="https://www.fiber.world/" rel="noopener nofollow ugc">Fiber Network</a></strong> is a payment-channel network for fast, low-cost, off-chain payments on CKB. It supports multiple asset types, including RGB++ assets and stablecoins, and creates opportunities for wallets, merchants, micropayments and other payment-focused services.</p>
-<p>This hackathon, organised by <strong>Nervos Community Catalyst</strong>, is about putting that payment capability to work in <strong>products people can understand and use</strong>. The strongest ideas will start with a specific problem and audience, show why Fiber is useful to the solution, and <strong>explain how that audience will be engaged</strong>.</p>
-<h2><a name="p-27845-mission-brief-4" class="anchor" href="https://talk.nervos.org#p-27845-mission-brief-4" aria-label="Heading link"></a><strong>Mission brief</strong></h2>
-<p><strong>Build a user-facing product on Fiber Network that solves a real problem for a clearly defined audience.</strong></p>
-<p>Possible areas to explore include:</p>
-<ul>
-<li>Regional and cross-border payments</li>
-<li>Merchant checkout and commerce experiences</li>
-<li>Gaming and digital goods</li>
-<li>Social or community payments</li>
-<li>Metered services and pay-as-you-go access</li>
-</ul>
-<p>These examples are inspiration, not formal categories. All submissions will be judged together.</p>
-<h2><a name="p-27845-who-should-participate-5" class="anchor" href="https://talk.nervos.org#p-27845-who-should-participate-5" aria-label="Heading link"></a><strong>Who should participate?</strong></h2>
-<p>The hackathon is open to CKB community developers and developers who are new to CKB. Participants may enter individually or as a team.</p>
-<p><strong>Teams are strongly encouraged,</strong> since developing a product often calls for complementary skills. Team size alone will not affect judging. A team will be required for projects seeking post-hackathon support, and there will be a <strong>Best Team</strong> prize.</p>
-<h2><a name="p-27845-why-participate-6" class="anchor" href="https://talk.nervos.org#p-27845-why-participate-6" aria-label="Heading link"></a><strong>Why participate?</strong></h2>
-<ul>
-<li>Build a user-facing product on Fiber Network</li>
-<li>Explore real payment problems across different industries</li>
-<li>Develop and test a product idea with support from experienced advisors</li>
-<li>Compete for a share of the $20,000 prize pool</li>
-<li>Give prizewinning projects a chance to discuss their next steps with advisors from VC after the hackathon</li>
-</ul>
-<h2><a name="p-27845-ecosystem-partners-7" class="anchor" href="https://talk.nervos.org#p-27845-ecosystem-partners-7" aria-label="Heading link"></a><strong>Ecosystem partners</strong></h2>
-<p>This hackathon, organised by Nervos Community Catalyst, is supported by the <strong>Common Knowledge Base Association</strong>, including teams from CKB Devrel, CKB, and Fiber. Alongside technical support, senior developers will give presentations during registration week on key topics for developers to get up to speed.</p>
-<p>Furthermore, we’re working with <strong>BlockDev</strong> as our hackathon business advisory partner.</p>
-<p>During registration week, BlockDev will announce presentations covering the essentials of building a blockchain startup and what makes a startup investable. Advisors include <strong>Markus Liman</strong>, venture capitalist and CEO of <strong>BRI Venture</strong>, and <strong>Alvin Evander</strong>, Vice President of <strong>MDI Venture</strong>.</p>
-<p><strong>After the hackathon, prizewinning projects will be invited to a further advice session</strong> with the advisors to help them consider the next steps in their journey.</p>
-<h2><a name="p-27845-getting-started-8" class="anchor" href="https://talk.nervos.org#p-27845-getting-started-8" aria-label="Heading link"></a><strong>Getting started</strong></h2>
-<p>Use these resources to familiarise yourself with CKB and Fiber Network, and to find tutorials and examples to build from:</p>
-<ul>
-<li><strong>CKB documentation</strong>
-<ul>
-<li><a href="https://docs.nervos.org/docs/ckb-fundamentals/nervos-blockchain" rel="noopener nofollow ugc">Introduction to Nervos CKB</a></li>
-<li><a href="https://docs.nervos.org/docs/getting-started/how-ckb-works" rel="noopener nofollow ugc">How CKB Works</a>, including links to the Quick Start and dApp tutorials</li>
-<li><a href="https://docs.nervos.org/docs/ai-agents/ai-resource" rel="noopener nofollow ugc">AI resources and training tools</a></li>
-</ul>
-</li>
-<li><strong>Community-contributed learning</strong>
-<ul>
-<li><a href="https://website-sooty-chi-72.vercel.app/lessons" rel="noopener nofollow ugc">Learning CKB: 24 lessons across 5 phases</a></li>
-<li><a href="https://github.com/truthixify/learn-ckb-in-45-minutes" rel="noopener nofollow ugc">Learn CKB in 45 minutes</a></li>
-</ul>
-</li>
-<li><strong>Fiber Network</strong>
-<ul>
-<li><a href="https://www.fiber.world/docs" rel="noopener nofollow ugc">Fiber documentation</a>
-<ul>
-<li><a href="https://talk.nervos.org/t/fiber-storybook-explaining-fiber-through-pico-s-airport-journey/">Fiber Storybook - Explaining Fiber Through Pico’s Airport Journey</a></li>
-<li><a href="https://www.fiber.world/docs/build/toolchain" rel="noopener nofollow ugc">Toolchain overview</a></li>
-<li><a href="https://www.fiber.world/docs/build/interactive-tutorials" rel="noopener nofollow ugc">Interactive tutorials</a> - <strong>highly recommended!</strong></li>
-</ul>
-</li>
-<li><a href="https://www.fiber.world/showcase" rel="noopener nofollow ugc">Fiber Showcase</a>, with open-source demos and community applications</li>
-<li><a href="https://github.com/RetricSu/fiber-hackathon-docs/tree/master" rel="noopener nofollow ugc">Fiber Hackathon documentation</a>, with resources, onboarding and tutorials</li>
-<li>Fiber Network product demos:
-<ul>
-<li><a href="https://talk.nervos.org/t/charge-as-you-go-running-fiber-network-inside-an-ev-charging-scenario-fiber-network/">Charge as you go - EV charging on Fiber</a></li>
-<li><a href="https://talk.nervos.org/t/fiber-chat-a-decentralized-social-demo-based-on-fiber-network/">Fiber chat - decentralized social demo</a></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-<p>To complete quests on CKBoost, you will need CKB testnet tokens. You can claim them from the<a href="https://faucet.nervos.org/" rel="noopener nofollow ugc"> Nervos Pudge Faucet</a>.</p>
-<h2><a name="p-27845-fiber-setup-and-demos-9" class="anchor" href="https://talk.nervos.org#p-27845-fiber-setup-and-demos-9" aria-label="Heading link"></a><strong>Fiber setup and demos</strong></h2>
-<p>Fiber LSP infrastructure will be available for developers to use, but there will be no shared public LSP service for this hackathon. Teams should plan to run the Fiber service their project needs locally, or run it on a public server if they prefer.</p>
-<p>A publicly hosted product interface plus a video demonstration is sufficient. The video should show the product in action, including Fiber-connected functionality that may not be available through the hosted interface.</p>
-<p>More detailed technical setup instructions will be shared before the hackathon.</p>
-<h2><a name="p-27845-deliverables-10" class="anchor" href="https://talk.nervos.org#p-27845-deliverables-10" aria-label="Heading link"></a><strong>Deliverables</strong></h2>
-<p>Each submission should include:</p>
-<ul>
-<li>Project summary</li>
-<li>Target audience, market research, product-market fit and user acquisition strategy</li>
-<li>Team name and members</li>
-<li>Hosted product interface</li>
-<li>Video demonstration</li>
-<li>Technical breakdown, including an explanation of how the project uses Fiber</li>
-<li>Future roadmap and go-to-market strategy</li>
-<li>AI allowance claim, if applicable</li>
-</ul>
-<p>Functional demos are required; written proposals alone will not qualify. Code does not need to be open source, but must be made privately available to the judges for review. Submissions should explain what is fully working and identify any parts that are mocked or simulated.</p>
-<h2><a name="p-27845-ai-usage-11" class="anchor" href="https://talk.nervos.org#p-27845-ai-usage-11" aria-label="Heading link"></a><strong>AI usage</strong></h2>
-<p>You may use AI tools to research, develop and document your project. Successful submissions may claim up to <strong>$20</strong> as an AI tooling allowance.</p>
-<p>Use AI as an aid, and test and review your project throughout development to ensure it works as intended. We’ll be sharing more AI related tips and guidance over the pre-hackathon registration week.</p>
-<h2><a name="p-27845-judging-criteria-12" class="anchor" href="https://talk.nervos.org#p-27845-judging-criteria-12" aria-label="Heading link"></a><strong>Judging criteria</strong></h2>
-<p>Projects will be assessed on:</p>
-<ul>
-<li>Functional completeness</li>
-<li>User flow and experience</li>
-<li>Relevance to Fiber Network and CKB</li>
-<li>Technical soundness</li>
-<li>User friendliness</li>
-<li>Market viability</li>
-<li>Documentation quality</li>
-<li>Practical usefulness</li>
-<li>Potential for further development</li>
-</ul>
-<h2><a name="p-27845-hackathon-preparation-checklist-13" class="anchor" href="https://talk.nervos.org#p-27845-hackathon-preparation-checklist-13" aria-label="Heading link"></a><strong>Hackathon preparation checklist</strong></h2>
-<ol>
-<li><strong>Think about a real problem</strong>, the people who experience it, and how your product could reach, engage and onboard them.</li>
-<li>Explore Fiber Network and decide <strong>how it could help solve that problem</strong>.</li>
-<li>Review the technical resources above and begin planning your project.</li>
-<li><strong>Register through <a href="https://ckboost.netlify.app/" rel="noopener nofollow ugc">CKBoost </a>when registration opens</strong>. Early registration will help you join the support channels and ask questions in advance.</li>
-<li>Plan your time across the hackathon dates so you can build, test and document a functional demo.</li>
-</ol>
-<h2><a name="p-27845-support-14" class="anchor" href="https://talk.nervos.org#p-27845-support-14" aria-label="Heading link"></a><strong>Support</strong></h2>
-<p>The<a href="https://t.me/+FpFa74ubID4xNzg0" rel="noopener nofollow ugc"> <strong>Build on CKB Telegram group</strong></a> will be the main discussion channel for hackathon-related questions and support. Participants will also receive information about support channels by email after registering.</p>
-<p>The Fiber DevRel team will be available to assist with technical questions.</p>
-<h2><a name="p-27845-rules-15" class="anchor" href="https://talk.nervos.org#p-27845-rules-15" aria-label="Heading link"></a><strong>Rules</strong></h2>
-<ul>
-<li>Individuals and teams may enter.</li>
-<li>Only new projects are eligible for prizes. Pre-existing or repurposed projects are not eligible.</li>
-<li>Projects must be viable user-facing products. Infrastructure-focused projects are not eligible for this hackathon.</li>
-<li>Code does not have to be open source, but must be made privately available to the judges.</li>
-<li>Plagiarism will result in disqualification and loss of prize eligibility.</li>
-<li>All submissions must be made through CKBoost.</li>
-<li>There can be no deadline extensions. Submissions added after the deadline without prior permission may be ineligible for prizes.</li>
-</ul>
-<h2><a name="p-27845-prizes-and-deadline-16" class="anchor" href="https://talk.nervos.org#p-27845-prizes-and-deadline-16" aria-label="Heading link"></a><strong>Prizes and deadline</strong></h2>
-<p>The total prize pool is <strong>$20,000</strong>:</p>
-<ul>
-<li><strong>1st place:</strong> $6,500</li>
-<li><strong>2nd place:</strong> $4,000</li>
-<li><strong>3rd place:</strong> $3,000</li>
-<li><strong>4th place:</strong> $2,000</li>
-<li><strong>5th place:</strong> $1,000</li>
-<li><strong>Commendation prizes:</strong> $500 each for five projects</li>
-<li><strong>Best Team:</strong> $1,000</li>
-</ul>
-<p>Submissions close on <strong>Friday 18 December 23:59 UTC</strong>.</p>
-<h2><a name="p-27845-after-the-hackathon-17" class="anchor" href="https://talk.nervos.org#p-27845-after-the-hackathon-17" aria-label="Heading link"></a>After the hackathon</h2>
-<p>As mentioned earlier, prizewinning teams will have the opportunity to discuss and receive advice from our hackathon partners who have a background in venture capital. This, however, is simply an initial step, and projects will be encouraged to move towards market viability and seeking further support where necessary.</p>
-<p>I’m excited to see what the community produces. Good luck to everyone!</p>
-            <p><small>8 posts - 8 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371</link>
-          <pubDate>Thu, 26 Nov 2026 09:15:33 +0000</pubDate>
-          <discourse:topicPinned>Yes</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11371</guid>
-          <source url="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371.rss">Show Me the Use Case: Fiber Network Product Hackathon announcement!</source>
-        </item>
-        <item>
-          <title>What Else Could a Cell Become ? [1] : Polytype &amp; Metatype</title>
-          <dc:creator><![CDATA[ArthurZhang]]></dc:creator>
-          <category>Infrastructure</category>
-          <description><![CDATA[
-            <h1><a name="p-27844-i-revisiting-the-cell-model-1" class="anchor" href="https://talk.nervos.org#p-27844-i-revisiting-the-cell-model-1" aria-label="Heading link"></a><strong>I. Revisiting the Cell model</strong></h1>
-<p>During CKCON 2026 last month, I found myself returning to a question I had encountered repeatedly whilst developing <a href="https://talk.nervos.org/t/cellscript-a-dsl-for-cell-based-contracts/10193/36">CellScript</a>: how much does the author of one protocol need to know about another before the two can work together?</p>
-<p><a class="mention" href="https://talk.nervos.org/u/hanssen">@Hanssen</a> has approached this through SSRI, <a class="mention" href="https://talk.nervos.org/u/xxuejie">@xxuejie</a> and <a class="mention" href="https://talk.nervos.org/u/janx">@janx</a> through CoBuild, <a class="mention" href="https://talk.nervos.org/u/owk50ga">@OWK50GA</a> through IDL. In CellScript, I introduced <a href="https://github.com/CellScript-Labs/CellScript/issues/9">ProtocolBundle</a> to coordinate the requirements of independently developed contracts. <a class="mention" href="https://talk.nervos.org/u/doitian">@doitian</a> had been wrestling with various aspects of this problem long before many of us began building on CKB.</p>
-<p>Shortly before the conference, <a class="mention" href="https://talk.nervos.org/u/jm9k">@jm9k</a> <a href="https://talk.nervos.org/t/introducing-myelin-a-ckb-aligned-off-chain-cell-session-runtime/10498/11">asked me</a> whether a Myelin session could run an enhanced ’Cell Model v1.5‘, with transaction structures and rules beyond those currently supported by CKB L1.</p>
-<p>I gave him a technical answer and went back to writing code. During the development of Myelin, however, I had already vaguely considered supporting alternative Cell-like UTXO models alongside CKB’s native model. His question gave me a reason to revisit the idea.</p>
-<p>The community has spent seven years learning how to build protocols around the Cell model. But what might we do differently if we were designing the Cell model afresh for off-chain and Layer 2 systems?</p>
-<p>I began looking through some of the older Nervos discussions and found several ideas worth dusting off.</p>
-<p>In August 2019, before CKB mainnet went live, Doitian published his <a href="https://talk.nervos.org/t/cell-model-changes-preview-in-v0-19-0/3349?utm_source=chatgpt.com">Cell Model Changes Preview in v0.19.0</a>, exploring a transaction structure in which Scripts and data were stored in separate collections, with Cells referring to their contents through hashes. Although this representation never made it into the current Cell model, separating Script descriptions from Cell Outputs could reduce redundant encoding when multiple Cells share the same Script.<br>
-</p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/1/144e3171c47c71ec50bd987fbcbd4d63c6e297a7.svg" data-download-href="https://talk.nervos.org/uploads/default/144e3171c47c71ec50bd987fbcbd4d63c6e297a7" title="01-script-representation"><img src="https://talk.nervos.org/uploads/default/original/2X/1/144e3171c47c71ec50bd987fbcbd4d63c6e297a7.svg" alt="01-script-representation" data-base62-sha1="2TD4NGXww3LtNWB8fDnrpyLSiQ7" width="690" height="290"></a></div><p></p>
-<p><em>Figure 1. The 2019 design separated Script descriptions from Cell Outputs.</em></p>
-<p>Two years later, Xuejie’s <a href="https://talk.nervos.org/t/rfc-extensible-udt/5337?utm_source=chatgpt.com">Extensible UDT</a> explored a different aspect of the model. An asset could carry additional validation logic through a vector of extension scripts, allowing monetary conservation and supplementary policies to coexist within a single Type implementation.</p>
-<p>Could a Cell directly reference several independently identified validation programmes, with each governing a different aspect of its state?</p>
-<p>In 2022, Doitian’s assert proposal separated the conditions of a partial transaction from its signing mechanism. His subsequent <a href="https://github.com/nervosnetwork/ckb/discussions/3638?utm_source=chatgpt.com">And-Then pattern</a>, drawing upon Xuejie’s earlier Chained Lock work, allowed several validation programmes to share a script slot. The OTX prototype developed by Doitian and Ethan in 2023 encountered some of the subtler security problems arising when independently constructed transactions intersect with existing Script Groups.</p>
-<p>The 2024 article on <a href="https://talk.nervos.org/t/the-challenge-to-implement-ownerless-contracts-working-with-any-type-script/7843?utm_source=chatgpt.com">ownerless contracts</a> is particularly relevant to what I have in mind. <strong>Consider a protocol that wishes to enforce conditions on the creation of an asset whose Type slot is already occupied.</strong> Where should its validation logic reside? How can it work with an asset protocol whose author had no knowledge of its existence?</p>
-<p>During the iCKB discussions in 2025, Jan proposed a common Meta Type capable of dispatching constituent scripts. Phroi went further, questioning the number of script slots altogether, exploring independent data regions and considering the storage implications of such a model.</p>
-<p>Phroi also raised a similar question with me in April 2026, shortly after I introduced CellScript publicly. My answer at the time involved nothing more than companion Cells, receipts and explicit dependencies. I still consider these useful abstractions, particularly where separate state and independent lifecycles are desirable. Yet this left me wondering how much of this machinery we would need if the underlying Cell could express a richer set of relationships.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/6/68c3a4b75be3785b943da84133ba7dc095641d2b.svg" data-download-href="https://talk.nervos.org/uploads/default/68c3a4b75be3785b943da84133ba7dc095641d2b" title="02-historical-explorations"><img src="https://talk.nervos.org/uploads/default/original/2X/6/68c3a4b75be3785b943da84133ba7dc095641d2b.svg" alt="02-historical-explorations" data-base62-sha1="eWMOU1Ig30tWiRF5iFF6rE4WgIj" width="690" height="377"></a></div><p></p>
-<p><em>Figure 2. Selected historical explorations of script representation, validation, attachment and protocol composition.</em></p>
-<p>Looking back through these discussions, I began to recognise two dimensions of composability.</p>
-<p>One concerns how independent protocols discover one another, communicate their requirements and collaborate in constructing a transaction. Much of our work on CKB has been devoted to making this easier.</p>
-<p>The other concerns the object itself. Can an asset become subject to several independently developed protocols, with each retaining its own identity, validation context and authority over its particular concerns?</p>
-<p>We had all previously approached object-level composition through transaction construction. I wanted to explore what the Cell itself could express.</p>
-<h1><a name="p-27844-ii-beyond-a-single-type-2" class="anchor" href="https://talk.nervos.org#p-27844-ii-beyond-a-single-type-2" aria-label="Heading link"></a><strong>II. Beyond a single Type</strong></h1>
-<p>I have always admired CKB’s distinction between Lock and Type: ownership and legitimate transformation are separate concerns.</p>
-<p>I may own an object whose existence is governed by rules beyond my authority. A fungible asset belongs to me, but possession of its private key does not entitle me to increase its monetary supply.</p>
-<p>Now suppose that I hold an asset subject to a vesting agreement and subsequently pledge it as collateral.</p>
-<p>There are three protocols involved. The asset protocol governs issuance and conservation; the vesting protocol determines when certain rights become exercisable; the lending protocol governs the conditions under which the collateral may be released.</p>
-<p>All three describe legitimate concerns about the same asset, and ideally their authors should be able to develop them independently.</p>
-<p>On CKB today, we have several ways of constructing such an arrangement. We could introduce companion Cells, use a specialised Lock, devise a wrapper or seek cooperation from the asset’s existing Type implementation.</p>
-<p>The appropriate choice depends on the application. Nevertheless, the author of a new protocol must often accommodate architectural decisions made by the author of an earlier one.</p>
-<p>Suppose an asset could retain its original monetary rules whilst acquiring additional, independently identified constraints throughout its lifetime. Each constraint would be explicitly represented in the ledger.</p>
-<p>I am tentatively calling this proposed model Polytype.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/f/f2b4c7ca7ced8ae02a53454d6ccbba786a80af09.svg" data-download-href="https://talk.nervos.org/uploads/default/f2b4c7ca7ced8ae02a53454d6ccbba786a80af09" title="03-independent-constraints"><img src="https://talk.nervos.org/uploads/default/original/2X/f/f2b4c7ca7ced8ae02a53454d6ccbba786a80af09.svg" alt="03-independent-constraints" data-base62-sha1="yD4RP8kjSmoNjmeeKdJbCyOzIPT" width="690" height="288"></a></div><p></p>
-<p><em>Figure 3. Independent constraints attached to a common Cell. Companion Cells remain useful wherever separate state or independent concurrency is required.</em></p>
-<p>A Polytype Cell retains one Lock and an atomic unit of state, together with a collection of independently identified Types. Each attached Type contributes its own conditions for the legitimacy of a transaction.</p>
-<p>For three Types, A, B and C, the admissible transactions satisfy:</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/c/cf9df97feb7ff5387a9a7eac92e351d844bfb839.svg" data-download-href="https://talk.nervos.org/uploads/default/cf9df97feb7ff5387a9a7eac92e351d844bfb839" title="insert-a-conjunctive-validation"><img src="https://talk.nervos.org/uploads/default/original/2X/c/cf9df97feb7ff5387a9a7eac92e351d844bfb839.svg" alt="insert-a-conjunctive-validation" data-base62-sha1="tCFijAQFJuWlC6jhKYZeJE4vfqF" width="690" height="98"></a></div><br>
-<div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/b/b00c18aabb07da51698333b6bdc7b2e544617da6.svg" data-download-href="https://talk.nervos.org/uploads/default/b00c18aabb07da51698333b6bdc7b2e544617da6" title="insert-b-admissible-space"><img src="https://talk.nervos.org/uploads/default/original/2X/b/b00c18aabb07da51698333b6bdc7b2e544617da6.svg" alt="insert-b-admissible-space" data-base62-sha1="p7nWY6CBVlvntSF8tWIcstSZiDk" width="690" height="315"></a></div><p></p>
-<p><em>The admissible transaction space is the intersection of the attached validators’ conditions.</em></p>
-<p>Of course, the intersection may be empty. Three perfectly respectable protocols, each behaving exactly as intended, could collectively produce an asset that nobody can ever spend. We would have invented a very sophisticated brick.</p>
-<h1><a name="p-27844-iii-polytype-3" class="anchor" href="https://talk.nervos.org#p-27844-iii-polytype-3" aria-label="Heading link"></a><strong>III. Polytype</strong></h1>
-<h2><a name="p-27844-a-cell-and-its-relationships-4" class="anchor" href="https://talk.nervos.org#p-27844-a-cell-and-its-relationships-4" aria-label="Heading link"></a><strong>A Cell and its relationships</strong></h2>
-<p>Returning to Doitian’s 2019 proposal, we might find some practical advantages in separating Script descriptions from the Cells that reference them.</p>
-<p>A transaction containing many Cells governed by the same protocol has little reason to encode its complete Script description repeatedly. A transaction-level Script Dictionary could provide a compact representation, whilst the persistent ledger retains independently verifiable Script identities.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/4/451882b856b8288a53b457cafc0d21fb8656fcc5.svg" data-download-href="https://talk.nervos.org/uploads/default/451882b856b8288a53b457cafc0d21fb8656fcc5" title="04-script-dictionary"><img src="https://talk.nervos.org/uploads/default/original/2X/4/451882b856b8288a53b457cafc0d21fb8656fcc5.svg" alt="04-script-dictionary" data-base62-sha1="9Rfstic2C9d1eGxrlV1s2fSZcz3" width="690" height="292"></a></div><p></p>
-<p>*Figure 4. A possible Polytype encoding inspired by the 2019 Script collection. *</p>
-<p>The choice between hashes, indices and other forms of reference is largely a matter of representation. We could explore any of these without altering the fundamental validation semantics of Polytype.</p>
-<p>What matters semantically is that the relationship between Cells and Types becomes many-to-many. Each Cell can participate in several protocols, and each protocol can govern arbitrarily many Cells.</p>
-<h2><a name="p-27844-overlapping-type-groups-5" class="anchor" href="https://talk.nervos.org#p-27844-overlapping-type-groups-5" aria-label="Heading link"></a><strong>Overlapping Type Groups</strong></h2>
-<p>One of the virtues of CKB’s Type Script Groups is that they allow a programme to reason about several related Cells at once.</p>
-<p>An asset validator, for instance, can examine a collection of consumed token Cells and compare their combined balance with that of the newly created Cells. The rules of monetary conservation are expressed over the group as a whole.</p>
-<p>Under Polytype, a Cell may belong to several Type Groups simultaneously.</p>
-<p>Consider two token Cells governed by the same monetary validator, A. One carries an additional vesting constraint, B, whilst the other carries a lending constraint, C.</p>
-<p>Both belong to the conservation group of A. Their respective obligations are examined independently by B and C.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/c/ce988475fdd56b747f4c83f158388fdfc35caf16.svg" data-download-href="https://talk.nervos.org/uploads/default/ce988475fdd56b747f4c83f158388fdfc35caf16" title="05-overlapping-type-groups"><img src="https://talk.nervos.org/uploads/default/original/2X/c/ce988475fdd56b747f4c83f158388fdfc35caf16.svg" alt="05-overlapping-type-groups" data-base62-sha1="ttD7OiNP4AW4J25JHMFRA7pikSi" width="690" height="351"></a></div><p></p>
-<p><em>Figure 5. One proposed transaction induces three overlapping Type Groups. Monetary conservation is evaluated across all three Cells; the additional validators evaluate their respective groups. Acceptance depends upon the actual rules of B and C.</em></p>
-<p>This is perhaps the most interesting property of the proposed model. An asset could acquire an additional policy without thereby acquiring a different monetary identity or becoming separated from its original conservation domain.</p>
-<p>Validator A sees the Cells relevant to its monetary rules. B sees those participating in the vesting arrangement. C sees those participating in the lending agreement.</p>
-<p>The runtime derives these groups from the complete Script identities and authenticated contents of the consumed and newly created Cells.</p>
-<p>Doitian’s OTX research becomes especially relevant here. A validator’s understanding of which Cells belong to its group is part of its security model. Group membership must be derived independently of the transaction builder’s intentions.</p>
-<h2><a name="p-27844-the-evolution-of-constraints-6" class="anchor" href="https://talk.nervos.org#p-27844-the-evolution-of-constraints-6" aria-label="Heading link"></a><strong>The evolution of constraints</strong></h2>
-<p>An interesting consequence of Polytype is that the relationships between a Cell and its governing protocols can themselves evolve.</p>
-<p>An asset may acquire a collateral constraint when pledged against a loan and discharge it upon repayment. An immutable-content validator might forbid its own removal, whilst a governance validator might permit its replacement under certain conditions.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/d/d1b1f5622631f2646ec7bbfb20c91661a1f085a1.svg" data-download-href="https://talk.nervos.org/uploads/default/d1b1f5622631f2646ec7bbfb20c91661a1f085a1" title="06-evolution-of-constraints"><img src="https://talk.nervos.org/uploads/default/original/2X/d/d1b1f5622631f2646ec7bbfb20c91661a1f085a1.svg" alt="06-evolution-of-constraints" data-base62-sha1="tV344BnSki7Ao77VTov654czyUx" width="690" height="292"></a></div><p></p>
-<p><em>Figure 6. The attachment and removal of a constraint are themselves validated state transitions. The asset retains its original logical Type identity throughout.</em></p>
-<p>Subject to its existing validation rules and compatible interfaces, an asset issued today could acquire obligations under a protocol developed years later, without its original developer having anticipated that particular arrangement.</p>
-<p>I call this open-world composability.</p>
-<h1><a name="p-27844-iv-metatype-an-experiment-on-ckb-7" class="anchor" href="https://talk.nervos.org#p-27844-iv-metatype-an-experiment-on-ckb-7" aria-label="Heading link"></a><strong>IV. Metatype: an experiment on CKB</strong></h1>
-<p>How much of the proposed semantics could we already express on CKB?</p>
-<p>Building on Jan’s earlier Meta Type proposal, I am experimenting with a common dispatcher occupying CKB’s existing Type Script slot. A Metatype Cell commits to a collection of logical Types, whose validation is enforced by the dispatcher within CKB’s existing consensus rules.</p>
-<p>Suppose two CKB Cells use Metatype, one carrying logical Types A and B, the other carrying A and C. Depending on their physical Script representation, they may belong to different CKB Type Script Groups.</p>
-<p>Yet A must be able to reason about both Cells together.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/4/4607469027da3f434be83720e7eedbc973ce3c12.svg" data-download-href="https://talk.nervos.org/uploads/default/4607469027da3f434be83720e7eedbc973ce3c12" title="07-metatype-logical-groups"><img src="https://talk.nervos.org/uploads/default/original/2X/4/4607469027da3f434be83720e7eedbc973ce3c12.svg" alt="07-metatype-logical-groups" data-base62-sha1="9Zv0FWF6XJwBZjBbQxhWYeVQPBw" width="690" height="322"></a></div><p></p>
-<p><em>Figure 7. Metatype reconstructs logical Type Groups across differently composed physical CKB Cells. M₁ and M₂ denote distinct physical Script identities in this example.</em></p>
-<p>Simply spawning the constituent validators would leave this problem unresolved. A validator invoked through spawn does not automatically acquire a new understanding of its Script identity or the boundaries of its logical group.</p>
-<p>Metatype must reconstruct the relevant groups across the transaction, deriving their membership from authenticated manifests and verifying that each participating Cell is subject to the appropriate enforcement mechanism. Each validator must then be provided with an execution context consistent with its logical Type identity and group membership.</p>
-<p>The research objective can be expressed rather simply:</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/a/a0d3c309db19228ae804e61cc7f5d4537cf9decb.svg" data-download-href="https://talk.nervos.org/uploads/default/a0d3c309db19228ae804e61cc7f5d4537cf9decb" title="insert-c-equivalence"><img src="https://talk.nervos.org/uploads/default/original/2X/a/a0d3c309db19228ae804e61cc7f5d4537cf9decb.svg" alt="insert-c-equivalence" data-base62-sha1="mWK5LqHvpJd9Df185f0pv9ifB5V" width="690" height="98"></a></div><p></p>
-<p><strong>(Here, E translates a supported logical transaction into its physical CKB representation.)</strong></p>
-<p>Within the supported domain, the two environments ought to agree on the validity of the same proposed transition. Establishing this equivalence also requires Metatype to reject malformed representations and attempts to conceal or discard existing validation obligations.<br>
-</p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/f/f62d6fc480e6547cb7915b08afcce5584e71c800.svg" data-download-href="https://talk.nervos.org/uploads/default/f62d6fc480e6547cb7915b08afcce5584e71c800" title="08-logical-validation-model"><img src="https://talk.nervos.org/uploads/default/original/2X/f/f62d6fc480e6547cb7915b08afcce5584e71c800.svg" alt="08-logical-validation-model" data-base62-sha1="z7MNV6Z9Uwa5Asu3AVDdnE2HsPK" width="690" height="301"></a></div><p></p>
-<p>Polytype and Metatype as two implementations of a common logical validation model. Establishing semantic equivalence between the two would itself be a worthwhile research objective.</p>
-<p><em>There is a pleasant research opportunity here for a DSL such as CellScript as well.</em> Contracts compiled against a sufficiently precise logical validation interface could potentially target both environments.</p>
-<p>I am particularly keen to explore Metatype independently on CKB. Even if the native Polytype experiment never leaves the laboratory, there may be useful things we can learn and put into production on L1.</p>
-<h1><a name="p-27844-v-an-open-world-of-cells-8" class="anchor" href="https://talk.nervos.org#p-27844-v-an-open-world-of-cells-8" aria-label="Heading link"></a><strong>V. An open world of Cells</strong></h1>
-<p>This brings me back to <a class="mention" href="https://talk.nervos.org/u/jm9k">@jm9k</a>’s question about Myelin.</p>
-<p>A Myelin session or an altenative cell-based L2 system might offer a different environment to investigate some of the same validation semantics, albeit with different assumptions about state progression and settlement.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/9/94d57f816795df15430159c844a38e0b79cad968.svg" data-download-href="https://talk.nervos.org/uploads/default/94d57f816795df15430159c844a38e0b79cad968" title="09-cross-layer-continuity"><img src="https://talk.nervos.org/uploads/default/original/2X/9/94d57f816795df15430159c844a38e0b79cad968.svg" alt="09-cross-layer-continuity" data-base62-sha1="leE59xMy85kOMhxjMw9WsMxXS1q" width="690" height="357"></a></div><p></p>
-<p><em>Figure 9. Native Polytype execution and Metatype enforcement on CKB. State authentication, settlement and exclusive spending authority require their own cross-layer mechanisms.</em></p>
-<p>An asset might undergo thousands of state transitions in another execution environment before returning to CKB. I would like its logical Type identities and outstanding obligations to survive the journey, even as its physical representation changes.</p>
-<p>This is one of the reasons I am keen to give Metatype and Polytype independent utility. Experimental execution environments could serve as somewhere to investigate more ambitious architectural ideas, the useful ones could find their way back into CKB through mechanisms available to us today.</p>
-<p>I suspect some of our existing abstractions will survive this exercise remarkably well. Others may become simpler. A few may turn out to have been elaborate solutions to problems peculiar to the original arrangement of script slots.</p>
-<p>Finding out which is which should be rather good fun.</p>
-            <p><small>6 posts - 3 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/what-else-could-a-cell-become-1-polytype-metatype/11370">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/what-else-could-a-cell-become-1-polytype-metatype/11370</link>
-          <pubDate>Thu, 26 Nov 2026 09:10:10 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11370</guid>
-          <source url="https://talk.nervos.org/t/what-else-could-a-cell-become-1-polytype-metatype/11370.rss">What Else Could a Cell Become ? [1] : Polytype &amp; Metatype</source>
         </item>
   </channel>
 </rss>
