@@ -5,8 +5,64 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Sun, 06 Dec 2026 09:52:17 +0000</lastBuildDate>
+      <lastBuildDate>Sun, 06 Dec 2026 19:53:41 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>RFC 448 (Arbitrary multisig): who is building the hybrid secp256k1 + PQ root script?</title>
+          <dc:creator><![CDATA[ebubedev]]></dc:creator>
+          <category>User Support</category>
+          <description><![CDATA[
+            <p>Hi all, I’m Ebube, a developer building on CKB and Fiber.</p>
+<p><a class="mention" href="https://talk.nervos.org/u/janx">@janx</a>’s post in the Q-Day thread asks for a general multisig lock that can combine secp256k1 with post-quantum locks:</p>
+<aside class="quote no-group" data-username="janx" data-post="12" data-topic="11384">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://talk.nervos.org/letter_avatar_proxy/v4/letter/j/b9bd4f/48.png" class="avatar"><a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/12">Q-Day: A Worst-Case Analysis of Crypto Agility</a></div>
+<blockquote>
+<p>Any PQC lock is new code, and users can’t fully trust it on day one. That hesitation is (I guess) what keeps assets from moving. PQC algorithms will also keep changing for the foreseeable future, so more PQC locks will keep appearing, and each one faces the same <strong>trust cold start</strong>.</p>
+</blockquote>
+</aside>
+<aside class="quote no-group" data-username="janx" data-post="12" data-topic="11384">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://talk.nervos.org/letter_avatar_proxy/v4/letter/j/b9bd4f/48.png" class="avatar"><a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/12">Q-Day: A Worst-Case Analysis of Crypto Agility</a></div>
+<blockquote>
+<p>Later the pairing can shift to PQ + PQ across two families. A general multisig lock can hold either, which is the reason to build that rather than hard-code one hybrid.</p>
+</blockquote>
+</aside>
+<p>That post also describes 2-of-2 secp256k1 + SPHINCS+, where funds are at risk only if both fail. I want to find out what already exists and what is still missing before anyone writes code. Everything below comes from the repos and RFCs linked here, as of Dec 6, 2026.</p>
+<p><strong>What exists</strong></p>
+<ul>
+<li><a href="https://github.com/nervosnetwork/rfcs/pull/448" rel="noopener nofollow ugc">RFC PR 448, “Arbitrary multisig”</a> by Xuejie Xiao (listed as RFC 56, status Proposal, PR still open). It describes a root script that runs the multisig flow and calls leaf scripts that only verify signatures. ALGO_ID 0–14 map to ckb-auth, 48–59 to FIPS 205 (SPHINCS+), 60–62 are reserved for FIPS 204, and 63 spawns a custom leaf script. Its own example is a 2-of-2 SPHINCS+ + secp256k1 setup. So the hybrid design is already written down. It composes signature-verifying leaf scripts, not arbitrary locks.</li>
+<li><a href="https://github.com/nervosnetwork/rfcs/pull/446" rel="noopener nofollow ugc">RFC PR 446, CKB_TX_MESSAGE_ALL</a> (RFC 55, Proposal, PR open), the signing message the SPHINCS+ lock uses.</li>
+<li>The <a href="https://github.com/nervosnetwork/quantum-resistant-lock-script" rel="noopener nofollow ugc">mainnet SPHINCS+ lock</a> is a root script with 12 SPHINCS+ leaf scripts. It is multisig by design and can mix SPHINCS+ parameter sets using spawn. It accepts only param IDs 48–59, so it can’t include a secp256k1 key or an external leaf.</li>
+<li><a href="https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0042-omnilock/0042-omnilock.md" rel="noopener nofollow ugc">Omnilock</a> can delegate to one other authenticator (auth flags 0xFC owner lock, 0xFD exec, 0xFE dynamic linking). It does not require two different schemes together with a threshold.</li>
+<li><a class="mention" href="https://talk.nervos.org/u/jm9k">@jm9k</a>’s drill lock requires two post-quantum signatures, <a href="https://github.com/jordanmack/ckb-hybrid-pq-lock" rel="noopener nofollow ugc">HAETAE-5 and QR-UOV</a>, both valid. It is a testnet demo, not audited, and the pair is fixed.</li>
+</ul>
+<p><strong>What I could not find</strong> (GitHub search and RFC PR comments; I can’t rule out private work)</p>
+<ul>
+<li>A root script for RFC 448 that accepts secp256k1 (ALGO_ID 0–14) or ID 63.</li>
+<li>A secp256k1 leaf script that speaks RFC 448’s root-and-leaf protocol. ckb-auth has a spawn mode, but I did not find that protocol in it.</li>
+</ul>
+<p><strong>Questions</strong></p>
+<ol>
+<li><a class="mention" href="https://talk.nervos.org/u/xxuejie">@xxuejie</a>, <a class="mention" href="https://talk.nervos.org/u/xjd">@xjd</a>: is Cryptape already building a root script that supports ID 0–14 and 63? If so, how can the community help (test vectors, review, wallet integration)? If not, would a community reference implementation be welcome, and should the first target be a testnet 2-of-2 secp256k1 + SPHINCS+ lock?</li>
+<li>For secp256k1, should the leaf be a new script, or should ckb-auth gain support for the RFC 448 protocol?</li>
+<li>Budget: the default tx-pool limit is 70M cycles per transaction. By my own arithmetic from the lock README (not measured), three SPHINCS+ sha2-256s verifications are about 77M cycles. A hybrid with one SPHINCS+ signature at the smaller parameter sets looks comfortable. Does that match your numbers?</li>
+<li><a class="mention" href="https://talk.nervos.org/u/janx">@janx</a>’s toolchain question, whether one wallet can derive both keys from one seed, is open. Quantum Purse and other wallets derive keys differently today. Is a shared derivation scheme worth specifying?</li>
+</ol>
+<p>I’m happy to write conformance vectors for RFC 448 and a testnet prototype if that helps, but I don’t want to duplicate work that is already under way. Corrections to anything above are very welcome.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/rfc-448-arbitrary-multisig-who-is-building-the-hybrid-secp256k1-pq-root-script/11441">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/rfc-448-arbitrary-multisig-who-is-building-the-hybrid-secp256k1-pq-root-script/11441</link>
+          <pubDate>Sun, 06 Dec 2026 19:53:41 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11441</guid>
+          <source url="https://talk.nervos.org/t/rfc-448-arbitrary-multisig-who-is-building-the-hybrid-secp256k1-pq-root-script/11441.rss">RFC 448 (Arbitrary multisig): who is building the hybrid secp256k1 + PQ root script?</source>
+        </item>
         <item>
           <title>Spark Program | ed25519-ccc: Native CKB Accounts for Solana, Stellar and Sui Wallets</title>
           <dc:creator><![CDATA[cyber]]></dc:creator>
@@ -4832,81 +4888,6 @@ While I’…
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11376</guid>
           <source url="https://talk.nervos.org/t/discussion-improving-the-fairness-and-resilience-of-ckb-community-fund-dao-governance-ckb-community-fund-dao/11376.rss">Discussion: Improving the Fairness and Resilience of CKB Community Fund DAO Governance |关于 CKB Community Fund DAO 治理机制的一些思考与改进建议</source>
-        </item>
-        <item>
-          <title>Receive CKB on Fiber without a channel or inbound liquidity</title>
-          <dc:creator><![CDATA[ebubedev]]></dc:creator>
-          <category>Infrastructure</category>
-          <description><![CDATA[
-            <p>People kept getting stuck on the same thing (esp. some of my Twine beta tester). They could create an invoice, and then nobody could pay it. No inbound liquidity, no route, and no obvious way to fix either one without finding a peer and opening a channel first.</p>
-<p>That is what <a href="https://github.com/nervosnetwork/fiber/pull/1766" rel="noopener nofollow ugc">Fiber PR #1766</a> i opened adds to Fiber. A receiver with no channel can still be paid in CKB. The receiver registers with a liquidity node. The invoice names that node. If there is no route, the liquidity node opens a private CKB channel sized for that payment and forwards it once the channel is ready.</p>
-<p>The pull request is open. It is not merged, and it is not in an official <code>fnn</code> release yet. Review is welcome on the PR.</p>
-<p><strong>Studio LSP</strong></p>
-<p><a href="https://github.com/chukwuma619/studio-lsp" rel="noopener nofollow ugc">Studio LSP</a> is the liquidity node I created and deployed for this. LSP means liquidity service provider: a Fiber node whose job is to open channels so another node can receive, and to sit on the other side of a channel when that node wants to send.</p>
-<p>It is a normal Fiber node with a public address, funded with CKB, and configured as a just-in-time liquidity service. Your node still runs on your machine. Your keys stay with you. Studio LSP is the peer the payment uses.</p>
-<p>It is a Fiber service, not a Fiber Studio feature. Any Fiber node that speaks this protocol can use it: <code>fnn</code>, fiber-wasm, and fiber-js. The repo has the testnet pubkey, the address, and the config to register your own node.</p>
-<p>Two cases:</p>
-<ul>
-<li><strong>Receive, and you have no channel.</strong> Your node registers with Studio LSP. The invoice points at it. The sender pays Studio LSP, Studio LSP opens a private CKB channel to you, funds it, and forwards the payment. You end up with a channel and the CKB.</li>
-<li><strong>Send.</strong> You open a private CKB channel to Studio LSP with your own funds. Studio LSP accepts and locks 1,000 CKB on its side. That balance is what you can receive later on the same channel.</li>
-</ul>
-<p><strong>Trying it today</strong></p>
-<p>Official Fiber does not include this yet, so a released <code>fnn</code> cannot register with Studio LSP. Fiber Studio 1.1.6 is the current way to try it, because that build bundles the JIT branch. Once the pull request is in a Fiber release, the same Studio LSP works from any node. The connection steps are in the <a href="https://github.com/chukwuma619/studio-lsp" rel="noopener nofollow ugc">repo</a>.</p>
-<p>On testnet, with <a href="https://github.com/chukwuma619/fiber-studio/releases/tag/v1.1.6" rel="noopener nofollow ugc">Fiber Studio 1.1.6</a> (<strong>Settings → Updates</strong>, or <a href="https://www.getfiberstudio.com/" rel="noopener nofollow ugc">getfiberstudio.com</a>):</p>
-<ol>
-<li>Start the node on testnet. It connects to Studio LSP on its own.</li>
-<li>Create a CKB invoice. A channel does not need to exist first.</li>
-<li>Have someone pay it. If you have no inbound route, Studio LSP opens a private channel and the payment lands.</li>
-<li>Add on-chain CKB when you want to send. The channel to Studio LSP is opened for you.</li>
-</ol>
-<p><strong>Limits on the testnet node</strong></p>
-<p>CKB only. UDT and Lightning are unchanged. Mainnet is not served by this node yet.</p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Testnet</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Who pays when a receive has to open a channel</td>
-<td>The sender, 10 CKB</td>
-</tr>
-<tr>
-<td>Smallest payment that can open a channel</td>
-<td>100 CKB</td>
-</tr>
-<tr>
-<td>Largest amount above the channel reserve</td>
-<td>9,900 CKB</td>
-</tr>
-<tr>
-<td>Inbound left after that first payment</td>
-<td>About 900 CKB, so a later receive can use the same channel</td>
-</tr>
-<tr>
-<td>When you open a channel to send</td>
-<td>Studio LSP locks 1,000 CKB on its side</td>
-</tr>
-</tbody>
-</table>
-</div><p>A receive fails if your node is offline, or if Studio LSP is offline or out of CKB. A second payment waits if the first channel is still opening. It does not reuse funding that was sized for the earlier payment.</p>
-<p>If you want to try a receive with no channel, use the 1.1.6 build on testnet. If you run Fiber yourself, read the flow in <a href="https://github.com/nervosnetwork/fiber/pull/1766" rel="noopener nofollow ugc">PR #1766</a> and the node setup in <a href="https://github.com/chukwuma619/studio-lsp" rel="noopener nofollow ugc">studio-lsp</a>. Comments on a receive that should have worked and did not are the most useful.</p>
-<p><strong>Confirm it</strong></p>
-<p>Update to Fiber Studio 1.1.6, start on testnet, and create a CKB invoice for <strong>100 CKB</strong>. Leave the description empty or put “JIT test”. You do not need a channel open first. Paste the invoice in a reply here.</p>
-<p>100 CKB is the smallest amount this node will open a channel for. I will pay each invoice when I see it. Keep your node running until the payment shows up.</p>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/receive-ckb-on-fiber-without-a-channel-or-inbound-liquidity/11375">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/receive-ckb-on-fiber-without-a-channel-or-inbound-liquidity/11375</link>
-          <pubDate>Thu, 26 Nov 2026 12:40:19 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11375</guid>
-          <source url="https://talk.nervos.org/t/receive-ckb-on-fiber-without-a-channel-or-inbound-liquidity/11375.rss">Receive CKB on Fiber without a channel or inbound liquidity</source>
         </item>
   </channel>
 </rss>
