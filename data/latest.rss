@@ -13,7 +13,7 @@
           <category>Applications &amp; Ecosystem</category>
           <description><![CDATA[
             <p>ckb这波能通过抗量子攻击去吸引到注意力推动自己的发展吗？  吸引注意力不是目的，只是手段，但是不做不行！</p>
-            <p><small>2 posts - 2 participants</small></p>
+            <p><small>3 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/ckb/11433">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/ckb/11433</link>
@@ -195,7 +195,7 @@ verify(owner_key, upgrade_message, signature)
 <li><a href="https://bitcoin.org/bip/143/">BIP143 — Transaction Signature Verification for Version 0 Witness Program</a></li>
 <li><a href="https://eips.ethereum.org/EIPS/eip-1108">EIP-1108 — Reduce alt_bn128 Precompile Gas Costs</a></li>
 </ul>
-            <p><small>1 post - 1 participant</small></p>
+            <p><small>2 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/compiling-for-the-post-quantum-era-semantic-cryptographic-optimisation-in-cellscript/11432">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/compiling-for-the-post-quantum-era-semantic-cryptographic-optimisation-in-cellscript/11432</link>
