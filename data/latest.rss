@@ -5,8 +5,748 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Sun, 06 Dec 2026 19:53:41 +0000</lastBuildDate>
+      <lastBuildDate>Mon, 07 Dec 2026 12:22:37 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</title>
+          <dc:creator><![CDATA[Ticoworld]]></dc:creator>
+          <category>CKB Community Fund DAO</category>
+          <description><![CDATA[
+            <h2><a name="p-28157-introduction-1" class="anchor" href="https://talk.nervos.org#p-28157-introduction-1" aria-label="Heading link"></a>Introduction</h2>
+<p>Imagine you’re running a project with a small team.</p>
+<p>There are services to pay for, expenses to handle and people who need access to funds to get their work done.</p>
+<p>You cannot always be available to approve every payment, but you also don’t want to give everyone unrestricted access to your treasury.</p>
+<p>How do you let people spend independently while keeping control of the funds?</p>
+<p>That’s the problem I’ve been working on with <strong>QuotaCell</strong>.</p>
+<p>QuotaCell allows people, teams and applications to share access to funds with clear spending permissions enforced directly on CKB.</p>
+<p>I’ve already built and deployed an initial version on the Pudge testnet. Through this proposal, I want to develop QuotaCell into a more complete spending application and provide tools that other CKB developers can integrate into their own products.</p>
+<p>I am requesting <strong>$7,000, payable in CKB, for 10 weeks of development and six months of post-delivery maintenance.</strong></p>
+<p><strong>Project links:</strong></p>
+<ul>
+<li>
+<p><a href="https://quotacell.netlify.app" rel="noopener nofollow ugc">Website</a></p>
+</li>
+<li>
+<p><a href="https://quotacell.netlify.app/app" rel="noopener nofollow ugc">Try QuotaCell</a></p>
+</li>
+<li>
+<p><a href="https://github.com/Ticoworld/QuotaCell" rel="noopener nofollow ugc">GitHub</a></p>
+</li>
+<li>
+<p><a href="https://talk.nervos.org/t/11002">Original community discussion</a></p>
+</li>
+<li>
+<p><a href="https://talk.nervos.org/t/11394">CKBA Question Time with Ticoworld and QuotaCell</a></p>
+</li>
+</ul>
+<h2><a name="p-28157-how-does-quotacell-work-2" class="anchor" href="https://talk.nervos.org#p-28157-how-does-quotacell-work-2" aria-label="Heading link"></a>How does QuotaCell work?</h2>
+<p>QuotaCell introduces something called a <strong>Pocket</strong>.</p>
+<p>A Pocket is a shared spending account where the owner controls who can spend, how much they can spend and where payments can go.</p>
+<p>Let’s take an example of what the proposed expanded version would support.</p>
+<p>A project owner sets aside 10,000 CKB as a shared spending allowance for operational expenses.</p>
+<p>They authorize three parties:</p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Spender</th>
+<th>Personal spending limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Infrastructure manager</td>
+<td>6,000 CKB</td>
+</tr>
+<tr>
+<td>Community manager</td>
+<td>5,000 CKB</td>
+</tr>
+<tr>
+<td>Automated service</td>
+<td>3,000 CKB</td>
+</tr>
+</tbody>
+</table>
+</div><p>Although their personal limits add up to 14,000 CKB, they all spend against the same 10,000 CKB shared allowance.</p>
+<p>If the infrastructure manager spends 6,000 CKB, the other two have only 4,000 CKB of shared allowance remaining.</p>
+<p>Once the shared allowance is exhausted, further delegated payments are rejected, even if individual allowances remain.</p>
+<p>The owner must explicitly increase the allowance before more spending is permitted.</p>
+<h3><a name="p-28157-what-does-the-user-experience-look-like-3" class="anchor" href="https://talk.nervos.org#p-28157-what-does-the-user-experience-look-like-3" aria-label="Heading link"></a>What does the user experience look like?</h3>
+<p><strong>1. Create and fund a Pocket</strong></p>
+<p>The owner connects their wallet, creates a Pocket and funds it with CKB.</p>
+<p><strong>2. Decide who can spend</strong></p>
+<p>The owner adds authorized spenders, sets their limits, specifies approved recipients and decides the maximum amount allowed per payment.</p>
+<p><strong>3. Make payments</strong></p>
+<p>Authorized spenders connect their own wallets or use supported signing tools to make payments within their permissions. They never need access to the owner’s private key.</p>
+<p><strong>4. Manage spending</strong></p>
+<p>The owner can see how much has been spent, adjust permissions, revoke access or close the Pocket and recover supported remaining funds.</p>
+<p>Changes to permissions take effect once confirmed on-chain.</p>
+<p>The important part is that these spending rules are enforced by CKB itself, not simply by the QuotaCell website.</p>
+<h2><a name="p-28157-what-could-this-enable-within-the-ckb-ecosystem-4" class="anchor" href="https://talk.nervos.org#p-28157-what-could-this-enable-within-the-ckb-ecosystem-4" aria-label="Heading link"></a>What could this enable within the CKB ecosystem?</h2>
+<h3><a name="p-28157-shared-project-and-community-budgets-5" class="anchor" href="https://talk.nervos.org#p-28157-shared-project-and-community-budgets-5" aria-label="Heading link"></a>Shared project and community budgets</h3>
+<p>A CKB project could give contributors access to a common operating budget for infrastructure and community expenses while maintaining control over the total spending allowance.</p>
+<p>Contributors can handle their responsibilities without waiting for the treasury owner to approve every routine payment.</p>
+<h3><a name="p-28157-payments-by-applications-and-automated-services-6" class="anchor" href="https://talk.nervos.org#p-28157-payments-by-applications-and-automated-services-6" aria-label="Heading link"></a>Payments by applications and automated services</h3>
+<p>An application or automated service could receive permission to make specific payments within a defined budget.</p>
+<p>For example, a service responsible for maintaining infrastructure could be authorized to replenish an approved operational wallet when needed, subject to its available allowance.</p>
+<p>The application performs the automation, while QuotaCell enforces the spending permissions.</p>
+<h3><a name="p-28157-new-products-built-by-ckb-developers-7" class="anchor" href="https://talk.nervos.org#p-28157-new-products-built-by-ckb-developers-7" aria-label="Heading link"></a>New products built by CKB developers</h3>
+<p>I also want QuotaCell to be useful beyond its own website.</p>
+<p>A developer building a treasury dashboard, payment application, DAO management tool or automation service should be able to integrate shared spending accounts directly into their product.</p>
+<p>Through an open-source SDK, developers will be able to reuse QuotaCell’s spending contracts and transaction tooling rather than starting from scratch.</p>
+<p>This is an important part of the proposal. I want to deliver a useful application while creating a foundation that other builders can extend in ways I may not have considered yet.</p>
+<h2><a name="p-28157-current-development-progress-8" class="anchor" href="https://talk.nervos.org#p-28157-current-development-progress-8" aria-label="Heading link"></a>Current development progress</h2>
+<p>QuotaCell already has a working public testnet application.</p>
+<p>The existing implementation supports:</p>
+<ul>
+<li>
+<p>Shared spending allowances.</p>
+</li>
+<li>
+<p>Two independently authorized spenders.</p>
+</li>
+<li>
+<p>Individual spending limits.</p>
+</li>
+<li>
+<p>Maximum amounts per payment.</p>
+</li>
+<li>
+<p>Approved recipients.</p>
+</li>
+<li>
+<p>Owner-controlled allowance changes and revocation.</p>
+</li>
+<li>
+<p>Pocket closure and supported fund recovery.</p>
+</li>
+</ul>
+<p>The repository documents nine committed Pudge testnet transactions covering creation, funding, delegated payments, revocation, closure and recovery of funds received after closure.</p>
+<p><a href="https://github.com/Ticoworld/QuotaCell/blob/main/examples/local-chain/WO18_PUBLIC_CLOSEOUT_20261115.md" rel="noopener nofollow ugc">View the on-chain transaction evidence</a>.</p>
+<p>Building the initial version has helped me understand what needs to improve before QuotaCell can become a more practical and widely usable product.</p>
+<p>For example, spender identities and approved recipients are currently fixed when a Pocket is created. Closing a Pocket also leaves 134 CKB permanently locked in a policy Cell.</p>
+<p>There is room to improve wallet compatibility, capital recovery, application performance and the experience for developers who want to integrate QuotaCell.</p>
+<p>With the core spending mechanism already demonstrated, I believe this is the right time to address these limitations and expand the product.</p>
+<h2><a name="p-28157-what-i-propose-to-deliver-9" class="anchor" href="https://talk.nervos.org#p-28157-what-i-propose-to-deliver-9" aria-label="Heading link"></a>What I propose to deliver</h2>
+<h3><a name="p-28157-h-1-flexible-spending-accounts-10" class="anchor" href="https://talk.nervos.org#p-28157-h-1-flexible-spending-accounts-10" aria-label="Heading link"></a>1. Flexible spending accounts</h3>
+<p>Owners should be able to manage their Pocket as their team or application changes.</p>
+<p>I will expand QuotaCell to support adding, removing and replacing authorized spenders, updating approved recipients and changing permissions without recreating the Pocket.</p>
+<p>The initial target is support for up to <strong>8 authorized spenders and 16 approved recipients</strong>.</p>
+<p>Existing spending history will be preserved when permissions change, preventing unauthorized resets of previously consumed allowances.</p>
+<p>The capacity required to store spending rules will also scale with the Pocket’s configuration.</p>
+<h3><a name="p-28157-h-2-recoverable-account-capacity-11" class="anchor" href="https://talk.nervos.org#p-28157-h-2-recoverable-account-capacity-11" aria-label="Heading link"></a>2. Recoverable account capacity</h3>
+<p>The current implementation allocates 600 CKB to its active policy Cell, with 134 CKB permanently retained after closure.</p>
+<p>I will redesign the recovery mechanism so owners can recover all supported policy capacity and remaining funds when closing a Pocket, excluding transaction fees.</p>
+<p>The design will preserve the owner’s ability to recover supported deposits received after closure while preventing old spending permissions from being reused.</p>
+<h3><a name="p-28157-h-3-improved-application-and-wallet-support-12" class="anchor" href="https://talk.nervos.org#p-28157-h-3-improved-application-and-wallet-support-12" aria-label="Heading link"></a>3. Improved application and wallet support</h3>
+<p>I want users to be able to open QuotaCell and immediately understand:</p>
+<ul>
+<li>
+<p>How much money is in their Pocket.</p>
+</li>
+<li>
+<p>How much can currently be spent.</p>
+</li>
+<li>
+<p>Who has spending permission.</p>
+</li>
+<li>
+<p>Where payments can go.</p>
+</li>
+<li>
+<p>Which transactions have been completed or are awaiting confirmation.</p>
+</li>
+</ul>
+<p>The application will be improved around these everyday workflows, including faster Pocket discovery and clearer payment handling.</p>
+<p>Complete owner and spender workflows will be tested with <strong>UTXO Global and JoyID</strong> using CCC.</p>
+<h3><a name="p-28157-h-4-open-source-developer-sdk-13" class="anchor" href="https://talk.nervos.org#p-28157-h-4-open-source-developer-sdk-13" aria-label="Heading link"></a>4. Open-source developer SDK</h3>
+<p>I will publish a TypeScript SDK that makes QuotaCell’s capabilities available to other applications.</p>
+<p>Developers will be able to create and discover Pockets, manage spending permissions, construct payments, integrate signers, reconcile transactions and close accounts.</p>
+<p>Working examples and documentation will demonstrate how people and programmatic signers can spend from the same shared account.</p>
+<h3><a name="p-28157-h-5-independent-fund-recovery-14" class="anchor" href="https://talk.nervos.org#p-28157-h-5-independent-fund-recovery-14" aria-label="Heading link"></a>5. Independent fund recovery</h3>
+<p>Users should not depend on the availability of the QuotaCell website to recover their funds.</p>
+<p>I will provide a standalone command-line recovery tool that allows owners with valid supported signing credentials to discover and recover supported funds directly through public CKB infrastructure.</p>
+<h3><a name="p-28157-h-6-reliable-payments-from-multiple-spenders-15" class="anchor" href="https://talk.nervos.org#p-28157-h-6-reliable-payments-from-multiple-spenders-15" aria-label="Heading link"></a>6. Reliable payments from multiple spenders</h3>
+<p>When several people or applications attempt payments around the same time, QuotaCell needs to handle competing transactions correctly.</p>
+<p>I will improve transaction conflict detection, state refresh and safe retries in the application and SDK.</p>
+<p>Previously submitted transactions will be checked before replacements are constructed to prevent accidental duplicate payments.</p>
+<p>The underlying shared spending policy will continue to be updated sequentially on-chain.</p>
+<h2><a name="p-28157-development-plan-16" class="anchor" href="https://talk.nervos.org#p-28157-development-plan-16" aria-label="Heading link"></a>Development plan</h2>
+<p>Development will take place over ten weeks, beginning after proposal approval and initial disbursement, no earlier than December 19, 2026.</p>
+<h3><a name="p-28157-milestone-1-spending-contracts-and-fund-recovery-17" class="anchor" href="https://talk.nervos.org#p-28157-milestone-1-spending-contracts-and-fund-recovery-17" aria-label="Heading link"></a>Milestone 1: Spending contracts and fund recovery</h3>
+<p><strong>Weeks 1–4</strong></p>
+<ul>
+<li>
+<p>Updated spending contracts with flexible spender and recipient management.</p>
+</li>
+<li>
+<p>Support for up to eight spenders and sixteen approved recipients.</p>
+</li>
+<li>
+<p>Preservation of cumulative spending history.</p>
+</li>
+<li>
+<p>Configuration-based policy capacity.</p>
+</li>
+<li>
+<p>Removal of permanent terminal capacity while preserving supported late-deposit recovery.</p>
+</li>
+<li>
+<p>Contract specifications, threat model, adversarial testing and local-node verification.</p>
+</li>
+<li>
+<p>Published capacity, transaction-size and validation-cost measurements.</p>
+</li>
+</ul>
+<p>Completion will be demonstrated through public source code, reproducible tests and transaction-level evidence of both successful payments and rejected unauthorized operations.</p>
+<h3><a name="p-28157-milestone-2-application-and-developer-tools-18" class="anchor" href="https://talk.nervos.org#p-28157-milestone-2-application-and-developer-tools-18" aria-label="Heading link"></a>Milestone 2: Application and developer tools</h3>
+<p><strong>Weeks 5–7</strong></p>
+<ul>
+<li>
+<p>Improved QuotaCell web application.</p>
+</li>
+<li>
+<p>Qualified UTXO Global and JoyID workflows.</p>
+</li>
+<li>
+<p>Published TypeScript SDK and documentation.</p>
+</li>
+<li>
+<p>Working human-controlled and programmatic spending examples.</p>
+</li>
+<li>
+<p>Standalone recovery CLI.</p>
+</li>
+<li>
+<p>Improved Pocket discovery and reliable transaction handling.</p>
+</li>
+</ul>
+<p>Completion will be demonstrated through working application workflows, wallet integration tests, SDK releases and independent recovery demonstrations.</p>
+<h3><a name="p-28157-milestone-3-public-release-and-testing-19" class="anchor" href="https://talk.nervos.org#p-28157-milestone-3-public-release-and-testing-19" aria-label="Heading link"></a>Milestone 3: Public release and testing</h3>
+<p><strong>Weeks 8–10</strong></p>
+<ul>
+<li>
+<p>Public Pudge deployment of the updated contracts.</p>
+</li>
+<li>
+<p>Published contract identities and on-chain lifecycle transactions.</p>
+</li>
+<li>
+<p>External user and developer testing with documented feedback.</p>
+</li>
+<li>
+<p>Reproducible adversarial transaction mutation testing.</p>
+</li>
+<li>
+<p>Resolution of release-blocking defects.</p>
+</li>
+<li>
+<p>Complete application, integration and recovery documentation.</p>
+</li>
+<li>
+<p>Final delivery report.</p>
+</li>
+</ul>
+<p>Completion will be demonstrated through public testnet transaction hashes, external testing records, security test results and released developer tools.</p>
+<h2><a name="p-28157-security-and-path-to-mainnet-20" class="anchor" href="https://talk.nervos.org#p-28157-security-and-path-to-mainnet-20" aria-label="Heading link"></a>Security and path to mainnet</h2>
+<p>QuotaCell is designed to manage spending permissions over financial assets, so security is an essential part of its development.</p>
+<p>The current application is experimental, unaudited and intended for testnet use only.</p>
+<p>This proposal will deliver an audit-ready release candidate with finalized contract specifications, a documented threat model, reproducible security tests, published resource measurements and independent recovery procedures.</p>
+<p>Once the updated contracts are finalized and qualified, I will seek independent technical security review through experienced CKB developers and relevant ecosystem technical teams.</p>
+<p>Commercial security auditing and mainnet deployment are not included in this funding request. Mainnet deployment will depend on appropriate independent security assessment and remediation.</p>
+<h2><a name="p-28157-funding-request-21" class="anchor" href="https://talk.nervos.org#p-28157-funding-request-21" aria-label="Heading link"></a>Funding request</h2>
+<p>I am requesting <strong>$7,000, payable in CKB</strong>.</p>
+<p>The funding covers ten weeks of engineering, application development, security testing, developer tooling, documentation and six months of post-delivery maintenance.</p>
+<p>I propose a voluntary staged payment arrangement, with the majority of the funding tied to completed and publicly verifiable milestones.</p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Payment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project kickoff</td>
+<td>$1,400 (20%)</td>
+</tr>
+<tr>
+<td>Milestone 1 completion</td>
+<td>$2,100 (30%)</td>
+</tr>
+<tr>
+<td>Milestone 2 completion</td>
+<td>$2,100 (30%)</td>
+</tr>
+<tr>
+<td>Milestone 3 completion</td>
+<td>$1,400 (20%)</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>$7,000</strong></td>
+</tr>
+</tbody>
+</table>
+</div><p>The initial payment will support the commencement of development. Subsequent payments will be requested after publishing the corresponding deliverables, test results, code references and applicable transaction evidence on Nervos Talk for community review.</p>
+<p>This funding covers new development rather than work already completed.</p>
+<p>The final CKB conversion terms will be specified before the voting stage.</p>
+<h2><a name="p-28157-open-source-and-long-term-availability-22" class="anchor" href="https://talk.nervos.org#p-28157-open-source-and-long-term-availability-22" aria-label="Heading link"></a>Open source and long-term availability</h2>
+<p>QuotaCell will remain open source under the Apache-2.0 license.</p>
+<p>The contracts, web application, SDK and recovery tools will be available for developers to use and build upon without requiring a mandatory proprietary backend.</p>
+<p>Following delivery, I will maintain QuotaCell for six months, covering relevant bug fixes, dependency compatibility and documentation.</p>
+<p>This development phase focuses on native CKB spending accounts. Additional assets such as xUDT and stablecoins, parallel on-chain spending redesign, automatic migration of existing Pockets and experimental channel or metatype integrations are outside the current scope.</p>
+<h2><a name="p-28157-about-me-23" class="anchor" href="https://talk.nervos.org#p-28157-about-me-23" aria-label="Heading link"></a>About me</h2>
+<p>I am Ticoworld, an independent developer building and contributing within the CKB ecosystem.</p>
+<p>Some of my previous work includes:</p>
+<ul>
+<li>
+<p><a href="https://talk.nervos.org/t/10414">FiberLatch Access</a>: Completed Community Fund DAO-funded development.</p>
+</li>
+<li>
+<p><a href="https://talk.nervos.org/t/10819">Waymark Lite</a>: Integrated upstream into Pocket Node.</p>
+</li>
+<li>
+<p><a href="https://github.com/nervosnetwork/ckb-light-client/pull/302" rel="noopener nofollow ugc">CKB Light Client</a>: Merged contribution improving transaction and chain-state consistency.</p>
+</li>
+</ul>
+<p>QuotaCell will be my primary engineering commitment throughout the proposed ten-week development period.</p>
+<h2><a name="p-28157-closing-24" class="anchor" href="https://talk.nervos.org#p-28157-closing-24" aria-label="Heading link"></a>Closing</h2>
+<p>What I want to achieve with QuotaCell is straightforward: make it easier for people and applications to use shared funds on CKB without giving up control over those funds.</p>
+<p>I also want other developers to have access to the tools needed to build their own products around programmable spending.</p>
+<p>The initial implementation has demonstrated what is possible. With the community’s support, I would like to take it further and deliver something that both users and builders across the ecosystem can benefit from.</p>
+<p>I welcome your thoughts, questions and ideas.</p>
+<p>Thank you for reading.</p>
+            <p><small>2 posts - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447</link>
+          <pubDate>Mon, 07 Dec 2026 12:22:37 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11447</guid>
+          <source url="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447.rss">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</source>
+        </item>
+        <item>
+          <title>Spark Program | ckb-cycle-tools: cycle reports on pull requests, first run outside my own repositories</title>
+          <dc:creator><![CDATA[tun_tunn03]]></dc:creator>
+          <category>Spark Program</category>
+          <description><![CDATA[
+            <p>Repository: <a href="https://github.com/luongthanhtung03/ckb-cycle-tools" class="inline-onebox" rel="noopener nofollow ugc">GitHub - luongthanhtung03/ckb-cycle-tools · GitHub</a> (MIT)<br>
+Live page: <a href="https://ckb-cycle-tools.vercel.app" rel="noopener nofollow ugc">https://ckb-cycle-tools.vercel.app</a><br>
+Requested funding: $900, paid in CKB<br>
+Timeline: 4 weeks from approval</p>
+<p>In my own words: CKB scripts have a hard cycle limit, but finding out what a script costs, and which part of it is expensive, still means driving ckb-debugger by hand. I ran into that in my first weeks on CKB, comparing the same lock written in Rust and for ckb-js-vm, so I built a tool that does it per script group from the tests a project already has, checks its numbers against the node, and shows the change on pull requests. Another builder has since used it to find where their game spends its cycles, and one CKB project (Cells) has said in public that a pull-request cycle report “would be welcome” in its CI. So far the Action only runs in my own repositories. This grant pays for that step: the Action as a GitHub Marketplace listing, a differential flamegraph in its pull-request report, its first real run in another CKB project, and a setup guide short enough that people follow it.</p>
+<h2><a name="p-28156-h-1-project-overview-1" class="anchor" href="https://talk.nervos.org#p-28156-h-1-project-overview-1" aria-label="Heading link"></a>1. Project overview</h2>
+<ul>
+<li>Project name: ckb-cycle-tools</li>
+<li>One sentence: cycle measurement for CKB scripts, per script group and per function, from a terminal, a browser tab, or a pull request.</li>
+<li>Type: open-source developer tool (npm package with a CLI, a web page, a GitHub Action).</li>
+</ul>
+<h2><a name="p-28156-h-2-team-profile-2" class="anchor" href="https://talk.nervos.org#p-28156-h-2-team-profile-2" aria-label="Heading link"></a>2. Team profile</h2>
+<ul>
+<li>Luong Thanh Tung, sole developer and maintainer.</li>
+<li>Computer Science graduate (Ho Chi Minh University of Technology, 2026). Before CKB: software engineer intern at Bosch Global Software Technologies, full-stack intern at Qode.world, and freelance backend work (TypeScript, Node.js, NestJS, AWS). New to blockchain development: I joined CKBuilders in August 2026 to learn CKB by building.</li>
+<li>CKB work, all public: this project; ckb-session-kit, a session-key lock script in Rust with a TypeScript library and testnet demos (<a href="https://github.com/luongthanhtung03/ckb-session-kit" class="inline-onebox" rel="noopener nofollow ugc">GitHub - luongthanhtung03/ckb-session-kit · GitHub</a>); weekly build log (<a href="https://github.com/luongthanhtung03/CKB_Luong_Thanh_Tung" class="inline-onebox" rel="noopener nofollow ugc">GitHub - luongthanhtung03/CKB_Luong_Thanh_Tung · GitHub</a>).</li>
+<li>GitHub: luongthanhtung03. Discord: tunggg9770. Email: <a href="mailto:tungdfg124@gmail.com">tungdfg124@gmail.com</a>. Nervos Talk: tun_tunn03.</li>
+</ul>
+<p>I build with Claude Code (an AI coding assistant) as a pair programmer, and the commits say so. I decide what gets built, review every change, run the tools on real transactions myself and answer for the results.</p>
+<h2><a name="p-28156-h-3-project-background-3" class="anchor" href="https://talk.nervos.org#p-28156-h-3-project-background-3" aria-label="Heading link"></a>3. Project background</h2>
+<p>A script that goes over the cycle limit is rejected, and cycles feed into fees. Measuring one usually means building a mock transaction by hand, running ckb-debugger per script and reading raw output. So three everyday questions have no quick answer: what does this script cost on the transactions it will really see, including the ones it should reject; which part is expensive; and did this pull request make it dearer, or turn an accept into a reject.</p>
+<p>Who uses it: people writing CKB scripts, mostly in projects made from ckb-script-templates with ckb-testtool tests, and the people reviewing their pull requests. What it saves: the author writes no mocks and no config (<code>ckb-cycles scan</code> generates cycles.json from the tests they already run); the reviewer sees the per-script cycle change and any accept that became a reject in the PR, without checking anything out.</p>
+<p>A case from my own work: one lock written in Rust and for ckb-js-vm, same 58 scenarios, 14,758 vs 15,037,968 cycles per accepted spend (<a href="https://talk.nervos.org/t/same-lock-script-in-rust-and-in-ckb-js-vm-15k-cycles-vs-15m/11115" class="inline-onebox">Same lock script in Rust and in ckb-js-vm: 15k cycles vs 15M</a>). A reviewer there asked where the 15M really goes, so I measured it: the ckb-js-vm version costs 14.27M even when it rejects at once, of which about 3.57M is ckb-js-vm itself and 6.56M is the JS standard library setting itself up, before the lock’s own code runs (<a href="https://github.com/luongthanhtung03/ckb-cycle-tools/blob/main/benchmarks/session-lock/RESULTS.md" class="inline-onebox" rel="noopener nofollow ugc">ckb-cycle-tools/benchmarks/session-lock/RESULTS.md at main · luongthanhtung03/ckb-cycle-tools · GitHub</a>).</p>
+<p>A case from someone else’s: in the Crowns race finish, almost all cycles are spent inside a game script that the match script spawns. Of the transaction’s 125,466,425 cycles (which match the node’s), the script group is 123,718,667: the match script’s own frames 7,993,759, the spawned game’s 115,556,444, the rest loading and the spawn itself (<a href="https://ckb-cycle-tools.vercel.app/?tx=0x2502c0b4ed1205cf33c80294c5bfcf60da80063af4e0cbf0665bce8971997c4d" class="inline-onebox" rel="noopener nofollow ugc">ckb-cycle-tools</a>). On a newer race, Kaylahray, who builds Crowns, named the game’s functions and found that about 56% of its cycles go to one function, <code>Track::closest</code>. On 24 Nov they ran the per-spawned-script profiles (1.4.0) on their latest race: the total matches the node’s 65,322,821 cycles, the spawned game is 55.6M of it, and <code>Track::closest</code> is 33.1M, about 60%, which is their next optimisation.</p>
+<h2><a name="p-28156-h-4-solution-4" class="anchor" href="https://talk.nervos.org#p-28156-h-4-solution-4" aria-label="Heading link"></a>4. Solution</h2>
+<p>What already works, built before this grant, is listed in section 9: a CLI, a web page and a GitHub Action, at version 1.7.1.</p>
+<p>Why not just ckb-debugger or offckb: ckb-debugger is the engine and nothing here replaces it. It runs one script from a mock transaction file, and it can write a flamegraph profile of that run (<code>--enable-flamegraph</code>, with <code>--vm-id</code> for a spawned script: <a href="https://github.com/nervosnetwork/ckb-standalone-debugger/tree/develop/ckb-debugger" class="inline-onebox" rel="noopener nofollow ugc">ckb-standalone-debugger/ckb-debugger at develop · nervosnetwork/ckb-standalone-debugger · GitHub</a>). offckb’s <code>debug</code> command dumps a devnet or testnet transaction by its hash and runs its scripts through ckb-debugger, printing the cycles of each, or of one with <code>--single-script</code> (<a href="https://github.com/ckb-devrel/offckb#4-debug-your-contract-debug-contract" class="inline-onebox" rel="noopener nofollow ugc">GitHub - ckb-devrel/offckb: CKB local development network for your first try. · GitHub</a>). This project uses the same engine and ckb-debugger’s own profiler. What it adds: it checks each replayed transaction’s total against the node’s, gives every spawned script in every group its own profile, picks the VM version from the block, builds the mocks from a project’s ckb-testtool tests, records what each number was measured with, and compares base and head on a pull request, failing when a group that accepted starts rejecting.</p>
+<p>Other proposals: I searched the Spark category for other cycle-profiling work and found none. The nearest ones are about other questions: attacks a script wrongly accepts (ckb-adversary, <a href="https://talk.nervos.org/t/11142" class="inline-onebox">Spark Program | ckb-adversary: generic attacks on real CKB transactions, before you deploy</a>), hand-written acceptance checks on a devnet (Spark Verify, <a href="https://talk.nervos.org/t/10598" class="inline-onebox">Spark Program | Spark Verify - Reproducible Acceptance Checks for CKB Projects</a>), and cycles as one feature of an explorer, now on hold (CKScope, <a href="https://talk.nervos.org/t/10560" class="inline-onebox">CKScope - A CCC-native CKB explorer [POC] ONHOLD</a>).</p>
+<h2><a name="p-28156-h-5-technical-approach-5" class="anchor" href="https://talk.nervos.org#p-28156-h-5-technical-approach-5" aria-label="Heading link"></a>5. Technical approach</h2>
+<ul>
+<li>Stack: TypeScript on Node 20+, native ckb-debugger 1.1.2 for the CLI and the Action, ckb-debugger 1.1.2’s WebAssembly build in a Web Worker for the page (Next.js on Vercel).</li>
+<li>One replay module and one flamegraph module, shared by the CLI, the page and the Action.</li>
+<li>Hard parts and risks of the funded work:
+<ul>
+<li>The Marketplace lists an action only from a repository with one action.yml at its root; today the Action lives in <code>action/</code> of the main repo. Plan: a small repository, luongthanhtung03/ckb-cycles-action, created in Week 1, that installs a pinned ckb-cycle-tools 1.x from npm and is tagged v1. The existing <code>.../ckb-cycle-tools/action@&lt;sha&gt;</code> path keeps working.</li>
+<li>Fork PRs get a read-only token. Already built: a <code>pull_request</code> job measures, a <code>workflow_run</code> job that runs no PR code posts. <code>workflow_run</code> runs only from the default branch, so the first PR in a new repository shows its report in the job summary; comments start after the merge.</li>
+<li>Base and head run on one runner, so a hostile PR could fake both numbers. The Action is a review aid, not a security gate, and runs informational where maintainers ask (Cells did).</li>
+<li>Another project’s layout will break assumptions I do not know I have. Fixing that is part of the work.</li>
+<li>Maintainers approve a first contributor’s CI and decide on merging, on their own timing. The deliverable is the visible run, not the merge.</li>
+<li>The differential flamegraph: the two sides of a diff can come from different builds, so a function can move or be renamed. The per-function table already matches functions by their symbol; the flamegraph uses the same matching and draws functions that exist on one side only in their own colour rather than guessing.</li>
+</ul>
+</li>
+<li>Language: English.</li>
+</ul>
+<h2><a name="p-28156-h-6-to-do-list-6" class="anchor" href="https://talk.nervos.org#p-28156-h-6-to-do-list-6" aria-label="Heading link"></a>6. To-do list</h2>
+<ul>
+<li>Week 1: create ckb-cycles-action with a root action.yml, tag v1, publish the Marketplace listing.</li>
+<li>Week 2: a minimal example repository that uses <code>@v1</code> from scratch, with a passing run and report; the differential flamegraph (one SVG of base vs head, coloured by where cycles rose or fell) added to the PR report and the CLI’s <code>diff</code>, released on npm. Milestone A: listing, example and differential flamegraph live.</li>
+<li>Week 3: the Action on another CKB repository through a pull request: Cells (cells-contracts) first, on the terms its maintainer set on <span class="hashtag-raw">#39</span> (workflow files only, actions pinned to commit SHAs, no <code>pull_request_target</code>, informational). A first draft of the two workflow files exists from that discussion, not tested on a fork and not opened; the grant covers testing, opening, review and the fixes. Fallback: Crowns (<span class="hashtag-raw">#45</span>), then ckb-devrel/ckb-proxy-locks. Milestone B: the report visible on a PR in a repository I do not own.</li>
+<li>Week 4: the setup guide (add the Action to an existing ckb-script-templates project), a few-minute video of following it on a fresh repo, and the completion report. Milestone C: guide, video and report posted in this thread.</li>
+</ul>
+<p>I will post a short update here every week.</p>
+<h2><a name="p-28156-h-7-required-funding-and-breakdown-7" class="anchor" href="https://talk.nervos.org#p-28156-h-7-required-funding-and-breakdown-7" aria-label="Heading link"></a>7. Required funding and breakdown</h2>
+<p>Total: $900, paid in CKB. All of it pays for my time on the deliverables below; there are no other costs.</p>
+<ul>
+<li>Action repository, Marketplace listing, example repository (Weeks 1-2): $220</li>
+<li>Differential flamegraph in the PR report and the CLI, released on npm (Week 2): $170</li>
+<li>First run in an outside CKB repository, including the fixes it needs (Week 3): $330</li>
+<li>Setup guide and video (Week 4): $130</li>
+<li>Completion report and fund-usage disclosure: $50</li>
+</ul>
+<p>About four weeks of part-time work. Everything already built was done during the CKBuilder programme (August to December 2026), which pays its participants. None of it was paid by Spark, and none of it is in this budget. No hosting costs: Vercel’s free tier and GitHub’s free runners.</p>
+<h2><a name="p-28156-h-8-deliverables-and-how-to-verify-8" class="anchor" href="https://talk.nervos.org#p-28156-h-8-deliverables-and-how-to-verify-8" aria-label="Heading link"></a>8. Deliverables and how to verify</h2>
+<p>None of these needs a code review. A browser is enough.</p>
+<ol>
+<li>Marketplace listing. Check: the listing page exists; the linked example repository uses <code>luongthanhtung03/ckb-cycles-action@v1</code> and has a passing workflow run whose summary shows a cycle table.</li>
+<li>First outside run. Check: a link to a pull request in a CKB repository not owned by me, where the Action ran on their code and the cycle report is visible in the job summary or a comment. Merging is the maintainers’ decision. If the maintainers have not approved the first CI run within a week of the PR, the check is the same workflow run on my fork of their repository, on their code, linked from the PR, and I say so in the report. That is a weaker result than a run in their repository, and the completion report will say which one was achieved.</li>
+<li>Guide and video. Check: the guide in the repository, and a video of a few minutes linked here that follows it from an empty workflow to a report on a PR.</li>
+<li>Differential flamegraph. Check: an npm release whose CHANGELOG lists it, and the example repository’s PR report showing one flamegraph coloured by change, next to the per-function table.</li>
+<li>Completion report in this thread: every link above, what did not go to plan, and how the funds were used, compared with the breakdown in section 7.</li>
+</ol>
+<h2><a name="p-28156-h-9-current-state-demand-and-funded-work-9" class="anchor" href="https://talk.nervos.org#p-28156-h-9-current-state-demand-and-funded-work-9" aria-label="Heading link"></a>9. Current state, demand, and funded work</h2>
+<p>Already built, before this grant (checkable now):</p>
+<ul>
+<li>npm 1.0.0 (27 Oct) to 1.7.1 (2 Dec), ten releases: <a href="https://www.npmjs.com/package/ckb-cycle-tools" rel="noopener nofollow ugc">https://www.npmjs.com/package/ckb-cycle-tools</a></li>
+<li><code>ckb-cycles &lt;tx-hash&gt;</code> replays a testnet or mainnet transaction per script group and checks the sum against the node. Scripts that spawn others are split: each spawned script gets its own profile and flamegraph, in the CLI, the PR diff and the web page.</li>
+<li><code>report</code>, <code>diff</code> and <code>bench</code>: per-function and per-spawned-script change tables, and <code>cargo bench</code> style baselines for a ckb-script-templates project; <code>scan</code> writes the setup from the project’s existing ckb-testtool tests. A gated diff fails when inputs changed, when the debugger or VM version differs, or when a group that accepted starts rejecting, even with fewer cycles.</li>
+<li>The web page, replaying in the browser with ckb-debugger 1.1.2’s WebAssembly build, smoke-tested every day.</li>
+<li>The Action in the main repository, for same-repo and fork PRs. Its only public run is on my own demo PR: <a href="https://github.com/luongthanhtung03/ckb-cycle-tools/pull/1" class="inline-onebox" rel="noopener nofollow ugc">demo: slower recipient check, to show the cycle report on a PR (do no… by luongthanhtung03 · Pull Request #1 · luongthanhtung03/ckb-cycle-tools · GitHub</a></li>
+<li>Checked against the node: 1,002 of 1,002 recent mainnet transactions matched the node on 24 Nov (<a href="https://github.com/luongthanhtung03/ckb-cycle-tools/blob/main/atlas/2026-11-24/report.md" class="inline-onebox" rel="noopener nofollow ugc">ckb-cycle-tools/atlas/2026-11-24/report.md at main · luongthanhtung03/ckb-cycle-tools · GitHub</a>, posted at <a href="https://talk.nervos.org/t/11245/2" class="inline-onebox">What recent mainnet transactions cost in cycles, script by script - #2 by tun_tunn03</a>). Hard-fork and cross-version checks: <a href="https://github.com/luongthanhtung03/ckb-cycle-tools/blob/main/compat/HARDFORK.md" class="inline-onebox" rel="noopener nofollow ugc">ckb-cycle-tools/compat/HARDFORK.md at main · luongthanhtung03/ckb-cycle-tools · GitHub</a> and <a href="https://github.com/luongthanhtung03/ckb-cycle-tools/blob/main/compat/RESULTS.md" class="inline-onebox" rel="noopener nofollow ugc">ckb-cycle-tools/compat/RESULTS.md at main · luongthanhtung03/ckb-cycle-tools · GitHub</a></li>
+<li>CI on Linux and Windows on every change and weekly. The run on the 1.7.1 release commit (2 Dec) passed: <a href="https://github.com/luongthanhtung03/ckb-cycle-tools/actions/runs/46666666654" class="inline-onebox" rel="noopener nofollow ugc">release: 1.7.1 · luongthanhtung03/ckb-cycle-tools@b266ab0 · GitHub</a></li>
+</ul>
+<p>Used and asked for, in public:</p>
+<ul>
+<li>Crowns: Kaylahray profiled the Crowns game as its own spawned VM the night the per-spawned-script profile went in (18 Nov), named its functions from a linker map and posted the flame graph drawn with the ckb-cycle-tools renderer: <a href="https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/45#issuecomment-6986176870" class="inline-onebox" rel="noopener nofollow ugc">Crowns: a live multiplayer skill game where CKB-VM replays every run · Issue #45 · Nervos-Community-Catalyst/CKBuilder-projects · GitHub</a>. On 24 Nov they ran the released per-spawned-script profiles (1.4.0) on their latest race, found <code>Track::closest</code> at 33.1M of the game’s 55.6M cycles, and plan to compare before and after with <code>ckb-cycles diff</code>: <a href="https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/45#issuecomment-7138152489" class="inline-onebox" rel="noopener nofollow ugc">Crowns: a live multiplayer skill game where CKB-VM replays every run · Issue #45 · Nervos-Community-Catalyst/CKBuilder-projects · GitHub</a>. Earlier they liked “showing cycle changes on each PR”: <a href="https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/45#issuecomment-6628696264" class="inline-onebox" rel="noopener nofollow ugc">Crowns: a live multiplayer skill game where CKB-VM replays every run · Issue #45 · Nervos-Community-Catalyst/CKBuilder-projects · GitHub</a></li>
+<li>Cells: a cycle report “would be welcome on cells-contracts”, with conditions the Action now meets. I have not opened that pull request yet: I was advised not to start Spark deliverables before a decision. It is deliverable 2: <a href="https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/39#issuecomment-6585814542" class="inline-onebox" rel="noopener nofollow ugc">Cells (cellula.id): .cell names on CKB that can be paid, contracts public and reproducible · Issue #39 · Nervos-Community-Catalyst/CKBuilder-projects · GitHub</a></li>
+<li>My mentor quake asked for ckb-script-templates integration, so setup is not hand-written, and a cargo bench workflow (both built: <code>scan</code>, and <code>bench</code> in 1.6.0): <a href="https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/46#issuecomment-6457989550" class="inline-onebox" rel="noopener nofollow ugc">ckb-cycle-tools: per-script cycle profiling, flamegraphs and PR cycle reports for CKB Scripts · Issue #46 · Nervos-Community-Catalyst/CKBuilder-projects · GitHub</a></li>
+<li>Another commenter on the project’s CKBuilder issue asked for the Action to be tested “in one or two independent contract repositories” (deliverable 2): <a href="https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/46#issuecomment-6461407433" class="inline-onebox" rel="noopener nofollow ugc">ckb-cycle-tools: per-script cycle profiling, flamegraphs and PR cycle reports for CKB Scripts · Issue #46 · Nervos-Community-Catalyst/CKBuilder-projects · GitHub</a>. The same person later sent a detailed critical review (<a href="https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/46#issuecomment-6661397199" class="inline-onebox" rel="noopener nofollow ugc">ckb-cycle-tools: per-script cycle profiling, flamegraphs and PR cycle reports for CKB Scripts · Issue #46 · Nervos-Community-Catalyst/CKBuilder-projects · GitHub</a>), which I answered by building the fixes first: <a href="https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/46#issuecomment-6701331007" class="inline-onebox" rel="noopener nofollow ugc">ckb-cycle-tools: per-script cycle profiling, flamegraphs and PR cycle reports for CKB Scripts · Issue #46 · Nervos-Community-Catalyst/CKBuilder-projects · GitHub</a></li>
+</ul>
+<p>Upstream, from building this:</p>
+<ul>
+<li>I reported a <code>--vm-id</code> replay bug while testing the Crowns case (<a href="https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/45#issuecomment-6661265151" class="inline-onebox" rel="noopener nofollow ugc">Crowns: a live multiplayer skill game where CKB-VM replays every run · Issue #45 · Nervos-Community-Catalyst/CKBuilder-projects · GitHub</a>). The ckb-debugger maintainers said they would fix it (<a href="https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/45#issuecomment-6674466920" class="inline-onebox" rel="noopener nofollow ugc">Crowns: a live multiplayer skill game where CKB-VM replays every run · Issue #45 · Nervos-Community-Catalyst/CKBuilder-projects · GitHub</a>), and with 1.1.2 (<a href="https://github.com/nervosnetwork/ckb-standalone-debugger/releases/tag/v1.1.2" class="inline-onebox" rel="noopener nofollow ugc">Release v1.1.2 · nervosnetwork/ckb-standalone-debugger · GitHub</a>) my repro runs (<a href="https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/45#issuecomment-6950586192" class="inline-onebox" rel="noopener nofollow ugc">Crowns: a live multiplayer skill game where CKB-VM replays every run · Issue #45 · Nervos-Community-Catalyst/CKBuilder-projects · GitHub</a>). The per-spawned-script profiles need 1.1.2 or later.</li>
+<li>Merged on 19 Nov: ckb-standalone-debugger#212, so a <code>;</code> inside a Rust type name no longer splits a flamegraph frame (<a href="https://github.com/nervosnetwork/ckb-standalone-debugger/pull/212" class="inline-onebox" rel="noopener nofollow ugc">Replace ';' inside flamegraph frame names with U+037E by luongthanhtung03 · Pull Request #212 · nervosnetwork/ckb-standalone-debugger · GitHub</a>), and offckb#559, a real ckb-debugger.exe on PATH on Windows so ckb-testtool can run it (<a href="https://github.com/ckb-devrel/offckb/pull/559" class="inline-onebox" rel="noopener nofollow ugc">fix: put a real ckb-debugger.exe on PATH on Windows by luongthanhtung03 · Pull Request #559 · ckb-devrel/offckb · GitHub</a>).</li>
+<li>Merged in ckb-js-vm’s ckb-testtool: <span class="hashtag-raw">#104</span> on 27 Nov, so its ESM imports resolve to the CommonJS build (<a href="https://github.com/nervosnetwork/ckb-js-vm/pull/104" class="inline-onebox" rel="noopener nofollow ugc">fix(ckb-testtool): resolve ESM imports to the CommonJS build by luongthanhtung03 · Pull Request #104 · nervosnetwork/ckb-js-vm · GitHub</a>), and <span class="hashtag-raw">#105</span> on 30 Nov, so it reads the debugger path from <code>CKB_DEBUGGER_PATH</code> and explains a failed spawn (<a href="https://github.com/nervosnetwork/ckb-js-vm/pull/105" class="inline-onebox" rel="noopener nofollow ugc">fix(ckb-testtool): read debugger path from CKB_DEBUGGER_PATH, explain spawn failures by luongthanhtung03 · Pull Request #105 · nervosnetwork/ckb-js-vm · GitHub</a>).</li>
+</ul>
+<p>Why a grant: the CKBuilder programme ends on 19 Dec. Until now the tool has grown inside my own repositories; the next step, getting it into other teams’ CI and fixing what their layouts break, is slower work with outside maintainers, and this grant lets me spend the next four weeks on it part-time, with each step public in this thread.</p>
+<p>Funded by this grant: only deliverables 1 to 5. None of them exists yet. Not part of it: long-term maintenance, new ckb-debugger and CKB-VM releases, adoption beyond the first outside repository. If I ask for those later, it will be a separate Community Fund DAO proposal linking this grant’s completion report.</p>
+<h2><a name="p-28156-h-10-ckb-alignment-10" class="anchor" href="https://talk.nervos.org#p-28156-h-10-ckb-alignment-10" aria-label="Heading link"></a>10. CKB alignment</h2>
+<p>It is specific to CKB: script groups, ckb-debugger, CKB-VM versions and hard-fork epochs, Type ID, spawn, ckb-testtool and ckb-script-templates, and the ckb-js-vm vs Rust trade-off. It is a developer tool for CKB script authors, not a user-facing app. What it gives the ecosystem is cycle costs that developers see on every pull request instead of finding out when a transaction fails. MIT licensed, open source from the first commit.</p>
+<p>How it fits Spark, in the committee’s own terms:</p>
+<ul>
+<li>Who I am and what I want to do (Q3 report, t/11077): it started from my own need, measuring the same lock in Rust and in ckb-js-vm (section 3), and the funded work is what other builders asked for in public: Crowns, Cells, my mentor quake and another reviewer (section 9).</li>
+<li>Small, clearly scoped and reproducible: four weeks, five deliverables, each checkable in a browser without reading code (section 8), as the 2026 template asks (t/8752/7).</li>
+<li>Type: the 2026 template lists developer tools and npm packages as project types, and asks a general tool to say so honestly: this is a developer tool for people writing CKB scripts.</li>
+<li>Not a mature product being promoted: the profiler exists, but the Action has never run outside my repositories. The grant is for that first step, and anything longer-term would go to the Community Fund DAO.</li>
+</ul>
+            <p><small>2 posts - 2 participants</small></p>
+            <p><a href="https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446</link>
+          <pubDate>Mon, 07 Dec 2026 11:45:51 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11446</guid>
+          <source url="https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446.rss">Spark Program | ckb-cycle-tools: cycle reports on pull requests, first run outside my own repositories</source>
+        </item>
+        <item>
+          <title>Builder Story No. 01-Ideas Cast Adrift: Arthur and the search for open systems | 把想法装进漂流瓶：Arthur 与开放系统的探索</title>
+          <dc:creator><![CDATA[yixiu.ckbfans.bit]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p><img src="https://talk.nervos.org/images/emoji/apple/backhand_index_pointing_right.png?v=15" title=":backhand_index_pointing_right:" class="emoji" alt=":backhand_index_pointing_right:" loading="lazy" width="20" height="20"> <a href="https://talk.nervos.org/t/ideas-cast-adrift-arthur-and-the-search-for-open-systems-arthur/11445/2">中文版</a></p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/2/2b1e32a2d1be8476b6f74659b3d7f2bf394e1d66.jpeg" data-download-href="https://talk.nervos.org/uploads/default/2b1e32a2d1be8476b6f74659b3d7f2bf394e1d66" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/2/2b1e32a2d1be8476b6f74659b3d7f2bf394e1d66_2_690x388.jpeg" alt="image" data-base62-sha1="69ref0wuNNY43mx5b6saLVhOsfQ" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/2/2b1e32a2d1be8476b6f74659b3d7f2bf394e1d66_2_690x388.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/2/2b1e32a2d1be8476b6f74659b3d7f2bf394e1d66_2_1035x582.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/2/2b1e32a2d1be8476b6f74659b3d7f2bf394e1d66_2_1380x776.jpeg 2x" data-dominant-color="DFD6CD"></a></div><p></p>
+<blockquote>
+<p><strong>Builder Story No. 01</strong> · First published on CKBdapps: <a href="https://ckbdapps.com/en/stories/drift-bottles">Ideas Cast Adrift: Arthur and the search for open systems</a> . Mirrored here for discussion — Arthur is on this forum as <a class="mention" href="https://talk.nervos.org/u/arthurzhang">@ArthurZhang</a>, questions welcome.</p>
+</blockquote>
+<p>Some people enter an ecosystem because they see a clear opportunity.</p>
+<p>Others follow a technical problem that will not let them go, and one day realise they have walked into a new field.</p>
+<p>Arthur is closer to the second kind.</p>
+<p>Over several hours of conversation we talked about architecture, programming languages, distributed systems, personal freedom, open standards and CKB’s Cell model. At first these topics seemed far apart. As the conversation went on, one theme kept coming back:</p>
+<p><strong>How do you design a system open enough that what is created today becomes the ground for what is created tomorrow?</strong></p>
+<p>This is not only how Arthur thinks about technical architecture. It is a view of engineering he has built up over many years.</p>
+<h2><a name="p-28150-learning-the-beauty-of-systems-from-architecture-1" class="anchor" href="https://talk.nervos.org#p-28150-learning-the-beauty-of-systems-from-architecture-1" aria-label="Heading link"></a>Learning the beauty of systems from architecture</h2>
+<p>Arthur started programming early.</p>
+<p>At thirteen or fourteen he was teaching himself C and Linux. His father was an early radio engineer, a geek by the standards of his day, and Arthur grew up with a natural curiosity about the world of technology.</p>
+<p>At university he kept following distributed systems. Bitcoin and Ethereum made the debate about scaling distributed systems much richer, and set him thinking: how can computer systems be organised so that participants who do not trust each other can still work together?</p>
+<p>After graduating, though, he did not go straight into software.</p>
+<p>He went into a field that looks only loosely connected to computers: architecture.</p>
+<p>There he worked on parametric design and building information modelling (BIM), on school and property projects. Architecture showed him another kind of complex system. A building is not just a drawing or a facade. It is space, structure, pipes, materials and human activity, and the constantly shifting constraints between them.</p>
+<p>Arthur later realised that architecture and software architecture have some unexpected things in common.</p>
+<p>He particularly remembers two opposing aesthetics in architecture.</p>
+<p>One hides complexity. Pipes, equipment, structural joints and connections all disappear into walls and ceilings. What people see is a clean, complete space with few traces of the technology behind it.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/0/0bbba2853799d909eeb13d2ec16fe1cfd5f6b678.jpeg" data-download-href="https://talk.nervos.org/uploads/default/0bbba2853799d909eeb13d2ec16fe1cfd5f6b678" title="One aesthetic hides complexity: pipes and services disappear into walls and ceilings, leaving a clean space."><img src="https://talk.nervos.org/uploads/default/optimized/2X/0/0bbba2853799d909eeb13d2ec16fe1cfd5f6b678_2_667x500.jpeg" alt="One aesthetic hides complexity: pipes and services disappear into walls and ceilings, leaving a clean space." data-base62-sha1="1FNfZF6b7Ob5GN9cvPWcsmV6DC8" width="667" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/0/0bbba2853799d909eeb13d2ec16fe1cfd5f6b678_2_667x500.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/0/0bbba2853799d909eeb13d2ec16fe1cfd5f6b678_2_1000x750.jpeg 1.5x, https://talk.nervos.org/uploads/default/original/2X/0/0bbba2853799d909eeb13d2ec16fe1cfd5f6b678.jpeg 2x" data-dominant-color="C5C3BF"></a></div><p></p>
+<p>The other holds the opposite view: a building’s structure, functions and workings can themselves be part of its beauty.</p>
+<p>His example is the Centre Pompidou in Paris.</p>
+<p>The building puts many services that are normally hidden inside on its outside, colour-coded by what they carry: air, water, electricity and people. The machinery that usually belongs backstage became part of the building’s visual language.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/1/18edcabbd6caa355f3334ecdbdc0ade5c4f0d92d.jpeg" data-download-href="https://talk.nervos.org/uploads/default/18edcabbd6caa355f3334ecdbdc0ade5c4f0d92d" title="Centre Pompidou, Paris: the ducts for air, water, power and people run outside the building, each in its own colour."><img src="https://talk.nervos.org/uploads/default/optimized/2X/1/18edcabbd6caa355f3334ecdbdc0ade5c4f0d92d_2_690x459.jpeg" alt="Centre Pompidou, Paris: the ducts for air, water, power and people run outside the building, each in its own colour." data-base62-sha1="3ywVq75xCpEKn1FovSyKMVsTzbf" width="690" height="459" srcset="https://talk.nervos.org/uploads/default/optimized/2X/1/18edcabbd6caa355f3334ecdbdc0ade5c4f0d92d_2_690x459.jpeg, https://talk.nervos.org/uploads/default/original/2X/1/18edcabbd6caa355f3334ecdbdc0ade5c4f0d92d.jpeg 1.5x, https://talk.nervos.org/uploads/default/original/2X/1/18edcabbd6caa355f3334ecdbdc0ade5c4f0d92d.jpeg 2x" data-dominant-color="858891"></a></div><p></p>
+<p>Another is the Nakagin Capsule Tower by Kisho Kurokawa.</p>
+<p>The building consisted of two cores and a series of prefabricated capsules, each of which was designed to be replaced on its own. Kurokawa wanted a building that was not fixed forever once finished, but an organic system that could keep renewing and evolving.</p>
+<p>Arthur says there is already a little of the Cell’s metabolism in that.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/4/4a2b88dd7317f1399ede1347d4e4fc516214c691.jpeg" data-download-href="https://talk.nervos.org/uploads/default/4a2b88dd7317f1399ede1347d4e4fc516214c691" title="Nakagin Capsule Tower, Tokyo: prefabricated capsules hung on two cores, each one designed to be independently replaceable."><img src="https://talk.nervos.org/uploads/default/optimized/2X/4/4a2b88dd7317f1399ede1347d4e4fc516214c691_2_500x500.jpeg" alt="Nakagin Capsule Tower, Tokyo: prefabricated capsules hung on two cores, each one designed to be independently replaceable." data-base62-sha1="aA8BwS5vxxhaW42DpDUcBFHgggx" width="500" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/4/4a2b88dd7317f1399ede1347d4e4fc516214c691_2_500x500.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/4/4a2b88dd7317f1399ede1347d4e4fc516214c691_2_750x750.jpeg 1.5x, https://talk.nervos.org/uploads/default/original/2X/4/4a2b88dd7317f1399ede1347d4e4fc516214c691.jpeg 2x" data-dominant-color="777777"></a></div><p></p>
+<p>These two examples later became a key to understanding his design ideas.</p>
+<p>In software we can likewise choose to hide the underlying complexity, letting developers work through familiar syntax and abstract interfaces. Or we can choose to keep the structures that really matter visible.</p>
+<p>Arthur is not against abstraction. On the contrary, he wants the compiler to take care of tedious engineering details. What he does not want is for abstraction to hide the most important workings of the system along with them.</p>
+<p><strong>Some complexity deserves to be hidden. Some structure should be seen.</strong></p>
+<p>This aesthetic later became an important starting point for CellScript.</p>
+<h2><a name="p-28150-looking-for-an-open-order-2" class="anchor" href="https://talk.nervos.org#p-28150-looking-for-an-open-order-2" aria-label="Heading link"></a>Looking for an open order</h2>
+<p>Beyond architecture, Arthur has long cared about a larger question: <strong>how can people stay free to move between different social and economic orders?</strong></p>
+<p>As a student he lived in several different communities in Australia and met people from many cultures, faiths and intellectual backgrounds. His history teacher in his foundation year had fled the Second World War with his parents as a child and later settled in Australia, and the school kept a culture that encouraged teachers and students to talk outside class.</p>
+<p>They talked about classical philosophy, the history of religion and modern political thought, and questioned ideas that seemed self-evident from the standpoint of different intellectual traditions.</p>
+<p>Those experiences slowly made Arthur realise that <strong>where a person is born, how they are educated, which currency they use and which community they belong to are often not things they choose.</strong></p>
+<p>So can a person meet their responsibilities and honour their commitments, and still be free to choose another way of life and another economic order?</p>
+<p>He was drawn early to the decentralised ideals of the cypherpunks. To him, what blockchains mean does not depend entirely on the price of an asset. It lies in the possibility of an alternative order.</p>
+<p>Even if someone chooses to keep living within the existing social and economic system, having a workable way out changes their relationship with that order.</p>
+<p>Later, these seemingly philosophical questions gradually found concrete expression in his engineering.</p>
+<p><strong>How is ownership of an asset defined? How does an identity persist? How is the boundary of an authorisation verified? When participants stop cooperating, can a system let people leave safely?</strong></p>
+<p>These questions began to connect with the distributed systems, ledger models and programming languages he knew.</p>
+<p>Arthur’s preference for open systems took shape through these experiences too.</p>
+<p>He particularly admires RISC-V.</p>
+<p>RISC-V does not try to dictate in advance how every processor should be built. It first defines an open instruction-set architecture and leaves room for different hardware implementations, standard extensions and custom instructions.</p>
+<p>Participants can have different business goals, academic interests and technical paths, and still share a great deal of engineering work.</p>
+<p>Today the architecture is used in fields as different as embedded devices, high-performance computing, blockchain virtual machines and zero-knowledge proofs.</p>
+<p>Some of those uses were probably not fully foreseeable by its original designers.</p>
+<p>What Arthur admires is exactly this restraint.</p>
+<p><strong>A good open system does not need to know in advance what the future will bring. What it needs to do is establish clear enough consensus where it is necessary, and leave room for a future nobody knows yet.</strong></p>
+<p><strong>It does not make every decision for the future.</strong></p>
+<h2><a name="p-28150-at-ckb-familiar-questions-and-new-possibilities-3" class="anchor" href="https://talk.nervos.org#p-28150-at-ckb-familiar-questions-and-new-possibilities-3" aria-label="Heading link"></a>At CKB, familiar questions and new possibilities</h2>
+<p>Arthur’s career has turned a few times as well.</p>
+<p>After 2020 he returned to his hometown to help build quantitative finance systems. CKB’s mainnet had not long launched, and he also began working with financial systems around crypto.</p>
+<p>Later he worked on commercial projects based on RGB and the Lightning Network, and studied Kaspa, GHOSTDAG consensus, payment channel networks, and architectures such as Sui and Aptos.</p>
+<p>That exploration brought him into contact with many ledger models and execution environments, and one question kept growing more prominent:</p>
+<p>When we want to build complex applications, is the classic UTXO model flexible enough in native state expression and programmability?</p>
+<p>He and his colleagues set out to find an architecture that <strong>kept the strengths of the UTXO model in resource boundaries and state changes, while natively supporting richer state expression and Turing-complete computation.</strong></p>
+<p>Then they found that such an architecture already existed.</p>
+<p><strong>It was CKB.</strong></p>
+<p>CKB’s Cell model, its RISC-V virtual machine and the programmable space it offers connected several directions Arthur had been interested in for a long time.</p>
+<p>What Arthur values most is the restraint of the Cell model.</p>
+<p>A Cell is a resource with a clear boundary, with its own data, capacity, authorisation logic and state constraints. It can be created, consumed, and reappear in a new state.</p>
+<p>At the same time, Lock Script and Type Script carry different responsibilities: the first decides who may control a resource, the second defines the rules the resource must obey.</p>
+<p>In doing so, the Cell model returns much of the authority to define semantics to developers.</p>
+<p>This design does not decide in advance, on developers’ behalf, what every asset, application or protocol should look like.</p>
+<p>Developers can decide what a resource is, how it comes into being, how it evolves, and under what conditions it ends.</p>
+<p>In this Arthur saw a direction he recognised: a system whose underlying rules are clear, but which is in no hurry to make decisions for the applications above it.</p>
+<p>He also saw that this openness would need better tools to really work.</p>
+<p>And so CellScript began.</p>
+<h2><a name="p-28150-cellscript-keeping-the-important-structure-visible-4" class="anchor" href="https://talk.nervos.org#p-28150-cellscript-keeping-the-important-structure-visible-4" aria-label="Heading link"></a>CellScript: keeping the important structure visible</h2>
+<p>In 2025 Arthur had a stretch of time off.</p>
+<p>He started designing CellScript.</p>
+<p>At first it was not a project with a complete business plan or a clear goal for ecosystem growth. For him it was, above all, an attractive intellectual and engineering challenge:</p>
+<p>Could he design a language elegant enough to describe the logic of Cell contracts running on a RISC-V VM at the lowest possible cost of abstraction, while keeping the underlying computational model transparent?</p>
+<p>He wanted the compiler to handle tedious engineering details for developers, without hiding the Cell’s resource boundaries, constraints and life cycle, or the relationships between state changes.</p>
+<p>Along the way he made some decisions that he later reversed.</p>
+<p>For example, an early minting contract used a Rust-style mutable reference: <code>&amp;mut MintAuthority</code></p>
+<p>For developers who know Rust or Move, this is natural. It expresses an authority object that can be modified.</p>
+<p>But Arthur came to see that it made it easy for developers to overlook an important fact of the Cell model: a state change is not a simple modification of an existing object. It happens by consuming old Cells and creating new ones.</p>
+<p>So he changed the expression to: <code>auth_before</code> and <code>auth_after</code> .</p>
+<p>Developers have to describe the state before and after the change explicitly, and the relationship the two must satisfy.</p>
+<p>Another example came from the effect system.</p>
+<p>An effect system can be understood as a way of statically analysing what a program does. Where a type system describes the data a program works on, an effect system describes the outside resources it interacts with. In CellScript it has evolved into three dimensions: reading the transaction context, operating on the life cycle of Cells, and process operations.</p>
+<p>None of this needs to be declared by hand. The compiler infers it from the code and the relationships between calls, and other checkers can independently verify it again. It is a foundation for security analysis, interface compatibility and judging what can run in parallel.</p>
+<p>Early on, he tried to sort contract behaviour into a few preset categories, such as read, modify, create and destroy. But in more complex contracts a single operation can involve several resource relationships at once, and simple categories end up limiting what can be expressed.</p>
+<p>In the end he dropped the preset categories. Instead the compiler infers the concrete behaviour from the code and generates a machine-readable description of its effects.</p>
+<p>The two changes look like small details of language design, but they share one principle:</p>
+<p>Do not sacrifice faithful expression of the underlying computational model to make an abstraction look familiar or tidy.</p>
+<p>Arthur believes a programming language is not only a tool for making machines execute instructions. It is also a tool for thinking. The forms of expression a language offers shape how developers understand and organise real problems.</p>
+<p>He later began to judge abstractions by a stricter standard:</p>
+<p>When the execution environment changes, when participants no longer fully trust each other, or when someone stops cooperating, can this abstraction still say accurately what happened? What rights does each party have? What information does someone else need to verify the result independently?</p>
+<p>In the Nervos family of protocols, producing a computation’s result, authorising it, verifying the state and finally achieving the intended effect can be done by different participants.</p>
+<p>That means a language has to express not only what a program did, but also the identity of resources, the causes of change, the scope of authorisation, and the conditions verification depends on.</p>
+<p>Arthur once summed up this relationship in a sentence:</p>
+<p><strong>“The territory of freedom needs rules to define and provide it.”</strong></p>
+<p><strong>Clear rules do not necessarily mean more restriction. On the contrary, only when every participant’s rights and responsibilities are clear enough can they act on their own, without depending on someone else’s continuing permission.</strong></p>
+<p>That is what he hopes CellScript can help developers do: make the important structures easier to see, understand and verify.</p>
+<p>And this information should be usable not only by people, but also by AI tools and other automated systems.</p>
+<pre><code class="lang-auto">action merge(a: Token, b: Token, to: Address) -&gt; merged: Token {
+    verification
+        require a.symbol == b.symbol, "symbol mismatch"
+        require b.amount &lt;= U64_MAX - a.amount, "amount overflow"
+        let total = a.amount + b.amount
+        consume a
+        consume b
+        create merged = Token { amount: total, symbol: a.symbol } with_lock(to)
+}
+</code></pre>
+<h2><a name="p-28150-from-one-contract-to-cooperation-between-protocols-5" class="anchor" href="https://talk.nervos.org#p-28150-from-one-contract-to-cooperation-between-protocols-5" aria-label="Heading link"></a>From one contract to cooperation between protocols</h2>
+<p>CellScript also gradually led Arthur to bigger questions.</p>
+<p><strong>If a Cell can be understood by different protocols, can it also obey the constraints of several protocols at once?</strong></p>
+<p>Arthur has tentatively called this idea <strong>Polytype</strong>.</p>
+<p>Imagine a token that is subject to a vesting protocol and is also used as collateral in a lending protocol.</p>
+<p>At least three different sets of rules now have to work at the same time:</p>
+<ul>
+<li>the asset protocol defines how the token is issued and conserved;</li>
+<li>the vesting protocol decides when the token can be unlocked;</li>
+<li>the lending protocol sets the conditions under which the collateral can be released.</li>
+</ul>
+<p>These rules should not necessarily be kneaded into one huge contract. Each has its own job, yet together they need to form verifiable constraints on the same resource.</p>
+<p>The classic Cell model is not incapable of this. Developers can compose it with extra Cells, custom locks or wrapping protocols.</p>
+<p>But as the number of protocols grows, new protocols often have to adapt to design decisions made by earlier ones. Different teams also have to coordinate again and again to make sure their constraints combine correctly.</p>
+<p>Polytype explores another possibility: <strong>letting a Cell carry multiple Type constraints, so that different protocols can each express their own verification responsibilities.</strong></p>
+<p>Related to this is the Metatype experiment. Arthur and members of the community have revisited the design ideas behind Metatype, trying to rebuild part of its verification semantics inside an ordinary Type slot with the computing power of today’s CKB-VM.</p>
+<p>These experiments still face problems of compatibility, execution cost and compositional safety. In particular: <strong>when several constraints are each reasonable on their own, they are not necessarily still reasonable together. Protocols may conflict in meaning, even to the point of trapping resources or making some legitimate state transitions impossible.</strong></p>
+<p>Open composition brings more possibilities, and new responsibilities.</p>
+<p>Arthur believes <strong>protocol developers have to take semantic compatibility seriously, while the underlying system must still guarantee complete verification, determinism and resource boundaries.</strong></p>
+<p>This is not a question with a final answer yet. For Arthur, it is a direction worth continuing to explore through engineering.</p>
+<p>Behind this direction is a concept Arthur cares about deeply: <strong>open-world composability</strong>. A resource created today may one day take part in protocols its original designer never foresaw — and in doing so, it keeps its original identity and its verification rules.</p>
+<p>In his view, this connects directly to the earlier discussion of RISC-V and open systems.</p>
+<h2><a name="p-28150-why-build-a-new-l2-6" class="anchor" href="https://talk.nervos.org#p-28150-why-build-a-new-l2-6" aria-label="Heading link"></a>Why build a new L2?</h2>
+<p>If the goal is to explore how the Cell model can evolve, why not do it directly on CKB L1, or build on an existing L2?</p>
+<p>Arthur’s answer is not that the existing ecosystem lacks effort. It is that the questions he wants to study reach into the ledger model and the execution protocol themselves.</p>
+<p>Besides Polytype and Metatype, he is very interested in one more question: shared state.</p>
+<p><strong>Can developers keep the Cell’s resource boundaries and explicit state transitions, and still express more naturally that many participants keep accessing the same logical state, and that different states evolve in parallel?</strong></p>
+<p>That touches the relationship between transaction ordering, state dependency graphs, parallel scheduling and consensus.</p>
+<p>To study these questions fully, he needs an environment where the ledger, the virtual machine, the transaction structure and the consensus mechanism can all be adjusted together.</p>
+<p>That is why he decided to build a new L2.</p>
+<p>He wants this L2 to be more than an environment for faster execution. He wants it to be a laboratory for the evolution of the Cell model.</p>
+<p>In such an environment, new transaction structures, verification rules and ways of organising resources can be tried, and then tested against real applications and heavy loads to see what they are worth and where they fall short.</p>
+<p>If the experiments succeed, what flows back to CKB L1 need not be one new feature. Parallel verification, the organisation of shared state, cross-protocol interaction, state proofs, compilers and developer tools could all become engineering work others inherit.</p>
+<p>Arthur has also imagined a protocol family made of different execution environments:</p>
+<ul>
+<li>an off-chain execution environment with shared VM semantics, operating at millisecond timescales;</li>
+<li>a high-performance Cell-based L2 that confirms in seconds;</li>
+<li>CKB’s proof-of-work L1, providing state security, final settlement and a cryptographic source of entropy.</li>
+</ul>
+<p>Each environment could have its own performance, ways of cooperating and security model, while sharing a good deal of computational and verification semantics.</p>
+<p>This is still a blueprint under exploration, not a system that already exists in full. But it reflects something Arthur hopes for: <strong>different systems do not need identical internals, nor one central coordinator designing them all. As long as the underlying semantics are clear enough, they have a chance to work together in a larger whole.</strong></p>
+<h2><a name="p-28150-engineering-that-can-be-inherited-7" class="anchor" href="https://talk.nervos.org#p-28150-engineering-that-can-be-inherited-7" aria-label="Heading link"></a>Engineering that can be inherited</h2>
+<p>At this point a deeper theme emerged.</p>
+<p>Arthur came back to it several times: <strong>the real compounding of an ecosystem comes from engineering work that can be inherited.</strong></p>
+<p>If what a project produces can only be understood and maintained by its original team, its value easily disappears when the team changes.</p>
+<p>But if the underlying semantics can be understood by different systems, if specifications can be implemented independently, and if tests and security research can be reused by other teams, then one project’s exploration can become another project’s starting point.</p>
+<p>That is why he cares so much about open standards and shared semantics.</p>
+<p>In his view, execution, transaction ordering, the organisation of consensus and security models can vary enormously. But if different systems cannot understand each other even on the most basic things — the identity of resources, state transitions and the obligations of verification — cooperation across protocols will hardly happen.</p>
+<p>It reminded me of what he had said earlier about RISC-V.</p>
+<p>The value of RISC-V is not that it designed every future application in advance, but that it lets different people build, on a common foundation, things nobody could necessarily have foreseen.</p>
+<p>Arthur has also used Minecraft’s redstone to explain this.</p>
+<p>The game’s designers provided only a few basic parts with clear, composable behaviour. As players explored, they used those parts to build automatic farms, logic circuits, even computers.</p>
+<p>One player’s circuit could become a component of another player’s more complex machine. Basic parts are combined again and again, new structures appear, and those structures become the ground for the next round of creation. In the end the game’s possibilities went far beyond what its designers imagined.</p>
+<p>This is what he means by emergence.</p>
+<blockquote>
+<p><strong>For an open ecosystem, what matters may not be planning every possible application in advance, but providing a set of foundations that are reliable, composable and inheritable enough.</strong></p>
+</blockquote>
+<p>Developers can not only use existing primitives, but also create new local rules and contribute them to others.</p>
+<p>Then the ecosystem’s growth no longer depends entirely on one team shipping new features. It can accumulate through countless independent explorations.</p>
+<p><strong>Every exploration has a chance to become someone else’s starting point.</strong></p>
+<h2><a name="p-28150-designing-a-system-is-designing-a-way-to-find-the-truth-8" class="anchor" href="https://talk.nervos.org#p-28150-designing-a-system-is-designing-a-way-to-find-the-truth-8" aria-label="Heading link"></a>Designing a system is designing a way to find the truth</h2>
+<p>Near the end of the interview I asked Arthur why he chose to build a new L2 himself, rather than staying with theoretical research or partial experiments.</p>
+<p>His answer brought me back to his years in architecture. Working with architects, he had learned an idea that influenced him deeply, and that later became a way of thinking when he designs systems:</p>
+<p><em>How do you design your own design process?</em></p>
+<p>He also quoted the architect Cesar Pelli:</p>
+<p><em>The finished building is my severest critic.</em></p>
+<p>For Arthur, a designer cannot stay inside their own ideas. You need to actually make the work, let it exist independently of your thoughts, and let reality test it. Only then do you have the chance to fully understand your own design.</p>
+<p>Papers, partial experiments and theoretical reasoning all have value, but building a complete system often yields fragments of truth that could not be found any other way. A design that looked elegant may show its problems once it runs; an unexpected constraint may change how you understand the whole system.</p>
+<p>So for Arthur, building systems is not only the result of research. It is the method.</p>
+<p>He does not start with a complete set of answers and then implement them to plan.</p>
+<p>Instead, by building, observing, verifying and correcting, he gradually discovers the problem he really wants to solve.</p>
+<p>That may also explain why his exploration has spread from a programming language to the ledger model, and on to execution environments and consensus.</p>
+<p>Each step forward meets new problems, and each attempt may change what he understood before.</p>
+<h2><a name="p-28150-ideas-cast-adrift-9" class="anchor" href="https://talk.nervos.org#p-28150-ideas-cast-adrift-9" aria-label="Heading link"></a>Ideas Cast Adrift</h2>
+<p>At the end of the interview I asked Arthur what he hopes to leave behind in the Nervos ecosystem.</p>
+<p>He has few preconceptions about his own role.</p>
+<p><strong>What he hopes to leave is engineering and research that can stand the test of time. Even if one day he leaves for another field, these things can still be used and developed by others.</strong></p>
+<p>When we talked about developers who have just arrived at CKB, he did not offer a standard answer.</p>
+<p>Everyone, he said, has their own experiences, interests and answers to look for.</p>
+<p>Then he used a striking image:</p>
+<blockquote>
+<p>“<strong>My mentality is more like throwing bottles with ideas inside into the ocean, because over the years I have picked up many bottles left by people before me.</strong>”</p>
+</blockquote>
+<p>I love this image.</p>
+<p>It recalls why he admires RISC-V and why he cares about open systems, and it explains why he keeps returning to engineering that can be inherited.</p>
+<p>He does not expect those who come after him to follow the path he took, and he does not intend to decide for them what the future should look like.</p>
+<p>He simply hopes to finish the work he is doing well, put the ideas and engineering worth keeping into the bottle, and give them a chance to be picked up by someone else.</p>
+<p>Where those bottles end up, who finds them and what new ideas they spark may not be for their first maker to decide.</p>
+<p>Before we finished, he left one piece of advice for developers who have just arrived at CKB:</p>
+<blockquote>
+<p><strong>“Always finish the work you start, and let your ideas take on a life of their own.”</strong></p>
+</blockquote>
+<p>From one person’s curiosity to a programming language; from a ledger model to cooperation between protocols; from an engineering experiment to an open ecosystem where more people can keep creating.</p>
+<p>Perhaps this is what Arthur wants to leave behind:</p>
+<p>not a road already planned, but starting points worth picking up.</p>
+<p>And who will find the next bottle, and where will they take it?</p>
+<p>We will leave that to the future.</p>
+<hr>
+<p><em>Written by Yixiu from conversations with <a class="mention" href="https://talk.nervos.org/u/arthurzhang">@ArthurZhang</a> , who reviewed and approved it before publication. Read it with nicer typesetting on <a href="https://ckbdapps.com/en/stories/drift-bottles">CKBdapps</a>, or <a href="https://talk.nervos.org/new-message?username=arthurzhang&amp;title=Builder+Story">message Arthur on Nervos Talk</a>.</em></p>
+            <p><small>2 posts - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/builder-story-no-01-ideas-cast-adrift-arthur-and-the-search-for-open-systems-arthur/11445">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/builder-story-no-01-ideas-cast-adrift-arthur-and-the-search-for-open-systems-arthur/11445</link>
+          <pubDate>Mon, 07 Dec 2026 08:37:05 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11445</guid>
+          <source url="https://talk.nervos.org/t/builder-story-no-01-ideas-cast-adrift-arthur-and-the-search-for-open-systems-arthur/11445.rss">Builder Story No. 01-Ideas Cast Adrift: Arthur and the search for open systems | 把想法装进漂流瓶：Arthur 与开放系统的探索</source>
+        </item>
+        <item>
+          <title>Does an AI app builder make sense for a small personal project?</title>
+          <dc:creator><![CDATA[sarahdavis]]></dc:creator>
+          <category>General</category>
+          <description><![CDATA[
+            <p>I want to build a simple personal app for tracking my hobby stuff, nothing fancy, just a few screens and some saved data. I have no real coding background, so the idea of describing it in plain language and getting a working app is appealing. What I can’t work out is whether these AI app builders actually let you keep and change the code afterward, or if you end up locked into whatever they generate. I also don’t know what the pricing usually looks like once a free tier runs out, since it would only be me using it. I’d like to host it myself eventually rather than depend on the tool forever. If you’ve used something like this for a small personal app, how did it hold up when you wanted to edit things later, and was the cost reasonable for a single user?</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/does-an-ai-app-builder-make-sense-for-a-small-personal-project/11444">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/does-an-ai-app-builder-make-sense-for-a-small-personal-project/11444</link>
+          <pubDate>Mon, 07 Dec 2026 08:16:57 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11444</guid>
+          <source url="https://talk.nervos.org/t/does-an-ai-app-builder-make-sense-for-a-small-personal-project/11444.rss">Does an AI app builder make sense for a small personal project?</source>
+        </item>
+        <item>
+          <title>Builder Story: stories of the people building what comes next</title>
+          <dc:creator><![CDATA[yixiu.ckbfans.bit]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/3/3c860710c939be5f20cd61431e471856d52a616f.png" data-download-href="https://talk.nervos.org/uploads/default/3c860710c939be5f20cd61431e471856d52a616f" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/3/3c860710c939be5f20cd61431e471856d52a616f_2_690x230.png" alt="image" data-base62-sha1="8DpNFb9Eahm8o3ZPnbrx9peFzUr" width="690" height="230" srcset="https://talk.nervos.org/uploads/default/optimized/2X/3/3c860710c939be5f20cd61431e471856d52a616f_2_690x230.png, https://talk.nervos.org/uploads/default/optimized/2X/3/3c860710c939be5f20cd61431e471856d52a616f_2_1035x345.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/3/3c860710c939be5f20cd61431e471856d52a616f_2_1380x460.png 2x" data-dominant-color="EDD9CE"></a></div><p></p>
+<p><img src="https://talk.nervos.org/images/emoji/apple/backhand_index_pointing_right.png?v=15" title=":backhand_index_pointing_right:" class="emoji" alt=":backhand_index_pointing_right:" loading="lazy" width="20" height="20"> <a href="https://talk.nervos.org/t/builder-story-stories-of-the-people-building-what-comes-next/11443/2">中文介绍</a></p>
+<p>Behind every technology are people with ideas, questions, challenges, and stories worth telling.</p>
+<p><strong>Builder Story</strong> is a storytelling series by the CKB community, featuring the people who build, explore, and push the boundaries of technology.</p>
+<p>We go beyond project introductions and technical achievements. We explore the journeys behind the work: what inspires builders, the problems they choose to solve, the ideas that shape their decisions, and the lessons they discover along the way. From open systems and blockchain infrastructure to applications, tools, and entirely new experiments, every story offers a glimpse into the minds of those shaping what comes next.</p>
+<p>We believe great ideas deserve to be shared, and meaningful work deserves to be seen. <strong>Because today’s stories may inspire tomorrow’s builders.</strong></p>
+<p><strong>Build. Explore. Share.</strong></p>
+<h2><a name="p-28146-how-it-is-published-1" class="anchor" href="https://talk.nervos.org#p-28146-how-it-is-published-1" aria-label="Heading link"></a>How it is published</h2>
+<ul>
+<li>Publishing will be slow at first; <strong>we are aiming for one story every two weeks</strong>. First published in the Builder Story section of CKBdapps: <a href="https://ckbdapps.com/en/stories">ckbdapps.com/en/stories</a></li>
+<li>Each story is mirrored here so you can comment, ask questions and talk with the builder directly</li>
+<li>Stories are bilingual (English and Chinese), reviewed and approved by the builder before publication</li>
+</ul>
+<h2><a name="p-28146-be-the-next-builder-2" class="anchor" href="https://talk.nervos.org#p-28146-be-the-next-builder-2" aria-label="Heading link"></a>Be the next builder</h2>
+<p>If you are building on CKB — a product, a protocol, a tool, an experiment — we would love to hear your story. <a href="https://talk.nervos.org/new-message?username=yixiu.ckbfans.bit&amp;title=My+Builder+Story">Message Yixiu, the host, on Nervos Talk</a>; we reply within a week.</p>
+<h2><a name="p-28146-published-stories-3" class="anchor" href="https://talk.nervos.org#p-28146-published-stories-3" aria-label="Heading link"></a>Published stories</h2>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Story</th>
+<th>Builder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No. 01</td>
+<td><a href="https://talk.nervos.org/t/ideas-cast-adrift-arthur-and-the-search-for-open-systems-arthur/11445">Ideas Cast Adrift: Arthur and the search for open systems</a></td>
+<td><a class="mention" href="https://talk.nervos.org/u/arthurzhang">@ArthurZhang</a></td>
+</tr>
+</tbody>
+</table>
+</div><p><em>This table is updated as new stories come out.</em></p>
+            <p><small>4 posts - 2 participants</small></p>
+            <p><a href="https://talk.nervos.org/t/builder-story-stories-of-the-people-building-what-comes-next/11443">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/builder-story-stories-of-the-people-building-what-comes-next/11443</link>
+          <pubDate>Mon, 07 Dec 2026 08:13:58 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11443</guid>
+          <source url="https://talk.nervos.org/t/builder-story-stories-of-the-people-building-what-comes-next/11443.rss">Builder Story: stories of the people building what comes next</source>
+        </item>
         <item>
           <title>RFC 448 (Arbitrary multisig): who is building the hybrid secp256k1 + PQ root script?</title>
           <dc:creator><![CDATA[ebubedev]]></dc:creator>
@@ -838,15 +1578,15 @@ case 9 fail pays the remote instead of refunding local: REJECT
 <aside class="onebox allowlistedgeneric" data-onebox-src="https://trycove.netlify.app">
   <header class="source">
 
-      <a href="https://trycove.netlify.app" target="_blank" rel="noopener nofollow ugc">trycove.netlify.app</a>
+      <a href="https://trycove.netlify.app" target="_blank" rel="noopener nofollow ugc">Trycove</a>
   </header>
 
   <article class="onebox-body">
-    
+    <div class="aspect-image" style="--aspect-ratio:690/361;"><img src="https://talk.nervos.org/uploads/default/optimized/2X/d/d25784d63ead3bbb37d6fa52e2a9c6b4fc6c3c6f_2_690x362.png" class="thumbnail" alt="" data-dominant-color="EDE8DE" width="690" height="362"></div>
 
-<h3><a href="https://trycove.netlify.app" target="_blank" rel="noopener nofollow ugc">Trycove — CKB product connections</a></h3>
+<h3><a href="https://trycove.netlify.app" target="_blank" rel="noopener nofollow ugc">Discover, connect and test CKB projects</a></h3>
 
-  <p>Browse source-backed problem groups, explore product needs and capabilities, and inspect saved connection evidence.</p>
+  <p>Find useful apps, explore collaborations and try guided application tests across CKB.</p>
 
 
   </article>
@@ -873,7 +1613,7 @@ case 9 fail pays the remote instead of refunding local: REJECT
 <p>Sigsheet’s request for feedback on its multisig specification.</p>
 </li>
 <li>
-<p>ShareCut identifying FiberFlow as a possible option for checkout invoices and payment events. FiberFlow is also one of my projects.</p>
+<p>ShareCut identifying FiberFlow, built by Ebube, as a possible option for checkout invoices and payment events. I previously tested a FiberLatch integration with FiberFlow.</p>
 </li>
 </ul>
 <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/d/d8a21a6b159a48e41b6ac27c64f683635a1c53f4.jpeg" data-download-href="https://talk.nervos.org/uploads/default/d8a21a6b159a48e41b6ac27c64f683635a1c53f4" title="02-trycove-connections"><img src="https://talk.nervos.org/uploads/default/optimized/2X/d/d8a21a6b159a48e41b6ac27c64f683635a1c53f4_2_656x499.jpeg" alt="02-trycove-connections" data-base62-sha1="uUqra6LdkMzAakLTnA6G2ZXcPRy" width="656" height="499" srcset="https://talk.nervos.org/uploads/default/optimized/2X/d/d8a21a6b159a48e41b6ac27c64f683635a1c53f4_2_656x499.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/d/d8a21a6b159a48e41b6ac27c64f683635a1c53f4_2_984x748.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/d/d8a21a6b159a48e41b6ac27c64f683635a1c53f4_2_1312x998.jpeg 2x" data-dominant-color="F3EAD3"></a></div><p></p>
@@ -887,15 +1627,15 @@ case 9 fail pays the remote instead of refunding local: REJECT
 <aside class="onebox allowlistedgeneric" data-onebox-src="https://trycove.netlify.app/trials/rooms/quotacell-pocket-walkthrough">
   <header class="source">
 
-      <a href="https://trycove.netlify.app/trials/rooms/quotacell-pocket-walkthrough" target="_blank" rel="noopener nofollow ugc">trycove.netlify.app</a>
+      <a href="https://trycove.netlify.app/trials/rooms/quotacell-pocket-walkthrough" target="_blank" rel="noopener nofollow ugc">Trycove</a>
   </header>
 
   <article class="onebox-body">
-    
+    <div class="aspect-image" style="--aspect-ratio:690/361;"><img src="https://talk.nervos.org/uploads/default/optimized/2X/d/d25784d63ead3bbb37d6fa52e2a9c6b4fc6c3c6f_2_690x362.png" class="thumbnail" alt="" data-dominant-color="EDE8DE" width="690" height="362"></div>
 
-<h3><a href="https://trycove.netlify.app/trials/rooms/quotacell-pocket-walkthrough" target="_blank" rel="noopener nofollow ugc">Trycove — CKB product connections</a></h3>
+<h3><a href="https://trycove.netlify.app/trials/rooms/quotacell-pocket-walkthrough" target="_blank" rel="noopener nofollow ugc">Try QuotaCell</a></h3>
 
-  <p>Browse source-backed problem groups, explore product needs and capabilities, and inspect saved connection evidence.</p>
+  <p>Explore a live QuotaCell Pocket, inspect its shared spending budget, delegate limits and payment history without connecting a wallet.</p>
 
 
   </article>
@@ -917,15 +1657,15 @@ case 9 fail pays the remote instead of refunding local: REJECT
 <aside class="onebox allowlistedgeneric" data-onebox-src="https://trycove.netlify.app/share/%5C_bU0j34-8dryorg127XOCTSJ5MGB1m6CrJE5v3I0Jag">
   <header class="source">
 
-      <a href="https://trycove.netlify.app/share/%5C_bU0j34-8dryorg127XOCTSJ5MGB1m6CrJE5v3I0Jag" target="_blank" rel="noopener nofollow ugc">trycove.netlify.app</a>
+      <a href="https://trycove.netlify.app/share/%5C_bU0j34-8dryorg127XOCTSJ5MGB1m6CrJE5v3I0Jag" target="_blank" rel="noopener nofollow ugc">Trycove</a>
   </header>
 
   <article class="onebox-body">
-    
+    <div class="aspect-image" style="--aspect-ratio:690/361;"><img src="https://talk.nervos.org/uploads/default/optimized/2X/d/d25784d63ead3bbb37d6fa52e2a9c6b4fc6c3c6f_2_690x362.png" class="thumbnail" alt="" data-dominant-color="EDE8DE" width="690" height="362"></div>
 
-<h3><a href="https://trycove.netlify.app/share/%5C_bU0j34-8dryorg127XOCTSJ5MGB1m6CrJE5v3I0Jag" target="_blank" rel="noopener nofollow ugc">Trycove — CKB product connections</a></h3>
+<h3><a href="https://trycove.netlify.app/share/%5C_bU0j34-8dryorg127XOCTSJ5MGB1m6CrJE5v3I0Jag" target="_blank" rel="noopener nofollow ugc">Trycove — CKB products, connections and guided trials</a></h3>
 
-  <p>Browse source-backed problem groups, explore product needs and capabilities, and inspect saved connection evidence.</p>
+  <p>Explore CKB products, discover possible collaborators, and take part in guided application tests.</p>
 
 
   </article>
@@ -946,15 +1686,15 @@ case 9 fail pays the remote instead of refunding local: REJECT
 <aside class="onebox allowlistedgeneric" data-onebox-src="https://trycove.netlify.app">
   <header class="source">
 
-      <a href="https://trycove.netlify.app" target="_blank" rel="noopener nofollow ugc">trycove.netlify.app</a>
+      <a href="https://trycove.netlify.app" target="_blank" rel="noopener nofollow ugc">Trycove</a>
   </header>
 
   <article class="onebox-body">
-    
+    <div class="aspect-image" style="--aspect-ratio:690/361;"><img src="https://talk.nervos.org/uploads/default/optimized/2X/d/d25784d63ead3bbb37d6fa52e2a9c6b4fc6c3c6f_2_690x362.png" class="thumbnail" alt="" data-dominant-color="EDE8DE" width="690" height="362"></div>
 
-<h3><a href="https://trycove.netlify.app" target="_blank" rel="noopener nofollow ugc">Trycove — CKB product connections</a></h3>
+<h3><a href="https://trycove.netlify.app" target="_blank" rel="noopener nofollow ugc">Discover, connect and test CKB projects</a></h3>
 
-  <p>Browse source-backed problem groups, explore product needs and capabilities, and inspect saved connection evidence.</p>
+  <p>Find useful apps, explore collaborations and try guided application tests across CKB.</p>
 
 
   </article>
@@ -4177,7 +4917,7 @@ Revision (v2): following the committe…
 <p>I will provide weekly progress updates on Nervos Talk and publish a final report comparing proposed and completed deliverables, actual funding usage, reproducibility results, and developer feedback.</p>
 <p>The objective is to establish one verified browser recovery workflow that other Fiber developers can inspect, reproduce, and evaluate before considering more complex channel-recovery scenarios.</p>
 <p>Thank you for considering the proposal. I particularly welcome feedback from Fiber maintainers and developers of browser-based Fiber applications on whether this recovery workflow would be useful and appropriately scoped for Spark.</p>
-            <p><small>2 posts - 2 participants</small></p>
+            <p><small>3 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/spark-program-fibercontinuity-browser-based-fiber-node-backup-and-recovery/11396">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/spark-program-fibercontinuity-browser-based-fiber-node-backup-and-recovery/11396</link>
@@ -4187,707 +4927,6 @@ Revision (v2): following the committe…
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11396</guid>
           <source url="https://talk.nervos.org/t/spark-program-fibercontinuity-browser-based-fiber-node-backup-and-recovery/11396.rss">Spark Program | FiberContinuity — Browser-Based Fiber Node Backup and Recovery</source>
-        </item>
-        <item>
-          <title>Freight on Nervos: participation, sponsorship, and app discovery</title>
-          <dc:creator><![CDATA[Birdmannn]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>Hello everyone. Let’s think through a simple idea from a sponsor’s perspective.</p>
-<p>There are three main parties: the <strong>participant</strong>, the <strong>developer</strong>, and the <strong>sponsor</strong>. A freight also has a creator, who configures and publishes it. The creator may be the developer, a sponsor, or someone working with both.</p>
-<p>Suppose I want to fund a pool that rewards people for testing a developer’s app—or several apps. I could start the pool myself or contribute to a pool another sponsor has already started.</p>
-<p>But I want more than a large number of clicks. I want participants who complete meaningful activities and have some history in the ecosystem. I might therefore ask for several conditions:</p>
-<ul>
-<li>Hold at least a specified amount of CKB.</li>
-<li>Meet a minimum reputation or participation-score requirement.</li>
-<li>Have previously cleared freight A.</li>
-<li>Complete the activities selected from each mounted app.</li>
-<li>Require Mr. B’s approval before delivery can proceed.</li>
-</ul>
-<p>I then want the reward pool distributed among up to 50 eligible participants, with a selection process people can inspect and reproduce when there are more eligible entries than reward slots.</p>
-<p>That is the experience FreightOnNervos, or <strong>FON</strong>, is working toward.</p>
-<p>This example describes the product goal. Some parts already exist in the repository; others need additional implementation or stronger guarantees. The technical discussion below makes those distinctions explicit.</p>
-<p><strong>What is a freight?</strong></p>
-<p>FON is a SocialFi application built around posts called <strong>freights</strong>. A freight delivers a package, which we call its <strong>deliverable</strong>.</p>
-<p>A deliverable can be the creator’s work—for example, a piece of content—or a CKB reward. NFTs and FBARS as transferable or distributable deliverables are future extensions, rather than capabilities this document claims are available today.</p>
-<p>A freight can be a normal post, a task, a gift, or a raffle. It does not have to offer a reward to be useful. People can share work, discover apps, participate in activities, and tip a creator they appreciate. Tipping still depends on the supported wallet and transaction rules.</p>
-<p>To <strong>mount an app</strong> is to attach selected requirements from that app to a freight. It does not mean deploying the app inside FON or moving its backend onto CKB. The app remains hosted by its developer.</p>
-<p>To <strong>clear a freight</strong> is to satisfy all its applicable requirements. Clearing a raffle makes an entry eligible; it does not guarantee a reward when eligible entries outnumber the available slots.</p>
-<p><strong>The sponsor’s flow</strong></p>
-<p>For the proposed sponsored-app experience, the flow is straightforward:</p>
-<ol>
-<li>I create a freight describing the activity and its deliverable.</li>
-<li>I mount one or more CKB apps and select the activities participants must complete.</li>
-<li>I configure the participation requirements, approval rules, start time, end time, reward allocation, and selection rules.</li>
-<li>I fund the reward pool. Other sponsors may contribute under the freight’s funding rules. A cutoff before the start is part of this example’s intended policy and should be explicitly enforced if promised.</li>
-<li>Participants inspect the requirements and funding, then decide whether to join.</li>
-<li>Participants complete the required activities within the freight’s active window.</li>
-<li>After the window closes, eligible entries are evaluated under the published selection rules, and rewards are settled through the supported on-chain flow.</li>
-</ol>
-<p>“Up to 50” matters: if only 30 entries qualify, the campaign should specify what happens to the available rewards. If no entries qualify, it needs a recovery policy. It must also state whether entries are free, whether multiple entries are allowed, and what happens to unallocated funds or rounding remainders. Fifty winning tickets and fifty distinct people are different promises.</p>
-<p><strong>Why this is useful</strong></p>
-<p>Rewards attract attention, but attention alone does not establish useful participation. A developer might need people to finish onboarding, play several rounds, try a feature, or provide feedback. FON lets a freight describe those activities as explicit requirements.</p>
-<p>Sponsors get a way to support app adoption without each developer having to build a separate campaign, eligibility, and reward-coordination system. Developers get a shared channel for reaching participants. Participants get a clearer view of what is required and what they may receive.</p>
-<p>Repeated use can help someone discover what they enjoy about an app. A good app may retain those users after the campaign ends. Incentives can create the opportunity for that relationship; they do not guarantee retention.</p>
-<p>FON combines reputation, on-chain holdings, and participation history to improve confidence that participants are genuine, active users. In this proposed flow, reputation can include external signals: for example, Vellum could contribute reputation based mainly on GitHub activity and related contributions. FON’s own reputation measures FON and on-chain activity; it does not yet provide that broader external reputation assessment. Combining these signals can improve confidence in authenticity without guaranteeing that every participant is a unique person. Vellum is a possible external integration here, not an integration claimed to exist in the current implementation</p>
-<p><strong>Sign-able freights and trust</strong></p>
-<p>A participant may trust an advocate’s judgment more than an unfamiliar developer’s claims. A creator can therefore require specified wallets to approve a freight at a supported stage.</p>
-<p>For example, an ordinary raffle can require all designated approvers before delivery. Other supported approval configurations gate commencement. The exact stage and quorum depend on the freight type; “Mr. B and/or Mr. C” must become a precise rule, such as both signatures or one signature out of two.</p>
-<p>The current contract records supported approval policies and verifies the relevant signing wallets. This makes the approval gate enforceable. It does not establish that an app is safe, that its developer is honest, or that the approver has audited it. Approval expresses a specific endorsement or authorization under the freight’s rules.</p>
-<p><strong>Participation across freights</strong></p>
-<p>A later freight can require a participant to have cleared an earlier freight. This supports sequences such as onboarding, introductory tasks, and advanced activities across several apps.</p>
-<p>That can make an unrewarded freight valuable too: it may teach someone how an app works or establish eligibility for a later activity. Future eligibility should be communicated clearly, without implying that an unannounced reward is guaranteed.</p>
-<p>FON also has an <strong>FBARS</strong> participation-points system, which measures FON and on-chain activity. In the current implementation, FBARS are maintained off-chain through database-backed events and profile state. They are not currently an on-chain token. This activity-based reputation serves a different purpose from an external reputation source such as Vellum, which focuses mainly on GitHub activity and related contributions. The current reputation gate uses FON’s activity points; external reputation would require a separate integration. Parent-freight checks also operate through the application layer.</p>
-<p>The inspiration for FON came from my experience of Zora and mini apps in The Base App: social discovery can lead people into apps and activities. FON applies that motivation to CKB, with configurable participation requirements, sponsorship, tipping, and delivery.</p>
-<p><strong>Technical breakdown</strong></p>
-<p><strong>1. Where the responsibilities live</strong></p>
-<p>FON combines a CKB contract with a Next.js application and MongoDB. Mounted apps run their own frontends, backends, authentication, and activity storage.</p>
-<pre data-code-wrap="mermaid"><code class="lang-mermaid">    flowchart LR
-    S[Sponsor / creator] --&gt;|Configure and fund freight| F[FON frontend and API]
-    P[Participant] --&gt;|Inspect and join| F
-    P --&gt;|Authenticate and perform activity| A[Hosted app]
-    F --&gt;|Mount configuration and activity requests| A
-    A --&gt;|Authenticated principle results| F
-    F &lt;--&gt; D[(MongoDB: metadata and participation)]
-    F --&gt;|Wallet-signed transactions| C[CKB freight contract]
-    C --&gt;|Validated payouts| W[Recipient wallets]
-</code></pre>
-<p>The contract validates the on-chain actions implemented for each freight type, including relevant state transitions, approval gates, and payout rules. MongoDB holds profiles, registered-app manifests, freight metadata, and off-chain verification state.</p>
-<p>An app’s statement that someone completed a game task remains an app-provided assertion. Authenticating its webhook identifies the reporting app; it does not independently prove the underlying gameplay to the CKB contract.</p>
-<p><strong>2. Developers expose principles</strong></p>
-<p>A <strong>principle</strong> is a requirement defined and evaluated by an app. FON displays it, lets a creator select and configure it, and tracks its result for a participant.</p>
-<p>For a game, a principle might read:</p>
-<p>Participant must rank between <span class="hashtag-raw">#1</span> and <span class="hashtag-raw">#5</span> on the leaderboard during this freight.</p>
-<p>Instead of inventing a separate identifier for every rank threshold, the app exposes a stable identifier such as <code>participant-rank-range</code> and accepts parameters such as <code>minRank</code> and <code>maxRank</code>.</p>
-<p>The SDK supports this pattern through <code>createHostedAppSdk()</code>, <code>addPrinciple()</code>, <code>listPrinciples()</code>, and <code>evaluatePrinciple()</code>.</p>
-<p>The following is an integration sketch using the repository’s SDK interface. <code>leaderboard</code> is an application-owned service, not a function supplied by FON:</p>
-<pre data-code-wrap="typescript"><code class="lang-typescript">import { createHostedAppSdk } from "@freightonervos/fon-sdk";
-
-export const sdk = createHostedAppSdk().addPrinciple(
-  {
-    principleId: "participant-rank-range",
-    title: "Leaderboard rank",
-    description: "Reach the selected rank range during the freight.",
-    supportsTimestampQuery: false,
-    paramsSchema: [
-      {
-        paramKey: "minRank", title: "Minimum rank",
-        valueType: "number", required: true, minimum: 1,
-      },
-      {
-        paramKey: "maxRank", title: "Maximum rank",
-        valueType: "number", required: true, minimum: 1,
-      },
-    ],
-    paramsDefaults: { minRank: 1, maxRank: 5 },
-    readableFormat: "Rank between #{minRank} and #{maxRank}",
-    exampleReadableText: "Rank between #1 and #5",
-  },
-  {
-    async evaluate(request) {
-      const minRank = Number(request.params?.minRank ?? 1);
-      const maxRank = Number(request.params?.maxRank ?? 5);
-      // Also validate parameter bounds/order at mount setup.
-      const result = await leaderboard.rankForWindow({
-        address: request.participant.participantAddress,
-        startsAt: request.freight?.startsAt,
-        endsAt: request.freight?.endsAt,
-      });
-
-      return {
-        principleId: request.principleId,
-        fulfilled: result.rank != null
-          &amp;&amp; result.rank &gt;= minRank &amp;&amp; result.rank &lt;= maxRank,
-        detail: result.rank == null
-          ? "No qualifying activity yet"
-          : `Current rank: #${result.rank}`,
-        updatedAt: result.updatedAt,
-      };
-    },
-  },
-);
-</code></pre>
-<p>The result includes a boolean, a human-readable explanation, and a timestamp. A principle should only advertise historical-query support if the app can actually reconstruct that history.</p>
-<p>“Reach the top five at any point” and “finish in the top five” also need different evaluation policies. The latter needs an agreed closing snapshot and reporting process; a temporary <code>true</code> during play is insufficient. The current event cutoff means an app cannot assume that it can submit an end-of-window result after expiry.</p>
-<p><strong>3. Register the hosted app</strong></p>
-<p>Registration already exists in this repository. It is more accurate to describe the current state as a demo integration with incomplete public onboarding, rather than saying that supported app domains are only hardcoded in environment variables.</p>
-<p>The developer registers a manifest from a trusted backend or deployment script:</p>
-<pre data-code-wrap="typescript"><code class="lang-typescript">import { registerWithFon } from "@freightonervos/fon-sdk";
-import { sdk } from "./principles";
-
-const registration = await registerWithFon(fonBaseUrl, {
-  appId: "example-game",
-  appName: "Example Game",
-  description: "A game with freight-specific activity requirements.",
-  sdkVersion: "0.1.0",
-  appUrl: "https://game.example",
-  logoUrl: "https://game.example/logo.png",
-  verifyInstallUrl: "https://game.example/api/verify-install",
-  activityWebhookUrl: "https://game.example/api/activity",
-  syncMode: "webhook",
-  supportsTimestampQuery: false,
-  principles: sdk.listPrinciples(),
-  configSchema: {},
-  configDefaults: {},
-});
-
-// Application-owned secure storage; never return this to the browser.
-await saveRegistrationSecret(registration.registrationSecret);
-</code></pre>
-<p>The package name above matches the repository, including its spelling. Local package wiring and the separately deployable example are documented in the example guides; this is not a claim that the package is publicly available on npm.</p>
-<p>FON stores the manifest and returns an app-level <code>registrationSecret</code>. The app saves it once and reloads it after restarts. Subsequent manifest updates authenticate with the existing credential.</p>
-<p>Initial registration currently does not prove developer ownership or control of the declared endpoints. Public self-service onboarding therefore remains unfinished; the required changes are described in SECURITY_FIX.md.</p>
-<p><strong>4. Mount the app on a freight</strong></p>
-<p>The creator selects an app through <code>#mounted</code>, chooses its principles, and supplies their parameters. The complete app catalogue does not automatically become a list of requirements: only the selected principles apply to that mount.</p>
-<p>FON calls the registered <code>verifyInstallUrl</code> to validate the selected configuration. Before publication, the canonical freight ID may not exist yet. This setup request should not be confused with the later delivery of mount credentials.</p>
-<p>After publication, FON sends <code>mount.requested</code> to the app’s <code>activityWebhookUrl</code>. It includes:</p>
-<ul>
-<li>The canonical freight ID; API payloads also use the compatibility name <code>campaignId</code>.</li>
-<li>A <code>mountableInstanceId</code> identifying this specific mount.</li>
-<li>Selected principles and parameters.</li>
-<li>The freight’s start and end timestamps.</li>
-<li>An <code>eventWebhook</code> grant containing the callback URL, mount secret, and validity window.</li>
-</ul>
-<p>The app authenticates the request using its registration credential and stores the mount context on its backend. FON retains a hash of the mount secret for checking incoming updates.</p>
-<p><strong>5. From FON into the mounted app</strong></p>
-<p>The participant follows the mounted app’s link from the freight and uses the hosted app normally. Current FON links use the configured <code>appUrl</code>; they do not establish a universal signed handoff or shared login session.</p>
-<p>The app must authenticate the participant and associate activity with the correct CKB identity. The checkbox example does this with a JoyID challenge and an HttpOnly session. Its backend derives the participant address from that verified session, rather than trusting an address submitted alongside checkbox values.</p>
-<p>For a future context-aware launch link, FON could include a public freight ID and mount ID, and the app could show the exact requirements for that mount. Such parameters identify context, not identity or permission. A consistent handoff, and identity mapping for every wallet supported by FON, need explicit integration work. No registration or mount secret belongs in a launch URL.</p>
-<pre data-code-wrap="mermaid"><code class="lang-mermaid">
-sequenceDiagram
-    participant C as Creator
-    participant F as FON backend
-    participant U as Participant
-    participant A as Hosted app backend
-    C-&gt;&gt;F: Select app principles and publish freight
-    F-&gt;&gt;A: mount.requested + mount context and grant
-    A--&gt;&gt;F: Accept mount
-    U-&gt;&gt;A: Open app and authenticate wallet
-    U-&gt;&gt;A: Perform required activity
-    A-&gt;&gt;A: Evaluate selected principles
-    A-&gt;&gt;F: Authenticated participant update
-    F-&gt;&gt;F: Recalculate applicable requirements
-    F--&gt;&gt;U: Updated participation status
-    opt Participant becomes verified
-        F-&gt;&gt;A: participant.finalized
-    end
-</code></pre>
-<p><strong>6. Report activity through webhooks</strong></p>
-<p>The app evaluates activity from its own trusted records. Its backend then uses the mount’s callback URL and secret:</p>
-<pre data-code-wrap="typescript"><code class="lang-typescript">import { sendParticipantUpdateToUrl } from "@freightonervos/fon-sdk";
-
-// mount comes from the stored, authenticated mount.requested event.
-// participantAddress comes from the app's verified participant identity.
-const observedAt = new Date().toISOString();
-
-await sendParticipantUpdateToUrl(
-  mount.eventWebhook.url,
-  {
-    appId: "example-game",
-    campaignId: mount.freight.campaignId,
-    participantAddress,
-    principleStates,
-    effectiveAt: observedAt,
-    sourceUpdatedAt: observedAt,
-    statusMessage: "Game activity evaluated",
-  },
-  mount.eventWebhook.secret,
-);
-</code></pre>
-<p>This snippet assumes <code>principleStates</code> were evaluated from the selected requirements and server-verified activity. For historical observations, use the actual source timestamps instead of stamping old activity with the current time.</p>
-<p>The SDK sends the secret through bearer authorization and <code>X-FON-Installation-Secret</code>. FON checks the credential, mounted instance, app, freight, timestamps, active window, and principle identifiers before accepting the update.</p>
-<p>The two credentials have different jobs:</p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Credential</th>
-<th>Scope</th>
-<th>Direction</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>registrationSecret</td>
-<td>One registered app</td>
-<td>FON-to-app callbacks and authenticated manifest updates</td>
-</tr>
-<tr>
-<td>eventWebhook.secret</td>
-<td>One mounted instance and its active window</td>
-<td>App-to-FON participant updates</td>
-</tr>
-</tbody>
-</table>
-</div><p><strong>7. Pull evaluation, polling, and finalization</strong></p>
-<p>The integration also supports evaluation requests and optional polling. A manifest may use <code>webhook</code>, <code>poll</code>, or <code>both</code>; polling configurations supply <code>pollUpdatesUrl</code> and a polling interval.</p>
-<p>Polling is opt-in through <code>FON_POLLING_ENABLED=true</code>. A worker or external scheduler must invoke FON’s poll endpoint; setting an interval in a manifest does not start a background scheduler by itself. Production worker requests require the configured cron credential.</p>
-<p>FON can send <code>participant.updated</code> and <code>participant.finalized</code> to the app’s activity endpoint. These events use the app-level credential. Apps should handle repeated event delivery safely. Durable retries and reliable final snapshots should be designed and tested rather than assumed from the existence of webhooks.</p>
-<p>The backend’s canonical finalization combines base participation, required forms, required principles from every enabled mounted app, and applicable reputation, approval, and freight-dependency requirements. Optional principles do not block completion. A completed task in one app does not automatically clear the entire freight.</p>
-<p>For mount event ingestion, the active window is:</p>
-<pre data-code-wrap="plaintext"><code class="lang-plaintext">validFrom &lt;= current time &lt; validUntil
-</code></pre>
-<p>FON rejects events before the start and at or after expiry. An old activity timestamp does not provide a general permission to submit late. This is distinct from later on-chain settlement: a freight can finish accepting activity before rewards are distributed.</p>
-<p><strong>8. Funding and CKB settlement</strong></p>
-<p>The supported transaction flows handle funding and payouts through CKB cells. Amounts are represented in integer shannons, with 100,000,000 shannons per CKB. Reward accounting must also account for occupied cell capacity and transaction fees.</p>
-<p>For raffles, the configured reward pool can combine ticket sales and an allocated percentage of sponsor support. Depositing support does not necessarily put the entire deposit into rewards: <code>supportPoolBps</code> controls that allocation. A fully sponsor-funded campaign should disclose its entry cost and configure the allocation accordingly.</p>
-<p>Ordinary raffle delivery validates separate wallet payout outputs for winning ticket inputs and the corresponding reduction in escrow. Gift claims use a different policy: supported <code>GFT1</code> gifts encode fixed allocations, claimant rules, and claimed state on-chain. The current contract supports those claims; older documentation describing all gifts as database-only coordination is outdated. <code>@receive</code> streaming remains unsupported.</p>
-<p><strong>9. What “verifiably random” currently means</strong></p>
-<p>The repository implements a commit–reveal mechanism and deterministic winner selection. In the intended committed flow, the creator commits to a hash of a secret preimage before selection and reveals that preimage during settlement.</p>
-<p>For ordinary batch delivery with a nonzero commitment and more supplied eligible entries than reward slots, the contract checks the reveal, sorts the verified participant inputs, derives a seed, deterministically shuffles them, and selects the required number of winners. The shuffle uses rejection sampling when deriving bounded indices.</p>
-<p>The seed incorporates the revealed preimage, the consumed campaign cell’s outpoint, and the participant count. Anyone examining those same inputs can reproduce the result. If the number of eligible inputs is no greater than the reward count, no random choice is needed.</p>
-<p>These checks are useful, but the complete fairness claim needs more than reproducibility:</p>
-<ul>
-<li><strong>Complete eligibility set:</strong> the contract collects verified participant inputs supplied to the transaction. Reproducing that draw does not by itself prove that every eligible participant was included.</li>
-<li><strong>Fixed selection context:</strong> the seed includes the consumed campaign outpoint, which can differ as campaign state changes. Stronger guarantees require fixing the draw context as well as the participant set.</li>
-<li><strong>Reveal availability:</strong> a creator who knows the secret can withhold it. Commitment alone does not guarantee settlement or remove selective-abort incentives.</li>
-<li><strong>Committed configuration:</strong> ordinary delivery only invokes the random branch when a nonzero commitment is present and entries exceed slots. A raffle promising random selection must ensure its configuration actually enables that path.</li>
-</ul>
-<p>The minimum-balance policy also needs a precise definition: which wallet identity is measured, which cells count, when the balance is sampled, and whether it must be maintained over time. The initial balance-based FBARS award is not equivalent to a live minimum-holdings gate.</p>
-<p>The checkbox app is an integration demonstration: it shows wallet authentication, mounted requirements, and communication back to FON. Its pretend tasks are not evidence of real email verification, useful gameplay, or resistance to automated participation.</p>
-<p>What I’ve described here is FON’s main use case, alongside other supporting features and interactions such as sharing work, tipping creators, and building participation history. Different perspectives, suggestions, and interpretations are welcome—I’d love to hear your thoughts on the idea and how it could evolve.</p>
-<aside class="onebox githubrepo" data-onebox-src="https://github.com/Birdmannn/fon">
-  <header class="source">
-
-      <a href="https://github.com/Birdmannn/fon" target="_blank" rel="noopener nofollow ugc">github.com</a>
-  </header>
-
-  <article class="onebox-body">
-    <div class="github-row" data-github-private-repo="false">
-  <img width="690" height="344" src="https://talk.nervos.org/uploads/default/optimized/2X/d/d3303368cb1061b01f023b4bd68cee3824f4ee65_2_690x344.png" class="thumbnail" data-dominant-color="ECEEF1">
-
-  <h3><a href="https://github.com/Birdmannn/fon" target="_blank" rel="noopener nofollow ugc">GitHub - Birdmannn/fon: Executor of deliverables on the Nervos Blockchain</a></h3>
-
-    <p><span class="github-repo-description">Executor of deliverables on the Nervos Blockchain</span></p>
-</div>
-
-  </article>
-
-  <div class="onebox-metadata">
-    
-    
-  </div>
-
-  <div style="clear: both"></div>
-</aside>
-
-<p><a href="https://freight43.vercel.app" rel="noopener nofollow ugc">FON app demo</a></p>
-<p><a href="https://prometheuz80.wistia.com/s/xbkx3fp4gh3pt7o" rel="noopener nofollow ugc">4 minutes with fon video</a></p>
-            <p><small>6 posts - 3 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/freight-on-nervos-participation-sponsorship-and-app-discovery/11395">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/freight-on-nervos-participation-sponsorship-and-app-discovery/11395</link>
-          <pubDate>Mon, 30 Nov 2026 04:29:46 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11395</guid>
-          <source url="https://talk.nervos.org/t/freight-on-nervos-participation-sponsorship-and-app-discovery/11395.rss">Freight on Nervos: participation, sponsorship, and app discovery</source>
-        </item>
-        <item>
-          <title>CKBA Presents: Question Time with TicoWorld and QuotaCell</title>
-          <dc:creator><![CDATA[JackyLHH]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/8/8bdbfe4e1f9230ca8f01659ea28e3a40ef2979cd.jpeg" data-download-href="https://talk.nervos.org/uploads/default/8bdbfe4e1f9230ca8f01659ea28e3a40ef2979cd" title="ckba-presents-question-time-with-ticoworld-and-quotacell"><img src="https://talk.nervos.org/uploads/default/optimized/2X/8/8bdbfe4e1f9230ca8f01659ea28e3a40ef2979cd_2_690x388.jpeg" alt="ckba-presents-question-time-with-ticoworld-and-quotacell" data-base62-sha1="jXfHwCrN8KLQAKxOkshRJ93tUoR" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/8/8bdbfe4e1f9230ca8f01659ea28e3a40ef2979cd_2_690x388.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/8/8bdbfe4e1f9230ca8f01659ea28e3a40ef2979cd_2_1035x582.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/8/8bdbfe4e1f9230ca8f01659ea28e3a40ef2979cd_2_1380x776.jpeg 2x" data-dominant-color="12314B"></a></div><p></p>
-<p><strong>In simple terms:</strong></p>
-<p>Imagine you have a shared project wallet (a “Pocket”) that holds some CKB. You don’t want to give your teammates the main key. Instead, you set a spending budget and let two people (delegates) spend from that budget. Each has their own key and their own limit, but they share one overall allowance.</p>
-<p><strong>In technical terms:</strong></p>
-<p>QuotaCell is an experimental native CKB protocol for shared delegated spending. It lets a treasury owner create a protected Pocket from which two independent delegates can draw funds under a shared cumulative allowance and individual limits. The rules are enforced on-chain by CKB scripts during transaction validation (not only by an application), so invalid spends are rejected by the network itself. It is designed for use cases such as team treasuries, delegated contributor budgets, or restricted spending by autonomous agents, while the owner keeps the main treasury key offline.</p>
-<p><strong>How QuotaCell works:</strong></p>
-<ul>
-<li>
-<p>The owner sets up a Pocket with protected funds (native CKB), a shared cumulative allowance, and fixed individual limits for two delegates. Each delegate uses their own independently controlled key and has an approved recipient.</p>
-</li>
-<li>
-<p>Delegates can make payments within the remaining allowance; CKB rejects transactions that exceed the shared or personal limits, pay unauthorized recipients, or break the policy.</p>
-</li>
-<li>
-<p>Deposits do not reset the spent authority (the cumulative spent amount persists).</p>
-</li>
-<li>
-<p>The owner retains full control and can revoke either delegate, close the Pocket, and recover supported protected funds.</p>
-</li>
-<li>
-<p>The current policy (QCN4 for active Pockets / QCT4 for closed ones) runs as a type script in CKB transaction validation. Verified on the public Pudge testnet, it used 600 CKB of policy capacity. Closure released 466 CKB of that capacity and left 134 CKB occupied in a terminal policy cell (locked by the contract and not spendable balance).</p>
-</li>
-</ul>
-<p><strong>QuotaCell is currently experimental and only for testing (on the CKB testnet). Don’t put real money in it yet.</strong></p>
-<p>Below is a set of questions targeting the core design trade-offs. We want to pick TicoWorld’s brain on QuotaCell, so here goes:</p>
-<p><strong>Hello hello TicoWorld, how’s things? Let’s start with a personal statement, shall we? Who are you, and what is your background?</strong></p>
-<p>“I’m doing well, thanks for having me. I’m Timothy Orichi, also known as TicoWorld, a Nigerian software developer and Computer Science graduate. I’ve been programming for about five years, working on web and mobile apps, SaaS products, and blockchain projects across ecosystems including Solana, TON, and CKB. Within CKB, I’ve worked on FiberLatch and contributed to open-source development, including the CKB light client. I enjoy understanding how things work and turning that into software people can actually use.”</p>
-<p><strong>Wonderful, I can see you’ve been busy with QuotaCell. How did you find out about CKBuilders, what is it like working around other CKBuilders, and what interests you about CKB?</strong></p>
-<p>“A friend introduced me to CKBuilders. I spent a little over three months in the program and completed it. Around the time it ended, I separately applied to the CKB Community Fund DAO and received a grant for FiberLatch. That gave me a chance to move from learning about the ecosystem to building something in it.</p>
-<p>What I’ve enjoyed about other CKB builders is the technical exchange. People ask about security, real network behavior, and what happens when a design fails, not just whether a demo works. CKB interests me because of the cell model. You can put rules into transaction validation itself, rather than trusting only an application server. That freedom is powerful, but it also forces you to think seriously about capacity, signing, and how cells change state.”</p>
-<p><strong>What advice would you give to anyone looking to build on CKB, and what AI tools would you recommend to anyone on their journey to build on the cell model?</strong></p>
-<p>“I’d tell someone starting on CKB to understand the cell model first: what happens when an input cell is consumed, how a successor output is created, and what lock scripts and type scripts each enforce. Start small on a local node, try valid and deliberately invalid transactions, and then test with a real wallet on Pudge. Local tests are important, but they won’t reveal every RPC or wallet problem.”</p>
-<p>“I use ChatGPT to explore ideas, question assumptions, and work through unfamiliar concepts, and Codex locally to inspect and implement code. They’re useful, but I wouldn’t trust an AI-generated spending contract just because it builds or its own tests pass. I want actual CKB-VM rejections, signed transactions, chain evidence, and eventually independent review. The tools speed up the work; they don’t replace understanding it.”</p>
-<p><strong>The verified lifecycle locks 600 CKB in the active policy and leaves 134 CKB permanently occupied in the terminal QCT4 cell after closure (to support late-deposit recovery).</strong></p>
-<p><strong>What are the concrete trade-offs of this design versus a more compact state or a fully reclaimable policy cell? Would reducing the terminal capacity increase the risk of unrecovered late deposits or complicate the lock script?</strong></p>
-<p>“The 134 CKB is actually an improvement over where we started. In the earlier design, closing a Pocket still retained the entire 600 CKB policy cell. We redesigned closure to produce a smaller terminal state. The active policy uses 466 bytes of state data in a 600 CKB cell; the closed state uses just 28 bytes in a 134 CKB cell. That releases 466 CKB to the owner before transaction fees. We verified that on Pudge, then sent another 73 CKB to the closed Pocket and recovered it through the owner’s path.”</p>
-<p>“The remaining cell isn’t arbitrary. In the current design, protected funds are tied to that policy identity, and the terminal state keeps a valid route for owner-authorized late-deposit recovery. Simply deleting it could strand supported funds. I’d like to explore a new fund lock with a carefully designed, time-gated owner recovery path that could eventually allow the policy cell itself to be retired. But that may add capacity to individual fund cells and introduce new security questions about early recovery and late deposits. The goal is zero permanently retained policy capacity if we can prove it’s safe, not zero overall capacity cost.”</p>
-<p><strong>Because the shared allowance is tracked in a single cell that must be consumed and recreated on every valid payment, concurrent spends from the two delegates can race.</strong></p>
-<p><strong>How does the current implementation (or recommended client logic) handle this? What are the trade-offs between optimistic rebuild-and-retry (like some other CKB apps) versus stricter sequencing or a different state model that reduces contention?</strong></p>
-<p>“If both delegates prepare a payment using the same policy cell, only one of those transactions can be confirmed as-is. Once the first payment is confirmed, that cell has been consumed and replaced with an updated one. The second delegate would need to rebuild their transaction using the latest policy cell and remaining allowance, then sign again. So both delegates can still make payments, just not from the same old policy state simultaneously. That helps prevent overspending, but it also creates contention.”</p>
-<p>“A client can refresh the latest state, recalculate the remaining allowance, and rebuild and re-sign a genuinely stale payment. The harder case is an uncertain RPC response. We must first reconcile the original signed transaction hash; blindly sending a newly built payment could result in a duplicate payment if the first one committed. We’ve implemented conservative journaling and reconciliation checks, but independent concurrent-wallet usage and reorganization handling still need broader testing. A sequencer could reduce collisions but adds a coordination dependency. Splitting state could improve concurrency, though preserving one enforceable shared allowance would be harder. I’d rather measure the real problem before increasing contract complexity.”</p>
-<p><strong>Delegate slots and recipients are fixed at Pocket creation; there is no way to add a third delegate or rotate recipients without effectively resetting authority.</strong></p>
-<p><strong>What technical or script-complexity constraints drove this choice, and what would be the capacity, validation-cost, and security trade-offs of supporting dynamic delegate management or recipient rotation while still preserving the cumulative spent amount?</strong></p>
-<p>“Two delegates are a choice in our current contract, not a limit imposed by CKB. We began with a fixed layout so we could test independent keys, approved recipients, per-payment limits, shared accounting, and revocation without also building a dynamic membership system. Each delegate’s used amount is recorded on-chain. The owner can increase limits without resetting those counters, and revoke or restore the two existing delegates, but can’t currently rotate their identities or recipients or add a third.”</p>
-<p>“I want to investigate those improvements. Recipient rotation might be handled through a new owner-authorized state transition that preserves spending history. Supporting more delegates could mean a larger on-chain state or a commitment-and-proof design. The first increases occupied capacity; the second can add validation costs and more difficult membership and replay-security rules. We would also need to handle policy-version compatibility carefully, since existing fund locks refer to a specific policy identity. I don’t want to promise unlimited delegates until we’ve compared the real costs and verified that changing membership cannot reset spending authority.”</p>
-<p><strong>Owner recovery and revocation require the owner key; loss of that key can strand remaining funds. The design also keeps the owner outside the normal spending path.</strong></p>
-<p><strong>How do you weigh the security benefit of never exposing the owner key to delegates against the single point of failure? Are there planned or possible mitigations (e.g., multi-sig owner, time-locked recovery, or a separate recovery path) and what capacity or complexity costs would they introduce?</strong></p>
-<p>“The owner being outside everyday spending is a deliberate security choice. Delegates sign with their own keys and can only spend within the contract’s limits; they never receive the owner’s key. The owner still controls changes to allowances, revocation, closure, and recovery. But the downside is serious: if that owner key is lost, funds may be stranded. QuotaCell doesn’t currently have a tested solution to owner-key loss.”</p>
-<p>“A multi-sig owner, a separate recovery authority, or a time-delayed recovery branch are all worth exploring. They would require changes to authorization, signing, and possibly the lock scripts, with extra capacity, validation work, or operational complexity. A badly designed fallback could also bypass the policy too early. I’d rather keep the current security boundary clear and test a separate recovery design properly before claiming it protects users.”</p>
-<p><strong>The strongest property is that CKB itself rejects invalid spends even if a user bypasses the QuotaCell UI. This comes at the cost of meaningful capacity lock-up and a relatively heavy policy cell.</strong></p>
-<p><strong>For the intended use cases (small team treasuries, agent budgets, etc.), at what point does the capacity overhead and fixed-slot limitation outweigh the benefit of pure on-chain enforcement? Would a hybrid model (lighter on-chain checks and stronger off-chain controls) be considered, and what security guarantees would be sacrificed?</strong></p>
-<p>“For me, on-chain enforcement is worth considering when the main requirement is that nobody, including someone bypassing the UI, can spend outside agreed rules. QuotaCell checks the shared allowance, personal limits, recipients, and state transitions in CKB transaction validation. We have a verified public Pudge lifecycle, and separate CKB-VM tests show that exhausted allowances and revoked permissions are rejected, but I wouldn’t use this exact version everywhere. It needs a 600 CKB active policy allocation, retains 134 CKB after closure, has two fixed delegates, and the current supported ordinary payment structure starts at 61 CKB. One shared cell also serializes payments. Those costs are hard to justify for tiny frequent transfers or large rotating teams. I’m open to a hybrid approach for coordination, discovery, notifications, or transaction preparation while keeping the essential spending limits on-chain. If we move authorization itself into a server, though, someone who bypasses that server may bypass the rule. We should be clear that this sacrifices part of QuotaCell’s strongest guarantee.”</p>
-<p><strong>Great answers, TicoWorld! Thank you for taking the time to answer these questions. What are your next steps or plans for continued development on CKB?</strong></p>
-<p>“My first priority is making QuotaCell usable by people other than me. The public Pudge beta is live in English and Simplified Chinese, and we’ve verified nine transactions covering Pocket creation, funding, payments by both delegates, revocation, closure, and late-deposit recovery. That’s meaningful progress, but it’s a bounded testnet lifecycle, not a security audit or proof of broad adoption. Early external feedback has also exposed slow Pocket discovery and confusing wallet or transaction states, so reliability and independent user testing come first.”</p>
-<p>“On the engineering side, I’d like to test whether we can eventually recover the remaining 134 CKB of policy capacity, safely support more delegates and recipient rotation, improve contention handling, and explore stronger owner-recovery options. Those are directions to investigate, not features I’m promising before we have evidence. QuotaCell is still experimental and unaudited, so real treasury use isn’t the next step. I’ll also keep working on other CKB projects and open-source contributions, including the light client.”</p>
-<p>Thank you, TicoWorld, for all your answers and your work among the CKB community and through the CKBuilders initiative. They are vital for growing the ecosystem and helping others understand CKB.<br>
-<strong>The Common Knowledge Base Association (CKBA) does not endorse, recommend, or promote any projects mentioned. We simply highlight them for informational, educational, and awareness purposes only. Coverage does not imply partnership, affiliation, approval, or any form of endorsement. Always do your own research and exercise independent judgment.</strong></p>
-<p><strong>Main Project</strong></p>
-<ul>
-<li>
-<p><a href="https://github.com/Ticoworld/QuotaCell">GitHub</a></p>
-</li>
-<li>
-<p><a href="https://quotacell.netlify.app/">Testnet site (English and Simplified Chinese)</a></p>
-</li>
-<li>
-<p><a href="https://quotacell.netlify.app/app">Wallet / app</a></p>
-</li>
-<li>
-<p><a href="https://talk.nervos.org/t/quotacell-let-your-team-spend-without-handing-over-the-treasury/11002">Nervos Talk thread (introduction and updates)</a></p>
-</li>
-</ul>
-<p><strong>Documentation and Evidence</strong></p>
-<ul>
-<li>
-<p><a href="https://github.com/Ticoworld/QuotaCell/blob/main/examples/local-chain/">WO18 public closeout and transaction evidence</a></p>
-</li>
-<li>
-<p><a href="https://github.com/Ticoworld/QuotaCell/blob/main/examples/local-chain/WO18_PUBLIC_CLOSEOUT_20261115.md">WO18_PUBLIC_CLOSEOUT_20261115.md</a></p>
-</li>
-<li>
-<p><a href="https://github.com/Ticoworld/QuotaCell/blob/main/docs/PUBLIC_BETA.md">Public beta notes</a></p>
-</li>
-<li>
-<p><a href="https://github.com/Ticoworld/QuotaCell/blob/main/docs/SECURITY.md">Security model</a></p>
-</li>
-<li>
-<p><a href="https://github.com/Ticoworld/QuotaCell/blob/main/docs/BUILD_AND_TEST.md">Build and test guide</a></p>
-</li>
-<li>
-<p><a href="https://github.com/Ticoworld/QuotaCell/blob/main/docs/DEPENDENCIES.md">Dependencies</a></p>
-</li>
-</ul>
-<p><strong>Source and Implementation</strong></p>
-<ul>
-<li>
-<p><a href="https://github.com/Ticoworld/QuotaCell/blob/main/policy/c/allowance_native_v2.c">Native policy source (C)</a></p>
-</li>
-<li>
-<p><a href="https://github.com/Ticoworld/QuotaCell/blob/main/policy/c/profile.h">Policy profile</a></p>
-</li>
-<li>
-<p><a href="https://github.com/Ticoworld/QuotaCell/blob/main/LICENSE">License (Apache-2.0)</a></p>
-</li>
-</ul>
-<p><strong>Developer</strong></p>
-<ul>
-<li>
-<p><a href="https://github.com/Ticoworld">GitHub</a></p>
-</li>
-<li>
-<p><a href="https://x.com/_ticoworld">X account</a></p>
-</li>
-</ul>
-            <p><small>2 posts - 2 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/ckba-presents-question-time-with-ticoworld-and-quotacell/11394">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/ckba-presents-question-time-with-ticoworld-and-quotacell/11394</link>
-          <pubDate>Mon, 30 Nov 2026 03:26:13 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11394</guid>
-          <source url="https://talk.nervos.org/t/ckba-presents-question-time-with-ticoworld-and-quotacell/11394.rss">CKBA Presents: Question Time with TicoWorld and QuotaCell</source>
-        </item>
-        <item>
-          <title>Q-Day: A Worst-Case Analysis of Crypto Agility</title>
-          <dc:creator><![CDATA[jm9k]]></dc:creator>
-          <category>General</category>
-          <description><![CDATA[
-            <p>Following up on my <a href="https://x.com/jordan_mack/status/2126475949235741016">post on Twitter</a>, we ran a drill at Sōnami to see how quickly we could deploy and test a new lock on CKB using AI if widely used signature schemes broke.</p>
-<hr>
-<h1><a name="p-27939-q-day-a-worst-case-analysis-of-crypto-agility-1" class="anchor" href="https://talk.nervos.org#p-27939-q-day-a-worst-case-analysis-of-crypto-agility-1" aria-label="Heading link"></a>Q-Day: A Worst-Case Analysis of Crypto Agility</h1>
-<p>Cryptography has a finite lifespan. <a href="https://iacr.org/cryptodb/data/paper.php?pubkey=1739">Merkle-Hellman</a>, <a href="https://www.eff.org/press/releases/eff-des-cracker-machine-brings-honesty-crypto-debate">DES</a>, <a href="https://cims.nyu.edu/~regev/papers/gghattack.pdf">GGH</a>, <a href="https://eprint.iacr.org/2007/141">SFLASH</a>, <a href="https://www.win.tue.nl/hashclash/rogue-ca/">MD5</a>, <a href="https://arstechnica.com/information-technology/2009/12/one-leg-of-gsm-encryption-cracked-cell-industry-unimpressed/">A5/1</a>, <a href="https://www.cs.cornell.edu/people/egs/615/rc4_ksaproc.pdf">RC4</a>, <a href="https://security.googleblog.com/2017/02/announcing-first-sha1-collision.html">SHA-1</a>, <a href="https://eprint.iacr.org/2022/214">Rainbow</a>, and <a href="https://www.quantamagazine.org/post-quantum-cryptography-scheme-is-cracked-on-a-laptop-20220824/">SIKE</a> were all trusted, and all broken. This is normal. Now AI is speeding it up. Claude Mythos Preview <a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses">found a new attack on HAWK</a>, and the Ethereum Foundation <a href="https://blog.ethereum.org/2026/11/23/pqai-0">calls AI “a more urgent risk”</a> than quantum computers.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/b/b300ba6ac1db32a071183d8ef07ada6b5a547cf8.png" data-download-href="https://talk.nervos.org/uploads/default/b300ba6ac1db32a071183d8ef07ada6b5a547cf8" title="A timeline shows when well-known ciphers and algorithms were broken. Caesar broke around 850. Vigenère broke in 1863. Enigma broke in 1932. Merkle-Hellman broke in 1982. MD4 broke in 1995. DES broke in 1998. RSA-512 broke in 1999. RC4 broke in 2001. HFE broke in 2003. SHA-0 broke in 2004. GGH signatures broke in 2006. SFLASH broke in 2007. MD5 broke in 2008. A5/1 broke in 2009. Logjam broke 512-bit Diffie-Hellman in 2015. SHA-1 broke in 2017. Rainbow and SIKE both broke in 2022. HAWK was withdrawn in 2026 after a new attack."><img src="https://talk.nervos.org/uploads/default/optimized/2X/b/b300ba6ac1db32a071183d8ef07ada6b5a547cf8_2_690x406.png" alt="A timeline shows when well-known ciphers and algorithms were broken. Caesar broke around 850. Vigenère broke in 1863. Enigma broke in 1932. Merkle-Hellman broke in 1982. MD4 broke in 1995. DES broke in 1998. RSA-512 broke in 1999. RC4 broke in 2001. HFE broke in 2003. SHA-0 broke in 2004. GGH signatures broke in 2006. SFLASH broke in 2007. MD5 broke in 2008. A5/1 broke in 2009. Logjam broke 512-bit Diffie-Hellman in 2015. SHA-1 broke in 2017. Rainbow and SIKE both broke in 2022. HAWK was withdrawn in 2026 after a new attack." data-base62-sha1="pxx1H95GLLn7uzRdOTcAvjRI9Hq" width="690" height="406" srcset="https://talk.nervos.org/uploads/default/optimized/2X/b/b300ba6ac1db32a071183d8ef07ada6b5a547cf8_2_690x406.png, https://talk.nervos.org/uploads/default/optimized/2X/b/b300ba6ac1db32a071183d8ef07ada6b5a547cf8_2_1035x609.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/b/b300ba6ac1db32a071183d8ef07ada6b5a547cf8.png 2x" data-dominant-color="EDEFF2"></a></div><p></p>
-<p>Picture the worst case. A whole class of algorithms breaks at once. Call it Q-Day, whether quantum computers or AI get there first. Reports of drained wallets pour in. You can do nothing, because blockchains all need a hard fork to change their cryptography. You are powerless, waiting for others to save you.</p>
-<p>CKB is the only blockchain that’s different. The lock that controls your address is just a smart contract. Anyone can deploy a new one and move their funds to it, with no fork and no vote.</p>
-<p>So let’s run a drill. What can one person with an AI account do on Q-Day?</p>
-<h2><a name="p-27939-the-drill-2" class="anchor" href="https://talk.nervos.org#p-27939-the-drill-2" aria-label="Heading link"></a>The Drill</h2>
-<p>The goal is simple: build a brand new lock, with signature schemes that no other blockchain uses, and prove it works on a live network.</p>
-<p>We choose two post-quantum schemes from unrelated classes, <strong>HAETAE-5</strong> and <strong>QR-UOV</strong>, then let AI take over. In only <strong>1 hour, 8 minutes, and 48 seconds</strong>, it writes the lock, tests it, deploys it, and sends real transactions.</p>
-<p>In about an hour, two brand new signature schemes are live on a public network.</p>
-<p>We go one step further with formal verification of the lock’s core rules, which takes another 2 hours and 18 minutes. A panel of different models then reviews the code and signs off.</p>
-<h2><a name="p-27939-why-two-signatures-3" class="anchor" href="https://talk.nervos.org#p-27939-why-two-signatures-3" aria-label="Heading link"></a>Why Two Signatures</h2>
-<p>Post-quantum math is young, and many schemes have already fallen. Our lock opens only when <strong>both</strong> signatures are valid.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/5/59efdd439655779c1adca45a346c13f0ef647155.png" data-download-href="https://talk.nervos.org/uploads/default/59efdd439655779c1adca45a346c13f0ef647155" title="Post-quantum signature schemes are grouped by the family of math they use. 20 schemes are broken: GGH, NTRUSign, EagleSign, EHT, HAWK, SFLASH, HFE, Rainbow, GeMSS, HPPC, DME-Sign, 3WISE, VOX, RaCoSS, pqsigRM, FuLeeca, WalnutDSA, KAZ-Sign, Xifrat, and eMLE-Sig. 31 schemes are still standing. Our lock uses HAETAE from the lattice family and QR-UOV from the multivariate family."><img src="https://talk.nervos.org/uploads/default/optimized/2X/5/59efdd439655779c1adca45a346c13f0ef647155_2_534x500.png" alt="Post-quantum signature schemes are grouped by the family of math they use. 20 schemes are broken: GGH, NTRUSign, EagleSign, EHT, HAWK, SFLASH, HFE, Rainbow, GeMSS, HPPC, DME-Sign, 3WISE, VOX, RaCoSS, pqsigRM, FuLeeca, WalnutDSA, KAZ-Sign, Xifrat, and eMLE-Sig. 31 schemes are still standing. Our lock uses HAETAE from the lattice family and QR-UOV from the multivariate family." data-base62-sha1="cPCoUtGv1qv04F66k7CQ9tav9Rj" width="534" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/5/59efdd439655779c1adca45a346c13f0ef647155_2_534x500.png, https://talk.nervos.org/uploads/default/optimized/2X/5/59efdd439655779c1adca45a346c13f0ef647155_2_801x750.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/5/59efdd439655779c1adca45a346c13f0ef647155.png 2x" data-dominant-color="E4E5ED"></a></div><p></p>
-<ul>
-<li><strong>HAETAE-5</strong> is a lattice scheme that won the Korean post-quantum competition (KpqC).</li>
-<li><strong>QR-UOV</strong> is a multivariate scheme in round 3 of NIST’s additional signature process.</li>
-</ul>
-<p>If one family falls, the other still guards the funds.</p>
-<h2><a name="p-27939-the-proof-is-on-chain-4" class="anchor" href="https://talk.nervos.org#p-27939-the-proof-is-on-chain-4" aria-label="Heading link"></a>The Proof Is On-Chain</h2>
-<p>The lock is <a href="https://explorer.ckbdev.com/tx/0x8ace5598c3db2a59b0e3a831b28f545e20549c26b36414e278b46cd53b5a211d?network=Testnet%20Archive">deployed on the CKB testnet</a>, and the <a href="https://github.com/jordanmack/ckb-hybrid-pq-lock">source code</a> is public. These transactions come from four test wallets:</p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Example</th>
-<th>Transaction</th>
-<th>What It Shows</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Basic Transfer</td>
-<td><a href="https://explorer.ckbdev.com/tx/0x566b9adc9db439fa2e5d537602edf5d037709bf8c2c0fa0a4d6901bf56ebba8d?network=Testnet%20Archive"><code>0x566b9adc…ebba8d</code></a></td>
-<td>Alice pays 500 CKB to Carol.</td>
-</tr>
-<tr>
-<td>Basic Transfer</td>
-<td><a href="https://explorer.ckbdev.com/tx/0xe9820479547277b4b2c7a4a880141d0c80c9b8e5194420c84c54cdaf0b5b5951?network=Testnet%20Archive"><code>0xe9820479…5b5951</code></a></td>
-<td>Carol spends the cell she received from Alice.</td>
-</tr>
-<tr>
-<td>Several Inputs, One Address</td>
-<td><a href="https://explorer.ckbdev.com/tx/0x81597bd4ab0e70edd01818aa4eb15c1cd02268443be7852bea6f958f300ffcca?network=Testnet%20Archive"><code>0x81597bd4…0ffcca</code></a></td>
-<td>Alice spends 3 cells with one pair of signatures.</td>
-</tr>
-<tr>
-<td>Several Inputs, One Address</td>
-<td><a href="https://explorer.ckbdev.com/tx/0x1b417dcb8ba297d816fdf8fb29611ee2882d79fd07a312c54f1fe95b6c8dbd1f?network=Testnet%20Archive"><code>0x1b417dcb…8dbd1f</code></a></td>
-<td>Dave spends 3 cells with one pair of signatures.</td>
-</tr>
-<tr>
-<td>Two Hybrid Addresses</td>
-<td><a href="https://explorer.ckbdev.com/tx/0xa1486b2bbb9f908219f3c5fd06a7b876fb9e719fda741e6565d4cf5b521d1bb9?network=Testnet%20Archive"><code>0xa1486b2b…1d1bb9</code></a></td>
-<td>Bob and Carol sign together.</td>
-</tr>
-<tr>
-<td>Two Hybrid Addresses</td>
-<td><a href="https://explorer.ckbdev.com/tx/0xc9788d7c57087c4d383122346833150f6224f9bcae288f7cba9fd2bf0458c8b4?network=Testnet%20Archive"><code>0xc9788d7c…58c8b4</code></a></td>
-<td>Alice and Dave sign together.</td>
-</tr>
-<tr>
-<td>Mixed with secp256k1</td>
-<td><a href="https://explorer.ckbdev.com/tx/0x85b47c2d981113250c788ffc693bc497b1a84e439cbe26134c8b5312725c1b0e?network=Testnet%20Archive"><code>0x85b47c2d…5c1b0e</code></a></td>
-<td>Bob’s hybrid input pays with a secp256k1 input.</td>
-</tr>
-<tr>
-<td>Mixed with secp256k1</td>
-<td><a href="https://explorer.ckbdev.com/tx/0x2dbf0ddf7c1b806602356543a537b14e44ff15b414f658f0abca9da9ed2731b3?network=Testnet%20Archive"><code>0x2dbf0ddf…2731b3</code></a></td>
-<td>The same mix in the other order, with Carol.</td>
-</tr>
-</tbody>
-</table>
-</div><p>Each spend has a transaction fee of less than a millionth of a dollar at the current exchange rate.</p>
-<h2><a name="p-27939-this-is-only-a-drill-for-now-5" class="anchor" href="https://talk.nervos.org#p-27939-this-is-only-a-drill-for-now-5" aria-label="Heading link"></a>This Is Only a Drill… For Now</h2>
-<p>The rate of AI discoveries is accelerating, and it’s rewriting our understanding of math and computing. Some of our major pillars will fall.</p>
-<p>This is just a test. We would not use this lock on real funds today. It exists to prove what is possible.</p>
-<p>AI still makes mistakes. Human review matters for anything secure. However, the writing is on the wall.</p>
-<p>AI is quickly becoming the normal way to write code. Soon it will write code better than any human, and the formality of human code review will eventually disappear entirely.</p>
-<p>If a crisis arises, the power to act for yourself and stand apart becomes your strongest asset. Attackers want the biggest payout, so they naturally take aim at the majority. Using your own custom lock moves you out of their crosshairs.</p>
-<p>Today, it’s a drill. On Q-Day, it’s how you save yourself.</p>
-<hr>
-<p>This post was originally published on the Sōnami blog: <a href="https://blog.sonami.cc/posts/post-quantum-hybrid-lock-ckb/">Q-Day: A Worst-Case Analysis of Crypto Agility | Sōnami Blog</a></p>
-            <p><small>12 posts - 6 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384</link>
-          <pubDate>Sat, 28 Nov 2026 21:23:13 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11384</guid>
-          <source url="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384.rss">Q-Day: A Worst-Case Analysis of Crypto Agility</source>
-        </item>
-        <item>
-          <title>Spark Program | CKB 资助追踪器：给 Spark 和社区基金 DAO 建一本公开账 (CKB Funding Tracker)</title>
-          <dc:creator><![CDATA[The_Notes_Publisher]]></dc:creator>
-          <category>Spark Program</category>
-          <description><![CDATA[
-            <p>Spark Program 和 Community Fund DAO 加起来已经有三年的资助历史，但今天想把它读明白，只能一个帖子一个帖子地翻。提案、公示、结项报告、终止公告——全都在 <a href="http://talk.nervos.org">talk.nervos.org</a> 上，散落在 260 多个帖子里。想知道 Spark 在 2025 年到底资助了什么，或者三月提的 DAO 提案现在什么状态，你得开二十个标签页，耗掉一个下午。</p>
-<p>所以我做了这个索引。</p>
-<p>已经上线： <a href="https://thenotespublisher.github.io/ckb-funding-tracker/" class="inline-onebox" rel="noopener nofollow ugc">CKB Funding Tracker</a></p>
-<p>两个资助板块的全部帖子，从 Discourse API 拉取、脚本自动分类（提案 / 公示 / 结项报告 / 终止 / 治理），可搜索、可筛选。一条命令就能从论坛实况重建整本账——没有任何人工维护，分类规则就是三十行正则，任何人都能读、都能来挑毛病。</p>
-<p>目前索引里的数字：Spark 提案 88 条、公示 12 条、结项报告 7 份、终止 1 条；DAO 提案 83 条，最早到 2023 年 1 月。其中 2026 年就占了 153 条——资助不但没停，反而在加速，只是从来没有人把它汇编成一本账。</p>
-<p>这次提案想做的，是把它维护下去，做成两个基金都配得上的账本：</p>
-<p>- 按社区意见修正分类错漏</p>
-<p>- 给每个有仓库的受资助项目补上 GitHub 链接</p>
-<p>- 每日 CI 刷新 + "本周变化"视图，评审和社区一眼看到动向</p>
-<p>- 开一个所有人可消费的 JSON 接口</p>
-<p>关于前人工作，先说清楚，因为功课我做足了：Build-Union 在 2025 年 8 月拿到 Spark 资助做了 Grant-Tracking-Platform（t/8952，结项报告 t/9725）。那个仓库从 2025 年 12 月起就停更了，vercel 部署也停在旧状态。我不打算装作它不存在——我更愿意公开把这条线捡起来，做成一个静态、零后端、可复跑的账本，哪天我不干了，社区自己就能接手维护。</p>
-<p>为什么是我：独立开发者，全程用 AI coding agent 交付——这个追踪器（抓取脚本、分类、站点）就是这么做出来的，这恰好是 agent 最擅长的那类流水线。此前在 Neo N3 生态维护工具链（neo-mamba，NEO3 的 Python SDK；neofs-python-sdk，NeoFS 存储 SDK——都是活仓库）。第一次申请 CKB 资助，我更愿意带着能跑的东西来，而不是一张承诺。</p>
-<p>为什么是现在：透明度的问题一再被提起（DAO 投票数据 t/11246、公平性讨论、Spark 自己的 Q1/Q2 复盘）。在下一波提案到来之前，一个常设索引是两个基金的基本盘。</p>
-<p>预算：$700，一个月：</p>
-<p>- 第 1 周 — 修正分类 + 补受资助项目的 GitHub 链接</p>
-<p>- 第 2 周 — 每日 CI 刷新 + 周度变化视图</p>
-<p>- 第 3 周 — JSON 接口 + 文档</p>
-<p>- 第 4 周 — 结项报告，把账本移交 给愿意接手的社区成员</p>
-<p>仓库：<a href="https://github.com/thenotespublisher/ckb-funding-tracker%EF%BC%88MIT%EF%BC%8C%E7%AC%AC%E4%B8%80%E5%A4%A9%E8%B5%B7%E5%B0%B1%E5%85%AC%E5%BC%80%EF%BC%89" rel="noopener nofollow ugc">https://github.com/thenotespublisher/ckb-funding-tracker（MIT，第一天起就公开）</a></p>
-<p>联系：站内 DM 即可，中文/英文都行。</p>
-<p>================================================================<br>
-The Spark Program and the Community Fund DAO have three years of funding history between them, and the only way to read it today is one forum thread at a time. Proposals, funding announcements, completion reports, terminations — all of it on <a href="http://talk.nervos.org">talk.nervos.org</a>, scattered across 260+ topics.</p>
-<p>So I built the index. Live now: <a href="https://thenotespublisher.github.io/ckb-funding-tracker/" class="inline-onebox" rel="noopener nofollow ugc">CKB Funding Tracker</a></p>
-<p>Every topic from both funding categories, pulled from the Discourse API, classified by script (proposal / funded / report / terminated / governance), searchable, filterable. One command rebuilds the whole ledger — nothing hand-maintained, classification is thirty lines of regex anyone can argue with.</p>
-<p>Numbers so far: 88 Spark proposals, 12 funded announcements, 7 completion reports, 1 termination; 83 DAO proposals back to January 2023. 153 of those topics are from 2026 alone — funding isn’t slowing down; it’s accelerating, and nobody had put it in one ledger.</p>
-<p>This proposal is to keep it alive:</p>
-<p>- Fix classification where the community says the tags are wrong</p>
-<p>- Add GitHub links for every funded project that has a repo</p>
-<p>- Daily CI refresh + a “changed this week” view</p>
-<p>- A JSON endpoint anyone can consume</p>
-<p>Prior work, stated plainly: Build-Union received Spark funding in Aug 2025 for a Grant-Tracking-Platform (t/8952, completion report t/9725). The repo has been dormant since Dec 2025. I’d rather pick that thread back up in public — as a static, zero-backend, re-runnable ledger the community can maintain if I get hit by a bus.</p>
-<p>Why me: independent builder, shipping with AI coding agents end-to-end — this tracker was built that way. I maintain tooling in the Neo N3 ecosystem (neo-mamba, a Python SDK for NEO3; neofs-python-sdk). First CKB grant; I’d rather show up with a working product than a promise.</p>
-<p>Why now: the transparency question keeps coming up (DAO voting in numbers t/11246, the fairness threads, Spark’s own retrospectives). A standing index is table stakes before the next wave of proposals.</p>
-<p>Budget: $700, one month:</p>
-<p>- week 1: classification fixes + GitHub links</p>
-<p>- week 2: daily CI refresh + weekly diff view</p>
-<p>- week 3: JSON endpoint + docs</p>
-<p>- week 4: closing report, handover to the community</p>
-<p>Repo: <a href="https://github.com/thenotespublisher/ckb-funding-tracker" class="inline-onebox" rel="noopener nofollow ugc">GitHub - thenotespublisher/ckb-funding-tracker · GitHub</a> (MIT, public from day one)</p>
-<p>Contact: DM here on Nervos Talk.</p>
-            <p><small>6 posts - 3 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381</link>
-          <pubDate>Sat, 28 Nov 2026 08:18:48 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11381</guid>
-          <source url="https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381.rss">Spark Program | CKB 资助追踪器：给 Spark 和社区基金 DAO 建一本公开账 (CKB Funding Tracker)</source>
-        </item>
-        <item>
-          <title>Discussion: Improving the Fairness and Resilience of CKB Community Fund DAO Governance |关于 CKB Community Fund DAO 治理机制的一些思考与改进建议</title>
-          <dc:creator><![CDATA[yixiu.ckbfans.bit]]></dc:creator>
-          <category>CKB Community Fund DAO</category>
-          <description><![CDATA[
-            <p>近期几个提案的讨论，让我重新思考了 CKB Community Fund DAO 当前的治理机制。有两个值得我们认真讨论的问题：第一阶段的社区讨论与点赞机制，以及第二阶段的实际投票权重分配。</p>
-<h2><a name="p-27865-h-1" class="anchor" href="https://talk.nervos.org#p-27865-h-1" aria-label="Heading link"></a>关于第一阶段的讨论和点赞</h2>
-<p>我认为，讨论阶段的点赞行为很难通过明确的元规则（meta-rules）来有效约束。</p>
-<p>原因其实很简单：</p>
-<ul>
-<li>
-<p>论坛的注册门槛很低。</p>
-</li>
-<li>
-<p>点赞的门槛和成本也很低。</p>
-</li>
-<li>
-<p>我们很难判断不同时段、来自不同 IP 地址的不同账号，背后究竟是不是同一个人或同一个利益相关方。</p>
-</li>
-</ul>
-<p>这意味着， <strong>如果有人真的想影响第一阶段的结果，他完全有可能通过一些看起来并无明显异常的账号和点赞行为来做到这一点。</strong> 即使事后发现了一些可疑行为，也不一定有足够的证据证明这些账号之间存在关联，更不用说证明它们受到了谁的指使。</p>
-<p>我不认为我们有能力彻底解决这个问题：<strong>我们很难建立一套既能有效识别恶意行为，又不会误伤正常社区参与者的规则。</strong> 与其不断增加一些难以验证和执行的规则，不如<strong>保持现有相对简单的机制。</strong></p>
-<p>但这并不意味着第一阶段的点赞和讨论没有价值。恰恰相反，<strong>我认为讨论阶段真正重要的不是有多少人点赞，而是有多少社区成员愿意站出来，认真讨论提案的价值、质疑其中的问题，以及了解提案人和他们过去做过的事情。</strong></p>
-<p>这些讨论能够让更多人关注提案，也能帮助大家在进入第二阶段时做出更充分的判断。</p>
-<p><strong>我不太担心第一阶段的点赞数量，我更希望看到有更多社区成员参与讨论。</strong></p>
-<h2><a name="p-27865-h-2" class="anchor" href="https://talk.nervos.org#p-27865-h-2" aria-label="Heading link"></a>关于第二阶段的投票权重</h2>
-<p>相比第一阶段，我更担心的是第二阶段的实际投票。</p>
-<p>从近期几个提案的投票情况来看，实际参与投票的人数似乎并不多，而且大部分参与者的投票权重相对较低。在这种情况下，少数拥有数千万 CKB 投票权重的持有者，就足以对最终结果产生决定性影响。</p>
-<p>我不知道这是否应该被称为某种形式的 DAO governance capture（DAO 治理俘获），但我认为这至少暴露了一个DAO治理过程中值得关注的问题：<strong>当实际参与投票的人数有限时，少数大额持有者是否拥有了过大的决策影响力？</strong></p>
-<p>我并不反对大额 CKB 持有者参与治理，也不认为应该因为一个人持有大量 CKB 就限制他的投票权。</p>
-<p>但目前的投票权重仅取决于 NervosDAO 的锁仓金额，这意味着，一笔今天刚刚存入 NervosDAO 的资金，和一笔已经在 NervosDAO 中锁定了几年时间的资金，在单位 CKB 上拥有相同的投票权重。</p>
-<p>我觉得这才是我们当下最值得重新思考的地方。</p>
-<h2><a name="p-27865-h-2023-3" class="anchor" href="https://talk.nervos.org#p-27865-h-2023-3" aria-label="Heading link"></a>一个早在 2023 年就有人提出过的想法</h2>
-<p>其实，类似的问题在社区里早就讨论过。</p>
-<p>2023 年 1 月，<a class="mention" href="https://talk.nervos.org/u/yeti">@Yeti</a> 曾发起过关于 Binance 和其他交易所、托管机构投票权的讨论：</p>
-<aside class="quote quote-modified" data-post="1" data-topic="6888">
-  <div class="title">
-    <div class="quote-controls"></div>
-    <img alt="" width="24" height="24" src="https://talk.nervos.org/user_avatar/talk.nervos.org/yeti/48/9533_2.png" class="avatar">
-    <div class="quote-title__text-content">
-      <a href="https://talk.nervos.org/t/general-discussion-the-voting-rights-of-binance-and-other-exchanges-custodians/6888">(General discussion) The voting rights of Binance and other exchanges/custodians</a> <a class="badge-category__wrapper " href="https://talk.nervos.org/c/daos-funding/ckb-community-fund-dao/65"><span data-category-id="65" style="--category-badge-color: #12A89D; --category-badge-text-color: #FFFFFF; --parent-category-badge-color: #F39C12;" data-parent-category-id="73" data-drop-close="true" class="badge-category --style-square --has-parent"><span class="badge-category__name">CKB Community Fund DAO</span></span></a>
-    </div>
-  </div>
-  <blockquote>
-    Edited to add Chinese translation 
-<a class="mention" href="https://talk.nervos.org/u/jackylhh">@JackyLHH</a> I wasn’t sure how to label this topic, please feel free to change if needed. 
-What I would like to bring up for a general discussion (not a proposal) may not be a problem at this current time, but I believe that it is something that needs to be addressed sooner rather than later. 
-If it isn’t dealt with now, then there is a real possibility that a time will come that it is impossible to fix in a decentralised way using the governance system. 
-While I’…
-  </blockquote>
-</aside>
-
-<p>当时讨论的一个重要问题是：交易所可能将客户托管的 CKB 存入 NervosDAO，然后利用这些资金获得投票权。但这些 CKB 的实际所有者是交易所的客户，交易所却可能按照自己的利益参与治理。</p>
-<p>在讨论中，<a class="mention" href="https://talk.nervos.org/u/jackylhh">@JackyLHH</a> 提出了一个值得研究的方向：<strong>借鉴 Coin Days （币天）的概念，在计算投票权时，不仅考虑 NervosDAO 的存款金额，还考虑存款持续的时间。</strong></p>
-<p><a class="mention" href="https://talk.nervos.org/u/kumamon">@Kumamon</a> 也认同增加时间维度可能是一个好的方向。</p>
-<p><a class="mention" href="https://talk.nervos.org/u/yeti">@Yeti</a> 对这个想法表示了赞同，同时也提出了一个值得注意的问题：**我们需要让小额持有者仍然觉得自己的投票有意义，否则当他们发现自己的投票在数学上几乎不可能改变结果时，就可能逐渐失去参与治理的兴趣。</p>
-<p>我认为，这些观点在今天仍然具有参考价值。</p>
-<h2><a name="p-27865-nervosdao-4" class="anchor" href="https://talk.nervos.org#p-27865-nervosdao-4" aria-label="Heading link"></a>是否应该给 NervosDAO 投票权增加时间维度？</h2>
-<p>我想重新提出这个方向，并希望社区能够进一步讨论它是否适合应用于当前的 CKB Community Fund DAO。</p>
-<p>目前，投票权重仅取决于 NervosDAO 的锁仓金额。</p>
-<p><strong>我认为可以考虑引入一个时间系数：</strong></p>
-<p><strong>Voting Power = Deposited CKB × Time Coefficient</strong></p>
-<p>也就是说，每一笔 NervosDAO 存款除了记录金额，还应该考虑它已经在 NervosDAO 中持续锁定了多长时间。</p>
-<p>例如：</p>
-<ul>
-<li>
-<p>一笔刚刚存入 NervosDAO 的 CKB，其时间系数应该很低，因此实际投票权重会被折扣。</p>
-</li>
-<li>
-<p>一笔已经锁定数月的 CKB，可以获得更高的时间系数。</p>
-</li>
-<li>
-<p>一笔已经锁定数年的 CKB，可以逐渐获得完整的时间权重。</p>
-</li>
-</ul>
-<p>具体的时间系数可以采用线性增长、递减边际增长或其他经过计算的模型，并设置合理的上限。</p>
-<p>通过这样的机制将带来几个好处：</p>
-<ol>
-<li>
-<p><strong>增加临时资本影响治理的成本。</strong> 即使有人在提案投票前临时购买大量 CKB 并存入 NervosDAO，也无法立即获得完整的投票权重。</p>
-</li>
-<li>
-<p><strong>鼓励长期参与。</strong> 长期将 CKB 锁定在 NervosDAO 中的持有者，可以随着时间推移获得更高的投票权重。</p>
-</li>
-<li>
-<p><strong>减少单纯依赖资金规模的治理优势。</strong> 让资金规模和时间承诺共同决定投票权重，而不是仅仅比较谁拥有更多 CKB。</p>
-</li>
-<li>
-<p><strong>为小额长期持有者提供更多参与空间。</strong> 让长期参与者的投票能够获得更有意义的权重，而不至于完全被短期的大额资金淹没。</p>
-</li>
-</ol>
-<p>当然，这并不是一个可以解决所有治理问题的方案。</p>
-<p>例如，如果有人提前很长时间准备资金，时间权重依然无法阻止其影响投票。另一方面，时间权重也不能直接解决交易所托管资产的实际受益所有权与投票权归属问题。</p>
-<p>此外，<strong>我们还需要考虑如何避免老资金长期积累过大的治理优势，以及如何在不同时间曲线之间取得平衡。</strong></p>
-<p>这些都需要进一步研究和模拟，但不应成为我们一步一步完善 DAO 治理机制的障碍。</p>
-<h2><a name="p-27865-h-5" class="anchor" href="https://talk.nervos.org#p-27865-h-5" aria-label="Heading link"></a>最后</h2>
-<p>我希望借此机会重新开启关于 CKB Community Fund DAO 治理机制的讨论：</p>
-<ol>
-<li><strong>我们是否应该将 NervosDAO 存款时间纳入投票权重的计算？</strong></li>
-<li><strong>如果引入时间系数，应该采用怎样的计算模型？是否应该设置最大计权时间？</strong></li>
-<li><strong>如何在长期持有者与新进入生态的参与者之间保持平衡？</strong></li>
-<li><strong>除了时间权重，我们是否还需要考虑其他机制，以避免少数大额持有者在低投票参与率的情况下决定治理结果？</strong></li>
-</ol>
-<p>我并不认为当前的治理机制存在什么根本性错误。相反，我觉得<strong>通过实际提案和投票，不断暴露问题，再逐步改进，本身就是社区治理应该经历的过程。</strong></p>
-<p>我们不能等到这些问题变得难以解决时，才开始认真讨论它们。</p>
-<p><strong>A good governance system should not only make decisions possible, but also ensure that the community has a meaningful voice in making those decisions.</strong></p>
-<p>以上只是我的一些观察和想法，希望听听大家的意见。</p>
-            <p><small>16 posts - 8 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/discussion-improving-the-fairness-and-resilience-of-ckb-community-fund-dao-governance-ckb-community-fund-dao/11376">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/discussion-improving-the-fairness-and-resilience-of-ckb-community-fund-dao-governance-ckb-community-fund-dao/11376</link>
-          <pubDate>Thu, 26 Nov 2026 13:22:06 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11376</guid>
-          <source url="https://talk.nervos.org/t/discussion-improving-the-fairness-and-resilience-of-ckb-community-fund-dao-governance-ckb-community-fund-dao/11376.rss">Discussion: Improving the Fairness and Resilience of CKB Community Fund DAO Governance |关于 CKB Community Fund DAO 治理机制的一些思考与改进建议</source>
         </item>
   </channel>
 </rss>
