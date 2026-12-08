@@ -1,0 +1,187 @@
+Skip to where you left off (last reply, post 39)
+Skip to top
+Skip to main content
+Spark Program Proposal: Corven cloud-native IDE
+DAOs & Funding
+Spark Program
+CKB
+Grant
+In-Progress
+Spark-Program
+Log In
+​
+Topics
+More
+CATEGORIES
+Announcements & Meta
+Infrastructure
+Applications & Ecosystem
+Cryptoeconomics & Mechanism Design
+Miners Pub
+DAOs & Funding
+All categories
+TAGS
+lang-zh
+lang-en
+CKB
+dapp
+lang-es
+All tags
+​
+724
+views
+35
+likes
+6
+links
+read
+21 min
+Oct 6
+39 / 39
+Dec 8
+26m ago
+Load more posts above
+post by lestonEth on Nov 18
+post by lestonEth on Nov 19
+post by xingtianchunyan on Nov 19
+post by lestonEth on Nov 19
+8 days later
+post by xingtianchunyan on Nov 27
+post by lestonEth on Nov 30
+post by lestonEth on Nov 30
+post by lestonEth on Nov 30
+post by lestonEth on Dec 2
+post by lestonEth 5 days ago
+post by elizabethtaylor 5 days ago
+post by lestonEth 4 days ago
+post by lestonEth 4 days ago
+post by xingtianchunyan 4 days ago
+post by xingtianchunyan 4 days ago
+post by lestonEth 4 days ago
+post by lestonEth 2 days ago
+post by lestonEth 1 day ago
+lestonEth
+Die-hard Fan
+1d
+Original · English
+简体中文
+Español
+
+ Corven MCP is live, now with Fiber
+
+Your AI agent (Claude Code, Cursor, or any MCP client) can now work directly in Corven: create workspaces, write and build CKB contracts, deploy to a private devnet, and run Fiber payment channels. You don’t need to install a CKB node, Fiber binaries or a faucet locally.
+
+ In the video: one prompt, and the agent builds a pay-per-request API on Fiber:
+• workspace running in 9 s
+• 2 Fiber nodes up in 20 s
+• 500 CKB channel ready in 39 s
+• 6 tests passing
+• 3 paid requests, ~0.5 s each, no fee per payment
+• merchant balance: 1 → 4 CKB
+
+That’s a real session replay, not a mock-up.
+
+ Try it:
+
+Get a token: Corven IDE
+In Claude Code:
+/plugin marketplace add Corven-ide/corven-claude-plugin
+/plugin install corven@corven
+
+Plugin: GitHub - Corven-ide/corven-claude-plugin: Claude Code plugin for Corven IDE (CKB smart contract workspaces) · GitHub
+
+It runs on a private devnet with test invoices, so it’s a playground for building and learning. Tell us what you build, and send feedback and bugs here 
+
+
+
+1
+​
+​
+post by lestonEth 10 hours ago
+lestonEth
+Die-hard Fan
+10h
+Original · English
+简体中文
+Español
+
+Hello,
+Bellow is the link to the video mentioned above.
+
+Corven MCP
+
+Thank you.
+
+
+
+​
+​
+post by lestonEth 26 mins ago
+lestonEth
+Die-hard Fan
+26m
+Original · English
+简体中文
+Español
+
+Hello @xingtianchunyan,
+
+I wanted to kindly follow up on the Week 3 report shared earlier and check whether there has been any feedback or response from the community or the Spark Program committee.
+
+I would also appreciate an update on the funds allocation and the planned disbursement, as previously discussed, so I can understand the next steps and plan the remaining activities accordingly.
+
+Thank you for your continued support. I look forward to your feedback.
+
+
+
+​
+​
+Reply
+
+
+New & Unread Topics
+Topic list, column headers with buttons are sortable.
+Topic	Replies	Views	Activity
+
+Spark Program | CCC Vibe-Coding Scaffold (AI-Assisted Dev Starter Kit)
+Spark Program
+Rejection
+Spark-Program
+	6	285	Jul 17
+
+Spark Program | Fiber Pay Studio
+Spark Program
+Rejection
+Spark-Program
+	3	176	Jul 25
+
+Spark Program: Termination of Funding for AirFi Project
+Spark Program
+Closure
+Spark-Program
+lang-en
+	12	425	Jan 26
+
+Spark Program | Scryve: Structured Expert Testing Program
+Spark Program
+Rejection
+Spark-Program
+lang-en
+	8	363	Mar 8
+
+Spark Program | Ckb-probe: Deep Observability Tool for CKB Nodes Based on Aya Kernel eBPF/ckb-probe：基于 Aya 内核 eBPF 的 CKB 节点深度可观测性工具
+Spark Program
+Completion
+Spark-Program
+lang-en
+	62	2.0k	Jun 17
+
+Spark Program | CKB Escrow Security Test Kit
+Spark Program
+Rejection
+Spark-Program
+	5	200	10d
+Want to read more? Browse other topics in 
+Spark Program
+ or view latest topics.
+Powered by Discourse
