@@ -5,8 +5,490 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Tue, 08 Dec 2026 12:29:50 +0000</lastBuildDate>
+      <lastBuildDate>Thu, 10 Dec 2026 14:03:19 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Post Quantum Survey on CKB</title>
+          <dc:creator><![CDATA[xjd]]></dc:creator>
+          <category>General</category>
+          <description><![CDATA[
+            <h1><a name="p-28238-post-quantum-survey-on-ckb-1" class="anchor" href="https://talk.nervos.org#p-28238-post-quantum-survey-on-ckb-1" aria-label="Heading link"></a>Post Quantum Survey on CKB</h1>
+<p>Quantum computers threaten cryptographic algorithms, most critically through <a href="https://en.wikipedia.org/wiki/Shor%27s_algorithm" rel="noopener nofollow ugc">Shor’s</a> algorithm.</p>
+<p>Shor’s algorithm can efficiently break schemes such as RSA, ECC, BLS12-381, etc. Yet today’s blockchains, including Bitcoin, Ethereum, and CKB, all rely on these schemes. The Quantum Day (Q-Day) will arrive eventually; the only open question is when. As AI advances rapidly, it may accelerate quantum technology, so Q-Day could come sooner than expected.</p>
+<h2><a name="p-28238-scope-2" class="anchor" href="https://talk.nervos.org#p-28238-scope-2" aria-label="Heading link"></a>Scope</h2>
+<p>Post-quantum algorithms and technologies are a broad topic. Here we focus only on CKB. Since CKB follows a different path, we will not simply mimic other blockchains’ post-quantum solutions.</p>
+<p>From CKB’s point of view, a good post-quantum algorithm should take the following constraints into account:</p>
+<p>- sizes (signature size/public key size/proof size, etc)</p>
+<p>- cycles</p>
+<p>These sizes matter on any blockchain, not just on CKB. Our block size is capped at 597,000 bytes (about 583 KiB), and large signatures and public keys reduce transactions per second (TPS).</p>
+<p>Each block also has a cycle limit: the maximum number of cycles per block is 3,500,000,000, and excessive cycles likewise reduce TPS.</p>
+<p>For example, if we adopt <a href="https://github.com/nervosnetwork/quantum-resistant-lock-script" rel="noopener nofollow ugc">SPHINCS+</a>, the smallest signatures are 7,856 bytes. That allows roughly 75 signatures per block; assuming one block every 8 seconds, the theoretical TPS is 9. In terms of cycles, the cheapest SPHINCS+ verification costs 11.5M cycles, which allows 304 signatures per block. That is better than the limit imposed by signature size (75). So we can see that the bottleneck here is signature size. Size is not always the bottleneck, though. For some algorithms, cycles become the bottleneck instead, as we will see in a later case.</p>
+<p>The algorithms commonly used on CKB that need to be replaced are:</p>
+<p>- signatures</p>
+<p>- multi-signatures</p>
+<p>- zkVM</p>
+<p>Signatures are the most important part. They are the fundamental algorithm behind blockchains; without them, a blockchain is nothing. Multi-signatures also deserve attention. With ECC, signatures are small, so combining them is easy. With post-quantum schemes, however, almost all signatures are large, which is no small problem. zkVM is another major topic in post-quantum algorithms and plays an important role after Q-Day, as we will see later.</p>
+<p>The Merkle tree is already quantum resistant, because hash functions are only mildly affected by quantum computers. <a href="https://en.wikipedia.org/wiki/Grover%27s_algorithm" rel="noopener nofollow ugc">Grover’s algorithm</a> merely halves the effective hash strength; it cannot simply break them.</p>
+<h2><a name="p-28238-post-quantum-cryptography-algorithm-categories-3" class="anchor" href="https://talk.nervos.org#p-28238-post-quantum-cryptography-algorithm-categories-3" aria-label="Heading link"></a>Post-quantum cryptography algorithm categories</h2>
+<p>There are many post-quantum cryptographic algorithms. Some are standardized, while others are still under discussion. Broadly speaking, mainstream algorithms fall into four categories (categories outside CKB’s scope are ignored):</p>
+<ul>
+<li>hash-based</li>
+<li>lattice-based</li>
+<li>isogeny-based</li>
+<li>multivariate</li>
+</ul>
+<p>Hash-based algorithms are built on hash functions. As mentioned earlier, quantum attacks only mildly weaken hash functions. They are easy to understand and widely used in cryptography. Since they rest on hash functions, these algorithms are safe and solid. Hash-based signatures are a focus of post-quantum work in Bitcoin and Ethereum. SLH-DSA(SPHINCS+), XMSS are in this category.</p>
+<p>Lattice-based signatures rely on mathematical problems in lattices that are believed to be hard even for quantum computers. ML-DSA (derived from Dilithium) and Falcon are in this category. Compared with ECC, ML-DSA has larger signatures and keys. Even ML-DSA-44 uses a 2,420-byte signature, a 1,312-byte public key, and a 2,560-byte expanded secret key. On CKB, the signature and any public key carried in the transaction take up block space. The wallet can store a 32-byte seed and regenerate the secret key when needed. <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=26" rel="noopener nofollow ugc">NIST FIPS 204, Table 2</a> · <a href="https://csrc.nist.gov/Projects/post-quantum-cryptography/post-quantum-cryptography-standardization/selected-algorithms" rel="noopener nofollow ugc">NIST selected algorithms</a></p>
+<p>Isogeny-based signatures rely on the difficulty of finding maps, called isogenies, between supersingular elliptic curves. SQIsign is an example, and it offers compact signatures and public keys; its combined signature and public key size is the smallest of any scheme in NIST’s signature process. Its Round 2 submission used a 148-byte signature and a 65-byte public key at NIST Level I, while the Round 3 submission uses a 200-byte signature and an 83-byte public key at the same level. <a href="https://sqisign.org/" rel="noopener nofollow ugc">SQIsign project</a> · <a href="https://sqisign.org/spec/sqisign-20250707.pdf" rel="noopener nofollow ugc">Round 2 specification</a></p>
+<p>Multivariate schemes offer small signatures and very fast verification, but larger public keys. CKB will not adopt them until they are standardized. Level I figures from the current NIST round:</p>
+<ul>
+<li>UOV (Level I): ~96 B signature, but very large public keys (tens to hundreds of KB).</li>
+<li>QR-UOV (Level I): 200 B signature with a ~24 KB public key, or 541 B with a ~11 KB public key.</li>
+<li>MAYO (Level I): MAYO-1 has a 464 B signature and a 1,456 B public key; MAYO-2 has a 239 B signature and a 2,928 B public key.</li>
+<li>SNOVA (Level I): parameter sets range from SNOVA_I_S (272 B signature, 1,016 B public key) to SNOVA_I_K (528 B signature, 376 B public key).</li>
+</ul>
+<h2><a name="p-28238-standardized-algorithms-4" class="anchor" href="https://talk.nervos.org#p-28238-standardized-algorithms-4" aria-label="Heading link"></a>Standardized algorithms</h2>
+<p>In this section, we go through the related algorithms that have been standardized. Standardization only means that they deserve more attention; it is not in itself a reason to choose them.</p>
+<p>NIST published two post-quantum signature standards in August 2024. FIPS 204 specifies ML-DSA-44, ML-DSA-65, and ML-DSA-87. All three are stateless. The higher-security parameter sets use larger public keys and signatures, which can increase transaction size on CKB.</p>
+<p>FIPS 205 specifies SLH-DSA, the stateless hash-based scheme derived from SPHINCS+. Its parameter sets use SHA-2 or SHAKE and offer variants optimized for smaller signatures or faster signing. Public keys range from 32 to 64 bytes, while signatures range from 7,856 to 49,856 bytes. The signatures account for most of the on-chain size. <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf#page=53" rel="noopener nofollow ugc">FIPS 205, Table 2</a></p>
+<p>NIST SP 800-208 approves specific parameter sets for two stateful hash-based signature families. LMS and XMSS each use a single Merkle tree. HSS and XMSS^MT are their respective multi-tree variants. Each message signature consumes a one-time signing key, so the signer must persist the updated index before releasing the signature. Restoring a stale wallet backup or signing from two devices that share the same state can reuse a one-time key and enable forgery. For conformance, NIST requires key generation and signing to take place in validated hardware that prevents private-key export. <a href="https://csrc.nist.gov/pubs/sp/800/208/final" rel="noopener nofollow ugc">NIST SP 800-208</a></p>
+<p>NIST is still developing FIPS 206 for FN-DSA, the signature scheme derived from Falcon. SQIsign, for its part, is in the third round of NIST’s evaluation process for additional signature schemes. Neither is standardized yet.</p>
+<h2><a name="p-28238-signature-schemes-5" class="anchor" href="https://talk.nervos.org#p-28238-signature-schemes-5" aria-label="Heading link"></a>Signature schemes</h2>
+<p>In this section, we discuss the most important algorithm: signature schemes. For each scheme, we first describe the algorithm, then mention its pros and cons.</p>
+<hr>
+<p>SLH-DSA (SPHINCS+) is an algorithm standardized by NIST. On CKB, we have deployed <a href="https://github.com/nervosnetwork/quantum-resistant-lock-script" rel="noopener nofollow ugc">a lock script</a> that implements it on mainnet.</p>
+<p>SLH-DSA combines a few-time signature scheme called FORS (Forest of Random Subsets) with a hypertree made of layers of XMSS Merkle trees. To sign, it uses part of a randomized message digest to select a FORS key and signs the remaining digest bits with that key. A Winternitz one-time signature (WOTS+) at the bottom layer authenticates the FORS public key. At each higher layer, another WOTS+ signature authenticates the root of the tree below. The verifier uses these signatures and their Merkle authentication paths to reconstruct the top root and check it against the root in the public key.</p>
+<p><strong>**Pros.**</strong> SLH-DSA bases its security on hash functions and has compact public keys. The large pool of FORS keys and their tolerance for limited reuse let the signer operate without a persistent signing counter. That simplifies restoring a wallet from backup or using it across multiple devices.</p>
+<p><strong>**Cons.**</strong> Each signature carries the FORS signature plus a WOTS+ signature and a Merkle authentication path for every hypertree layer. That makes the transaction witness large even with the smallest parameter set. The `s` variants trade slower signing for smaller signatures. In the benchmarks for the C implementation of the CKB lock, moving from SHA2-128s to the faster-signing SHA2-128f more than doubles the signature size to 17,088 bytes and raises the lock’s verification cost to about 32.2 million cycles.</p>
+<p>-–</p>
+<p>SHRINCS is a hash-based signature scheme proposed by Blockstream Research. In the original construction, the signer derives a stateful XMSS key and a stateless SPHINCS±style key from one seed. A hash of the two public keys serves as the SHRINCS public key. The stateful path uses WOTS+C one-time keys in an unbalanced Merkle tree, with the earliest keys closest to the root. The signer uses the next one-time key and includes its signature, the Merkle authentication path, and the stateless public key. The verifier reconstructs the stateful public key and checks that the two public keys hash to the SHRINCS public key. The stateless path works with the same commitment and carries the stateful public key alongside its signature. <a href="https://blog.blockstream.com/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups" rel="noopener nofollow ugc">Blockstream Research</a></p>
+<p><strong>**Pros.**</strong> Short Merkle paths make the first few signatures compact, which saves CKB witness space when a key signs only a few times. A static seed backup is enough to recover spending access under the same public key using the stateless path.</p>
+<p><strong>**Cons.**</strong> The signer must persist the updated counter before releasing a stateful signature. A rollback or two devices signing from the same counter can reuse a one-time key and enable forgery. Later stateful signatures grow as their Merkle paths get longer. A wallet restored from seed uses the larger stateless signatures.</p>
+<p>On CKB testnet, `shrincs-lock` uses the `SHRINCS_B` parameter set. Its published figures are 324 bytes for the smallest stateful signature and 2,568 bytes for the stateless fallback, with verification costing about 9.5 million and 19.4 million CKB-VM cycles, respectively. The Bitcoin draft specifies 548–4,619 bytes for stateful signatures and 5,777 bytes for the fallback. <a href="https://github.com/XuJiandong/shrincs-lock#parameter-set-used-by-shrincs-lock" rel="noopener nofollow ugc">CKB shrincs-lock benchmarks</a> · <a href="https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md#overview" rel="noopener nofollow ugc">Bitcoin SHRINCS draft</a></p>
+<p>-–</p>
+<p>ML-DSA uses Fiat–Shamir with aborts over module lattices. The signer builds a commitment from masking polynomials and hashes it with a digest that binds the message to the public key. The resulting challenge is combined with the secret key and the masking polynomials to form a short response. The signer retries if the result fails the scheme’s bounds. The verifier uses the public key and the challenge, response, and hints in the signature to reconstruct the commitment and check the challenge.</p>
+<p><strong>**Pros.**</strong> ML-DSA is standardized and stateless. Its signatures are small enough that an ML-DSA-44 signature and public key together take less block space than the smallest SLH-DSA signature alone.</p>
+<p><strong>**Cons.**</strong> The verifier needs the full public key. With ML-DSA-44, carrying the key and signature in the witness takes 3,732 bytes before witness encoding, of which 1,312 bytes are the public key.</p>
+<p>On CKB testnet, the `ckb-mldsa-lock` project implements both schemes with the public key in the witness. For a signed single-input, single-output, the project reports about 4.04 million cycles for its Rust ML-DSA-44 lock and 1.16 million cycles for its Falcon-512 lock. <a href="https://github.com/toastmanAu/ckb-mldsa-lock#cycle-and-witness-budget-summary" rel="noopener nofollow ugc">CKB testnet lock benchmarks</a></p>
+<p>-–</p>
+<p>Falcon is a hash-and-sign scheme over NTRU lattices. The signer hashes the message and a nonce to a target, then uses the secret lattice basis and a fast Fourier sampler to find two short polynomials that satisfy a relation with that target. The signature encodes one of those polynomials. The verifier uses the public key to reconstruct the other and checks that the pair is short enough. <a href="https://falcon-sign.info/falcon.pdf" rel="noopener nofollow ugc">Falcon specification</a></p>
+<p><strong>**Pros.**</strong> Falcon-512 has a 666-byte signature in its padded format, and verification uses integer polynomial arithmetic.</p>
+<p><strong>**Cons.**</strong> The 897-byte public key is larger than the signature, so it accounts for more than half of the combined bytes when both are carried in the witness. Wallet-side signing is more complex because the Gaussian sampler requires precise arithmetic and careful implementation to resist side-channel leaks.</p>
+<p>-–</p>
+<p>SQIsign uses isogenies between supersingular elliptic curves. The public key identifies a curve, and the secret key represents an isogeny from a fixed starting curve to that public curve. To sign, the signer generates a fresh commitment curve and hashes it with the public key and message to derive a challenge. The challenge determines an isogeny from the public curve to a challenge curve. Using the secret key, the signer constructs a response isogeny from the challenge curve to the commitment curve. The signature encodes the challenge and the response. The verifier evaluates the response using a two-dimensional isogeny to recover the commitment curve, then checks that hashing it again yields the same challenge. <a href="https://sqisign.org/spec/sqisign-20260901.pdf" rel="noopener nofollow ugc">SQIsign Round 3 specification</a></p>
+<p><strong>**Pros.**</strong> The Round 3 Level I public key and signature together take 283 bytes. This keeps the witness small even when it carries the full public key.</p>
+<p><strong>**Cons.**</strong> Evaluating the response requires substantial finite-field arithmetic. The Round 3 submission also increased the parameter sizes in response to a faster algorithm for computing endomorphism rings, which raised verification costs.</p>
+<p>SQIsign has an official C implementation and a Rust implementation from Anchorage. An optimized RISC-V port of the Rust verifier took about 85.5 million CKB-VM cycles to verify one Round 3 Level I test vector. At that measured cost, CKB’s 3.5-billion-cycle block limit leaves room for at most 40 such verifications before accounting for other script execution. Verification cycles are the bottleneck for this build.</p>
+<p><a href="https://github.com/SQIsign/the-sqisign" rel="noopener nofollow ugc">C implementation</a> · <a href="https://github.com/anchorageoss/sqisign-rs" rel="noopener nofollow ugc">Rust implementation</a> · <a href="https://github.com/XuJiandong/sqisign-rs/tree/port-riscv" rel="noopener nofollow ugc">CKB-VM benchmark notes</a></p>
+<p>-–</p>
+<p>Multi-signatures come last. As the survey shows, nearly every algorithm above, SQIsign aside, produces large signatures or public keys. Combining such signatures naively runs out of space. BLS signatures over BLS12-381 show how aggregation can reduce this overhead. PRAWNS pursues similar savings through threshold signing for certain hash-based schemes.</p>
+<p>PRAWNS (PRF-Assisted Winternitz n-party Signatures) lets `t` of `n` participants jointly sign a message under a shared public key. During setup, a threshold pseudorandom function (PRF) derives the starts of the Winternitz hash chains and masks their intermediate values for the combiner. To sign, each participant provides PRF shares for the chain positions selected by the message. The shares are bound to that message. Once the combiner has `t` shares for the same message, it can recover the selected chain values and assemble an ordinary Winternitz signature. <a href="https://lclhost.org/blog/prawns/" rel="noopener nofollow ugc">Localhost Research</a></p>
+<p><strong>**Pros.**</strong> A CKB witness would carry one signature, and a lock that supports the underlying format would verify it once, regardless of the quorum size. The group can change its membership or threshold while keeping the same verification key. The proposal uses a hash-based PRF for small groups and a lattice-based PRF to scale to larger groups. In both cases, the threshold protocol runs off-chain and the verifier uses the same hash-based checks.</p>
+<p><strong>**Cons.**</strong> PRAWNS applies to schemes such as Winternitz, XMSS, and FORS. It is impractical for standard SLH-DSA. Applying PRAWNS directly would require generating the FORS forests for every possible signing leaf during setup and storing their data for the combiner. For XMSS, the combiner’s data grows with the number of one-time signing keys.</p>
+<p>For CKB, the stateful XMSS path of SHRINCS remains a candidate. The authors sketch an adaptation for its stateless recovery path that restricts which hypertree leaves can be used, adding coordination and search work for the signers. A wallet that requires quorum approval for every spend must enforce it on the recovery path too. <a href="https://eprint.iacr.org/2026/2142" rel="noopener nofollow ugc">PRAWNS paper</a></p>
+<h2><a name="p-28238-zkvm-6" class="anchor" href="https://talk.nervos.org#p-28238-zkvm-6" aria-label="Heading link"></a>zkVM</h2>
+<p>A zkVM can prove off-chain that a batch of post-quantum signatures is valid, so a CKB script verifies one proof for the batch. Quantum resistance depends on the proof format the script accepts and the parameters used to generate it. With a hash-based proof system, the relevant checks include the hash, Fiat–Shamir soundness against quantum adversaries, and the bounds used to set the proof parameters. A STARK wrapped in a pairing-based proof such as Groth16 over BN254 inherits the outer proof’s vulnerability to Shor’s algorithm. Since 6 December 2026, the Ethereum Foundation has advised that BN254 “should now be treated as insecure,” even against classical attackers, so wrapping proofs in BN254-based systems should be avoided altogether. <a href="https://x.com/ethereumfndn/status/2129579712187949567" rel="noopener nofollow ugc">Ethereum Foundation</a></p>
+<p>- <strong>**STARKs**</strong> are a family of proof systems used by zkVMs such as RISC Zero and SP1. Early SP1 benchmarks produced proofs larger than a CKB block, so we do not discuss STARKs further here.</p>
+<p>- <strong>**Binius64**</strong> uses hash-based polynomial commitments over binary fields and is designed for post-quantum security. It proves custom circuits over 64-bit words, which suits the bitwise operations in hash-based signature verification. Irreducible reported a 322.1 KiB proof for a batch of 16 XMSS signatures. This work can be replaced by leanVM, see below.</p>
+<p>- <strong>**leanVM**</strong> is a minimal zkVM designed for post-quantum aggregation in Ethereum. It uses six instructions, a hash-based WHIR polynomial commitment, and Keccak-256. Its README lists a 62-bit quantum soundness target in the quantum random oracle model, while the current formal statement covers only classical adversaries. The project is still experimental. In its CPU-only benchmarks on an M4 Max, leanVM aggregated 1,400 leanXMSS signatures into a 203.6 KiB proof in 0.702 seconds, with verification taking 5.4 ms. In a benchmark run for this survey on the latest source code, it aggregated 500 leanSPHINCS signatures into a 283.7 KiB proof, with verification taking about 5.9 ms (see the table under Signature aggregation). Combining two existing 1,400-signature leanXMSS proofs took 0.134 seconds and produced a 260.0 KiB proof that verified in 8.8 ms. <a href="https://github.com/leanEthereum/leanVM" rel="noopener nofollow ugc">leanVM</a></p>
+<p>For CKB, the full proof is still large for a single transaction. At the measured batch sizes, the proof alone accounts for about 149 bytes per leanXMSS signature or 581 bytes per leanSPHINCS signature. One design to explore is combining multiple spends into a single transaction with a shared leanVM proof. Its verification cost would need to be measured in CKB-VM cycles.</p>
+<p>Overall, leanVM is the most promising solution. It can handle both signatures and multi-signatures gracefully. For CKB, however, adopting it will require new design work.</p>
+<h2><a name="p-28238-bitcoin-community-trends-7" class="anchor" href="https://talk.nervos.org#p-28238-bitcoin-community-trends-7" aria-label="Heading link"></a>Bitcoin community trends</h2>
+<p>At the August 2026 Bitcoin post-quantum workshop, several participants explored hash-based signatures as a conservative first step. SHRINCS was one candidate because its short stateful signatures limit witness size and its stateless path lets users recover spending access from a seed backup. To use the compact path safely, wallets and custodians must prevent a rollback or a second device from reusing the same one-time signing key. <a href="https://github.com/bitcointranscripts/bitcointranscripts/tree/master/quantum-workshop/2026-08" rel="noopener nofollow ugc">August 2026 workshop notes</a></p>
+<p>Dan Boneh sketched a two-stage migration. In the first stage, a hybrid spend could require both an elliptic-curve signature and a SHRINCS signature. Boneh used ECDSA in his example. A hybrid based on Taproot’s existing signature scheme would use Schnorr. In the second stage, Bitcoin could replace SHRINCS with what Boneh called “DreamPQSig,” a placeholder for a future scheme from a different cryptographic family, with short signatures and features such as efficient threshold signing. His sketch also leaves room to retire the elliptic-curve signature before that replacement is ready. <a href="https://github.com/bitcointranscripts/bitcointranscripts/blob/master/quantum-workshop/2026-08/state-of-post-quantum-cryptography.md" rel="noopener nofollow ugc">Boneh’s workshop talk</a></p>
+<p>The output design determines whether a spend can bypass the post-quantum signature. Pieter Wuille discussed P2TRv2, which would keep Taproot’s efficient elliptic-curve key path and add support for post-quantum scripts. A proposed tripwire would disable elliptic-curve spending for that output type if an on-chain proof showed that secp256k1 discrete logarithms could be computed. The P2MR draft takes a different approach by committing to a Merkle root of spending scripts and removing the key path. Its scripts could use post-quantum signatures when Bitcoin adds support for them. <a href="https://delvingbitcoin.org/t/pqc-output-type-discussion/2749" rel="noopener nofollow ugc">Output type discussion</a> · <a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" rel="noopener nofollow ugc">BIP 360 draft</a></p>
+<p>The migration also has to account for coins in existing outputs. A study published on November 18, 2026 estimated that unspent outputs with a public key or script already visible on-chain held about 7.16 million BTC at block 975,019, or 35.6% of all BTC in unspent outputs. The figure measures exposure under the study’s published rules. The BIP 362 draft uses different criteria for its `EXPOSED_AT_REST` category, and estimating how much BTC could be stolen would also require analyzing the outputs’ spending conditions. <a href="https://delvingbitcoin.org/t/how-much-btc-sits-behind-keys-or-scripts-already-on-chain-block-975-019/3088" rel="noopener nofollow ugc">Exposure study and method</a> · <a href="https://github.com/bitcoin/bips/pull/2294" rel="noopener nofollow ugc">BIP 362 draft</a></p>
+<p>In early December 2026, at least nine Bitcoin developers published a statement making post-quantum signatures a priority, with draft proposals targeted for the end of January 2027. Separately, researchers at Espresso Systems proposed Practical Quantum Safe Bitcoin (PQSB), which builds on earlier work such as QSB and PQB to enable opt-in quantum-safe spends with today’s Bitcoin Script, without a soft fork or new opcodes. It is experimental. <a href="https://x.com/TheBlueMatt/status/2128598941738709310" rel="noopener nofollow ugc">Bitcoin developers’ statement</a> · <a href="https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228" rel="noopener nofollow ugc">PQSB</a></p>
+<h2><a name="p-28238-ethereum-community-trends-8" class="anchor" href="https://talk.nervos.org#p-28238-ethereum-community-trends-8" aria-label="Heading link"></a>Ethereum community trends</h2>
+<p>Ethereum uses BLS signatures for consensus, ECDSA for transaction authorization, and KZG commitments for blob data availability. All three rely on elliptic-curve cryptography, and a sufficiently powerful quantum computer running Shor’s algorithm could break the security assumptions behind each of them. At the August 2026 workshop, Antonio Sanso outlined the Ethereum Foundation’s roadmap for moving these layers toward hash-based cryptography. On the consensus layer, stateful <strong>**leanXMSS**</strong> would replace BLS validator signatures. On the execution layer, account abstraction could let wallets move from ECDSA to stateless schemes such as <strong>**leanSPHINCS**</strong>, a variant of SPHINCS+. On the data availability layer, the proposed <strong>**LeanDA**</strong> design would replace KZG with Reed–Solomon erasure coding, a Merkle commitment, and a STARK proof that the root commits to correctly encoded blobs. Protocol changes would go through Ethereum’s open governance process. <a href="https://github.com/bitcointranscripts/bitcointranscripts/blob/master/quantum-workshop/2026-08/ethereum-perspective-on-pq-cryptogrpahy.md" rel="noopener nofollow ugc">Sanso’s workshop talk</a> · <a href="https://pq.ethereum.org/" rel="noopener nofollow ugc">Ethereum Foundation post-quantum roadmap</a> · <a href="https://ethresear.ch/t/leanda-design-and-benchmark/25642" rel="noopener nofollow ugc">LeanDA design and benchmarks</a></p>
+<p>The switch poses an immediate bandwidth problem. BLS can combine votes from hundreds of thousands of validators into a single 96-byte aggregate signature. LeanXMSS signatures are roughly 3 KB each, and BLS-style aggregation has no obvious post-quantum counterpart. Carrying every participating validator’s raw signature in each slot would strain consensus-layer bandwidth. Ethereum’s roadmap cites roughly 250× compression from proof-based aggregation at network scale. <a href="https://ethereum.org/roadmap/security/quantum-resistance/" rel="noopener nofollow ugc">Ethereum quantum-resistance roadmap</a></p>
+<p>leanVM is a minimal zkVM built for aggregation, with six opcodes and a dedicated Keccak operation for hash-heavy workloads. Across all three layers, leanVM could provide shared proving infrastructure. Consensus can use it to aggregate validator signatures, execution can use it to aggregate leanSPHINCS signatures under draft EIP-8288, and LeanDA can use it to prove the validity of blob encodings. <a href="https://eips.ethereum.org/EIPS/eip-8288" rel="noopener nofollow ugc">EIP-8288</a></p>
+<p>Proving moves work from each verifier to the nodes that generate the aggregate. Under draft EIP-8292, opt-in aggregators collect validator votes and prove their signatures within the slot’s aggregation window. The block proposer combines the resulting aggregates into a block-level proof. If few operators can meet the proving deadline, timely vote inclusion and finality can depend on those operators. <a href="https://eips.ethereum.org/EIPS/eip-8292" rel="noopener nofollow ugc">EIP-8292</a></p>
+<p>The move toward hash-based commitments extends to Ethereum’s execution-layer state tree. EIP-7864 proposes a unified binary tree for account data, code, and storage. EIP-8297 proposes a binary tree partitioned into zones for account headers, contract code, and storage. Both drafts aim to shrink Merkle witnesses and make state access easier to prove. <a href="https://eips.ethereum.org/EIPS/eip-7864" rel="noopener nofollow ugc">EIP-7864</a> · <a href="https://eips.ethereum.org/EIPS/eip-8297" rel="noopener nofollow ugc">EIP-8297</a></p>
+<h2><a name="p-28238-ckb-status-9" class="anchor" href="https://talk.nervos.org#p-28238-ckb-status-9" aria-label="Heading link"></a>CKB status</h2>
+<p>Thanks to the flexibility of CKB-VM, we can port almost every algorithm to CKB. So, without a hard fork, the following post-quantum algorithms already work on CKB: the SPHINCS+ lock on mainnet, and the ML-DSA and SHRINCS locks on testnet.</p>
+<p>CKB has deployed the <a href="https://github.com/nervosnetwork/quantum-resistant-lock-script" rel="noopener nofollow ugc">quantum-resistant lock script</a> on mainnet. It supports 12 SPHINCS+ parameter sets and has been audited by ScaleBit. Its drawback is that the signatures are too large, which makes TPS too low. Even so, we can treat it as a backup solution for large assets.</p>
+<p>The CKB community provides support for ML-DSA: <a href="https://github.com/toastmanAu/ckb-mldsa-lock" rel="noopener nofollow ugc">mldsa lock</a>. This solution also has a signature size issue. It also has a large public key issue, unlike the SPHINCS+ lock currently used on CKB (32-byte public keys). It requires careful design to mitigate this public key issue.</p>
+<p>The CKB community provides support for SHRINCS: <a href="https://github.com/XuJiandong/shrincs-lock" rel="noopener nofollow ugc">shrincs lock</a>. The stateful path has very small signatures, but the wallet must maintain state. When the state is out of sync, assets may be lost. So the stateful path can only be used in limited scenarios. The stateless path has signatures of only 2,568 bytes, smaller than the minimum 7,856-byte SLH-DSA (SPHINCS+) signature.</p>
+<h2><a name="p-28238-signature-aggregation-10" class="anchor" href="https://talk.nervos.org#p-28238-signature-aggregation-10" aria-label="Heading link"></a>Signature aggregation</h2>
+<p>Signature aggregation exists mainly because post-quantum signatures are large. A multi-signature (or threshold signature) scheme collects signatures from several participants and combines them into one. With ECDSA, combining signatures is fine because each signature is small. At present, however, no ideal post-quantum algorithm offers small signatures, so this approach does not work.</p>
+<p>Post-quantum signature aggregation can now combine N signatures into a single signature or proof that is significantly smaller than the sum of the individual signatures. For example, leanVM aggregated 500 leanSPHINCS signatures into a 283.7 KiB proof, which works out to about 581 bytes per signature. This is another practical way to reduce signature sizes indirectly. If we cannot find the ideal algorithm with small signatures, small public keys, and fast verification before Q-Day, this is the most promising path we know of.</p>
+<p>There are two ways to support signature aggregation on CKB. The first is to adopt <a href="https://talk.nervos.org/t/rfc-composable-open-transaction-lock-script/5869">open transactions</a>. An aggregator service would collect transactions from users and combine them into one large transaction. The advantage is that this solution requires no hard fork. The drawback is that everyone depends on the service for low-cost transactions; without it, users would have to fall back to larger, more expensive single-signature transactions. The second solution is to update consensus by adding a super transaction above normal transactions. A super transaction contains all transactions that use the same lock script supported by the signature aggregator. Every super transaction has a super witness which contains the final aggregated signatures. The advantage is that every user can transact as before. The drawback is that it requires a hard fork.</p>
+<p>By current estimates, a leanVM proof takes roughly 200 to 330 KB, so signature aggregation alone would occupy between a third and over half of a CKB block. If the technology continues to evolve, the per-signature size may keep shrinking, and it could become the mainstream approach to post-quantum signatures. The table below lists proof sizes and verification times:</p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Signatures</th>
+<th>Proof size (KiB)</th>
+<th>Median verify time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>197.1</td>
+<td>5.29 ms</td>
+</tr>
+<tr>
+<td>10</td>
+<td>223.2</td>
+<td>5.27 ms</td>
+</tr>
+<tr>
+<td>100</td>
+<td>262.9</td>
+<td>5.62 ms</td>
+</tr>
+<tr>
+<td>200</td>
+<td>269.1</td>
+<td>5.68 ms</td>
+</tr>
+<tr>
+<td>500</td>
+<td>283.7</td>
+<td>5.90 ms</td>
+</tr>
+<tr>
+<td>1,000</td>
+<td>307.0</td>
+<td>6.11 ms</td>
+</tr>
+<tr>
+<td>2,000</td>
+<td>318.8</td>
+<td>6.38 ms</td>
+</tr>
+</tbody>
+</table>
+</div><p>leanVM, as a general-purpose zkVM, can aggregate signatures from unrelated keys. Note that PRAWNS cannot do this: it can only aggregate signatures that already belong to a known public key set.</p>
+<h2><a name="p-28238-recent-incidents-11" class="anchor" href="https://talk.nervos.org#p-28238-recent-incidents-11" aria-label="Heading link"></a>Recent incidents</h2>
+<p>On 30 November 2026 (1 December in Asia), Anthropic published theoretical papers that include a quantum attack on certain lattice problems (<a href="https://x.com/AnthropicAI/status/2127538548119339339" rel="noopener nofollow ugc">announcement</a>). An independent group of cryptographers, the Cryptography Incident Review Group (CIRG), reviewed them and summarised (<a href="https://cirg.org/statements/1/" rel="noopener nofollow ugc">statement</a>):</p>
+<pre><code class="lang-auto">Anthropic’s most prominent claim is a quantum, quasi-polynomial-time algorithm for attacking certain module-lattice problems, including some versions of Ring- and Module-LWE.
+</code></pre>
+<p>CIRG says the attack requires vastly more computation than the best previously known attacks, and Anthropic says the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA, so it has no practical impact on those standards today. Anthropic says the result lowers its long-term confidence in structured lattices, and CIRG recommends continuing the move to post-quantum cryptography, with diversification and crypto-agility.</p>
+<p>For blockchains, the episode supports cautious, hash-based first steps, and the ability to switch schemes again if needed. A separate incident followed on 6 December, when the Ethereum Foundation advised that the BN254 curve should be treated as insecure (see zkVM above).</p>
+<h2><a name="p-28238-recap-12" class="anchor" href="https://talk.nervos.org#p-28238-recap-12" aria-label="Heading link"></a>Recap</h2>
+<p>Today no ideal post-quantum algorithm is ready to replace the existing ones. Signature size remains the biggest drawback. Among the standardized algorithms, Bitcoin and Ethereum researchers are not satisfied with SLH-DSA and ML-DSA. We should keep monitoring the following: SHRINCS (a hybrid solution), leanVM (signature aggregation), SQIsign (smallest signature plus public key), and PRAWNS (threshold signing).</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/post-quantum-survey-on-ckb/11455">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/post-quantum-survey-on-ckb/11455</link>
+          <pubDate>Thu, 10 Dec 2026 14:03:19 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11455</guid>
+          <source url="https://talk.nervos.org/t/post-quantum-survey-on-ckb/11455.rss">Post Quantum Survey on CKB</source>
+        </item>
+        <item>
+          <title>[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</title>
+          <dc:creator><![CDATA[Hallab]]></dc:creator>
+          <category>CKB Community Fund DAO</category>
+          <description><![CDATA[
+            <h1><a name="p-28232-h-1" class="anchor" href="https://talk.nervos.org#p-28232-h-1" aria-label="Heading link"></a></h1>
+<p>Context</p>
+<p>Nervos DAO depositors who want to collect their accrued compensation while keeping their original amount deposited must plan a withdrawal, wait for it to mature, and return to claim it and re-deposit. CKAutomata’s DAO Harvest automates that cycle on CKB testnet. It sends the compensation to an address the depositor chooses and puts the original amount back into Nervos DAO. Depositors approve the rules in their own wallet and retain an owner exit and recovery path.</p>
+<p>The same testnet application also supports one-time scheduled CKB payments and finite recurring CKB payments.</p>
+<p>The testnet application has established that these flows can be represented as funded Job Cells, executed by off-chain services, and constrained by CKB scripts. It has also exposed the work required to turn the current implementation into a dependable product: a consolidated protocol and transaction layer, reliable backend and executor services, a clearer user experience, a dedicated public website, versioned integration packages, sustained testnet operation, and reproducible release evidence.</p>
+<hr>
+<h2><a name="p-28232-summary-2" class="anchor" href="https://talk.nervos.org#p-28232-summary-2" aria-label="Heading link"></a>Summary</h2>
+<p><strong>One-Paragraph Overview</strong></p>
+<p>This proposal requests <strong>$6,000</strong> to rebuild CKAutomata into a usable CKB testnet application led by automated Nervos DAO compensation harvesting. Depositors will be able to set where compensation goes and how many cycles to run, while the original deposit amount returns to Nervos DAO after each harvest. The release also includes one-time scheduled CKB payments and finite recurring CKB payments. The grant will fund protocol and transaction review by the applicant, backend and executor reliability, a redesigned and improved CKAutomata website on its own domain, clearer wallet and recovery flows, versioned SDK packages, public end-to-end testnet evidence, and a documented CKAutomata 1.0 testnet release. DAO Harvest continues to use its separately versioned V3 protocol and immutable testnet deployment.</p>
+<p><strong>Deliverables:</strong></p>
+<ul>
+<li>reviewed and hardened release binaries and transaction boundaries for DAO Harvest, scheduled payments, recurring payments, and owner recovery, with the applicant’s findings and fixes published;</li>
+<li>a rebuilt CKAutomata web application with improved onboarding, creation, review, status, activity, and owner-recovery experiences;</li>
+<li>CKAutomata webpage improvements and acquisition and deployment of its own domain;</li>
+<li>a complete public DAO Harvest cycle on CKB testnet, including preparation, maturity, compensation payout, and re-deposit;</li>
+<li>rebuilt and documented API, indexer, executor, monitoring, and recovery services;</li>
+<li>a 30-day reliability record covering executor, indexer, API, monitoring, and recovery behavior;</li>
+<li>versioned TypeScript and CCC packages for creating, inspecting, cancelling, and recovering automations;</li>
+<li>public transaction evidence for every supported workflow;</li>
+<li>clear user, developer, and executor documentation; and</li>
+<li>a 30-day public testnet operations report with incidents and limitations included.</li>
+</ul>
+<p><strong>Grant Amount Requested:</strong> $6,000 USD equivalent, paid in CKB at the USD value at the time of each disbursement</p>
+<p><strong>ETA to Completion:</strong> 12 weeks from disbursement of initial funding</p>
+<p><strong>CKB Wallet or Funding Address:</strong> ckb1qyqvwn96jszwwng76pm90uncye5qmkefwswscej370</p>
+<hr>
+<h2><a name="p-28232-project-introduction-3" class="anchor" href="https://talk.nervos.org#p-28232-project-introduction-3" aria-label="Heading link"></a>Project Introduction</h2>
+<p><strong>What problem are we solving?</strong></p>
+<p>A Nervos DAO depositor who wants to spend the compensation and keep the original amount deposited has to manage two transactions across a maturity period. Missing the intended withdrawal window can mean waiting another DAO cycle. The same need to act when a transaction becomes eligible applies to scheduled payments and to each run of a recurring payment.</p>
+<p>CKB scripts can reject an invalid transaction, but the chain does not watch for the right moment, build the transaction, pay its network fee, submit it, or retry it after a failure. Users and applications therefore depend on reminders or application-specific bots. A failed bot can leave an eligible harvest or payment unfinished.</p>
+<p><strong>What this addresses.</strong></p>
+<p>CKAutomata separates payment authority from transaction submission. The user approves a narrow set of rules in advance. Those rules are committed on chain, including the permitted recipient, amount, timing, executor reward, repetition limit, and owner recovery address. An executor watches for an eligible automation and submits a transaction, but CKB scripts decide whether the transaction is allowed.</p>
+<p>The executor does not receive the user’s private key and cannot change the approved payment. For scheduled and recurring payments, a selected preferred operator receives the first execution window; after the committed takeover point, any compatible executor may attempt execution. Only one can consume the live Job Cell. DAO Harvest preparation uses an approved executor set because CKB’s <code>since</code> rule can prevent an early transaction but cannot, by itself, enforce the upper edge of the preferred preparation window. The owner keeps separate stop, exit, cancellation, and recovery paths.</p>
+<h3><a name="p-28232-why-now-4" class="anchor" href="https://talk.nervos.org#p-28232-why-now-4" aria-label="Heading link"></a>Why now</h3>
+<p>Three things make this the right time to prepare a CKAutomata 1.0 testnet release:</p>
+<ul>
+<li><strong>The main workflows already work on public testnet.</strong> Users can create and inspect DAO Harvest, scheduled, and recurring automations through a CCC-connected wallet. The contracts and deployment manifests are public.</li>
+<li><strong>DAO Harvest has a clear user problem.</strong> Nervos DAO withdrawal requires two transactions separated by a maturity period. Automating the timing, compensation payout, and re-deposit removes a repeated manual task without changing the DAO’s consensus rules.</li>
+<li><strong>The required rebuild is now well defined.</strong> The existing implementation provides working reference flows, while the grant can focus on rebuilding the protocol boundaries, application services, website, user journeys, operational tooling, packages, and release evidence as one coherent product.</li>
+</ul>
+<hr>
+<h2><a name="p-28232-team-roles-5" class="anchor" href="https://talk.nervos.org#p-28232-team-roles-5" aria-label="Heading link"></a>Team &amp; Roles</h2>
+<ul>
+<li><strong>Name / Handle:</strong> Ibrahim Habeeb Olawale (<code>Hallab</code>)</li>
+<li><strong>Role:</strong> Solo developer covering smart contracts, SDK, frontend, and design.</li>
+<li><strong>Relevant work:</strong> Built the current CKAutomata monorepo, its CKB testnet contracts, CCC wallet flows, API and indexer, executor services, recovery tools, automated tests, and public frontend.</li>
+<li><strong>Why CKB:</strong> CKB’s Cell model allows each automation to be a visible on-chain object with fixed rules and recoverable capacity. Scripts can validate the payment, executor reward, remaining funds, and successor automation together, while <code>since</code> provides a consensus-enforced not-before rule.</li>
+</ul>
+<p><strong>Links:</strong></p>
+<ul>
+<li>GitHub profile: <a href="https://github.com/Hallab7" rel="noopener nofollow ugc">github.com/Hallab7</a></li>
+<li>CKAutomata repository: <a href="https://github.com/Hallab7/ckb-automata" rel="noopener nofollow ugc">github.com/Hallab7/ckb-automata</a></li>
+<li>CKAutomata introduction on Nervos Talk: <a href="https://talk.nervos.org/t/introducing-ckautomata-payment-automation-and-nervos-dao-harvest-on-ckb/10813">Introducing CKAutomata: Payment Automation and Nervos DAO Harvest on CKB</a></li>
+<li>CKAutomata update on what changed after the introduction: <a href="https://talk.nervos.org/t/ckautomata-update-what-changed-after-the-dao-harvest-reviews/11420">CKAutomata update: What changed after the DAO Harvest reviews</a></li>
+<li>NervDAO review: <a href="https://github.com/ckb-devrel/NervDAO/issues/30" rel="noopener nofollow ugc">Proposal: Integrate CKAutomata DAO Harvest into NervDAO Testnet</a></li>
+<li>CKBuilder review: <a href="https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/43" rel="noopener nofollow ugc">CKAutomata: payment automation and Nervos DAO Harvest on CKB</a></li>
+<li>Live testnet application: <a href="https://ckb-automata.vercel.app/" rel="noopener nofollow ugc">ckb-automata.vercel.app</a> The applicant will implement, review, deploy, and maintain the funded project. Review findings, tests, release evidence, and known limitations will be published. A separate independent professional audit remains a future requirement before any mainnet release and is not included in this grant.</li>
+<li>How CKAutomata works: <a href="https://ckb-automata.vercel.app/how-it-works" rel="noopener nofollow ugc">ckb-automata.vercel.app/how-it-works</a></li>
+</ul>
+<hr>
+<h2><a name="p-28232-current-status-6" class="anchor" href="https://talk.nervos.org#p-28232-current-status-6" aria-label="Heading link"></a>Current Status</h2>
+<ul>
+<li><strong>Live on CKB testnet.</strong> The web application supports DAO Harvest, one-time scheduled payments, finite recurring payments, automation details, activity history, cancellation, exit, and recovery flows.</li>
+<li><strong>Wallet approval through CCC.</strong> The browser completes wallet inputs, change, network fee, signing, and submission. CKAutomata checks the completed transaction against the reviewed intent before requesting approval.</li>
+<li><strong>Versioned deployment manifests record the live contract identities.</strong> The public manifests cover the shared payment contracts and the separately deployed DAO Harvest V3 job, policy, vault, and compensation scripts, with source revisions, code hashes, dependencies, and binary digests.</li>
+<li><strong>Two project-operated executor services are deployed.</strong> They support the current testnet workflows, but they are not independent operators because both are controlled by the applicant.</li>
+<li><strong>Owner recovery is separate from normal execution.</strong> Recovery tooling reads public chain data and does not require the hosted API, database, Redis instance, or executor services to construct the owner’s unsigned transaction. The funded work will publish broadcast evidence for the supported owner paths.</li>
+<li><strong>Automated verification exists across the stack.</strong> The repository contains native CKB contract tests, generated-schema checks, transaction-builder tests, API and executor integration tests, recovery tests, browser tests, accessibility checks, reproducible contract-build checks, and secret scanning.</li>
+<li><strong>The current release remains testnet-only.</strong> It has not received an independent security audit, both hosted executors share one project owner, free hosting can introduce cold starts, and there is not yet a published 30-day operations report.</li>
+</ul>
+<p>Current deployment evidence:</p>
+<ul>
+<li>Base contract deployment: <a href="https://pudge.explorer.nervos.org/transaction/0xef471574d2f58c38d3e9d9380d98f853c9bcf5388730a767ac6f1ff35ab8cc64" rel="noopener nofollow ugc"><code>0xef471574d2f58c38d3e9d9380d98f853c9bcf5388730a767ac6f1ff35ab8cc64</code></a></li>
+<li>DAO Harvest V3 immutable contract deployment: <a href="https://pudge.explorer.nervos.org/transaction/0xb346d51ad64ec9464e2449a500c065dc6c266afee209f86e9c7e1efe5b3a5ad5" rel="noopener nofollow ugc"><code>0xb346d51ad64ec9464e2449a500c065dc6c266afee209f86e9c7e1efe5b3a5ad5</code></a></li>
+<li>DAO Harvest V3 release manifest: <a href="https://github.com/Hallab7/ckb-automata/blob/main/deploy/manifests/dao-harvest-v3-testnet-v0.3.0.json" rel="noopener nofollow ugc"><code>dao-harvest-v3-testnet-v0.3.0.json</code></a></li>
+<li>Versioned manifests: <a href="https://github.com/Hallab7/ckb-automata/tree/main/deploy/manifests" rel="noopener nofollow ugc"><code>deploy/manifests</code></a></li>
+</ul>
+<hr>
+<h2><a name="p-28232-application-design-7" class="anchor" href="https://talk.nervos.org#p-28232-application-design-7" aria-label="Heading link"></a>Application Design</h2>
+<p>This section explains how CKAutomata works and what the grant will strengthen.</p>
+<h3><a name="p-28232-h-61-functional-overview-8" class="anchor" href="https://talk.nervos.org#p-28232-h-61-functional-overview-8" aria-label="Heading link"></a>6.1 Functional Overview</h3>
+<h4><a name="p-28232-nervos-dao-harvest-9" class="anchor" href="https://talk.nervos.org#p-28232-nervos-dao-harvest-9" aria-label="Heading link"></a>Nervos DAO Harvest</h4>
+<ol>
+<li><strong>Choose the original amount.</strong> The user chooses the exact CKB amount that should remain in Nervos DAO.</li>
+<li><strong>Choose the compensation address and number of harvests.</strong> The user selects where earned compensation will go and approves a fixed number of cycles.</li>
+<li><strong>Review and approve once.</strong> The wallet displays the original amount, executor rewards, estimated network costs, recoverable reserve, and owner recovery rules before signing the setup transaction.</li>
+<li><strong>Prepare the withdrawal.</strong> Near the appropriate DAO boundary, an approved executor submits the first withdrawal transaction. It cannot change the principal or compensation address.</li>
+<li><strong>Wait for normal DAO maturity.</strong> CKAutomata cannot shorten or bypass the Nervos DAO waiting rule.</li>
+<li><strong>Claim, pay compensation, and re-deposit.</strong> A compatible executor submits the mature claim. The earned compensation goes to the chosen address and the exact original amount enters a new DAO deposit.</li>
+<li><strong>Repeat only as approved.</strong> Another cycle is created only when the user approved remaining harvests. The owner can stop future cycles, exit, or use the recovery path.</li>
+</ol>
+<h4><a name="p-28232-scheduled-payment-10" class="anchor" href="https://talk.nervos.org#p-28232-scheduled-payment-10" aria-label="Heading link"></a>Scheduled Payment</h4>
+<p>The user selects one CKB amount, one recipient, one refund address, one future date and time, and whether the amount should be paid to the recipient or returned to the refund address. The selected outcome cannot be accepted before the on-chain lower bound. When it becomes eligible, any compatible executor can submit that fixed outcome. The owner may cancel or recover the live automation through the approved wallet.</p>
+<h4><a name="p-28232-recurring-payment-11" class="anchor" href="https://talk.nervos.org#p-28232-recurring-payment-11" aria-label="Heading link"></a>Recurring Payment</h4>
+<p>The user selects one recipient, a fixed amount per payment, the first payment time, the interval, and a finite number of payments. Each successful transaction pays the recipient and creates exactly one successor with fewer remaining payments and a lower remaining budget. The executor cannot add runs, change the recipient, or increase the amount.</p>
+<h3><a name="p-28232-h-62-architecture-design-12" class="anchor" href="https://talk.nervos.org#p-28232-h-62-architecture-design-12" aria-label="Heading link"></a>6.2 Architecture &amp; Design</h3>
+<p><strong>On-chain components:</strong></p>
+<ul>
+<li><strong>Job Lock.</strong> Holds the common automation identity, timing, reward, remaining budget, sequence, and owner recovery commitment.</li>
+<li><strong>Deadline Policy.</strong> Restricts a one-time scheduled payment to its approved outcome.</li>
+<li><strong>Recurring Policy.</strong> Restricts each payment and the single permitted successor automation.</li>
+<li><strong>Harvest Vault Lock.</strong> Protects the exact DAO principal and binds it to the approved Harvest job.</li>
+<li><strong>DAO Harvest Policy.</strong> Verifies preparation, maturity, compensation destination, preserved principal, cycle count, rewards, and owner actions.</li>
+</ul>
+<p><strong>Off-chain components:</strong></p>
+<ul>
+<li><strong>Web application and CCC integration.</strong> Builds the user’s request, completes the transaction with the connected wallet, verifies the final transaction, and requests the signature.</li>
+<li><strong>API and indexer.</strong> Present chain-derived automation state, pagination, activity, and transaction evidence. They are a read layer, not an authorization source.</li>
+<li><strong>Executor.</strong> Discovers eligible jobs, constructs and simulates constrained transactions, supplies its own fee input, submits the transaction, and tracks confirmation, conflict, drop, and reorg outcomes.</li>
+<li><strong>PostgreSQL, Redis, and BullMQ.</strong> Support the read model and durable work queues. An outage may delay execution, but it cannot authorize a different payment.</li>
+<li><strong>Recovery CLI and owner UI.</strong> Build owner-authorized stop, exit, cancellation, and recovery transactions from public chain evidence.</li>
+</ul>
+<p>The grant will stabilize and version the existing TypeScript packages rather than rewrite the executor in another language. The intended public package surface is:</p>
+<pre><code class="lang-plaintext">@ckb-automata/core       schemas, job identity, states, receipts, and invariants
+@ckb-automata/ccc        CCC transaction and wallet helpers
+@ckb-automata/adapters   supported policy builders and inspectors
+@ckb-automata/testing    fixtures and adversarial integration helpers
+</code></pre>
+<p><strong>Key CKB features used:</strong> Cell model, Lock and Type Scripts, Molecule encoding, header dependencies, Nervos DAO rules, absolute epoch and timestamp <code>since</code> values, CKB-VM, and CCC transaction tooling.</p>
+<p><strong>Open-source commitment:</strong> the contracts, schemas, SDK packages, executor, API, web application, deployment manifests, tests, and documentation are published under the repository’s MIT License and will remain public.</p>
+<h3><a name="p-28232-h-63-design-rationale-13" class="anchor" href="https://talk.nervos.org#p-28232-h-63-design-rationale-13" aria-label="Heading link"></a>6.3 Design Rationale</h3>
+<p><strong>Policy-constrained execution instead of wallet custody.</strong> A normal payment bot holds a wallet key and can send anything that key controls. CKAutomata gives the executor permission to submit only a transaction that satisfies the user’s on-chain policy.</p>
+<p><strong>Funded Job Cells instead of future wallet debits.</strong> Scheduled and recurring payments are funded when they are created. An automation is not an unlimited permission to withdraw from the user’s wallet later.</p>
+<p><strong>Chain state instead of database state.</strong> The live Cell, its scripts, and canonical block headers are authoritative. Dashboard records and executor receipts help users understand events but cannot override the chain.</p>
+<p><strong>Open execution where timing is safe.</strong> Scheduled payments, recurring payments, and eligible Harvest fallback claims can be submitted by compatible executors after their committed takeover conditions. Harvest preparation is limited to a committed executor set because a malicious late preparation could make the user miss the intended DAO window.</p>
+<p><strong>Explicit owner escape paths.</strong> Service failure must not turn into permanent dependence on CKAutomata. The owner can cancel, stop, exit, or recover according to the current on-chain state.</p>
+<p><strong>Tradeoff.</strong> CKB’s <code>since</code> rule enforces a lower bound, not an exact execution time or general upper bound. CKAutomata can prevent early execution, but availability still depends on at least one willing executor. The interface and documentation will state this directly.</p>
+<h3><a name="p-28232-h-64-fee-model-and-sustainability-14" class="anchor" href="https://talk.nervos.org#p-28232-h-64-fee-model-and-sustainability-14" aria-label="Heading link"></a>6.4 Fee Model and Sustainability</h3>
+<p>CKAutomata does not take custody of the payment and does not receive the automation reward upfront.</p>
+<ol>
+<li><strong>Executor reward.</strong> The user funds a fixed reward inside the Job Cell when the automation is created. It is paid atomically to the executor whose valid transaction succeeds. A failed or conflicting transaction cannot claim the reward.</li>
+<li><strong>Network fees.</strong> The user’s wallet pays the setup transaction fee. For later automated actions, the executor supplies the fee input and decides whether the fixed reward covers its cost.</li>
+<li><strong>Recoverable value.</strong> Unused executor rewards and the recoverable automation reserve remain available through the approved owner return or recovery path. Spent network fees are not recoverable.</li>
+<li><strong>No protocol token.</strong> The funded release does not introduce staking, slashing, or a CKAutomata token.</li>
+<li><strong>Long-term sustainability.</strong> The open executor can earn posted rewards. Future managed hosting, monitoring, and integration support may be offered as optional services, while the core contracts, packages, and self-hosted executor remain open.</li>
+</ol>
+<hr>
+<h2><a name="p-28232-key-benefits-for-ckb-15" class="anchor" href="https://talk.nervos.org#p-28232-key-benefits-for-ckb-15" aria-label="Heading link"></a>Key Benefits for CKB</h2>
+<ul>
+<li><strong>Easier access to earned Nervos DAO compensation.</strong> Depositors can collect compensation at their chosen address and return the original amount to Nervos DAO in the same mature claim transaction, following the DAO’s existing rules.</li>
+<li><strong>Non-custodial payment automation.</strong> Users approve bounded payment rules without handing a service their wallet key.</li>
+<li><strong>Reusable infrastructure for CKB applications.</strong> Applications can reuse job discovery, execution, rewards, retries, receipts, and recovery instead of building a private bot for every workflow.</li>
+<li><strong>Open executor participation.</strong> Compatible operators can compete for supported jobs, reducing dependence on one hosted watcher where the policy permits open execution.</li>
+<li><strong>CKB-native design.</strong> Job Cells, scripts, <code>since</code>, header dependencies, and atomic state transitions are used directly rather than hiding the system behind a centralized scheduler.</li>
+<li><strong>Public reliability evidence.</strong> The funded work produces transaction links, review findings, incident history, performance measurements, and recovery drills that the community can verify.</li>
+<li><strong>A safer path toward mainnet.</strong> The proposal creates the review and operations evidence needed for a later mainnet decision without presenting testnet success as a mainnet audit.</li>
+</ul>
+<hr>
+<h2><a name="p-28232-detailed-deliverables-milestones-16" class="anchor" href="https://talk.nervos.org#p-28232-detailed-deliverables-milestones-16" aria-label="Heading link"></a>Detailed Deliverables &amp; Milestones</h2>
+<h3><a name="p-28232-initial-funding-17" class="anchor" href="https://talk.nervos.org#p-28232-initial-funding-17" aria-label="Heading link"></a>Initial Funding</h3>
+<ul>
+<li><strong>ETA:</strong> Week 0</li>
+<li><strong>Budget:</strong> $1,500 USD (25%)</li>
+<li><strong>Deliverables:</strong>
+<ul>
+<li>proposal accepted;</li>
+<li>public 12-week roadmap and issue board published;</li>
+<li>CKAutomata 1.0 product scope, architecture, threat model, supported protocol versions, and acceptance criteria frozen;</li>
+<li>website, domain, backend, executor, SDK, and deployment rebuild plan published;</li>
+<li>baseline deployment, test, limitation, and recovery evidence published; and</li>
+<li>the existing MIT License and contribution policy confirmed in the release documentation.</li>
+</ul>
+</li>
+</ul>
+<h3><a name="p-28232-milestone-1-protocol-transaction-and-recovery-rebuild-18" class="anchor" href="https://talk.nervos.org#p-28232-milestone-1-protocol-transaction-and-recovery-rebuild-18" aria-label="Heading link"></a>Milestone 1: Protocol, Transaction, and Recovery Rebuild</h3>
+<ul>
+<li><strong>ETA:</strong> Weeks 1-4</li>
+<li><strong>Budget:</strong> $1,500 USD (25%)</li>
+<li><strong>Deliverables:</strong>
+<ul>
+<li>Job Lock, DAO Harvest V3, scheduled-payment, recurring-payment, and owner-operation implementations reviewed against their specifications and rebuilt where required;</li>
+<li>versioned Molecule schemas and generated Rust and TypeScript bindings;</li>
+<li>updated threat model for executor authorization, late Harvest preparation, value conservation, recurring successors, cancellation, exit, and recovery;</li>
+<li>property, mutation, malformed-input, capacity, and CKB-VM cycle tests for the supported scripts;</li>
+<li>applicant-led review of consensus-critical contracts, transaction builders, wallet verification, and recovery paths;</li>
+<li>public review findings, implemented fixes, and regression tests; and</li>
+<li>reproducible release manifests with source revision, code hashes, cell deps, and binary hashes.</li>
+</ul>
+</li>
+</ul>
+<h3><a name="p-28232-milestone-2-application-website-and-service-rebuild-19" class="anchor" href="https://talk.nervos.org#p-28232-milestone-2-application-website-and-service-rebuild-19" aria-label="Heading link"></a>Milestone 2: Application, Website, and Service Rebuild</h3>
+<ul>
+<li><strong>ETA:</strong> Weeks 5-8</li>
+<li><strong>Budget:</strong> $1,500 USD (25%)</li>
+<li><strong>Deliverables:</strong>
+<ul>
+<li>rebuilt and hardened API, indexer, executor, queue, monitoring, and recovery services for all three automation workflows;</li>
+<li>improved CKAutomata website covering onboarding, creation, review, wallet approval, automation status, activity, cancellation, and recovery in clear language;</li>
+<li>responsive desktop and mobile experiences, accessibility checks, error states, loading states, and browser-based end-to-end tests;</li>
+<li>acquisition, configuration, and deployment of a dedicated CKAutomata domain;</li>
+<li>versioned executor tooling that can operate directly from CKB without treating the hosted CKAutomata read API as an authorization source;</li>
+<li>bounded retry, contention, dropped-transaction, confirmation, and reorg handling;</li>
+<li>public health, queue age, index lag, execution latency, and failure metrics;</li>
+<li>owner recovery drills for scheduled, recurring, deposited DAO, withdrawing DAO, and mature DAO states;</li>
+<li>deployment, key-rotation, pause, upgrade, rollback, and incident runbooks; and</li>
+<li>start of the uninterrupted 30-day public testnet observation period.</li>
+</ul>
+</li>
+</ul>
+<h3><a name="p-28232-milestone-3-public-ckautomata-10-testnet-release-and-evidence-20" class="anchor" href="https://talk.nervos.org#p-28232-milestone-3-public-ckautomata-10-testnet-release-and-evidence-20" aria-label="Heading link"></a>Milestone 3: Public CKAutomata 1.0 Testnet Release and Evidence</h3>
+<ul>
+<li><strong>ETA:</strong> Weeks 9-12</li>
+<li><strong>Budget:</strong> $1,500 USD (25%)</li>
+<li><strong>Deliverables:</strong>
+<ul>
+<li>one complete public DAO Harvest cycle covering setup, preparation, maturity, compensation payout, and re-deposit, with decoded value-conservation evidence;</li>
+<li>public successful and owner-cancelled or recovered examples for scheduled and recurring payments;</li>
+<li>versioned core, CCC, adapter, and testing packages with generated API documentation;</li>
+<li>integration example showing how another CKB application can create and inspect a constrained job;</li>
+<li>complete user, developer, executor, incident, and recovery documentation;</li>
+<li>30 consecutive days of public testnet operation, including downtime and failed attempts rather than resetting the measurement;</li>
+<li>final economics report covering occupied capacity, executor rewards, network fees, and hosting costs;</li>
+<li>closure and regression coverage for all critical and high-severity findings identified during the applicant’s review; and</li>
+<li>tagged CKAutomata 1.0 testnet release and final report mapping every promised deliverable to public evidence.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Acceptance criteria for every milestone:</strong></p>
+<p>Each milestone closes only when (a) the named on-chain or application artifact is deployed at a published testnet address or public URL, (b) the corresponding GitHub PR is merged into the CKAutomata repository, and (c) a designated reviewer posts an approval comment on the proposal thread. Reviewer designations will be confirmed during the discussion phase.</p>
+<hr>
+<h2><a name="p-28232-budget-breakdown-21" class="anchor" href="https://talk.nervos.org#p-28232-budget-breakdown-21" aria-label="Heading link"></a>Budget Breakdown</h2>
+<p>The <strong>$6,000 USD equivalent</strong> funds 12 weeks of focused work to rebuild CKAutomata into a coherent, usable, and maintainable testnet product. DAO Harvest remains protocol V3; the 1.0 label refers to the complete application release and public package surface.</p>
+<p><strong>Product development and rebuild: $4,600</strong></p>
+<ul>
+<li>Protocol, transaction-builder, wallet-verification, and owner-recovery rebuild and review: <strong>$1,400</strong>.</li>
+<li>API, indexer, executor, queues, monitoring, deployment, and operational tooling: <strong>$1,400</strong>.</li>
+<li>Website and user-experience improvements, SDK packaging, browser testing, and release tooling: <strong>$1,800</strong>.</li>
+</ul>
+<p><strong>Infrastructure, domain, and testnet operations: $800</strong></p>
+<ul>
+<li>Dedicated domain acquisition and configuration, application hosting, API and database services, queues, monitoring, RPC and indexer access, executor operation, testnet transactions, and the 30-day public observation period.</li>
+</ul>
+<p><strong>Testing, documentation, and community reporting: $600</strong></p>
+<ul>
+<li>Test expansion, user guides, protocol specifications, SDK and operator documentation, milestone reports, public incident reporting, and the final evidence report.</li>
+</ul>
+<p><strong>Security audit: $0</strong></p>
+<p>No formal third-party audit is included in this proposal. The Type Scripts are small and single-purpose; the initial deployment uses internal testing plus public community review during the testnet phase.</p>
+<p><strong>Total: $6,000</strong></p>
+<p>Project management is absorbed into development. The request funds the rebuild and new deliverables described above, not reimbursement for work already completed. Material movement between budget categories will be disclosed before expenditure and will not increase the total request.</p>
+<hr>
+<h2><a name="p-28232-out-of-scope-future-funding-needs-22" class="anchor" href="https://talk.nervos.org#p-28232-out-of-scope-future-funding-needs-22" aria-label="Heading link"></a>Out-of-Scope / Future Funding Needs</h2>
+<p>The following are deliberately outside this grant:</p>
+<ul>
+<li>CKB mainnet deployment or promotion as a production financial service;</li>
+<li>a comprehensive formal mainnet security audit;</li>
+<li>custody of user or application private keys;</li>
+<li>guaranteed execution at an exact time;</li>
+<li>unlimited recurring permission to debit a wallet;</li>
+<li>arbitrary API, website, price, or oracle conditions;</li>
+<li>xUDT, stablecoin, Fiber, cross-chain, or bridge automation;</li>
+<li>lending liquidations, unrestricted vaults, or subjective dispute decisions;</li>
+<li>executor staking, slashing, governance, or a protocol token;</li>
+<li>mobile applications and paid marketing; and</li>
+<li>long-term hosted-service guarantees beyond the maintenance commitment below.</li>
+</ul>
+<hr>
+<h2><a name="p-28232-risk-mitigation-23" class="anchor" href="https://talk.nervos.org#p-28232-risk-mitigation-23" aria-label="Heading link"></a>Risk &amp; Mitigation</h2>
+<ul>
+<li><strong>Missing a DAO preparation window.</strong> CKB <code>since</code> prevents early execution but does not enforce the preferred upper boundary. DAO Harvest V3 limits preparation to a committed executor set, uses a cutoff and rollover scheduler, monitors the window, and keeps an owner exit path. A missed window delays the harvest; it must not redirect the principal.</li>
+<li><strong>Executor or hosted-service outage.</strong> After the committed takeover conditions, scheduled, recurring, and eligible Harvest fallback transactions can be submitted by another compatible executor. The rebuild improves watcher reliability, documents deployable executor tooling, and tests owner recovery without the hosted API, database, or queue.</li>
+<li><strong>Contract or transaction-builder defect.</strong> Versioned immutable deployments, reproducible builds, applicant-led review, adversarial tests, public findings, and no mainnet claim reduce the risk. A separate independent audit remains required before mainnet.</li>
+<li><strong>Executor reward is uneconomic.</strong> Operators may reject jobs that do not cover their fee and operating cost. The final report will publish measured costs and recommended reward ranges rather than promise execution at every price.</li>
+<li><strong>Reorg, conflicting spend, or stale index data.</strong> Executors re-read canonical live cells and headers, simulate before submission, and track confirmed state. API rows and signed receipts never override CKB.</li>
+<li><strong>Insufficient executor availability.</strong> Public operator tooling, direct chain discovery, takeover behavior, monitoring, and recovery paths reduce dependence on one hosted process, while the product clearly avoids promising exact-time execution.</li>
+<li><strong>Solo-developer continuity.</strong> Public specifications, issue tracking, versioned packages, reproducible deployment, tests, and operator documentation reduce dependence on undocumented knowledge.</li>
+<li><strong>Low user adoption.</strong> The funded acceptance criteria measure technical and operational delivery, not inflated dashboard counts. Usage and feedback will be reported separately and will guide any later mainnet request.</li>
+<li><strong>CKB price volatility.</strong> Each disbursement is denominated in USD equivalent and converted to CKB using the Community Fund’s accepted method at payment time.</li>
+</ul>
+<p><strong>Maintenance commitment:</strong> CKAutomata 1.0 will receive six months of best-effort testnet maintenance after Milestone 3, including critical bug triage, dependency compatibility updates, documentation corrections, and reasonable operator support.</p>
+<hr>
+<h2><a name="p-28232-closing-call-to-action-24" class="anchor" href="https://talk.nervos.org#p-28232-closing-call-to-action-24" aria-label="Heading link"></a>Closing / Call to Action</h2>
+<p>CKAutomata gives Nervos DAO depositors a way to collect earned compensation and keep their original amount deposited across harvest cycles. Depositors approve the plan in their wallet, and CKB scripts enforce the payout destination, original amount, timing, approved cycle count, and recovery rules when an executor submits a transaction.</p>
+<p>This grant funds the complete product rebuild required beyond the current implementation: strengthened protocol and transaction boundaries, dependable application services, an improved website on a dedicated domain, sustained operation, public DAO Harvest cycle evidence, stable integration packages, and reproducible release documentation.</p>
+<p>The immediate result is a usable CKAutomata 1.0 testnet product led by Nervos DAO Harvest V3 and supported by scheduled and recurring CKB payments. The longer-term result is an open foundation that CKB applications can reuse when they need a valid action to happen later without giving a bot custody of their funds.</p>
+<p>Feedback is especially welcome on the DAO Harvest security boundary, executor reward model, product experience, release scope, and the evidence the community would require before considering a future mainnet release.</p>
+<hr>
+<h2><a name="p-28232-supporting-links-25" class="anchor" href="https://talk.nervos.org#p-28232-supporting-links-25" aria-label="Heading link"></a>Supporting Links</h2>
+<ul>
+<li><strong>CKAutomata repository:</strong> <a href="https://github.com/Hallab7/ckb-automata" rel="noopener nofollow ugc">github.com/Hallab7/ckb-automata</a></li>
+<li><strong>Live CKB testnet application:</strong> <a href="https://ckb-automata.vercel.app/" rel="noopener nofollow ugc">ckb-automata.vercel.app</a></li>
+<li><strong>CKAutomata introduction on Nervos Talk:</strong> <a href="https://talk.nervos.org/t/introducing-ckautomata-payment-automation-and-nervos-dao-harvest-on-ckb/10813">Introducing CKAutomata: Payment Automation and Nervos DAO Harvest on CKB</a></li>
+<li><strong>CKAutomata update on what changed after the introduction:</strong> <a href="https://talk.nervos.org/t/ckautomata-update-what-changed-after-the-dao-harvest-reviews/11420">CKAutomata update: What changed after the DAO Harvest reviews</a></li>
+<li><strong>How CKAutomata works:</strong> <a href="https://ckb-automata.vercel.app/how-it-works" rel="noopener nofollow ugc">ckb-automata.vercel.app/how-it-works</a></li>
+<li><strong>Nervos DAO deposit and withdrawal specification:</strong> <a href="https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0023-dao-deposit-withdraw/0023-dao-deposit-withdraw.md" rel="noopener nofollow ugc">RFC 23</a></li>
+<li><strong>CKB transaction <code>since</code> specification:</strong> <a href="https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0017-tx-valid-since/0017-tx-valid-since.md" rel="noopener nofollow ugc">RFC 17</a></li>
+<li><strong>CCC wallet and transaction toolkit:</strong> <a href="https://github.com/ckb-devrel/ccc" rel="noopener nofollow ugc">github.com/ckb-devrel/ccc</a></li>
+<li><strong>CKB Community Fund DAO rules and process:</strong> <a href="https://talk.nervos.org/t/ckb-community-fund-dao-rules-and-process/6874">Nervos Talk</a></li>
+<li><strong>NervDAO review:</strong> <a href="https://github.com/ckb-devrel/NervDAO/issues/30" rel="noopener nofollow ugc">Proposal: Integrate CKAutomata DAO Harvest into NervDAO Testnet</a></li>
+<li><strong>CKBuilder review:</strong> <a href="https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/43" rel="noopener nofollow ugc">CKAutomata: payment automation and Nervos DAO Harvest on CKB</a></li>
+</ul>
+            <p><small>5 posts - 4 participants</small></p>
+            <p><a href="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454</link>
+          <pubDate>Thu, 10 Dec 2026 10:09:14 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11454</guid>
+          <source url="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454.rss">[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</source>
+        </item>
         <item>
           <title>Spark Program | CKB Quantum Exposure Index: how much CKB sits behind public keys that are already on-chain</title>
           <dc:creator><![CDATA[ebubedev]]></dc:creator>
@@ -636,7 +1118,7 @@ I have been building on Nervos CKB for the past year. The Community Fund funded 
 <p>The initial implementation has demonstrated what is possible. With the community’s support, I would like to take it further and deliver something that both users and builders across the ecosystem can benefit from.</p>
 <p>I welcome your thoughts, questions and ideas.</p>
 <p>Thank you for reading.</p>
-            <p><small>2 posts - 1 participant</small></p>
+            <p><small>3 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447</link>
@@ -4214,298 +4696,6 @@ biscuit keypair
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11406</guid>
           <source url="https://talk.nervos.org/t/cid-ckb-dapp/11406.rss">CID：一款基于意图的通用 CKB Dapp 开发模型</source>
-        </item>
-        <item>
-          <title>Omiga v2 testnet preview is live — come try it and tell us what feels off</title>
-          <dc:creator><![CDATA[Oliver]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>Hi everyone,</p>
-<p>The rebuilt Omiga v2 testnet preview is now live:</p>
-<aside class="onebox allowlistedgeneric" data-onebox-src="https://v2-test.omiga.io/">
-  <header class="source">
-
-      <a href="https://v2-test.omiga.io/" target="_blank" rel="noopener nofollow ugc">v2-test.omiga.io</a>
-  </header>
-
-  <article class="onebox-body">
-    
-
-<h3><a href="https://v2-test.omiga.io/" target="_blank" rel="noopener nofollow ugc">Omiga</a></h3>
-
-
-
-  </article>
-
-  <div class="onebox-metadata">
-    
-    
-  </div>
-
-  <div style="clear: both"></div>
-</aside>
-
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/2/2a90a542d56a73795a8623beece5b69b319ad26a.png" data-download-href="https://talk.nervos.org/uploads/default/2a90a542d56a73795a8623beece5b69b319ad26a" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/2/2a90a542d56a73795a8623beece5b69b319ad26a_2_690x425.png" alt="image" data-base62-sha1="64xXeDZm4qM9lyqHXlmjgR9Z8jE" width="690" height="425" srcset="https://talk.nervos.org/uploads/default/optimized/2X/2/2a90a542d56a73795a8623beece5b69b319ad26a_2_690x425.png, https://talk.nervos.org/uploads/default/optimized/2X/2/2a90a542d56a73795a8623beece5b69b319ad26a_2_1035x637.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/2/2a90a542d56a73795a8623beece5b69b319ad26a_2_1380x850.png 2x" data-dominant-color="15161B"></a></div><p></p>
-<p>A quick note first: this is a <strong>testnet preview</strong>. It is meant for trying out the new interface and workflows, and for collecting feedback. All assets and transactions here are on testnet, so testnet assets have no real-world value. Feel free to click around and experiment, but please don’t treat this as the production mainnet release.</p>
-<p>This rebuild is much more than a visual refresh. We reworked the homepage, market, collection pages, token pages, DOB detail pages, portfolio, and transaction flows. The goal is simple:</p>
-<ul>
-<li>Make it easier to understand what you own;</li>
-<li>Make buying, selling, listing, delisting, and repricing smoother;</li>
-<li>Make the mobile experience feel designed for mobile, not just a shrunken desktop page;</li>
-<li>Make wallets and addresses less confusing.</li>
-</ul>
-<h2><a name="p-28009-important-assets-across-all-ckb-addresses-derived-from-your-evm-wallet-can-now-be-used-1" class="anchor" href="https://talk.nervos.org#p-28009-important-assets-across-all-ckb-addresses-derived-from-your-evm-wallet-can-now-be-used-1" aria-label="Heading link"></a>Important: assets across all CKB addresses derived from your EVM wallet can now be used</h2>
-<p>One improvement we especially want to highlight.</p>
-<p>If you connect Omiga with an EVM wallet such as MetaMask, the same EVM address may correspond to multiple CKB addresses, including:</p>
-<ul>
-<li>The currently recommended address;</li>
-<li>The legacy Omnilock address;</li>
-<li>The PW-Lock address.</li>
-</ul>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/e/e1953156378bd1836f722f159115959066f0c72d.png" data-download-href="https://talk.nervos.org/uploads/default/e1953156378bd1836f722f159115959066f0c72d" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/e/e1953156378bd1836f722f159115959066f0c72d_2_690x360.png" alt="image" data-base62-sha1="wbB4DsXRzGgNhqrfSnBXClxXBVP" width="690" height="360" srcset="https://talk.nervos.org/uploads/default/optimized/2X/e/e1953156378bd1836f722f159115959066f0c72d_2_690x360.png, https://talk.nervos.org/uploads/default/optimized/2X/e/e1953156378bd1836f722f159115959066f0c72d_2_1035x540.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/e/e1953156378bd1836f722f159115959066f0c72d_2_1380x720.png 2x" data-dominant-color="ECEDEA"></a></div><p></p>
-<p>Previously, Omiga only supported the recommended address. If you connected the old version with an EVM wallet, you could not operate assets held under the legacy Omnilock or PW-Lock addresses inside the app — even though those addresses were also derived from the same EVM wallet. With no practical asset manager available for these addresses today, the community urgently needs a place where assets across all of them can be viewed and managed directly in the app.</p>
-<p>In v2, these addresses are all treated as first-class citizens:</p>
-<ul>
-<li>You can view assets across all your addresses together;</li>
-<li>You can also switch to a single address and inspect it separately;</li>
-<li>CKB, tokens, and DOBs in each address can be used;</li>
-<li>Transferring, receiving, listing, delisting, repricing, and buying now handle the address scope properly.</li>
-</ul>
-<p>For example, if your tokens are in the PW-Lock address, your DOBs are in the legacy Omnilock address, and your CKB is in the recommended address, you can now manage and use them within the same wallet session. You no longer need to figure out which lock your assets are under just to operate them.</p>
-<p>We would really like people to test this part, especially if you used earlier versions of Omiga and have assets spread across different addresses.</p>
-<h2><a name="p-28009-what-you-can-try-now-2" class="anchor" href="https://talk.nervos.org#p-28009-what-you-can-try-now-2" aria-label="Heading link"></a>What you can try now</h2>
-<h3><a name="p-28009-h-1-the-new-portfolio-page-3" class="anchor" href="https://talk.nervos.org#p-28009-h-1-the-new-portfolio-page-3" aria-label="Heading link"></a>1. The new portfolio page</h3>
-<p>The portfolio page now shows:</p>
-<ul>
-<li>Estimated total asset value;</li>
-<li>CKB and token balances;</li>
-<li>Collectibles grouped by collection;</li>
-<li>Your open listings;</li>
-<li>Account activity.</li>
-</ul>
-<p>You can also paste any CKB or Bitcoin address to view its portfolio. If it is one of your own connected addresses, asset actions are enabled. For other people’s addresses, the page works in read-only watch mode.</p>
-<h3><a name="p-28009-h-2-ckb-market-transactions-4" class="anchor" href="https://talk.nervos.org#p-28009-h-2-ckb-market-transactions-4" aria-label="Heading link"></a>2. CKB market transactions</h3>
-<p>On testnet, you can already try:</p>
-<ul>
-<li>Listing, buying, delisting, and repricing DOBs;</li>
-<li>Listing, buying, delisting, and repricing xUDT / sUDT tokens;</li>
-<li>Sweeping multiple token orders by quantity;</li>
-<li>CKB transfers;</li>
-<li>Token transfers and cell merging;</li>
-<li>DOB transfers;</li>
-<li>mNFT transfers;</li>
-<li>Receive-address QR codes and copying;</li>
-<li>NervosDAO access.</li>
-</ul>
-<h3><a name="p-28009-h-3-rgb-market-5" class="anchor" href="https://talk.nervos.org#p-28009-h-3-rgb-market-5" aria-label="Heading link"></a>3. RGB++ market</h3>
-<p>After switching to the Bitcoin / RGB++ market, you can try:</p>
-<ul>
-<li>Listing, buying, and delisting RGB++ DOBs;</li>
-<li>BTC transfers;</li>
-<li>RGB++ DOB transfers;</li>
-<li>Fee-rate presets and custom fee rates;</li>
-<li>BTC available balance and RGB++ occupied balance display.</li>
-</ul>
-<p>BTC testnet confirmation times and fee estimates can be unstable. If a transaction is slow or the fee rate looks strange, please tell us anyway — we will figure out whether it is a testnet issue or something in our own product flow.</p>
-<h3><a name="p-28009-h-4-market-and-detail-pages-6" class="anchor" href="https://talk.nervos.org#p-28009-h-4-market-and-detail-pages-6" aria-label="Heading link"></a>4. Market and detail pages</h3>
-<p>The market, collection pages, token pages, and DOB detail pages have also been rebuilt:</p>
-<ul>
-<li>Browse DOBs, xUDTs, .bit accounts, mNFTs, and sUDTs;</li>
-<li>Sorting, filtering, and “only show what I own”;</li>
-<li>Floor-price and price charts;</li>
-<li>Token order books;</li>
-<li>Activity feeds;</li>
-<li>Holder lists;</li>
-<li>Collection watchlists;</li>
-<li>.bit expiry reminders;</li>
-<li>DOB traits, rarity, details, and history.</li>
-</ul>
-<h3><a name="p-28009-h-5-mobile-experience-7" class="anchor" href="https://talk.nervos.org#p-28009-h-5-mobile-experience-7" aria-label="Heading link"></a>5. Mobile experience</h3>
-<p>Mobile is not just a compressed desktop layout this time. We reworked navigation, asset rows, cards, dialogs, and transaction flows for smaller screens. Please try it on your phone, especially:</p>
-<ul>
-<li>Whether pages overflow horizontally;</li>
-<li>Whether buttons are easy to tap;</li>
-<li>Whether long numbers become cramped or distorted;</li>
-<li>Whether dialogs and transaction steps feel smooth.</li>
-</ul>
-<h2><a name="p-28009-what-is-not-finished-yet-8" class="anchor" href="https://talk.nervos.org#p-28009-what-is-not-finished-yet-8" aria-label="Heading link"></a>What is not finished yet</h2>
-<p>This is still a testnet preview, not the final production release. Some features are still missing or being polished, including:</p>
-<ul>
-<li>Leap;</li>
-<li>Some RGB++ asset operations;</li>
-<li>Compatibility for certain DOB rendering cases;</li>
-<li>Accuracy and stability of some testnet backend data and indexing.</li>
-</ul>
-<p>So if you see incorrect data, failed image rendering, slow transaction-state updates, or buttons that are not available yet, please let us know. The more issues we find on testnet, the more we can fix before the production release.</p>
-<h2><a name="p-28009-how-to-give-useful-feedback-9" class="anchor" href="https://talk.nervos.org#p-28009-how-to-give-useful-feedback-9" aria-label="Heading link"></a>How to give useful feedback</h2>
-<p>You can reply directly in this thread. To help us reproduce problems quickly, please include:</p>
-<ol>
-<li>Whether you were on desktop or mobile;</li>
-<li>Your browser and wallet, such as MetaMask, JoyID, UniSat, OKX, etc.;</li>
-<li>Whether you were using the CKB market or the Bitcoin / RGB++ market;</li>
-<li>What you clicked, what you expected to happen, and what actually happened;</li>
-<li>If convenient, a screenshot, address, or transaction hash.</li>
-</ol>
-<p>And of course: <strong>never post your private key or seed phrase</strong>.</p>
-<p>Feedback about things that merely “feel off” is also valuable, for example:</p>
-<ul>
-<li>Copy that is hard to understand;</li>
-<li>Amounts, fees, or locked CKB not being explained clearly;</li>
-<li>Multi-address switching feeling unintuitive;</li>
-<li>Too many steps in an operation;</li>
-<li>Awkward mobile layouts;</li>
-<li>Not knowing where to look first on a market page.</li>
-</ul>
-<p>This kind of feedback is just as important as bug reports. Sometimes the feature technically works, but the product does not explain itself well enough — and those are exactly the things we want to keep improving.</p>
-<h2><a name="p-28009-finally-10" class="anchor" href="https://talk.nervos.org#p-28009-finally-10" aria-label="Heading link"></a>Finally</h2>
-<p>With v2, we don’t want Omiga to be just a marketplace where assets can be traded. Trading matters, of course, but for many people the more basic questions are: Where are my assets? Can I understand what I own? And when I need to move or use them, can I actually do that? Today, the ecosystem still lacks a truly usable asset manager that covers both older and newer addresses. We want Omiga to fill that gap first: <strong>when there is nowhere else to manage your assets, there should at least be one place where you can open it, see clearly what you have, and use what is yours.</strong></p>
-<p>Please click around, try things, and tell us what feels wrong:</p>
-<aside class="onebox allowlistedgeneric" data-onebox-src="https://v2-test.omiga.io/">
-  <header class="source">
-
-      <a href="https://v2-test.omiga.io/" target="_blank" rel="noopener nofollow ugc">v2-test.omiga.io</a>
-  </header>
-
-  <article class="onebox-body">
-    
-
-<h3><a href="https://v2-test.omiga.io/" target="_blank" rel="noopener nofollow ugc">Omiga</a></h3>
-
-
-
-  </article>
-
-  <div class="onebox-metadata">
-    
-    
-  </div>
-
-  <div style="clear: both"></div>
-</aside>
-
-<p>Thanks for all the support and feedback.</p>
-            <p><small>3 posts - 2 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/omiga-v2-testnet-preview-is-live-come-try-it-and-tell-us-what-feels-off/11405">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/omiga-v2-testnet-preview-is-live-come-try-it-and-tell-us-what-feels-off/11405</link>
-          <pubDate>Wed, 02 Dec 2026 02:38:31 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11405</guid>
-          <source url="https://talk.nervos.org/t/omiga-v2-testnet-preview-is-live-come-try-it-and-tell-us-what-feels-off/11405.rss">Omiga v2 testnet preview is live — come try it and tell us what feels off</source>
-        </item>
-        <item>
-          <title>Title: Spark Program | PagePay: pay only for the pages that actually print, settled per page over Fiber</title>
-          <dc:creator><![CDATA[Rendevor]]></dc:creator>
-          <category>Spark Program</category>
-          <description><![CDATA[
-            <h2><a name="p-28007-h-1-project-overview-1" class="anchor" href="https://talk.nervos.org#p-28007-h-1-project-overview-1" aria-label="Heading link"></a>1. Project Overview</h2>
-<p>PagePay is an open-source, self-custodial kit that lets any shared printer (library, coworking space, university, print shop) charge per page over Fiber Network. Each page is paid with a Fiber hold invoice that only settles when the printer confirms that page was printed. Jams, misprints and cancelled pages are never charged, with no refunds, disputes or operator action needed.</p>
-<p>Repo: <code>github.com/Rendevor-ling/pagepay</code> (MIT)<br>
-Category: technical prototype + small user validation<br>
-Network: CKB devnet (working) → Fiber testnet (funded work)</p>
-<h2><a name="p-28007-h-2-team-2" class="anchor" href="https://talk.nervos.org#p-28007-h-2-team-2" aria-label="Heading link"></a>2. Team</h2>
-<p>Rendevor-ling: software engineer (full-stack Web3, AI engineering), TypeScript and Python. Built the current PagePay prototype on FNN v0.9.0 + CCC.<br>
-Contact: Discord <code>&lt;your handle&gt;</code> · Email <code>&lt;your email&gt;</code></p>
-<h2><a name="p-28007-h-3-background-the-problem-3" class="anchor" href="https://talk.nervos.org#p-28007-h-3-background-the-problem-3" aria-label="Heading link"></a>3. Background: the problem</h2>
-<p>Shared printing worldwide runs on prepaid credit, cash or card minimums. Users pay up front, and when a page jams or misprints, getting money back means arguing with staff or losing it. Operators spend time on reconciliation and disputes. Card fees make per-page pricing (often a few cents) uneconomical.</p>
-<p>Fiber makes a better model possible: instant, near-zero-fee payments, where a payment can be held and only settled when the service is actually delivered. Fiber’s 2026 outlook asks for “concrete references” that clearly demonstrate its advantages in high-frequency, low-latency scenarios. PagePay is meant to be one: a real service where Fiber’s properties are the product, not a checkout button bolted on.</p>
-<h2><a name="p-28007-h-4-solution-4" class="anchor" href="https://talk.nervos.org#p-28007-h-4-solution-4" aria-label="Heading link"></a>4. Solution</h2>
-<ul>
-<li>The user opens the printer’s page (QR/link), uploads a PDF and sees the price per page.</li>
-<li>For every page, the operator’s node issues a Fiber <strong>hold invoice</strong> (sha256). The user’s own node pays it, and the funds are held, not settled.</li>
-<li>Printing starts only once every page is held, so the operator never prints unpaid pages.</li>
-<li>When the printer confirms page N printed, invoice N is settled. On jam, failure, cancel or timeout, it is cancelled and the user is never charged.</li>
-<li>The operator dashboard shows pages printed, pages failed (auto-uncharged) and earnings, reconciled against printer state, not manual logs.</li>
-</ul>
-<p>Self-custody: users pay from their own Fiber node. The operator never holds user keys or funds. When in doubt, the user isn’t charged.</p>
-<h2><a name="p-28007-h-5-current-state-already-built-before-funding-5" class="anchor" href="https://talk.nervos.org#p-28007-h-5-current-state-already-built-before-funding-5" aria-label="Heading link"></a>5. Current State (already built, before funding)</h2>
-<p>Working end-to-end prototype on a local CKB + Fiber devnet (offckb, CKB v0.208.0, FNN v0.9.0):</p>
-<ul>
-<li>Operator daemon with a per-page state machine (invoiced → held → settled / cancelled). Each transition is a single compare-and-set, so a page settles at most once and never after cancellation.</li>
-<li>Printer adapters: SimulatedPrinter (reproducible demo) and CupsPrinter (real printers, best-effort).</li>
-<li>Web client, operator dashboard, and <code>npm run demo</code>: a 5-page job where page 3 jams. 4 invoices settle, page 3 is cancelled, and balances move by exactly 4 × price. A JSON report (invoice hashes, statuses, timings, funding tx) is written to <code>reports/</code>.</li>
-<li>Unit tests (settle-on-success, cancel-on-failure/timeout, no double settle, pricing) + a devnet integration test. CKB-side lookups use CCC.</li>
-</ul>
-<p>Reproduce: <code>npm install</code> → <code>npm run devnet</code> → <code>npm run demo</code> (Node ≥ 22.13)</p>
-<h2><a name="p-28007-h-6-existing-work-differentiation-6" class="anchor" href="https://talk.nervos.org#p-28007-h-6-existing-work-differentiation-6" aria-label="Heading link"></a>6. Existing Work &amp; Differentiation</h2>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Project</th>
-<th>What it does</th>
-<th>How PagePay differs</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>MeterNet</td>
-<td>Continuous pay-per-MB Wi-Fi</td>
-<td>PagePay meters discrete jobs and settles on device-confirmed completion via hold invoices, not a continuous stream</td>
-</tr>
-<tr>
-<td>FiberVPN</td>
-<td>Pay-per-hour tunnels</td>
-<td>Same difference: time-based vs proof-of-delivery per unit</td>
-</tr>
-<tr>
-<td>fiber-checkout / FiberFlow</td>
-<td>Generic checkout components</td>
-<td>PagePay is not a checkout. Payment is bound to physical delivery of each unit</td>
-</tr>
-<tr>
-<td>EasyO</td>
-<td>Pay-to-QR bridge</td>
-<td>QR only starts the job. Settlement logic is per page, against printer state</td>
-</tr>
-</tbody>
-</table>
-</div><h2><a name="p-28007-h-7-what-the-grant-funds-5-weeks-7" class="anchor" href="https://talk.nervos.org#p-28007-h-7-what-the-grant-funds-5-weeks-7" aria-label="Heading link"></a>7. What the grant funds (5 weeks)</h2>
-<ul>
-<li>Week 1: Run the full flow on Fiber <strong>testnet</strong> (two FNN nodes + faucet), publish real testnet invoice/channel records.</li>
-<li>Week 2: <strong>In-browser user wallet with fiber-js</strong> (testnet), so users pay from a node running in their own browser, with nothing to install.</li>
-<li>Week 3: Harden the real <strong>CUPS printer</strong> adapter (page-level confirmation on common printers), multi-hop payment via public Fiber nodes, setup guide for operators.</li>
-<li>Week 4: Pilot with 2–3 shared printers and 30+ users on testnet.</li>
-<li>Week 5: Pilot report + completion report on Nervos Talk.</li>
-</ul>
-<p>Out of scope: mainnet, fiat on-ramps, multi-printer routing, colour/duplex pricing tiers.</p>
-<h2><a name="p-28007-h-8-hypotheses-tested-in-the-pilot-8" class="anchor" href="https://talk.nervos.org#p-28007-h-8-hypotheses-tested-in-the-pilot-8" aria-label="Heading link"></a>8. Hypotheses (tested in the pilot)</h2>
-<ul>
-<li>H1: ≥95% of per-page payments settle in under 3 seconds after the page prints.</li>
-<li>H2: 100% of failed/jammed pages are left unsettled automatically, with zero operator action.</li>
-<li>H3: ≥60% of test users say they’d prefer this over prepaid credit or cash if it ran on mainnet.</li>
-</ul>
-<h2><a name="p-28007-h-9-budget-1000-paid-in-ckb-9" class="anchor" href="https://talk.nervos.org#p-28007-h-9-budget-1000-paid-in-ckb-9" aria-label="Heading link"></a>9. Budget: $1,000 (paid in CKB)</h2>
-<ul>
-<li>Testnet + fiber-js wallet + CUPS hardening (weeks 1–3): $650</li>
-<li>User validation (week 4): $250 (paper/toner, small operator stipends, tester data)</li>
-<li>Pilot report &amp; documentation (week 5): $100</li>
-</ul>
-<h2><a name="p-28007-h-10-deliverables-how-to-verify-10" class="anchor" href="https://talk.nervos.org#p-28007-h-10-deliverables-how-to-verify-10" aria-label="Heading link"></a>10. Deliverables &amp; How to Verify</h2>
-<ol>
-<li>Testnet run: <code>npm run demo:testnet</code> + published testnet invoice/channel records.</li>
-<li>fiber-js browser wallet: open the web app, fund from faucet, print a document, check the per-page charges.</li>
-<li>Real-printer guide: follow it on any CUPS printer, then pull paper mid-job and confirm the remaining pages aren’t charged.</li>
-<li>Pilot report with H1–H3 results, raw data export and user feedback.</li>
-</ol>
-<h2><a name="p-28007-h-11-ckb-fiber-alignment-11" class="anchor" href="https://talk.nervos.org#p-28007-h-11-ckb-fiber-alignment-11" aria-label="Heading link"></a>11. CKB / Fiber Alignment</h2>
-<ul>
-<li>Generates real, repeated Fiber usage from non-crypto users.</li>
-<li>Demonstrates a Fiber-specific advantage (hold-then-settle micropayments bound to delivery) that card rails and on-chain transfers can’t do economically.</li>
-<li>Self-custodial, open source and reusable: the “pay only on confirmed delivery per unit” pattern applies to any metered device (3D printers, vending, laundry machines).</li>
-</ul>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/title-spark-program-pagepay-pay-only-for-the-pages-that-actually-print-settled-per-page-over-fiber/11403">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/title-spark-program-pagepay-pay-only-for-the-pages-that-actually-print-settled-per-page-over-fiber/11403</link>
-          <pubDate>Wed, 02 Dec 2026 00:20:36 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11403</guid>
-          <source url="https://talk.nervos.org/t/title-spark-program-pagepay-pay-only-for-the-pages-that-actually-print-settled-per-page-over-fiber/11403.rss">Title: Spark Program | PagePay: pay only for the pages that actually print, settled per page over Fiber</source>
         </item>
   </channel>
 </rss>
