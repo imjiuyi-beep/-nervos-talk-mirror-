@@ -1,0 +1,268 @@
+Skip to main content
+Sign Up
+Log In
+​
+Topics
+More
+CATEGORIES
+Announcements & Meta
+Infrastructure
+Applications & Ecosystem
+Cryptoeconomics & Mechanism Design
+Miners Pub
+DAOs & Funding
+All categories
+TAGS
+lang-zh
+lang-en
+CKB
+dapp
+lang-es
+All tags
+​
+​
+
+The forum now supports rendering Mermaid diagrams directly in posts, and the Babel Reunited translation plugin has completed an important fix to the underlying rendering layer.
+
+This feature came from community suggestions and analysis: @ArthurZhang raised the need in Forum tooling suggestion: Mermaid diagram support for technical posts, identified the official component, and pinpointed its compatibility issue with the translation plugin; @phroi’s ongoing testing feedback helped us dig out the root cause of the rendering problem. Thanks to both of you.
+
+You can now draw diagrams like this:
+
+Just write a ```mermaid code block in your post and it will automatically render as a diagram after publishing. For example, a flowchart:
+
+​
+
+Write a mermaid block
+
+Post it
+
+Rendered as SVG
+
+Fullscreen on hover
+
+Other diagram types such as sequence diagrams are also supported:
+
+​
+Translator
+Forum
+Author
+Translator
+Forum
+Author
+Diagram source is protected
+Post with a diagram
+Translate the prose
+Translated text
+Same diagram, translated prose
+
+For syntax reference, see the Mermaid official documentation. You can see the rendered result in real time in the editor preview.
+
+A few notes:
+
+Hovering over a diagram shows a fullscreen button; syntax errors won’t break the page — they’ll just display an error message box.
+Also shipping with this release is a fix to the underlying rendering layer: post body content now goes through Discourse’s core rendering pipeline in full. Features that had stopped working in translation-enabled categories are restored — the copy/fullscreen buttons in the top-right corner of code blocks, click-to-enlarge for images, and so on — and they work in translated views as well. You can verify this by switching the language tab at the top of this post: diagrams render correctly in the translated version too.
+Text inside diagrams is intentionally left untranslated. This is a deliberate trade-off: diagram source code is structure-sensitive, and having a model translate labels can easily corrupt the diagram. Better to leave it untranslated than to translate it badly.
+
+Feel free to give it a try.
+
+Revisiting Shared State
+Infrastructure
+Dec 10
+1 / 1
+Dec 10
+1h ago
+post by xxuejie 1 hour ago
+xxuejie
+1h
+Original · English
+简体中文
+Español
+
+This is a post I wrote and shared internally in 2025, huge thanks to @matt_ckb for digging it out.
+
+In 2026 now, I firmly believe this: there is nothing inherently wrong with UTXOs. But the way CKB implements UTXOs in the presence of a powerful enough VM, has enough quirks.
+
+I’m not sure if posting this will change anything, but at least I’ve done my part.
+
+Revisiting Shared State
+
+There have been a lot of discussions in the past regarding shared state problem in CKB:
+
+https://talk.nervos.org/t/a-programmable-execution-layer-with-shared-state-is-required/8613
+https://talk.nervos.org/t/is-it-possible-to-have-rebase-token-on-nervos-ckb-without-the-support-of-account-model-e-g-polyjuice/5106
+https://talk.nervos.org/t/a-ckb-programming-paradigm-proposal-simulate-account-model-on-cell-model/4009
+https://talk.nervos.org/t/random-idea-to-what-extent-can-open-transaction-resolve-state-contention-on-cell-model/6632
+In a way, Godwoken is also an attempt at the shared state problem
+
+But in practice, as of right now in 2025, CKB still lacks a proper abstraction / solution on shared state. The problem is left to each individual project to handle.This is yet another attempt to revisit the problem.
+
+UTXO is AP, Account Model is CP
+
+image
+500×498 50.9 KB
+
+First, let’s take a slight detour: I remember back in the 2000-era, with the prominence of Google’s Bigtable(2006), and Amazon’s DynamoDB(2007), NoSQL quickly became a popular term. The CAP theorem was roughly introduced in a similar era to describe databases of a different kind. While NoSQL itself is really a vague term used to capture a wide range of databases, one particular branch, typically modeled as AP databases following the CAP theorem, captures attention, since it prioritizes availability over consistency. Many believe that AP databases are really the future, since they have promising performance characteristics. Some of the well-known AP databases at the time include Amazon’s DynamoDB, Apache Cassandra(including the later C++ rewrite ScyllaDB) and Riak.
+
+There really were a lot of advocates back then, and a lot of trials to use AP databases to build scalable architecture. However, if we fast forward 10 - 20 years to now, the once famous AP databases, are not in wide adoption as some would wish:
+
+Many use cases are happy with a single database, ignoring partition tolerance at all(CA variant in the CAP theorem). With developments in modern hardware(in particular NVMe drives), one would be amazed at the load a single machine is capable of. Even for some higher load scenarios, one could still get away with a very powerful machine.
+For the few cases where partition tolerance is really important, we are witnessing a series of carefully designed CP databases in the 2010-era: Google Spanner, FoundationDB, CockroachDB, TiDB. They either rely on hardware help(Google Spanner) or new software-based consensus algorithms(others) to build CP databases with better performance guarentees compared to the last generation of CP databases.
+
+Personally, I can barely name any new AP database designed in the 2010-era with new designs. If you know one, I do appreciate it if you can share it and we can compare notes. There are of course niche areas where AP databases still shine(Amazon seems to still be happy using DynamoDB to implement Amazon’s shopping cart feature), but databases sacrifising the availability feature still seem to be the majority.
+
+There could of course be many reasons that a particular software project, or a branch of technology falls out of interest. It could be technical tradeoffs, and in many cases it could simply be a coincidence. Regardlessly, I do want to point out a potential quirk(which might contribute to the loss in interests) of AP databases.
+
+It might be about resolving write conflicts
+
+AP databases prioritize availability, meaning that even in the case of network partitions(one set of database nodes cannot contract another set of nodes), writes to any of database nodes will still succeed. However, things might happen that while node A cannot write to node B, write to the same key happens both to node A and node B. The question is: when the network recovers, both node A and node B pick up new writes, how do they consolidate the different writes?
+
+Several options are used by AP databases:
+
+Naively, we can simply employ a last-write-wins strategy. This means in the case of conflicts, the writes that happen “last” will be the final result. However, it is worth mentioning that in busy data centers, clocks can be a relative term that are inaccurate at times. One has to employ globally accurate and synchronized clocks among all nodes, or simply accept the chance of data loss at worst case.
+In other cases, developers will have to handle the conflicts manually:
+In case of conflicts, AP databases can simply return multiple possible values, the application must be coded so in case multiple values are returned, the application will merge the multiple values itself, then writes the updated value back to the database.
+In more sophisticated setup, Conflict-Free Replicated Data Types (CRDTs) might be leveraged to properly defined data structure. This way the data can be merged properly without problems.
+
+AP databases work well when one has data following certain properties(multiple value from different historic time can be merged). Shopping carts for a ecommerce website fit perfectly to this model, which is why Amazon have been happily using DynamoDB, an AP database to implement its shopping cart for years. But a different use case might not share the same properties, and might not fit AP databases very well. This presents one lesson to us: maybe we are not the kind of species that are willing to trade convinience for performance.
+
+Reminisence in blockchains
+
+I know some might disagree, but on a personal scale, I feel like the debate on UTXO vs. account model in the blockchain world resembles a lot like debate on AP vs CP databases per the CAP theorem. Blockchains are born to handle network partitions so P is always present for blockchains. UTXO is quite similar to an AP database, where account model shares many characteristics of a CP database. In theory UTXO provides nice performance potentials, but in practice when we were designing solutions for CKB(an UTXO-based design), we keep running into problems brought by the UTXO model.
+
+Even when we ignore CKB’s own economic model for a second, shared states still process a major challenge for CKB based applications, which is present because of the UTXO model. Shared state refer to a piece of data that is shared and accessed by multiple users. Typical examples include current trading pair information from an AMM, a counter in a voting application, timestamp data used by other projects, etc. In an account model, all transactions have a conceptual order determined by the underlying blockchain, so a later transction can naturally referenced shared state accessed by a previous transaction. In a UTXO model, however, a shared state will have to be stored inside a UTXO. Except for the mining pool(or block producer in case of PoS designs), a transaction A can only witness and reference shared state access by a previous transaction B, only after the transaction B is committed in a block. This brings significant problem for us: in the most naive case, a transaction accessing a shared state in the UTXO model will have be first committed on chain in a block, then a later transaction can then be constructed to access the data. This means we can have at most one transaction accessing shared state per block, which might not be an optimal result.
+
+If we think about it, this quirk in UTXO, is quite similar to resolving write conflicts in AP database: the counterparts(account model or CP database) handle the problem inheritently and transparently, while UTXO / AP database leave this to the developers hoping for better performance. But will developers ever embrace this tradeoff, or simply walk away? I surely hope UTXO will end up with a happier story, but history has surely give us enough hints.
+
+It’s worth noting that a proper infrastructure could certainly construct a chain of transactions(meaning transactions where one consumes one or more output cell created from a previous transaction), so shared state could be accessed by more than one transaction in a single block. To draw an analogy, research has shown that a considerable number blocks in Bitcoin, also contains chains of transactions. Still, there are questions that can be raised:
+
+Is it better to construct chains of transactions off-chain, or is it better if CKB provides help on it directly?
+For an off-chain solution, will the developer experience be good enough for wide adoption?
+Still, for an off-chain solution, can the solution be decentralized enough? Or will we benefit from embracing an on-chain solution in CKB?
+Is there potential to address MEV in such a design inside CKB?
+
+We will come back to this later in this post. Let’s talk first on a different topic that will contribute to the decision.
+
+There is no UTXO, there is no Account Model, there really is just a spectrum
+
+There is one more observation I want to make: the reality world is hardly following a theorec classification. Even for the CAP theorem, people has been arguing that the distinction is hardly clear. I do believe that any database after enough years of improving and maintenance will not be a pure CA, CP or AP databases:
+
+Plain PostgreSQL, MySQL, Redis in the CA category are getting new sharding & scaling solutions;
+CP databases (Google Spanner, FoundationDB, TiDB, etc.) are relying new hardware / algorithm improvements, so they continue to minimize unavailable time in case of partitions.
+AP databases are also introducing mechanisms to streamline conflict resolutions so as to provide a better developer experience.
+
+The lines amongst 3 types of databases following CAP theorems continue to blur. Personally I believe a similar trend will happend to all contracting solutions. Blockchains should really not be any different in my opinion. Account model based blockchains will introduce new designs to mimic UTXO-style workflows, and UTXO based blockchains might also want to bring abstractions to provide account model style usage stories.
+
+If we draw a line between 0 and 1, and assume UTXO(or CP databases) is 0, account model(or AP databases) is 1. The best design one can have will never be a 0 or 1, but more likely somewhere between 0.3 and 0.7, likely 0.4 and 0.6 are both good choices. It’s important you hold your belief(we don’t want to switch from 0 to 1 completely), but it’s worthwhile to walk towards the other end(e.g, from 0 to 0.3 or 0.4, or from 1 to 0.6 or 0.7). A solution at 0.4 will still give you enough benefits you care about at 0, but at the same time avoid enough pitfalls of 0, granting you a decent enough tradeoff between 2 sides for mass adoption.
+
+I’m speaking here for myself, not respesenting anyone else: I believe that a major problem with CKB, is that we are stopping at 0, it’s time we walk alone the line towards 0.3 or 0.4.
+
+Storage Via Cells
+
+Flexibility is a blessing and a curse at the same time. CKB allows a variable length of raw binary data in data field from a cell(CKB’s expanded UTXO), based on the belief that raw binary data can be used to store any type of data. However in practice, it’s like handling a lot of work to developers utilizing Nervos CKB. There is no specs, tools or even suggestions as what format shall be used in the cell data part. For one application alone, it might be fine to use whatever format, but modern blockchains are typically architected so multiple users / applications would interact with each other for one job. The absence of a cell data format, here, actually processes more problems to us now, than brings benefits.
+
+This is really not directly related to shared state, but as we were talking about shared state, it does make sense to me to talk about the storage problem, as part of the whole issue we need to address. I could think of several different choices as the storage layer for shared state in CKB:
+
+A directionary order sorted, arbitrary lengthed key-value store. This is also what LevelDB / RocksDB exposes to its users. We might need skip list or data structures alike to organize key-value pairs in a raw binary data field, so as to support efficient accessing.
+Plain key-value store where keys and values are both 256 bit.
+Sparse Merkle Tree or Merkle Mountain Range structure, where the cell data part only stores a constant sized root hash.
+
+We could of course leave room for future expansion, but at this stage, I would personally recommend that we pick one of all the above choices, provide a full, complete solution, and advocate as our first choice. It matters more to provide ready-to-use solutions now, than to say we are flexible to support anything. I can think of PS2 days, where Sony won’t even provide a standard library for game developers, and similarly in PS3 days, where Cell architecture gives developers a whole lot of headaches. CKB effectively combined the difficulty of both PS2 and PS3: not only did we give developers a whole new model to work with(PS3’s problem), we don’t equip them with enough tools to start with(PS2’s problem). Eventually in PS4 Sony brings Mark Cerny onboard so PS4 is designed in a very developer-friently architecture, fixing all the mistakes. Sony lived through PS2 & PS3 days(PS2 really had no competition at the time, with PS3 they have brilliant minds like Naughty Dogs to help them fight with PS3), the question is, can CKB live through the difficult days?
+
+Batch of Transactions
+
+Now let’s talk possible solutions to the shared state problem. As discussed above, UTXO vs. account model is in fact a spectrum, we believe UTXOs, and we don’t see it make sense to go all the way over to account model, but that does not mean we cannot address the problems faced in the UTXO model. And the biggest problem I personally see today in CKB is: assuming transaction A consumes a cell created by transaction B, transaction A can only be submitted when any of the following is true:
+
+A mining pool is creating transaction A and transaction B, thus it can totally control the order.
+Transation B is first committed to CKB, so creator of transaction A can see it.
+Somehow transaction B is passed to the creator of transaction A.
+
+It’s worth mentioning that theoretically, this could all just work, and nothing prevents one from following any of the routes here and make things work. But in practice, I’d say developers could really use some help to streamline the whole process.
+
+To simplify and streamline the workflow, I would propose that a new concept being added to CKB: a batch of transactions refers to a series of CKB transactions, where each transaction consumes an output cell created by a previous transaction, and creates a new output cell that is consumed by the next transaction. The cell being consumed and re-created in the batch can represent the shared state amongst all the transactions.
+
+The same workflow works both as an on-chain construct and as an off-chain module, depending on preference, there would be a varying levels of ways to support this feature:
+
+Level 1: Everything off-chain
+
+From a theoretical perspective, one can already have the full setup as off-chain modules: assuming we have picked a storage layout as described in previous section. A cell can thus be constructed containing shared state in an emulated key-value storage(or a tree).
+
+An off-chain module can thus be created collecting transactions accessing the shared state. APIs can be provided by the off-chain module to:
+
+Provide latest data from the shared state
+With an insert / push operation, new CKB transaction can be pushed to access the shared state
+
+Either the off-chain module, or the users can then send transactions in this access batch to CKB. One after another, CKB in a sense can already pick up depending transactions like this. We would be able to achieve what we want.
+
+This design is simple in that it requires no changes to CKB. Still, some problems do exist for this design:
+
+Consensus must be reached in the Nervos community about the design of the off-chain module, from past experience, this can be quite challenging.
+Some level of trust must be put to the off-chain module: what if the off-chain module decides to reorder the transactions for benefits? What if in a batch of 5 transactions, transaction 3 is ignored by the off-chain module? Transaction 4 and 5 will not be able to land on chain this way.
+Level 2: Recognizing Batch of Transactions on chain
+
+With some modifications to CKB(possibly in the next hardfork), we can introduce batch of transactions as a CKB recognizable data structure. A batch of transactions can be submitted and kept in CKB’s tx pool directly. The batch of transactions can be cryptographically sealed, meaning the batch of transactions cannot be tampered with. All the transactions from a batch either be committed in defined order together, or none of transactions in the batch be committed. CKB’s tx pool can simply treat a batch of transactions as one giant transaction, while the consensus module of CKB can simply ignore the batch overlay, and treat a batch of transactions simply as a series of normal CKB transactions.
+
+Compared to level 1, this brings some benefits:
+
+Users, in a sense, don’t have to trust off-chain modules after a batch has been created. A batch of transactions simply embrace the same decentralized, permissionless guarentees as a normal CKB transaction. Anyone can relay the batch to CKB, waiting for a participants of PoW to commit it.
+I’m not an expert so I could be wrong: I personally believe that batches can help avoid certain types of MEV events which could happen to off-chain modules. It could still be the case that some MEVs are possible, and we cannot avoid every attack, but a batch solution should be able to help to some extend.
+Level 3: Setting aside Storage in CKB instead of cells
+
+In the most aggressive sense, we can introduce a storage solution to CKB. For example, CKB already leverages RocksDB extensively, what if we just expose CKB’s RocksDB instance to CKB contracts. Via a syscall, a contract can then read / write from CKB’s exposed storage layer, this way an external cell can be avoided. We could still rely on CKB’s economic model to price data stored in this exposed storage layer(we can in fact charge more if people use this exposed layer, so one pays more for benefits), the growth in on-chain data can still be capped. But with this introduced design, CKB contracts can be greatly simplified. Depending on perspectives, some might like this, some might not.
+
+It depends on angles and experience to say which of the 3 levels one might like. But the key take-off is: I would recommend we at least think, and discuss about such a shared state solution in CKB. To me it is in a way an imperitive feature.
+
+
+
+4
+​
+​
+7
+views
+read
+8 min
+Reply
+
+
+New & Unread Topics
+Topic list, column headers with buttons are sortable.
+Topic	Replies	Views	Activity
+
+Deep Dive Into CKB-VM Macro-ops Fusion
+Infrastructure
+CKB-VM
+lang-en
+	2	110	Jul 7
+
+Deep Dive Into CKB-VM Spawn Syscall
+Infrastructure
+CKB-VM
+	0	64	Jul 26
+
+A Universal Turn-Based Competition Framework Based on Fiber
+Infrastructure
+lang-en
+	0	123	Feb 11
+
+[CN/EN] RGB++ SDK 预览版发布：@ckb-ccc/rgbpp —— 诚邀早期开发者参与内测 | New RGB++ SDK Preview: @ckb-ccc/rgbpp - Looking for Early Adopters
+Infrastructure
+CKB
+Nervos-项目动态
+lang-zh
+	4	297	Mar 19
+
+关于 `ccc/fiber-sdk` 的一些想法和进展
+Infrastructure
+lang-zh
+	6	416	May 12
+
+Paying a .cell name over Fiber on testnet: what it took
+Infrastructure
+CKB
+Cell
+cellula
+fiber
+	0	79	Sep 26
+Want to read more? Browse other topics in 
+Infrastructure
+ or view latest topics.
+Powered by Discourse
