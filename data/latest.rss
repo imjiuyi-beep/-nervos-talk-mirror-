@@ -5,8 +5,170 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Thu, 10 Dec 2026 14:03:19 +0000</lastBuildDate>
+      <lastBuildDate>Fri, 11 Dec 2026 06:43:40 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>在 devnet 上体验抗量子 lock</title>
+          <dc:creator><![CDATA[RetricSu]]></dc:creator>
+          <category>Infrastructure</category>
+          <description><![CDATA[
+            <p>抗量子最近很热，大家都在关注。CKB 上已经有了比较多的实践，那么用起来到底是什么样子的，我自己也很好奇，因此我在最新的 offckb 0.5.1 上 bundle 了 CKB 主网上的抗量子lock <a href="https://github.com/nervosnetwork/quantum-resistant-lock-script" rel="noopener nofollow ugc">SPHINCS+</a>，配合 offckb 的一个插件，现在可以在本地 devnet 上实际体验一下：把 CKB 打进抗量子地址，再用 SPHINCS+ 签名花出去。</p>
+<h2><a name="p-28247-h-1" class="anchor" href="https://talk.nervos.org#p-28247-h-1" aria-label="Heading link"></a>准备</h2>
+<ul>
+<li>Linux x86_64，或 Apple 芯片的 Mac（macOS arm64）</li>
+<li>Node 22 或更高</li>
+</ul>
+<h2><a name="p-28247-h-1-offckb-051-2" class="anchor" href="https://talk.nervos.org#p-28247-h-1-offckb-051-2" aria-label="Heading link"></a>1. 安装 offckb 0.5.1</h2>
+<pre data-code-wrap="bash"><code class="lang-bash">npm install -g @offckb/cli@0.5.1
+offckb node --daemon
+</code></pre>
+<p>如果你以前起过本地链，先跑一次完整的 <code>offckb clean</code>，再启动节点。</p>
+<h2><a name="p-28247-h-2-3" class="anchor" href="https://talk.nervos.org#p-28247-h-2-3" aria-label="Heading link"></a>2. 安装插件</h2>
+<pre data-code-wrap="bash"><code class="lang-bash">offckb plugin install github:humble-little-bear/offckb-qr-devnet-plugin#9a4dedd --trust --allow devnet-read
+</code></pre>
+<h2><a name="p-28247-h-3-devnet-4" class="anchor" href="https://talk.nervos.org#p-28247-h-3-devnet-4" aria-label="Heading link"></a>3. 在 devnet 上试一下</h2>
+<pre data-code-wrap="bash"><code class="lang-bash">offckb qr-lock keygen
+offckb qr-lock show
+offckb qr-lock fund 200
+offckb qr-lock spend --amount 100 --to ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqvwg2cen8extgq8s5puft8vf40px3f599cytcyd8
+</code></pre>
+<p>这几步会生成一把测试密钥，看到本地抗量子地址，从水龙头转入 200 CKB，再签一笔花出去。</p>
+<p>只在本地 devnet 上试就好。这个插件不用于主网或测试网。</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/1/100cdc0ff5a2b5f29cc9ade04ff37c1d766d9ed6.png" data-download-href="https://talk.nervos.org/uploads/default/100cdc0ff5a2b5f29cc9ade04ff37c1d766d9ed6" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/1/100cdc0ff5a2b5f29cc9ade04ff37c1d766d9ed6_2_690x369.png" alt="image" data-base62-sha1="2hZbQIiwuvD6pU1J0wsC4JnKXr0" width="690" height="369" srcset="https://talk.nervos.org/uploads/default/optimized/2X/1/100cdc0ff5a2b5f29cc9ade04ff37c1d766d9ed6_2_690x369.png, https://talk.nervos.org/uploads/default/optimized/2X/1/100cdc0ff5a2b5f29cc9ade04ff37c1d766d9ed6_2_1035x553.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/1/100cdc0ff5a2b5f29cc9ade04ff37c1d766d9ed6_2_1380x738.png 2x" data-dominant-color="E4E5E5"></a></div><p></p>
+<p>对了，你还可以配合offckb 的<a href="https://github.com/wildanrhmn/ckb-devnet-explorer" rel="noopener nofollow ugc">本地浏览器插件</a>来查看这笔从抗量子lock花出去的交易。</p>
+<h2><a name="p-28247-h-5" class="anchor" href="https://talk.nervos.org#p-28247-h-5" aria-label="Heading link"></a>链接</h2>
+<ul>
+<li>offckb 0.5.1：<a href="https://github.com/ckb-devrel/offckb/releases/tag/v0.5.1" class="inline-onebox" rel="noopener nofollow ugc">Release v0.5.1 · ckb-devrel/offckb · GitHub</a></li>
+<li>插件：<a href="https://github.com/humble-little-bear/offckb-qr-devnet-plugin" class="inline-onebox" rel="noopener nofollow ugc">GitHub - humble-little-bear/offckb-qr-devnet-plugin: Devnet-only offckb plugin to try the SPHINCS+ quantum-resistant lock · GitHub</a></li>
+</ul>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/devnet-lock/11457">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/devnet-lock/11457</link>
+          <pubDate>Fri, 11 Dec 2026 06:43:40 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11457</guid>
+          <source url="https://talk.nervos.org/t/devnet-lock/11457.rss">在 devnet 上体验抗量子 lock</source>
+        </item>
+        <item>
+          <title>Revisiting Shared State</title>
+          <dc:creator><![CDATA[xxuejie]]></dc:creator>
+          <category>Infrastructure</category>
+          <description><![CDATA[
+            <p>This is a post I wrote and shared internally in 2025, huge thanks to <a class="mention" href="https://talk.nervos.org/u/matt_ckb">@matt_ckb</a> for digging it out.</p>
+<p>In 2026 now, I firmly believe this: there is nothing inherently wrong with UTXOs. But the way CKB implements UTXOs in the presence of a powerful enough VM, has enough quirks.</p>
+<p>I’m not sure if posting this will change anything, but at least I’ve done my part.</p>
+<hr>
+<h1><a name="p-28243-revisiting-shared-state-1" class="anchor" href="https://talk.nervos.org#p-28243-revisiting-shared-state-1" aria-label="Heading link"></a>Revisiting Shared State</h1>
+<p>There have been a lot of discussions in the past regarding shared state problem in CKB:</p>
+<ul>
+<li><a href="https://talk.nervos.org/t/a-programmable-execution-layer-with-shared-state-is-required/8613">https://talk.nervos.org/t/a-programmable-execution-layer-with-shared-state-is-required/8613</a></li>
+<li><a href="https://talk.nervos.org/t/is-it-possible-to-have-rebase-token-on-nervos-ckb-without-the-support-of-account-model-e-g-polyjuice/5106">https://talk.nervos.org/t/is-it-possible-to-have-rebase-token-on-nervos-ckb-without-the-support-of-account-model-e-g-polyjuice/5106</a></li>
+<li><a href="https://talk.nervos.org/t/a-ckb-programming-paradigm-proposal-simulate-account-model-on-cell-model/4009">https://talk.nervos.org/t/a-ckb-programming-paradigm-proposal-simulate-account-model-on-cell-model/4009</a></li>
+<li><a href="https://talk.nervos.org/t/random-idea-to-what-extent-can-open-transaction-resolve-state-contention-on-cell-model/6632">https://talk.nervos.org/t/random-idea-to-what-extent-can-open-transaction-resolve-state-contention-on-cell-model/6632</a></li>
+<li>In a way, Godwoken is also an attempt at the shared state problem</li>
+</ul>
+<p>But in practice, as of right now in 2025, CKB still lacks a proper abstraction / solution on shared state. The problem is left to each individual project to handle.This is yet another attempt to revisit the problem.</p>
+<h1><a name="p-28243-utxo-is-ap-account-model-is-cp-2" class="anchor" href="https://talk.nervos.org#p-28243-utxo-is-ap-account-model-is-cp-2" aria-label="Heading link"></a>UTXO is AP, Account Model is CP</h1>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/2/2a69aad727cc70b8a54030113dd4e2513d411eb8.png" data-download-href="https://talk.nervos.org/uploads/default/2a69aad727cc70b8a54030113dd4e2513d411eb8" title="image"><img src="https://talk.nervos.org/uploads/default/original/2X/2/2a69aad727cc70b8a54030113dd4e2513d411eb8.png" alt="image" data-base62-sha1="63crAAyFuB20WtpXWEi0CiqdQyQ" width="500" height="498"></a></div><p></p>
+<p>First, let’s take a slight detour: I remember back in the 2000-era, with the prominence of <a href="https://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf" rel="noopener nofollow ugc">Google’s Bigtable</a>(2006), and <a href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf" rel="noopener nofollow ugc">Amazon’s DynamoDB</a>(2007), <a href="https://en.wikipedia.org/wiki/NoSQL" rel="noopener nofollow ugc">NoSQL</a> quickly became a popular term. The <a href="https://en.wikipedia.org/wiki/CAP_theorem" rel="noopener nofollow ugc">CAP theorem</a> was roughly introduced in a similar era to describe databases of a different kind. While NoSQL itself is really a vague term used to capture a wide range of databases, one particular branch, typically modeled as AP databases following the CAP theorem, captures attention, since it prioritizes availability over consistency. Many believe that AP databases are really the future, since they have promising performance characteristics. Some of the well-known AP databases at the time include <a href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf" rel="noopener nofollow ugc">Amazon’s DynamoDB</a>, <a href="https://cassandra.apache.org/_/index.html" rel="noopener nofollow ugc">Apache Cassandra</a>(including the later C++ rewrite ScyllaDB) and <a href="https://riak.com/index.html" rel="noopener nofollow ugc">Riak</a>.</p>
+<p>There really were a lot of advocates back then, and a lot of trials to use AP databases to build scalable architecture. However, if we fast forward 10 - 20 years to now, the once famous AP databases, are not in wide adoption as some would wish:</p>
+<ul>
+<li>Many use cases are happy with a single database, ignoring partition tolerance at all(CA variant in the CAP theorem). With developments in modern hardware(in particular NVMe drives), one would be amazed at the load a single machine is capable of. Even for <a href="https://letsencrypt.org/2021/01/21/next-gen-database-servers" rel="noopener nofollow ugc">some</a> <a href="https://nickcraver.com/blog/2016/03/29/stack-overflow-the-hardware-2016-edition/" rel="noopener nofollow ugc">higher</a> <a href="https://world.hey.com/dhh/the-hardware-we-need-for-our-cloud-exit-has-arrived-99d66966" rel="noopener nofollow ugc">load</a> scenarios, one could still get away with a very powerful machine.</li>
+<li>For the few cases where partition tolerance is really important, we are witnessing a series of carefully designed CP databases in the 2010-era: Google Spanner, FoundationDB, CockroachDB, TiDB. They either rely on hardware help(Google Spanner) or new software-based consensus algorithms(others) to build CP databases with better performance guarentees compared to the last generation of CP databases.</li>
+</ul>
+<p>Personally, I can barely name any new AP database designed in the 2010-era with new designs. If you know one, I do appreciate it if you can share it and we can compare notes. There are of course niche areas where AP databases still shine(Amazon seems to still be happy using DynamoDB to implement Amazon’s shopping cart feature), but databases sacrifising the availability feature still seem to be the majority.</p>
+<p>There could of course be many reasons that a particular software project, or a branch of technology falls out of interest. It could be technical tradeoffs, and in many cases it could simply be a coincidence. Regardlessly, I do want to point out a potential quirk(which might contribute to the loss in interests) of AP databases.</p>
+<h2><a name="p-28243-it-might-be-about-resolving-write-conflicts-3" class="anchor" href="https://talk.nervos.org#p-28243-it-might-be-about-resolving-write-conflicts-3" aria-label="Heading link"></a>It might be about resolving write conflicts</h2>
+<p>AP databases prioritize availability, meaning that even in the case of network partitions(one set of database nodes cannot contract another set of nodes), writes to any of database nodes will still succeed. However, things might happen that while node A cannot write to node B, write to the same key happens both to node A and node B. The question is: when the network recovers, both node A and node B pick up new writes, how do they consolidate the different writes?</p>
+<p>Several options are used by AP databases:</p>
+<ul>
+<li>Naively, we can simply employ a last-write-wins strategy. This means in the case of conflicts, the writes that happen “last” will be the final result. However, it is worth mentioning that in busy data centers, clocks can be a relative term that are inaccurate at times. One has to employ globally accurate and synchronized clocks among all nodes, or simply accept the chance of data loss at worst case.</li>
+<li>In other cases, developers will have to handle the conflicts manually:
+<ul>
+<li>In case of conflicts, AP databases can simply return multiple possible values, the application must be coded so in case multiple values are returned, the application will merge the multiple values itself, then writes the updated value back to the database.</li>
+<li>In more sophisticated setup, Conflict-Free Replicated Data Types (CRDTs) might be leveraged to properly defined data structure. This way the data can be merged properly without problems.</li>
+</ul>
+</li>
+</ul>
+<p>AP databases work well when one has data following certain properties(multiple value from different historic time can be <em>merged</em>). Shopping carts for a ecommerce website fit perfectly to this model, which is why Amazon have been happily using DynamoDB, an AP database to implement its shopping cart for years. But a different use case might not share the same properties, and might not fit AP databases very well. This presents one lesson to us: maybe we are not the kind of species that are willing to trade convinience for performance.</p>
+<h2><a name="p-28243-reminisence-in-blockchains-4" class="anchor" href="https://talk.nervos.org#p-28243-reminisence-in-blockchains-4" aria-label="Heading link"></a>Reminisence in blockchains</h2>
+<p>I know some might disagree, but on a personal scale, I feel like the debate on UTXO vs. account model in the blockchain world resembles a lot like debate on AP vs CP databases per the CAP theorem. Blockchains are born to handle network partitions so P is always present for blockchains. UTXO is quite similar to an AP database, where account model shares many characteristics of a CP database. In theory UTXO provides nice performance potentials, but in practice when we were designing solutions for CKB(an UTXO-based design), we keep running into problems brought by the UTXO model.</p>
+<p>Even when we ignore CKB’s own economic model for a second, shared states still process a major challenge for CKB based applications, which is present because of the UTXO model. Shared state refer to a piece of data that is shared and accessed by multiple users. Typical examples include current trading pair information from an AMM, a counter in a voting application, timestamp data used by other projects, etc. In an account model, all transactions have a conceptual order determined by the underlying blockchain, so a later transction can naturally referenced shared state accessed by a previous transaction. In a UTXO model, however, a shared state will have to be stored inside a UTXO. Except for the mining pool(or block producer in case of PoS designs), a transaction A can only witness and reference shared state access by a previous transaction B, only after the transaction B is committed in a block. This brings significant problem for us: in the most naive case, a transaction accessing a shared state in the UTXO model will have be first committed on chain in a block, then a later transaction can then be constructed to access the data. This means we can have at most one transaction accessing shared state per block, which might not be an optimal result.</p>
+<p>If we think about it, this quirk in UTXO, is quite similar to resolving write conflicts in AP database: the counterparts(account model or CP database) handle the problem inheritently and transparently, while UTXO / AP database leave this to the developers hoping for better performance. But will developers ever embrace this tradeoff, or simply walk away? I surely hope UTXO will end up with a happier story, but history has surely give us enough hints.</p>
+<p>It’s worth noting that a proper infrastructure could certainly construct a chain of transactions(meaning transactions where one consumes one or more output cell created from a previous transaction), so shared state could be accessed by more than one transaction in a single block. To draw an analogy, research has shown that a considerable number blocks in Bitcoin, also contains chains of transactions. Still, there are questions that can be raised:</p>
+<ul>
+<li>Is it better to construct chains of transactions off-chain, or is it better if CKB provides help on it directly?</li>
+<li>For an off-chain solution, will the developer experience be good enough for wide adoption?</li>
+<li>Still, for an off-chain solution, can the solution be decentralized enough? Or will we benefit from embracing an on-chain solution in CKB?</li>
+<li>Is there potential to address MEV in such a design inside CKB?</li>
+</ul>
+<p>We will come back to this later in this post. Let’s talk first on a different topic that will contribute to the decision.</p>
+<h1><a name="p-28243-there-is-no-utxo-there-is-no-account-model-there-really-is-just-a-spectrum-5" class="anchor" href="https://talk.nervos.org#p-28243-there-is-no-utxo-there-is-no-account-model-there-really-is-just-a-spectrum-5" aria-label="Heading link"></a>There is no UTXO, there is no Account Model, there really is just a spectrum</h1>
+<p>There is one more observation I want to make: the reality world is hardly following a theorec classification. Even for the CAP theorem, people has been <a href="https://martin.kleppmann.com/2015/05/11/please-stop-calling-databases-cp-or-ap.html" rel="noopener nofollow ugc">arguing</a> that the distinction is hardly clear. I do believe that any database after enough years of improving and maintenance will not be a pure CA, CP or AP databases:</p>
+<ul>
+<li>Plain PostgreSQL, MySQL, Redis in the CA category are getting new sharding &amp; scaling solutions;</li>
+<li>CP databases (Google Spanner, FoundationDB, TiDB, etc.) are relying new hardware / algorithm improvements, so they continue to minimize unavailable time in case of partitions.</li>
+<li>AP databases are also introducing mechanisms to streamline conflict resolutions so as to provide a better developer experience.</li>
+</ul>
+<p>The lines amongst 3 types of databases following CAP theorems continue to blur. Personally I believe a similar trend will happend to all contracting solutions. Blockchains should really not be any different in my opinion. Account model based blockchains will introduce new designs to mimic UTXO-style workflows, and UTXO based blockchains might also want to bring abstractions to provide account model style usage stories.</p>
+<p>If we draw a line between 0 and 1, and assume UTXO(or CP databases) is 0, account model(or AP databases) is 1. The best design one can have will never be a 0 or 1, but more likely somewhere between 0.3 and 0.7, likely 0.4 and 0.6 are both good choices. It’s important you hold your belief(we don’t want to switch from 0 to 1 completely), but it’s worthwhile to walk towards the other end(e.g, from 0 to 0.3 or 0.4, or from 1 to 0.6 or 0.7). A solution at 0.4 will still give you enough benefits you care about at 0, but at the same time avoid enough pitfalls of 0, granting you a decent enough tradeoff between 2 sides for mass adoption.</p>
+<p>I’m speaking here for myself, not respesenting anyone else: <strong>I believe that a major problem with CKB, is that we are stopping at 0, it’s time we walk alone the line towards 0.3 or 0.4</strong>.</p>
+<h1><a name="p-28243-storage-via-cells-6" class="anchor" href="https://talk.nervos.org#p-28243-storage-via-cells-6" aria-label="Heading link"></a>Storage Via Cells</h1>
+<p>Flexibility is a blessing and a curse at the same time. CKB allows a variable length of raw binary data in <code>data</code> field from a cell(CKB’s expanded UTXO), based on the belief that raw binary data can be used to store any type of data. However in practice, it’s like handling a lot of work to developers utilizing Nervos CKB. There is no specs, tools or even suggestions as what format shall be used in the cell data part. For one application alone, it might be fine to use whatever format, but modern blockchains are typically architected so multiple users / applications would interact with each other for one job. The absence of a cell data format, here, actually processes more problems to us now, than brings benefits.</p>
+<p>This is really not directly related to shared state, but as we were talking about shared state, it does make sense to me to talk about the storage problem, as part of the whole issue we need to address. I could think of several different choices as the storage layer for shared state in CKB:</p>
+<ul>
+<li>A directionary order sorted, arbitrary lengthed key-value store. This is also what LevelDB / RocksDB exposes to its users. We might need skip list or data structures alike to organize key-value pairs in a raw binary data field, so as to support efficient accessing.</li>
+<li>Plain key-value store where keys and values are both 256 bit.</li>
+<li>Sparse Merkle Tree or Merkle Mountain Range structure, where the cell data part only stores a constant sized root hash.</li>
+</ul>
+<p>We could of course leave room for future expansion, but at this stage, I would personally recommend that we pick one of all the above choices, provide a full, complete solution, and advocate as our first choice. It matters more to provide ready-to-use solutions now, than to say we are flexible to support anything. I can think of PS2 days, where Sony won’t even provide a standard library for game developers, and similarly in PS3 days, where Cell architecture gives developers a whole lot of headaches. CKB effectively combined the difficulty of both PS2 and PS3: not only did we give developers a whole new model to work with(PS3’s problem), we don’t equip them with enough tools to start with(PS2’s problem). Eventually in PS4 Sony brings <a href="https://ctrl500.com/developers-corner/playstation-4s-architect-spills-the-beans-on-the-consoles-history/" rel="noopener nofollow ugc">Mark Cerny</a> onboard so PS4 is designed in a very developer-friently architecture, fixing all the mistakes. Sony lived through PS2 &amp; PS3 days(PS2 really had no competition at the time, with PS3 they have brilliant minds like Naughty Dogs to help them fight with PS3), the question is, can CKB live through the difficult days?</p>
+<h1><a name="p-28243-batch-of-transactions-7" class="anchor" href="https://talk.nervos.org#p-28243-batch-of-transactions-7" aria-label="Heading link"></a>Batch of Transactions</h1>
+<p>Now let’s talk possible solutions to the shared state problem. As discussed above, UTXO vs. account model is in fact a spectrum, we believe UTXOs, and we don’t see it make sense to go all the way over to account model, but that does not mean we cannot address the problems faced in the UTXO model. And the biggest problem I personally see today in CKB is: assuming transaction A consumes a cell created by transaction B, transaction A can only be submitted when any of the following is true:</p>
+<ul>
+<li>A mining pool is creating transaction A and transaction B, thus it can totally control the order.</li>
+<li>Transation B is first committed to CKB, so creator of transaction A can see it.</li>
+<li>Somehow transaction B is passed to the creator of transaction A.</li>
+</ul>
+<p>It’s worth mentioning that theoretically, this could all just work, and nothing prevents one from following any of the routes here and make things work. But in practice, I’d say developers could really use some help to streamline the whole process.</p>
+<p>To simplify and streamline the workflow, I would propose that a new concept being added to CKB: a <strong>batch</strong> of transactions refers to a series of CKB transactions, where each transaction consumes an output cell created by a previous transaction, and creates a new output cell that is consumed by the next transaction. The cell being consumed and re-created in the batch can represent the shared state amongst all the transactions.</p>
+<p>The same workflow works both as an on-chain construct and as an off-chain module, depending on preference, there would be a varying levels of ways to support this feature:</p>
+<h2><a name="p-28243-level-1-everything-off-chain-8" class="anchor" href="https://talk.nervos.org#p-28243-level-1-everything-off-chain-8" aria-label="Heading link"></a>Level 1: Everything off-chain</h2>
+<p>From a theoretical perspective, one can already have the full setup as off-chain modules: assuming we have picked a storage layout as described in previous section. A cell can thus be constructed containing shared state in an emulated key-value storage(or a tree).</p>
+<p>An off-chain module can thus be created collecting transactions accessing the shared state. APIs can be provided by the off-chain module to:</p>
+<ul>
+<li>Provide latest data from the shared state</li>
+<li>With an insert / push operation, new CKB transaction can be pushed to access the shared state</li>
+</ul>
+<p>Either the off-chain module, or the users can then send transactions in this access batch to CKB. One after another, CKB in a sense can already pick up depending transactions like this. We would be able to achieve what we want.</p>
+<p>This design is simple in that it requires no changes to CKB. Still, some problems do exist for this design:</p>
+<ul>
+<li>Consensus must be reached in the Nervos community about the design of the off-chain module, from past experience, this can be quite challenging.</li>
+<li>Some level of trust must be put to the off-chain module: what if the off-chain module decides to reorder the transactions for benefits? What if in a batch of 5 transactions, transaction 3 is ignored by the off-chain module? Transaction 4 and 5 will not be able to land on chain this way.</li>
+</ul>
+<h2><a name="p-28243-level-2-recognizing-batch-of-transactions-on-chain-9" class="anchor" href="https://talk.nervos.org#p-28243-level-2-recognizing-batch-of-transactions-on-chain-9" aria-label="Heading link"></a>Level 2: Recognizing Batch of Transactions on chain</h2>
+<p>With some modifications to CKB(possibly in the next hardfork), we can introduce <strong>batch of transactions</strong> as a CKB recognizable data structure. A batch of transactions can be submitted and kept in CKB’s tx pool directly. The batch of transactions can be cryptographically sealed, meaning the batch of transactions cannot be tampered with. All the transactions from a batch either be committed in defined order together, or none of transactions in the batch be committed. CKB’s tx pool can simply treat a batch of transactions as one giant transaction, while the consensus module of CKB can simply ignore the batch overlay, and treat a batch of transactions simply as a series of normal CKB transactions.</p>
+<p>Compared to level 1, this brings some benefits:</p>
+<ul>
+<li>Users, in a sense, don’t have to trust off-chain modules after a batch has been created. A batch of transactions simply embrace the same decentralized, permissionless guarentees as a normal CKB transaction. Anyone can relay the batch to CKB, waiting for a participants of PoW to commit it.</li>
+<li>I’m not an expert so I could be wrong: I personally believe that batches can help avoid certain types of MEV events which could happen to off-chain modules. It could still be the case that some MEVs are possible, and we cannot avoid every attack, but a batch solution should be able to help to some extend.</li>
+</ul>
+<h2><a name="p-28243-level-3-setting-aside-storage-in-ckb-instead-of-cells-10" class="anchor" href="https://talk.nervos.org#p-28243-level-3-setting-aside-storage-in-ckb-instead-of-cells-10" aria-label="Heading link"></a>Level 3: Setting aside Storage in CKB instead of cells</h2>
+<p>In the most aggressive sense, we can introduce a storage solution to CKB. For example, CKB already leverages RocksDB extensively, what if we just expose CKB’s RocksDB instance to CKB contracts. Via a syscall, a contract can then read / write from CKB’s exposed storage layer, this way an external cell can be avoided. We could still rely on CKB’s economic model to price data stored in this exposed storage layer(we can in fact charge more if people use this exposed layer, so one pays more for benefits), the growth in on-chain data can still be capped. But with this introduced design, CKB contracts can be greatly simplified. Depending on perspectives, some might like this, some might not.</p>
+<p>It depends on angles and experience to say which of the 3 levels one might like. But the key take-off is: I would recommend we at least think, and discuss about such a shared state solution in CKB. To me it is in a way an imperitive feature.</p>
+            <p><small>2 posts - 2 participants</small></p>
+            <p><a href="https://talk.nervos.org/t/revisiting-shared-state/11456">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/revisiting-shared-state/11456</link>
+          <pubDate>Thu, 10 Dec 2026 23:42:17 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11456</guid>
+          <source url="https://talk.nervos.org/t/revisiting-shared-state/11456.rss">Revisiting Shared State</source>
+        </item>
         <item>
           <title>Post Quantum Survey on CKB</title>
           <dc:creator><![CDATA[xjd]]></dc:creator>
@@ -1118,7 +1280,7 @@ I have been building on Nervos CKB for the past year. The Community Fund funded 
 <p>The initial implementation has demonstrated what is possible. With the community’s support, I would like to take it further and deliver something that both users and builders across the ecosystem can benefit from.</p>
 <p>I welcome your thoughts, questions and ideas.</p>
 <p>Thank you for reading.</p>
-            <p><small>3 posts - 2 participants</small></p>
+            <p><small>4 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447</link>
@@ -4310,392 +4472,6 @@ for p in sys.argv[1:]:
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11410</guid>
           <source url="https://talk.nervos.org/t/spark-program-cellsweep/11410.rss">Spark Program | CellSweep</source>
-        </item>
-        <item>
-          <title>Fiber LSP — The Last Piece of the Puzzle for Mobile Wallets</title>
-          <dc:creator><![CDATA[joii2020]]></dc:creator>
-          <category>Infrastructure</category>
-          <description><![CDATA[
-            <h2><a name="p-28019-background-1" class="anchor" href="https://talk.nervos.org#p-28019-background-1" aria-label="Heading link"></a>Background</h2>
-<p>A full Fiber node needs to stay online to handle channel messages in time and monitor what happens on-chain. But Android and iOS can suspend or stop apps in the background, and mobile network connections change often. A node on a phone cannot count on staying online all the time. If it goes offline at the wrong moment, it may not respond to an unexpected channel closure in time, putting the funds in the channel at risk. This is the problem Fiber LSP (Lightning Service Providers) addresses.</p>
-<h2><a name="p-28019-overview-2" class="anchor" href="https://talk.nervos.org#p-28019-overview-2" aria-label="Heading link"></a>Overview</h2>
-<p>Fiber LSP (Lightning Service Providers) runs a public trampoline node on a server that stays online. It connects to the Fiber network and keeps track of each user’s channels and payments separately. The wallet keeps the private keys used for registration and channel signing. When a user’s signature is needed, the LSP provides the data to be signed, and the wallet passes it to <code>fiber-lsp-sdk</code> (the SDK) for verification and signing.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/7/70fa82443b213303d6b5ac1407a41cc66bf58edf.png" data-download-href="https://talk.nervos.org/uploads/default/70fa82443b213303d6b5ac1407a41cc66bf58edf" title="mermaid"><img src="https://talk.nervos.org/uploads/default/original/2X/7/70fa82443b213303d6b5ac1407a41cc66bf58edf.png" alt="mermaid" data-base62-sha1="g7sbKboKZ30TENPA5Uhyu9mATGT" width="380" height="500" data-dominant-color="F2F2F2"></a></div><p></p>
-<ul>
-<li>
-<p><strong>Fiber LSP</strong> runs continuously on a server. It does more than forward wallet requests. It runs the channel and payment logic for each user and maintains their state separately. In this article, a <strong>user node</strong> means the program and state for one user, called a tenant in the Fiber API. The wallet’s SDK keeps the user’s channel private keys and does not share them with the LSP.</p>
-</li>
-<li>
-<p><strong>The SDK</strong> is a Rust library that connects wallets to Fiber LSP. It can be embedded in mobile apps, web wallets, or desktop apps. It is neither a full Fiber node nor a separate service to deploy. It generates the registration identity and channel keys and checks the data the LSP asks it to sign. It does not connect directly to the Fiber network or include an HTTP client or database. The wallet provides networking and persistent storage.</p>
-</li>
-<li>
-<p><strong>The public trampoline node</strong> is the only publicly reachable Fiber node in an LSP instance. It handles P2P connections, syncs network information through gossip, maintains the public network graph, and finds routes and forwards payments for user nodes. Once a channel is open, the user node sends and receives payments through its private Fiber channel with the public trampoline node. The two nodes exchange channel messages directly within the same process.</p>
-</li>
-</ul>
-<p>While a phone is offline, the LSP can hold pending payments and signing requests, but it cannot sign on the wallet’s behalf. When the wallet comes back online, it can resume requests that are still within their deadlines.</p>
-<h3><a name="p-28019-what-the-lsp-and-the-sdk-are-responsible-for-3" class="anchor" href="https://talk.nervos.org#p-28019-what-the-lsp-and-the-sdk-are-responsible-for-3" aria-label="Heading link"></a>What the LSP and the SDK Are Responsible For</h3>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Component</th>
-<th>Main responsibilities and data</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Fiber LSP</td>
-<td>Runs the public trampoline node and keeps the user nodes’ Fiber protocol private keys, channel state, invoices, payments, and Watchtower records. It uses the protocol keys to sign invoices.</td>
-</tr>
-<tr>
-<td>Wallet and SDK</td>
-<td>Keep the wallet’s <code>RootSigner</code> for registration, each channel’s private signing keys, signing nonces, local signing records, and the user token. The wallet’s CKB funding keys are separate from these keys.</td>
-</tr>
-</tbody>
-</table>
-</div><p>The LSP can prepare signing requests but cannot produce a valid user channel signature in place of the SDK. The SDK does not keep a network connection open. It checks requests and returns signatures when the wallet is available.</p>
-<h2><a name="p-28019-server-4" class="anchor" href="https://talk.nervos.org#p-28019-server-4" aria-label="Heading link"></a>Server</h2>
-<h3><a name="p-28019-configure-fiber-lsp-5" class="anchor" href="https://talk.nervos.org#p-28019-configure-fiber-lsp-5" aria-label="Heading link"></a>Configure Fiber LSP</h3>
-<p>Fiber LSP uses the same <code>fnn</code> binary as a regular Fiber node. The <code>lsp</code> feature is compiled in by default, but it must be enabled in the configuration. The LSP relies on Fiber’s built-in Watchtower to monitor channels, so leave <code>fiber.disable_built_in_watchtower</code> set to <code>false</code> .</p>
-<p>To run a Fiber node with LSP support, enable <code>fiber</code>, <code>ckb</code>, <code>rpc</code>, and <code>lsp</code> under <code>services</code> in <code>config.yml</code>. The <code>rpc</code> section also needs a Biscuit key pair.</p>
-<ul>
-<li><code>biscuit_public_key</code> is the existing setting for verifying RPC tokens.</li>
-<li><code>biscuit_private_key_path</code> points to the private key file the LSP uses to issue user tokens.. The next section explains how to create the file.</li>
-</ul>
-<p>Here is an example configuration.</p>
-<pre data-code-wrap="yaml"><code class="lang-yaml">services:
-  - fiber
-  - ckb
-  - rpc
-  - lsp
-
-rpc:
-  listening_addr:"127.0.0.1:8227"
-  biscuit_public_key:"ed25519/&lt;hex public key&gt;"
-  biscuit_private_key_path:"/home/fiber/.fiber/biscuit-private-key"
-  # Optional. Wallets use this address to subscribe to signing requests.
-  # ws_listening_addr: "127.0.0.1:8229"
-</code></pre>
-<p>This example assumes Fiber runs under the <code>fiber</code> system account with <code>/home/fiber</code> as its home directory. Use the path for your deployment and give read access to the private key file only to the account that needs it. The example addresses are accessible only from the same machine. To use signing subscriptions, configure <code>rpc.ws_listening_addr</code> separately. If you customize <code>rpc.enabled_modules</code>, keep <code>lsp</code>, <code>channel</code>, <code>payment</code>, <code>invoice</code>, and <code>watchtower</code> enabled, or the corresponding RPC methods will be unavailable.</p>
-<p>In the rest of this article, <strong>RPC</strong> refers to the RPC provided by the Fiber node with LSP enabled. Operators and wallets use the same HTTP RPC address with  different permissions. After registering, a wallet gets its own user token. It can call only the permitted methods and access only its own data. The token does not let the wallet control the public trampoline node or another user’s node, use LSP admin methods, or substitute the token for a channel signature.</p>
-<h3><a name="p-28019-rpc-authentication-6" class="anchor" href="https://talk.nervos.org#p-28019-rpc-authentication-6" aria-label="Heading link"></a>RPC Authentication</h3>
-<p>The standalone <code>biscuit-cli</code> tool provides the <code>biscuit</code> command. With Rust and Cargo installed, install the version specified in the Fiber docs and generate a key pair.</p>
-<pre data-code-wrap="bash"><code class="lang-bash">cargo install biscuit-cli --version 0.6.0-beta.2
-biscuit keypair
-</code></pre>
-<p>Put the public key (<code>ed25519/…</code>) in <code>rpc.biscuit_public_key</code>. Write the private key (<code>ed25519-private/…</code>) to the file specified by <code>rpc.biscuit_private_key_path</code>. The <code>biscuit keypair</code> command only prints both keys, so create the private key file yourself.. At startup, Fiber checks that it can read the file and that the keys match. Fiber uses Biscuit keys to verify and issue RPC tokens. The wallet uses its own key to sign channel operations. For instructions on issuing operator tokens, see <a href="https://www.fiber.world/docs/concept/security/biscuit-auth" rel="noopener nofollow ugc">Biscuit authentication in the Fiber docs</a>.</p>
-<p>LSP query methods require <code>read("lsp")</code>. Admin methods such as registering, starting or stopping user nodes, and revoking user tokens require <code>write("lsp")</code>.</p>
-<p><code>lsp_register_tenant</code> returns an <code>access_token</code> and its expiration time, <code>expires_at_ms</code>. To call a permitted RPC method, the wallet sends the token in <code>Authorization: Bearer &lt;user token&gt;</code>. The LSP uses the token to identify the user, so the wallet does not need to specify <code>tenant_id</code> in the request. Tokens are valid for 30 days by default. Set <code>lsp.token_ttl_secs</code> to change that.</p>
-<h3><a name="p-28019-fund-the-public-trampoline-node-7" class="anchor" href="https://talk.nervos.org#p-28019-fund-the-public-trampoline-node-7" aria-label="Heading link"></a>Fund the Public Trampoline Node</h3>
-<p>The operator needs to fund the public trampoline node’s CKB funding account. When a user funds a channel from an external wallet, that covers the user’s side. When the public trampoline node accepts the channel, it must also provide the CKB liquidity needed on its side from the server’s account.</p>
-<p>For a CKB channel, <code>fiber.open_channel_auto_accept_min_ckb_funding_amount</code> sets the minimum <strong>spendable balance on the initiator’s side</strong> for automatic acceptance. It defaults to 100 CKB. With the standard V2 reserve of 100 CKB (99 CKB of occupied capacity plus 1 CKB for closing), the initiator must specify at least <strong>200 CKB</strong> in <code>funding_amount</code> . The funding transaction fee is separate. The actual reserve depends on the shutdown script and the channel asset.</p>
-<p>On the public trampoline node’s side, <code>fiber.auto_accept_channel_ckb_funding_amount</code> sets its <strong>total contribution</strong> when it accepts the channel. The default 100 CKB covers the standard reserve exactly, leaving the node with zero initial spendable balance.</p>
-<p><strong>Opening a channel does not mean it has enough spendable balance to send or receive payments.</strong> The public trampoline node also needs channels to other nodes in the network, with enough balance in the right direction.</p>
-<ul>
-<li>
-<p><strong>When a user sends a payment to the wider network</strong>, the user needs spendable balance in the private channel with the public trampoline node. The public trampoline node also needs spendable balance in its channel to the next hop.</p>
-</li>
-<li>
-<p><strong>When a user receives a payment from the wider network</strong>, each node along the route needs enough balance to pay the next hop. The public trampoline node also needs spendable balance on its side of the private channel with the user. With only the default funding described above, the node starts with zero spendable balance in that channel and cannot immediately forward a payment to the user. The operator can increase the node’s initial spendable balance by contributing more when opening the channel. An earlier outgoing payment from the user also shifts some balance to the public trampoline node’s side of that channel.</p>
-</li>
-</ul>
-<p>Each balance belongs to a specific channel. Funds a user pays to the public trampoline node stay in their shared private channel. They do not automatically become spendable in the node’s other channels. Funds held in the server’s on-chain wallet cannot be used directly to forward payments either. When the node automatically accepts a UDT channel, it provides only the CKB capacity needed on its side and does not automatically contribute UDTs.</p>
-<h3><a name="p-28019-client-registration-endpoint-8" class="anchor" href="https://talk.nervos.org#p-28019-client-registration-endpoint-8" aria-label="Heading link"></a>Client Registration Endpoint</h3>
-<p>When offering an LSP to users, the provider’s backend holds an operator token and exposes a registration endpoint. The wallet generates and signs a registration proof locally. The backend submits the proof to <code>lsp_register_tenant</code> using its operator token with <code>write("lsp")</code> permission and passes the result back to the wallet. The user’s private keys stay in the wallet, and the operator token stays on the backend.</p>
-<p>For self-hosted deployments or development and testing, a caller with an operator token can submit the same proof directly without setting up a separate registration endpoint. Once registered, the wallet uses its own user token to call Fiber RPC directly. It does not go through the registration endpoint to open channels or send and receive payments.</p>
-<h2><a name="p-28019-client-9" class="anchor" href="https://talk.nervos.org#p-28019-client-9" aria-label="Heading link"></a>Client</h2>
-<p>After connecting to the LSP, a client can open channels to send and receive payments over RPC without running a full Fiber node locally. The client can be a mobile app, a web wallet, a desktop app, or another application. It needs to use the SDK, provide networking and local storage, and resume unfinished operations after a disconnect or restart.</p>
-<h3><a name="p-28019-before-you-start-10" class="anchor" href="https://talk.nervos.org#p-28019-before-you-start-10" aria-label="Heading link"></a>Before You Start</h3>
-<p>The SDK generates identity and channel keys, signs registration proofs, and checks channel signing requests. The client needs to provide the following:</p>
-<ul>
-<li><strong>Access to the SDK.</strong> Rust programs can use it directly. Other languages need bindings. Browser apps can wrap the Rust SDK with WebAssembly.</li>
-<li><strong>HTTP and JSON support.</strong> The client needs to send POST requests, set the <code>Authorization</code> header, encode and parse JSON, and handle errors and timeouts. Any suitable HTTP library will do. All clients use the same JSON-RPC format.</li>
-<li><strong>Persistent storage.</strong> Save tokens, SDK state, and payment records in a file or database so they survive restarts. Store and back up the root key separately.</li>
-<li><strong>Status checks and reconnection.</strong> Query pending signing requests and payment status. If using WebSocket subscriptions, resubscribe after a disconnect and check the current state.</li>
-<li><strong>Display and confirmation.</strong> Show amounts, fees, transactions, and what is being signed. Let users approve or reject operations that require confirmation.</li>
-<li><strong>A CKB account and independent chain verification.</strong> The wallet needs to verify and sign CKB transactions and check chain state against a trusted CKB node or light client independent of the LSP. This is needed to open channels, release payment preimages when receiving payments, and handle on-chain settlement.</li>
-</ul>
-<h3><a name="p-28019-set-up-an-account-11" class="anchor" href="https://talk.nervos.org#p-28019-set-up-an-account-11" aria-label="Heading link"></a>Set Up an Account</h3>
-<ol>
-<li><strong>Create a wallet identity.</strong> Create a <code>RootSigner</code> with the SDK, and save the root key and the signer store. Verify the public key of the LSP’s trampoline node ahead of time. Do not blindly trust the public key returned by the registration endpoint.</li>
-<li><strong>Sign a registration proof.</strong> Generate a fresh random 32-byte request ID locally and get the current Unix time in milliseconds. Sign the proof with <code>HostedSession::begin_registration</code>. The signature binds the public trampoline node’s public key, the wallet’s <code>RootSigner</code> public key, the request ID, and the timestamp. There is no need to request a nonce from the LSP first.</li>
-<li><strong>Submit the proof.</strong> The provider’s backend or a caller with an operator token submits <code>root_signer_pubkey</code>, <code>request_id</code>, <code>signed_at</code>, and <code>signature</code> in one call to <code>lsp_register_tenant</code>. The server accepts proofs signed at most five minutes ago and allows the client clock to be up to 30 seconds ahead. A request ID can only be used once. If the registration response is lost, use the same <code>RootSigner</code> to create a new request ID and proof. Do not resend the old proof.</li>
-<li><strong>Save the registration result.</strong> The LSP returns the user node details (<code>tenant</code>), <code>access_token</code>, and <code>expires_at_ms</code>. Use <code>HostedSession::finish_registration</code> to update the session and persist it locally. Include the user token in subsequent RPC requests.</li>
-</ol>
-<p>When the wallet restarts, restore the root key, signer store, and session from local storage, then query the LSP for the latest state. If the token is about to expire, has expired, or has been revoked, submit a new registration proof with the same <code>RootSigner</code>. This gives the wallet a new token without changing the user ID or existing channels. Use <code>replace_token</code> to update the token, save the session, and reestablish signing subscriptions with the new token.</p>
-<p>Issuing a new token does not immediately invalidate the old one. An expired token can no longer be used for new RPC requests, but any existing signing subscriptions established with it stay active.. If the operator calls <code>lsp_revoke_tenant_tokens</code>, Fiber revokes the user’s previously issued tokens and ends the signing subscriptions established with those tokens.</p>
-<h3><a name="p-28019-open-a-channel-12" class="anchor" href="https://talk.nervos.org#p-28019-open-a-channel-12" aria-label="Heading link"></a>Open a Channel</h3>
-<p>A user node can open private channels only with its own LSP’s public trampoline node. A user can open multiple channels, such as separate channels for CKB and a UDT. However, a user token cannot call the regular <code>open_channel</code> method. Use <code>open_channel_with_external_funding</code> and specify the public trampoline node’s <code>pubkey</code>, <code>public: false</code>, and <code>external_channel_signer</code>.</p>
-<p>Opening a user channel requires an extra signing step compared with ordinary external funding. First, the wallet uses the SDK to produce the initial channel signatures for the user’s side. The CKB wallet then signs the funding transaction with a separate key.</p>
-<ol>
-<li>
-<p><strong>Save the opening intent.</strong> Use <code>allocate_pending_channel</code> to allocate a signer for the new V2 channel. Put only the signer’s public material in <code>external_channel_signer</code> and explicitly set <code>commitment_delay_epoch</code> and <code>commitment_fee_rate</code>. When the wallet calls <code>HostedSession::open_tenant_channel</code>, the SDK saves the opening parameters and the channel key to be bound before sending the opening request using the wallet’s RPC transport.</p>
-</li>
-<li>
-<p><strong>Verify the transaction returned by the server.</strong> The LSP returns an unsigned funding transaction and <code>opening_context</code>. The SDK checks the asset, amount, inputs, scripts, and fee against the opening intent saved locally and trusted chain data. It also saves the binding between the funding transaction and the local channel key. Leave the funding transaction unsigned at this stage.</p>
-</li>
-<li>
-<p><strong>Complete the initial channel signatures first.</strong> Query or subscribe to pending signing requests and follow the next section to complete the signatures needed for both sides’ initial commitment transactions. Use <code>has_verified_opening_exit</code> to confirm that the wallet has saved a fully signed commitment transaction that can close the channel unilaterally. That way, the user can exit the channel even if the other party stops cooperating.</p>
-</li>
-<li>
-<p><strong>Then sign and submit the funding transaction.</strong> Use the CKB wallet to sign the original funding transaction without changing its structure. Call <code>submit_signed_funding_tx</code>, then check the channel status until it is ready to use.</p>
-</li>
-</ol>
-<p>If channel opening is interrupted, resume using the original parameters and the saved signing state. If the server has explicitly rejected the request and you need to change the amount or asset, abandon that opening and retry with fresh channel signing material. Do not reuse the previous signing material for a different opening request.</p>
-<h3><a name="p-28019-payments-and-signing-13" class="anchor" href="https://talk.nervos.org#p-28019-payments-and-signing-13" aria-label="Heading link"></a>Payments and Signing</h3>
-<p>Use the existing <code>send_payment</code>, <code>new_invoice</code>, <code>get_payment</code>, and <code>get_invoice</code> methods to send and receive payments. When a user’s signature is required, the LSP stores a pending signing request and pauses the corresponding channel operations. Checking a payment or invoice status does not require a channel signature.</p>
-<p>Before signing an outgoing payment, call the SDK’s <code>authorize_payment</code> for the channel carrying the payment. Record the payment hash, time limits, and <strong>exact amount of the first-hop TLC</strong> approved by the user. This amount includes the invoice amount plus any applicable routing fee. If the first hop includes a fee, authorizing only the invoice amount will fail the SDK’s amount check. When paying an existing invoice, the wallet can save the invoice’s payment hash before calling <code>send_payment</code>. If the RPC response is lost, the wallet can use that hash to look up the original payment.</p>
-<p>The following steps show how to send a payment.</p>
-<ol>
-<li><strong>Start the payment.</strong> When paying an ordinary invoice without a <code>TrampolineRouteHint</code>, pass both the invoice and <code>trampoline_hops: [public_trampoline_pubkey]</code> to <code>send_payment</code>, using the public key of the wallet’s own LSP trampoline node. Passing only the invoice does not automatically select that node. The call returns the payment hash and current status, not a confirmation that the payment is complete. The HTTP request does not stay open to wait for later signatures.</li>
-<li><strong>Get signing requests.</strong> Call <code>get_channel_signing_status</code>, or connect to the dedicated WebSocket address and subscribe to <code>channel_signing</code>. The subscription returns any current pending requests when it starts, then sends status changes.</li>
-<li><strong>Check and submit signatures.</strong> Pass the request to the SDK for verification. Once the wallet’s policy or the user approves it, sign and submit the signature through <code>submit_channel_signature</code>. Do not sign if verification fails. Use request IDs to identify duplicates. A payment can take several rounds of signing.</li>
-<li><strong>Check the result and finish settlement.</strong> Query the payment with <code>get_payment</code>. After receiving <code>payment_preimage</code>, use the SDK’s <code>authorize_fulfillment</code> to verify the preimage and record the authorization to settle. If a payment fails after the TLC has been committed, call <code>authorize_cancellation(payment_hash)</code> before signing the update that refunds the unresolved TLC to the sender. Even if the payment status is already <code>Success</code>, settlement in the channel may not be complete. Continue handling signing requests and check <code>pending_tlcs</code> in the <code>list_channels</code> response to confirm that the corresponding TLCs are gone. A network timeout does not mean the payment failed. Check the original payment before deciding whether to retry.</li>
-</ol>
-<p>WebSocket subscriptions do not keep a full event history for the time the wallet was offline and do not guarantee that each request arrives only once. After a disconnect, reconnect, subscribe again, and use RPC to check the current state. A WebSocket is not a mobile push notification and cannot be relied on to wake an app that has closed or been suspended by the system.</p>
-<h3><a name="p-28019-going-offline-and-resuming-14" class="anchor" href="https://talk.nervos.org#p-28019-going-offline-and-resuming-14" aria-label="Heading link"></a>Going Offline and Resuming</h3>
-<ul>
-<li><strong>When the client goes offline.</strong> It does not need to notify the LSP. The LSP keeps running and can hold payments and pending signing requests, but it cannot wait past the signing or payment deadlines.</li>
-<li><strong>When the client comes back online.</strong> Restore local SDK data and a valid token, check the latest channel and payment status, and resume unfinished requests. There is no need to recreate the user node or reopen existing channels.</li>
-</ul>
-<h4><a name="p-28019-receiving-payments-while-offline-15" class="anchor" href="https://talk.nervos.org#p-28019-receiving-payments-while-offline-15" aria-label="Heading link"></a>Receiving Payments While Offline</h4>
-<p>Create the invoice before taking the wallet offline. To forward the payment, the public trampoline node needs enough spendable balance on its side of the private channel. If the user node is running and that channel is ready, the LSP can start forwarding while the wallet is offline. It can then wait for the wallet to sign a channel update or supply the preimage. If the channel is unavailable, the LSP can hold the payment until the channel becomes ready or the waiting period expires.</p>
-<ol>
-<li><strong>Create an invoice before going offline.</strong> Generate a payment preimage, the secret needed to complete the payment, and save it locally. Put its hash in <code>payment_hash</code> when calling <code>new_invoice</code>. Do not send <code>payment_preimage</code>, or the LSP will receive and store the preimage. Set <code>expiry</code> in seconds. The LSP does not accept invoices without an expiration time. The LSP signs the invoice with the user node’s server-held protocol key and adds a <code>TrampolineRouteHint</code> identifying the public trampoline node. <strong>**Fiber v0.10.1 cannot decode these hosted invoices.**</strong> A payer can be compatible with V2 peers and still need a newer invoice decoder that understands this hint. LSP invoices do not currently support incoming multipath payments, so do not set <code>allow_mpp: true</code>.</li>
-<li><strong>Resume signing after coming back online.</strong> Resume polling or subscribe again for signing requests. The wallet should have already used the SDK’s <code>authorize_invoice</code> to record the approved conditions for receiving the payment so it can verify the corresponding channel updates.</li>
-<li><strong>Submit the preimage only after verification.</strong> An invoice in the <code>Received</code> state does not mean the funds have arrived. Use the SDK’s <code>authorize_preimage_release</code> and an independent source of CKB chain data to verify that the current channel state allows the user to claim the payment on-chain and that enough time remains to do so. Only after these checks pass should the wallet call <code>settle_invoice</code> with the preimage. Continue processing any required signatures and check that the invoice reaches <code>Paid</code>.</li>
-</ol>
-<h4><a name="p-28019-lsp-waiting-periods-and-timeouts-16" class="anchor" href="https://talk.nervos.org#p-28019-lsp-waiting-periods-and-timeouts-16" aria-label="Heading link"></a>LSP Waiting Periods and Timeouts</h4>
-<p><strong>The LSP can hold pending payments, but it cannot guarantee that it can wait until the user comes back online.</strong> The wallet needs to distinguish these cases.</p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Situation</th>
-<th>What the LSP does</th>
-<th>What the client should do</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>The payment is still waiting or the LSP is trying to forward it to the user’s channel</td>
-<td>Holds the payment and retries within the allowed time. Once the deadline passes, it starts returning a failure to the payer.</td>
-<td>Resume the client and handle the required signatures. If the payment has already failed, it cannot be resumed.</td>
-</tr>
-<tr>
-<td>The LSP has created a downstream payment session for the user’s channel (<code>in_flight</code>)</td>
-<td>Follows the payment’s own deadlines. The LSP’s offline waiting period no longer directly cancels it.</td>
-<td>Handle signing requests promptly and check the invoice status. If signing cannot finish within the safe time limit, the node may force-close the channel.</td>
-</tr>
-<tr>
-<td>The client sends an RPC request and does not receive a response in time</td>
-<td>The LSP may already have received and carried out the request. An HTTP timeout does not mean the operation failed.</td>
-<td>Check the original operation’s status before deciding whether to retry, to avoid duplicate payments.</td>
-</tr>
-</tbody>
-</table>
-</div><p>Operators can use <code>lsp_get_payment_delivery</code> to check forwarding status. The operator may see <code>in_flight</code> while the wallet is still offline. To confirm receipt, the wallet calls <code>get_invoice</code> and checks that the invoice is <code>Paid</code>.</p>
-<p><strong>How is the offline waiting period set?</strong></p>
-<p><code>new_invoice</code> does not currently support a per-invoice waiting period. The server starts with a default of <strong>24 hours</strong>, capped by <code>lsp.max_buffer_duration_ms</code>. That cap defaults to seven days and cannot be set higher. It does not mean that a payment can wait for seven days. The clock starts when the LSP accepts and records the payment, regardless of when the user closes the wallet.</p>
-<p>Invoice and payment deadlines can shorten the actual wait. The LSP uses the earliest of these three deadlines.</p>
-<ul>
-<li>The time the LSP accepts and records the payment, plus the waiting period calculated from the server configuration.</li>
-<li>The invoice’s expiration time.</li>
-<li>The latest allowed expiry of the outgoing TLC to the user’s channel, minus the forwarding expiry delta and an extra 30-second safety margin.</li>
-</ul>
-<p><strong>Even if the server allows a 24-hour wait, a payment may not wait the full 24 hours.</strong> The server leaves time for the remaining steps, and the client should resume as early as possible. Do not wait until the deadline to start signing. A phone going offline, an LSP restart, or another status query does not reset the waiting period.</p>
-<p><strong>Example of a payment to B while B is offline</strong></p>
-<ul>
-<li><strong>Initial state.</strong> A uses a Fiber node that can decode hosted invoices, and B uses an LSP. The operator has set <code>lsp.max_buffer_duration_ms</code> to 30 minutes (<code>1800000</code> milliseconds). B creates an invoice and closes the wallet. The LSP stays online.</li>
-<li><strong>Assumptions.</strong> B’s user node is stopped, so the LSP is waiting to start the downstream payment. B keeps the preimage in the wallet. The times below are for illustration.</li>
-</ul>
-<ol>
-<li><strong>At 10:00, A pays B.</strong> The LSP accepts and records the payment. The configured limit would allow it to wait until 10:30, but the invoice and payment deadlines bring the actual deadline to 10:20. A’s funds are temporarily tied up, and B has not received them.</li>
-<li><strong>If B opens the wallet at 10:10.</strong> The wallet calls <code>list_channels</code> to start B’s user node and resumes checking for signing requests. Once the channel is ready, the LSP can start forwarding. B still needs to complete the remaining steps promptly and check that the invoice reaches <code>Paid</code>. Coming back online does not mean the funds have arrived.</li>
-<li><strong>If the LSP is still waiting to start the downstream payment at 10:20.</strong> The LSP begins handling the timeout. Once the failure has been passed back to the payer, the amount tied up becomes spendable again for A. B does not receive the payment.</li>
-<li><strong>If B comes online after the original payment has already failed.</strong> The client should show the actual invoice status and not report an unpaid invoice as paid. The original payment does not resume automatically when B comes back online. If both parties confirm they still want to make the payment, the payer can start a new one. If the invoice has expired, B needs to create a new invoice.</li>
-</ol>
-<p>If the operator sees that the forwarding status is already <code>in_flight</code>, use the second case in the table above. The 10:20 offline waiting deadline no longer means the payment will fail.</p>
-<h4><a name="p-28019-resuming-operation-17" class="anchor" href="https://talk.nervos.org#p-28019-resuming-operation-17" aria-label="Heading link"></a>Resuming Operation</h4>
-<ol>
-<li><strong>Restore the original wallet data.</strong> Load the root key, signer store, session, and the wallet’s own payment records. Check whether the user token is still valid and replace it first if needed.</li>
-<li><strong>Start the user node if needed and resume both types of signing.</strong> If the user node on the server has stopped, calling a method that needs it to run, such as <code>list_channels</code>, can start it. Querying or subscribing to signing status alone will not start the node. For each channel recorded locally, call <code>get_channel_signing_status</code> and <code>get_watchtower_signing_status</code>, or resubscribe to <code>channel_signing</code> and <code>watchtower_signing</code> and check the current state. Closed channels can still have on-chain settlement requests, so check more than just the channels currently in use.</li>
-<li><strong>Handle requests by type.</strong> Submit channel signatures with <code>submit_channel_signature</code>. Watchtower requests may also require the wallet to add capacity and fees to an on-chain transaction. Verify and sign it before calling <code>submit_watchtower_signature</code>. The Watchtower section below gives more details.</li>
-<li><strong>Check unfinished operations.</strong> If a request times out or the app closes in the middle of an operation, check the status of the original channel, signing request, invoice, or payment before deciding whether to retry.</li>
-</ol>
-<h4><a name="p-28019-saving-data-18" class="anchor" href="https://talk.nervos.org#p-28019-saving-data-18" aria-label="Heading link"></a>Saving Data</h4>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Data</th>
-<th>What it is for</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>SDK root key</td>
-<td>Restores the original user identity and the ability to sign for channels. The client saves and backs it up separately.</td>
-</tr>
-<tr>
-<td>SDK signer store (<code>SignerStore</code>)</td>
-<td>Holds channel key recovery material, signing history, nonce usage, approved payment and invoice conditions, and records for on-chain recovery.</td>
-</tr>
-<tr>
-<td>SDK session state</td>
-<td>Holds the user token, expiration time, bindings between channels and local keys, and pending channel openings.</td>
-</tr>
-<tr>
-<td>Invoices, payment preimages, and payment records</td>
-<td>Used to look up the original operation, resume settlement, and display results. The wallet stores preimages for incoming payments separately. They cannot be recovered from SDK records.</td>
-</tr>
-<tr>
-<td>Pending funding records</td>
-<td>Hold approved funding transactions, channel IDs, and submission progress so an interrupted opening can be checked and resumed.</td>
-</tr>
-</tbody>
-</table>
-</div><p>Write these changes to a file or database as they occur, rather than waiting for the client to shut down normally. The client needs to provide reliable storage for the SDK. Persist signing records as soon as the SDK writes them, and persist any changes to session state and payment records before submitting related signatures to the server. Data kept only in memory does not survive a restart.</p>
-<p>Recovery here means resuming after the client closes while local data is still intact. A lost device, an uninstalled app, or corrupted local data is a different case. <strong>A root key backup alone cannot fully restore the wallet.</strong> You also need the original channels’ key recovery material, signing state, and payment records. Do not overwrite the current signer store with an old snapshot. Rolling back can cause a signing nonce to be reused and expose the channel private key.</p>
-<p>After integrating the LSP, you can test recovery by creating an invoice, closing the client, paying the invoice from another node, and reopening the client within the waiting period. Check that the recipient’s invoice reaches <code>Paid</code>, the payer’s payment succeeds, and the wallet did not register again or open a duplicate channel.</p>
-<h2><a name="p-28019-how-it-works-19" class="anchor" href="https://talk.nervos.org#p-28019-how-it-works-19" aria-label="Heading link"></a>How It Works</h2>
-<p>Inside the LSP, a single process runs the public Fiber trampoline node and a separate user node for each user. Each user node can have multiple private Fiber channels with the public trampoline node.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/3/36f22e9a87b881ec192da6744dc3c9ac9685aaf9.png" data-download-href="https://talk.nervos.org/uploads/default/36f22e9a87b881ec192da6744dc3c9ac9685aaf9" title="mermaid 1"><img src="https://talk.nervos.org/uploads/default/optimized/2X/3/36f22e9a87b881ec192da6744dc3c9ac9685aaf9_2_254x499.png" alt="mermaid 1" data-base62-sha1="7Q4EFPyBj1elvwfRQdqyZQBrQgh" width="254" height="499" srcset="https://talk.nervos.org/uploads/default/optimized/2X/3/36f22e9a87b881ec192da6744dc3c9ac9685aaf9_2_254x499.png, https://talk.nervos.org/uploads/default/optimized/2X/3/36f22e9a87b881ec192da6744dc3c9ac9685aaf9_2_381x748.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/3/36f22e9a87b881ec192da6744dc3c9ac9685aaf9_2_508x998.png 2x" data-dominant-color="F5F5F5"></a></div><p></p>
-<p>The public trampoline node handles public P2P connections, syncs network information through gossip, maintains the network graph, and forwards payments using trampoline routing. User nodes use Fiber’s existing channel, invoice, and payment logic, but do not run their own public P2P service or keep a full public network graph. Operators can stop an idle user node with <code>lsp_evict_tenant</code>. The LSP refuses to stop a node with unfinished payments or channel operations. The node’s data stays in the database, so the node can be started again when needed.</p>
-<p>The LSP does not hold users’ funds in accounts on the server. Even though the public trampoline node and the user nodes run in the same process, they follow Fiber’s rules for channels, commitment transactions, time-locked contracts (TLCs), and settlement. Sending messages within the process removes the need for a local network connection. It does not turn channel payments into entries in a ledger kept by the service.</p>
-<p>The LSP is also more than an RPC proxy. It runs the logic that manages user nodes’ channels and payments, holds payments that cannot yet be handled while a wallet is offline, and runs services that need to stay online, such as the Watchtower.</p>
-<h3><a name="p-28019-how-one-public-node-serves-multiple-users-20" class="anchor" href="https://talk.nervos.org#p-28019-how-one-public-node-serves-multiple-users-20" aria-label="Heading link"></a>How One Public Node Serves Multiple Users</h3>
-<p><strong>One LSP process runs a public trampoline node alongside separate channel and payment logic for each user.</strong> That per-user logic is what this article calls a user node. Each user node has its own node identity, channels, invoices, and payment state. It does not need a separate service process or its own public listening port.</p>
-<p>Suppose users A and B both use the same LSP and have each opened a private channel with the public trampoline node.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/0/0ecf4675b48b02192315cfcb0f2d58896f806462.png" data-download-href="https://talk.nervos.org/uploads/default/0ecf4675b48b02192315cfcb0f2d58896f806462" title="mermaid 2"><img src="https://talk.nervos.org/uploads/default/optimized/2X/0/0ecf4675b48b02192315cfcb0f2d58896f806462_2_367x500.png" alt="mermaid 2" data-base62-sha1="270LIPgGPezB4VdQOfwItrvw91M" width="367" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/0/0ecf4675b48b02192315cfcb0f2d58896f806462_2_367x500.png, https://talk.nervos.org/uploads/default/optimized/2X/0/0ecf4675b48b02192315cfcb0f2d58896f806462_2_550x750.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/0/0ecf4675b48b02192315cfcb0f2d58896f806462_2_734x1000.png 2x" data-dominant-color="F6F6F6"></a></div><p></p>
-<p><strong>The token determines which user node handles a request.</strong> The LSP assigns each user an ID and tracks which user node is running for that ID. If A and B both call <code>list_channels</code> at the same RPC address, the LSP verifies each token, gets the user ID from it, and finds that user’s running node and storage. A’s request lists A’s channels, and B’s request lists B’s. The identity comes from the verified token. Changing a request parameter cannot switch to another user, and a user token can only call permitted methods.</p>
-<p><strong>Data shares one database, but reads and writes are scoped to each user.</strong> The LSP adds a prefix containing the user’s ID to that user’s database keys. A’s channels, invoices, and payments are stored under A’s prefix, while B’s records are stored under B’s. When handling A’s request, the program uses storage scoped to A. The public trampoline node’s data and the LSP’s own admin data are stored separately from user data.</p>
-<p><strong>The public trampoline node connects to each user’s private channels.</strong> A and B each maintain separate channel balances, commitment transactions, and signing state with the public trampoline node. The public trampoline node handles external P2P connections, gossip, the public network graph, and payment forwarding for both. User nodes handle only their own channels and payments. Since both sides of a private channel are in the same process, they can pass Fiber messages directly without a local network connection or encoding messages for transport. Each channel still runs independently under the same protocol. When the user’s signature is needed, the corresponding wallet’s SDK handles it.</p>
-<p>The user nodes’ channel and payment data is stored in the database. Their Fiber protocol private keys are kept under <code>tenants/&lt;tenant-id&gt;</code> in the LSP data directory, not in the database. A database backup alone does not include those keys.</p>
-<h3><a name="p-28019-how-the-lsp-runs-channels-with-private-keys-in-the-wallet-21" class="anchor" href="https://talk.nervos.org#p-28019-how-the-lsp-runs-channels-with-private-keys-in-the-wallet-21" aria-label="Heading link"></a>How the LSP Runs Channels with Private Keys in the Wallet</h3>
-<p>The LSP stores channel state and handles channel operations. When a step needs the user’s private key, the LSP saves a request describing what the signature is for and pauses the operation. The SDK handles the request in two steps.</p>
-<ol>
-<li>The SDK uses the full request to compute the message to sign and prepares a result the wallet can review.</li>
-<li>Once the wallet or its signing policy approves the request, the SDK signs the data it just verified.</li>
-</ol>
-<p>The LSP cannot give the SDK only a precomputed hash because the SDK would have no way to tell what the signature was approving. The full request must include information the SDK can check, such as the funding transaction, channel, balances, TLCs, and commitment transaction. The SDK compares the request against the approved funding transaction, previously seen commitment numbers, used nonces, and local invoice and payment records.</p>
-<p>The SDK offers two signing policies for production use.</p>
-<ul>
-<li><strong>Automatic checks.</strong> After the channel opens, the SDK automatically approves only verified commitment updates with no changes to outgoing payments. Revocation requests require explicit approval, as do initial commitments, cooperative closes, and on-chain settlements.</li>
-<li><strong>Manual confirmation.</strong> The wallet or user decides whether to approve each request before the SDK signs it.</li>
-</ul>
-<p>The test code also has a mode that approves every request. It is for end-to-end tests only and must not be used in production wallets.</p>
-<p>Signing must also work across retries and restarts. The SDK saves the commitment numbers it has seen, which nonces have been used, and hashes of the data it has signed. This prevents accidental reuse of a secret nonce and keeps duplicate requests from producing inconsistent signatures.</p>
-<h3><a name="p-28019-how-an-incoming-payment-can-resume-after-the-wallet-reconnects-22" class="anchor" href="https://talk.nervos.org#p-28019-how-an-incoming-payment-can-resume-after-the-wallet-reconnects-22" aria-label="Heading link"></a>How an Incoming Payment Can Resume After the Wallet Reconnects</h3>
-<p>When the public trampoline node receives an eligible upstream TLC, it records the payment to be forwarded. It then waits for the user’s private channel for that asset to become available before trying to forward it. If the user node has stopped, an incoming payment does not start it. The operator can call <code>lsp_ensure_tenant</code>, or the wallet can call a method such as <code>list_channels</code> to have the LSP start it. The LSP identifies each pending payment by the channel ID and TLC ID of the incoming TLC, not just by the payment hash.</p>
-<p>After a restart, the LSP checks the original upstream TLC and the downstream payment record. It then decides whether to retry forwarding or pass an existing result back to the payer. It does not treat a payment with an unknown outcome as a new payment and send it again just because the service restarted.</p>
-<p>One limit remains. A new channel state needs the client’s signature. If the phone or browser is fully offline, the LSP can save state and wait, but it cannot sign without the SDK. If forwarding reaches a step that needs a wallet signature or a wallet-held preimage, the wallet must respond within the TLC’s safe time limit.</p>
-<h3><a name="p-28019-watchtower-and-on-chain-safety-23" class="anchor" href="https://talk.nervos.org#p-28019-watchtower-and-on-chain-safety-23" aria-label="Heading link"></a>Watchtower and On-Chain Safety</h3>
-<p>While the wallet is offline, the LSP can hold an incoming payment. It can try to forward the payment once the user’s channel is available, provided the payment is still within its deadline. The Watchtower monitors on-chain state after a channel closes. Watchtower records remain even if the user node has stopped.</p>
-<p>When an externally signed channel needs on-chain settlement, <code>get_watchtower_signing_status</code> or <code>watchtower_signing</code> can return <code>ExternalFundingRequired</code>. Before signing and submitting the transaction, the wallet must complete the template by setting its own payout lock script, providing the required CKB capacity, and covering the transaction fee. A timeout claim for a TLC always requires a separate plain-CKB input from the wallet, even on a CKB channel. UDT TLC claims also require a plain-CKB input. For a balance withdrawal or a CKB TLC claimed with a preimage, the wallet can deduct the fee from the payout if enough CKB remains to cover the payout cell’s occupied capacity. Otherwise, the wallet must supply a plain-CKB input to cover the shortfall. The LSP does not cover these costs, so the wallet should not lock all its CKB in channels.</p>
-<p>The wallet uses independent chain data and the SDK to check the transaction. After confirming it, the wallet sends the signature and the transaction it prepared through <code>submit_watchtower_signature</code>. The Watchtower checks the transaction and tries to broadcast it. A successful submission does not mean the transaction has been confirmed on-chain. The wallet must track the request’s <code>expires_at_ms</code> and the relevant on-chain deadlines. If the LSP is unavailable, the wallet should be able to settle on-chain using its local recovery records, without relying solely on status reported by the LSP.</p>
-<p>The Fiber repository includes end-to-end tests for signing with a separate SDK process, force-closing a channel, and continuing settlement after a user node has stopped. These tests show that the flow is implemented. They do not mean that every wallet using an LSP can safely stay offline for long periods.</p>
-<h3><a name="p-28019-where-users-still-need-to-trust-the-lsp-24" class="anchor" href="https://talk.nervos.org#p-28019-where-users-still-need-to-trust-the-lsp-24" aria-label="Heading link"></a>Where Users Still Need to Trust the LSP</h3>
-<p>Even when channel signing keys stay in the wallet, users still need to trust the LSP. The LSP can refuse service, delay payments, or stop user nodes, and it can see some of the payment activity it handles. Users still need to trust the provider to keep the service running, protect their privacy, and honor its commitments.</p>
-<p>The LSP can sign invoices, but it cannot sign new commitment transactions on the wallet’s behalf for externally signed channels. If the wallet supplies only the payment hash when creating an invoice, the LSP cannot provide the preimage to complete the payment on its own. Making this work reliably still requires a complete wallet integration, strict signing checks, reliable backups and recovery, and testing the LSP itself over time.</p>
-<p>Fiber LSP runs the always-online network connections, user nodes, pending payment handling, and Watchtower on the server. The wallet’s registration identity, channel signing keys, and decisions about what to sign stay on the user’s device. Together, they let phones and browsers send and receive payments through Fiber channels without running a full Fiber node that stays online.</p>
-<h2><a name="p-28019-references-25" class="anchor" href="https://talk.nervos.org#p-28019-references-25" aria-label="Heading link"></a>References</h2>
-<ul>
-<li><a href="https://github.com/nervosnetwork/fiber/blob/be19dc5925b974b1f3fb86a1f10ad30e53d2c718/docs/lsp.md" rel="noopener nofollow ugc">Fiber LSP implementation guide</a></li>
-<li><a href="https://github.com/nervosnetwork/fiber/blob/be19dc5925b974b1f3fb86a1f10ad30e53d2c718/crates/fiber-lsp-sdk/README.md" rel="noopener nofollow ugc">Fiber LSP SDK integration guide</a></li>
-<li><a href="https://github.com/nervosnetwork/fiber/blob/be19dc5925b974b1f3fb86a1f10ad30e53d2c718/crates/fiber-lib/src/rpc/README.md" rel="noopener nofollow ugc">Fiber JSON-RPC documentation</a></li>
-<li><a href="https://github.com/nervosnetwork/fiber/blob/be19dc5925b974b1f3fb86a1f10ad30e53d2c718/crates/fiber-lib/src/lsp/service.rs" rel="noopener nofollow ugc">LSP user node and payment forwarding implementation</a></li>
-<li><a href="https://github.com/nervosnetwork/fiber/blob/be19dc5925b974b1f3fb86a1f10ad30e53d2c718/crates/fiber-lib/src/rpc/subscription/transport.rs" rel="noopener nofollow ugc">Token revocation for signing subscriptions</a></li>
-<li><a href="https://github.com/nervosnetwork/fiber/pull/1623" rel="noopener nofollow ugc">Pull request · LSP support</a></li>
-<li><a href="https://github.com/nervosnetwork/fiber/issues/1571" rel="noopener nofollow ugc">Issue · Running fiber on Android mobile: 24/7 availability and watchtower delegation</a></li>
-<li><a href="https://github.com/nervosnetwork/fiber/issues/1625" rel="noopener nofollow ugc">Issue · Design: Multi-tenant Hosted LSP support</a></li>
-</ul>
-            <p><small>2 posts - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/fiber-lsp-the-last-piece-of-the-puzzle-for-mobile-wallets/11408">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/fiber-lsp-the-last-piece-of-the-puzzle-for-mobile-wallets/11408</link>
-          <pubDate>Wed, 02 Dec 2026 08:26:26 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11408</guid>
-          <source url="https://talk.nervos.org/t/fiber-lsp-the-last-piece-of-the-puzzle-for-mobile-wallets/11408.rss">Fiber LSP — The Last Piece of the Puzzle for Mobile Wallets</source>
-        </item>
-        <item>
-          <title>CID：一款基于意图的通用 CKB Dapp 开发模型</title>
-          <dc:creator><![CDATA[Ckroamer]]></dc:creator>
-          <category>Infrastructure</category>
-          <description><![CDATA[
-            <h2><a name="p-28012-spore-1" class="anchor" href="https://talk.nervos.org#p-28012-spore-1" aria-label="Heading link"></a>第一件事，开 Spore 盲盒</h2>
-<p>假设我要在 CKB 上做一个盲盒项目，让 Alice 每付一笔 CKB，就能开出一个 Spore 数字物件。她先购买好盲盒，然后点「开盒」。对她来说，这件事就是点一个按钮，但对开发者来说，得先想清楚一件事：如何决定 Alice 的盲盒中包含着怎样的奖品？</p>
-<p>如果这个项目是一个纯前端的应用，那最直接的办法是让前端把整笔交易都拼装出来。前端会算出要给 Alice 什么，再把找零和发放奖品放进一笔交易，让 Alice 的钱包签名。链上合约收到交易之后，会核对这些变化是否符合链下的构造规则。前端负责计算和组装，链上负责结果验收，这就是一套最常见的 CKB Dapp 写法。</p>
-<p>这种纯前端的方式让开发者省去了运营后端的成本，淡这种写法要承担的代价是，浏览器为了拼好完整交易，在签名前就已经算出了结果，这些结果理论上是能被提前检查出来的。所以如果 Alice 在付款前就能看见自己会抽到什么，她完全可以根据结果决定交易签还不签。</p>
-<p>如果改成让服务器来算呢？</p>
-<p>Alice 点「开盒」后，服务器自己算结果、拼交易，浏览器只负责界面和交互，那 Alice 在自己的设备上就很难提前知道结果。</p>
-<p>但如果随机输入和发奖决定都在私有服务里完成，链上只验证运营方的签名，Alice 只能相信这台服务诚实的。这种设计会让前端更轻，但相应地，计算的决定权和职责却更多地交给了运营方。</p>
-<h2><a name="p-28012-h-2" class="anchor" href="https://talk.nervos.org#p-28012-h-2" aria-label="Heading link"></a>第二件事，订单簿的撮合</h2>
-<p>Alice 想用最多 1,000 CKB 买 100 枚某种 xUDT，上午挂好买单，Bob 下午才来，愿意用 1000 CKB，卖出同样的数量。按这两笔单的价格和数量，他们已经有条件成交，所以接下来由谁来促成交易，就要看订单簿的设计了。</p>
-<p>如果整个应用流程都做在前端，沿用双方签同一个完整交易的方式，那 Alice 和 Bob 可以做一笔 P2P 交易。双方找到彼此，交换交易信息，各自确认同一笔交易，再由其中一人把它提交上链。这种做法由双方直接促成共识与签名，这让找对手和协调签名的工作落在用户这一侧。</p>
-<p>如果给订单簿加一个撮合后端呢？</p>
-<p>这条路线是用 <strong>Open Transaction（OTX）</strong>。Alice 和 Bob 分别签署自己的交易片段，约定哪些输入、输出和条件已经锁定。撮合服务找到匹配的片段，把它们合成一笔完整的 CKB 交易，再统一上链结算。</p>
-<p>对订单簿来说，OTX 的价值很直接，但代价是钱包、撮合器和合约都要适配同一套 OTX 协议。对只需要基础限价撮合的订单簿，这部分的接入工作会带来较重的负担。</p>
-<h2><a name="p-28012-h-3" class="anchor" href="https://talk.nervos.org#p-28012-h-3" aria-label="Heading link"></a>两种应用都有共同的执行方式</h2>
-<p>盲盒和订单簿有一个共性。用户可以先发出操作意图，说清楚自己要做什么、愿意接受什么条件。通用后端读到意图后，再按对应的业务规则处理交易拼接逻辑。</p>
-<h3><a name="p-28012-h-4" class="anchor" href="https://talk.nervos.org#p-28012-h-4" aria-label="Heading link"></a>这时盲盒该怎么开？</h3>
-<p>Alice 点「开盒」，发一条意图锁住开盒费，写好盒子类型和领奖地址。后端读到这条意图，等一批开盒请求凑齐，用<strong>整批 Intention 共同生成随机种子</strong>，据此算出每个盒子的结果，再把交易提交上链。合约用交易里的这批意图重算随机种子，检验发给 Alice 的 Spore 是否合法。</p>
-<p>相比于纯前端的方式，Alice 提交时还不知道后端的最终处理批次，很难提前猜到结果；相比于私有后端的方式，这种方案能让种子和结果可以公开复算，透明度会更好。</p>
-<h3><a name="p-28012-h-5" class="anchor" href="https://talk.nervos.org#p-28012-h-5" aria-label="Heading link"></a>这时订单簿该怎么撮合？</h3>
-<p>Alice 发一条买单意图，锁住 CKB，写明要买 100 枚 xUDT，最多付 1,000 CKB。Bob 下午发一条卖单意图，锁住同样数量的代币，写明最低收 980 CKB。后端读到这两笔意图，根据订单规则进行撮合，把它们放进同一笔结算交易里。链上合约会分别核对两人的收款、价格和数量是否合法。</p>
-<p>相比于 P2P 的方式，Alice 和 Bob 可以各自提交意图，成交时不用再互相协调签名。相比于 Open Transaction 的方式，后端直接用链上意图组装结算交易，意图已经提前上链，不需要保存交易片段。</p>
-<h2><a name="p-28012-cid-6" class="anchor" href="https://talk.nervos.org#p-28012-cid-6" aria-label="Heading link"></a>CID 意图模型介绍</h2>
-<p>CID（Common Intention Dispatch）是 CKB 上的通用意图执行框架，负责把用户授权、链下执行和链上验收几个过程整合并串联起来。</p>
-<p>链上的意图层叫 Intention，链上的执行层叫 Process，负责将两者串联起来的叫 Sequencer。</p>
-<h3><a name="p-28012-h-7" class="anchor" href="https://talk.nervos.org#p-28012-h-7" aria-label="Heading link"></a>两阶段执行</h3>
-<p><strong>意图交易。</strong> 用户签名发布意图，将资产、业务参数、目标 Process 和退款去向写入链上 Intention Cell。同一 Process 的多条意图可以按规则被批量处理。</p>
-<p><strong>执行交易。</strong> Sequencer 读取待处理的意图，在执行时按照 Process 的过滤要求选择符合条件的意图作为交易输入，并按 Process 的链下规则（SSRI）构造完整交易。链上在验证交易时，Process 合约会检查交易是否满足链下的过滤和构造规则。</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/f/fe0c5c2319797d915b64c610aa1b473172724d6e.png" data-download-href="https://talk.nervos.org/uploads/default/fe0c5c2319797d915b64c610aa1b473172724d6e" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/f/fe0c5c2319797d915b64c610aa1b473172724d6e_2_690x236.png" alt="image" data-base62-sha1="AfpL1B6lulp2mnGFbE40wNpNK7s" width="690" height="236" srcset="https://talk.nervos.org/uploads/default/optimized/2X/f/fe0c5c2319797d915b64c610aa1b473172724d6e_2_690x236.png, https://talk.nervos.org/uploads/default/optimized/2X/f/fe0c5c2319797d915b64c610aa1b473172724d6e_2_1035x354.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/f/fe0c5c2319797d915b64c610aa1b473172724d6e_2_1380x472.png 2x" data-dominant-color="F4F2F3"></a></div><p></p>
-<p><em>CID 架构。钱包提交意图，Sequencer 读取链上状态并提交交易，CKB 合约验证结果。</em></p>
-<h3><a name="p-28012-h-8" class="anchor" href="https://talk.nervos.org#p-28012-h-8" aria-label="Heading link"></a>通用性的实现原理</h3>
-<p>CID 的通用性来自框架与业务规则的分离，它<strong>只提供意图的承载方式和通用执行流程。</strong></p>
-<p>Sequencer 会根据 Intention 指定的 Process 分发请求，再通过统一接口调用。</p>
-<ul>
-<li><strong>意图内容由应用定义。</strong> 开发者根据自己的业务决定用户的请求逻辑需要表达什么，以及需要提供哪些参数。</li>
-<li><strong>执行规则由应用定义。</strong> 开发者在自己的 Process 里决定哪些意图可以执行、怎样组装交易，以及如何在链上验收结果。</li>
-</ul>
-<p>各应用可以独立调整意图内容和 Process 逻辑，同时复用同一套 Sequencer。</p>
-<h2><a name="p-28012-cid-spore-9" class="anchor" href="https://talk.nervos.org#p-28012-cid-spore-9" aria-label="Heading link"></a>基于 CID 实现 Spore 盲盒和订单簿</h2>
-<h3><a name="p-28012-spore-10" class="anchor" href="https://talk.nervos.org#p-28012-spore-10" aria-label="Heading link"></a>Spore 盲盒</h3>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/e/ec6180c27b8a41daa4171300c532db0705a0413f.png" data-download-href="https://talk.nervos.org/uploads/default/ec6180c27b8a41daa4171300c532db0705a0413f" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/e/ec6180c27b8a41daa4171300c532db0705a0413f_2_690x207.png" alt="image" data-base62-sha1="xJ7A5RxND2rwu8vlx98Oii9WLv1" width="690" height="207" srcset="https://talk.nervos.org/uploads/default/optimized/2X/e/ec6180c27b8a41daa4171300c532db0705a0413f_2_690x207.png, https://talk.nervos.org/uploads/default/optimized/2X/e/ec6180c27b8a41daa4171300c532db0705a0413f_2_1035x310.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/e/ec6180c27b8a41daa4171300c532db0705a0413f_2_1380x414.png 2x" data-dominant-color="EFEEEE"></a></div><p></p>
-<p><em>Spore 盲盒流程。Sequencer 对开盒意图组批，整批意图共同生成种子，CKB 重算结果并核验奖励。</em></p>
-<ul>
-<li><strong>定义开盒意图。</strong> 用户锁定开盒费用，选定盒子，并填写领奖地址。</li>
-<li><strong>编写开盒</strong> Process**。** 确定哪些请求可以组成一批，以及怎样从整批意图生成种子。用同一套顺序和计算规则，从种子推导每条意图对应的奖励，再组装发奖交易。</li>
-<li><strong>定义链上验收。</strong> 合约检查它能核验的组批条件，用交易输入重算种子和结果，确认发出的 Spore 符合奖池规则，并发放到正确的领奖地址。</li>
-</ul>
-<h3><a name="p-28012-h-11" class="anchor" href="https://talk.nervos.org#p-28012-h-11" aria-label="Heading link"></a>订单簿</h3>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/a/a61ef4a916d5abbec8282ea05389a12599d91101.png" data-download-href="https://talk.nervos.org/uploads/default/a61ef4a916d5abbec8282ea05389a12599d91101" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/a/a61ef4a916d5abbec8282ea05389a12599d91101_2_690x207.png" alt="image" data-base62-sha1="nHzA6H5A0VlksRSXq5yHW5XbWCJ" width="690" height="207" srcset="https://talk.nervos.org/uploads/default/optimized/2X/a/a61ef4a916d5abbec8282ea05389a12599d91101_2_690x207.png, https://talk.nervos.org/uploads/default/optimized/2X/a/a61ef4a916d5abbec8282ea05389a12599d91101_2_1035x310.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/a/a61ef4a916d5abbec8282ea05389a12599d91101_2_1380x414.png 2x" data-dominant-color="EFEDED"></a></div><p></p>
-<p><em>订单簿流程。买卖意图分别上链，撮合成功后，双方资产在同一笔 CKB 交易中结算。</em></p>
-<ul>
-<li><strong>定义买单和卖单意图。</strong> 买卖双方用同一个 Process，填写交易对、方向、数量、限价和收款地址，并锁定好各自愿意付出的资产。</li>
-<li><strong>编写撮合</strong> Process**。** 可以先从一个交易对的成交做起。Process 从待处理意图中找价格和数量匹配的买卖单，按预定规则计算成交价，把双方的交付和找零放进同一笔交易。</li>
-<li><strong>定义链上验收。</strong> 合约核对成交数量、双方的价格限制和收款去向。交易通过验证后，两边的资产一起结算。</li>
-</ul>
-<p>两个应用各自实现并部署自己的 Process，再注册到通用 Sequencer。前端负责把用户的选择写成意图，让钱包签名上链。后续的扫描、分发和提交都共用同一套服务。</p>
-<h2><a name="p-28012-h-12" class="anchor" href="https://talk.nervos.org#p-28012-h-12" aria-label="Heading link"></a>继续阅读</h2>
-<ul>
-<li><a href="https://github.com/ashuralyk/ckb-common-intention-dispatcher" rel="noopener nofollow ugc">CID 合约与示例 Process</a></li>
-<li><a href="https://github.com/ashuralyk/ckb-cid-backend-server" rel="noopener nofollow ugc">CID 后端执行服务</a></li>
-</ul>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/cid-ckb-dapp/11406">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/cid-ckb-dapp/11406</link>
-          <pubDate>Wed, 02 Dec 2026 04:21:51 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11406</guid>
-          <source url="https://talk.nervos.org/t/cid-ckb-dapp/11406.rss">CID：一款基于意图的通用 CKB Dapp 开发模型</source>
         </item>
   </channel>
 </rss>
