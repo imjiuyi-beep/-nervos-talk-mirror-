@@ -30,7 +30,7 @@
 <li><strong>Roadmap alignment (<a href="https://github.com/nervosnetwork/fiber/pull/1643" rel="noopener nofollow ugc">#1643</a>, <a href="https://github.com/nervosnetwork/fiber/issues/1835" rel="noopener nofollow ugc">#1835</a>):</strong> Where do Loop In/Out and channel splicing sit on the Fiber roadmap, and how can we coordinate so this work stays aligned with upstream instead of diverging?</li>
 </ol>
 <p>Appreciate any blunt technical feedback—especially if you think any part of this design has a flaw or shouldn’t be built this way.</p>
-            <p><small>2 posts - 2 participants</small></p>
+            <p><small>6 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460</link>
@@ -192,7 +192,7 @@ offckb qr-lock spend --amount 100 --to ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt
 <h2><a name="p-28243-level-3-setting-aside-storage-in-ckb-instead-of-cells-10" class="anchor" href="https://talk.nervos.org#p-28243-level-3-setting-aside-storage-in-ckb-instead-of-cells-10" aria-label="Heading link"></a>Level 3: Setting aside Storage in CKB instead of cells</h2>
 <p>In the most aggressive sense, we can introduce a storage solution to CKB. For example, CKB already leverages RocksDB extensively, what if we just expose CKB’s RocksDB instance to CKB contracts. Via a syscall, a contract can then read / write from CKB’s exposed storage layer, this way an external cell can be avoided. We could still rely on CKB’s economic model to price data stored in this exposed storage layer(we can in fact charge more if people use this exposed layer, so one pays more for benefits), the growth in on-chain data can still be capped. But with this introduced design, CKB contracts can be greatly simplified. Depending on perspectives, some might like this, some might not.</p>
 <p>It depends on angles and experience to say which of the 3 levels one might like. But the key take-off is: I would recommend we at least think, and discuss about such a shared state solution in CKB. To me it is in a way an imperitive feature.</p>
-            <p><small>2 posts - 2 participants</small></p>
+            <p><small>4 posts - 4 participants</small></p>
             <p><a href="https://talk.nervos.org/t/revisiting-shared-state/11456">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/revisiting-shared-state/11456</link>
@@ -1314,7 +1314,7 @@ I have been building on Nervos CKB for the past year. The Community Fund funded 
 <p>The initial implementation has demonstrated what is possible. With the community’s support, I would like to take it further and deliver something that both users and builders across the ecosystem can benefit from.</p>
 <p>I welcome your thoughts, questions and ideas.</p>
 <p>Thank you for reading.</p>
-            <p><small>4 posts - 2 participants</small></p>
+            <p><small>8 posts - 4 participants</small></p>
             <p><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447</link>
