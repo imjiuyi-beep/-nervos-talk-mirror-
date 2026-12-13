@@ -5,8 +5,48 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Fri, 11 Dec 2026 20:15:11 +0000</lastBuildDate>
+      <lastBuildDate>Sun, 13 Dec 2026 09:03:32 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Pocket Node for iPhone: testers wanted for the TestFlight beta</title>
+          <dc:creator><![CDATA[Jnr6]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>Hi everyone,</p>
+<p>The iPhone version of Pocket Node is ready for community testing. This is the iOS build funded by the Community Fund DAO. It brings the same idea as the Android app to iPhone.</p>
+<p><strong>What this beta is</strong></p>
+<ul>
+<li>iPhone only, through Apple TestFlight.</li>
+<li><strong>Testnet only.</strong> No real CKB is involved, so you can’t lose anything. Get free testnet CKB from <a href="https://faucet.nervos.org/" rel="noopener nofollow ugc">https://faucet.nervos.org</a>.</li>
+<li>A bug hunt before the App Store release, not the release itself.</li>
+</ul>
+<p><strong>What we’d like you to try</strong></p>
+<ul>
+<li>Create a wallet, back up the recovery phrase, set a PIN.</li>
+<li>Import a wallet from a recovery phrase.</li>
+<li>Receive testnet CKB and send some back. Try small, large and “MAX” amounts.</li>
+<li>Watch the sync on Home and Node Status.</li>
+<li>Activity, Nervos DAO deposits, address book, Settings, Change PIN.</li>
+<li>Lock the app or close it in the middle of a send, then come back.</li>
+</ul>
+<p><strong>How to report</strong></p>
+<ul>
+<li>In TestFlight, take a screenshot and send it as feedback, or email <a href="mailto:admin@pocket-node.com">admin@pocket-node.com</a>.</li>
+<li>Tell us your iPhone model, your iOS version, and what you did just before the problem.</li>
+</ul>
+<p><strong>Join:</strong> <a href="https://testflight.apple.com/join/CF3FUrWT" class="inline-onebox" rel="noopener nofollow ugc">Join the Pocket Node (Nervos Network) beta - TestFlight - Apple</a></p>
+<p>Note: the ui is very basic now, that was intentional; i want to go a different direction for the ios ui, so testing the core wallet function now. Thank you.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/pocket-node-for-iphone-testers-wanted-for-the-testflight-beta/11463">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/pocket-node-for-iphone-testers-wanted-for-the-testflight-beta/11463</link>
+          <pubDate>Sun, 13 Dec 2026 09:03:32 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11463</guid>
+          <source url="https://talk.nervos.org/t/pocket-node-for-iphone-testers-wanted-for-the-testflight-beta/11463.rss">Pocket Node for iPhone: testers wanted for the TestFlight beta</source>
+        </item>
         <item>
           <title>RFC / Feedback: Non-custodial Fiber mobile wallet (on-device `fnn` + embedded CKB light client) &amp; Studio LSP</title>
           <dc:creator><![CDATA[ebubedev]]></dc:creator>
@@ -3893,210 +3933,6 @@ for p in sys.argv[1:]:
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11413</guid>
           <source url="https://talk.nervos.org/t/rebuilding-ckbs-genesis-system-scripts-from-source-they-match-byte-for-byte/11413.rss">Rebuilding CKB&#39;s genesis system scripts from source: they match byte for byte</source>
-        </item>
-        <item>
-          <title>Spark Program | CKB Lending Validation Kit: A Reusable Test Harness for Cell-Based Lending Markets</title>
-          <dc:creator><![CDATA[NOrththebear]]></dc:creator>
-          <category>Spark Program</category>
-          <description><![CDATA[
-            <h2><a name="p-28024-h-1-project-overview-1" class="anchor" href="https://talk.nervos.org#p-28024-h-1-project-overview-1" aria-label="Heading link"></a>1. Project Overview</h2>
-<p><strong>Project name:</strong> CKB Lending Validation Kit</p>
-<p><strong>One-line summary:</strong> A standalone, open-source test harness that lets CKB lending teams define, run, and report reproducible validation scenarios against cell-based lending markets.</p>
-<p><strong>Positioning:</strong> This is a testing tool, not a product. It is designed for other CKB lending builders as well as for the existing MoniMkt market. MoniMkt is used only as the first reference fixture and example configuration. No frontend work, user testing, oracle operations, security hardening, or mainnet work is included.</p>
-<p>Compound showed how pooled lending could become a core primitive on Ethereum. MoniMkt explores the same category on CKB, with market state, positions, vaults, and oracle data in cells. As more CKB lending designs appear, builders need a common way to validate whether their cell transitions, custody rules, token deltas, and failure paths behave as expected.</p>
-<p>This grant builds that common validation harness.</p>
-<h2><a name="p-28024-h-2-team-profile-2" class="anchor" href="https://talk.nervos.org#p-28024-h-2-team-profile-2" aria-label="Heading link"></a>2. Team Profile</h2>
-<p><strong>Applicant / core developer:</strong> North Bear, full-stack and Rust, protocol and smart-contract development.</p>
-<ul>
-<li>GitHub: <a href="https://github.com/NOrththebear/MoniMkt" class="inline-onebox" rel="noopener nofollow ugc">GitHub - NOrththebear/MoniMkt · GitHub</a></li>
-<li>Email: <a href="mailto:capc55005@gmail.com">capc55005@gmail.com</a></li>
-<li>Discord: northbears</li>
-</ul>
-<p>I built the MoniMkt contracts, testnet deployment, frontend, and oracle keeper. I also built Bees Network, a CKB observation-layer MVP deployed on Pudge testnet, including its cell-based registry, epoch accounting, and desktop client. The proposed toolkit extracts validation patterns from that work into a reusable tool for the CKB ecosystem.</p>
-<h2><a name="p-28024-h-3-project-background-3" class="anchor" href="https://talk.nervos.org#p-28024-h-3-project-background-3" aria-label="Heading link"></a>3. Project Background</h2>
-<p>CKB lending markets are cell-native. Their correctness depends on details that are easy to test inconsistently by hand:</p>
-<ul>
-<li>Which cells are consumed and created.</li>
-<li>Whether token deltas equal vault deltas.</li>
-<li>Whether capacity covers occupied size and amounts.</li>
-<li>Whether position, account, and approval cells change in the expected way.</li>
-<li>Whether lock and type scripts reject invalid transitions.</li>
-<li>Whether stale oracle data, wrong witnesses, malformed cells, and wrong actions fail safely.</li>
-</ul>
-<p>The MoniMkt project already has 13 deployed scripts, a live testnet market, and 112 local and integration tests. Those tests are valuable, but they are tied to one codebase. There is no small reusable harness that another CKB lending project can adopt to describe scenarios, run them locally or against a devnet, and publish a readable report.</p>
-<p>This grant builds that harness.</p>
-<h2><a name="p-28024-h-4-solution-4" class="anchor" href="https://talk.nervos.org#p-28024-h-4-solution-4" aria-label="Heading link"></a>4. Solution</h2>
-<p>The CKB Lending Validation Kit will provide:</p>
-<ol>
-<li>A command-line runner for lending validation scenarios.</li>
-<li>A small scenario format for actors, actions, expected cells, and expected failures.</li>
-<li>Fixture builders for market state, asset config, base vault, collateral vault, accounts, positions, tokens, and oracle cells.</li>
-<li>Adapters for <code>ckb-testtool</code> and a local CKB devnet.</li>
-<li>Assertions for cell data, lock and type script outcomes, token conservation, vault deltas, capacity, nonces, and oracle freshness.</li>
-<li>A deterministic JSON and HTML report.</li>
-<li>A CI template and documentation so other projects can run the harness on every push.</li>
-</ol>
-<p>The tool is designed around the cell model, not around a particular frontend or token. A project provides its scripts, cell layouts, and scenario files. The runner does the rest.</p>
-<h2><a name="p-28024-h-5-technical-approach-5" class="anchor" href="https://talk.nervos.org#p-28024-h-5-technical-approach-5" aria-label="Heading link"></a>5. Technical Approach</h2>
-<p><strong>Language and packaging:</strong> Rust for the core runner and shared assertion logic, with a thin CLI for local and CI use.</p>
-<p><strong>Scenario format:</strong> A simple YAML or JSON file describing:</p>
-<ul>
-<li>Actors and lock scripts.</li>
-<li>Initial cells and data.</li>
-<li>Actions such as supply, withdraw, borrow, repay, supply collateral, withdraw collateral, absorb, buy collateral, pause, and approval.</li>
-<li>Expected output cells and expected errors.</li>
-</ul>
-<p><strong>Adapters:</strong></p>
-<ul>
-<li><code>ckb-testtool</code> adapter for script-level validation and deterministic error codes.</li>
-<li>Local devnet adapter for end-to-end transaction validation.</li>
-</ul>
-<p><strong>Assertions:</strong></p>
-<ul>
-<li>Input and output cell counts.</li>
-<li>Cell type and lock identity.</li>
-<li>Data field values.</li>
-<li>Token and vault deltas.</li>
-<li>Capacity and occupied capacity checks.</li>
-<li>Script error source and error code.</li>
-<li>Nonce and approval updates.</li>
-<li>Oracle age and zero-price rejection where applicable.</li>
-</ul>
-<p><strong>Reports:</strong></p>
-<ul>
-<li>Machine-readable JSON result.</li>
-<li>Human-readable HTML summary.</li>
-<li>Transaction hashes or testtool traces for each scenario.</li>
-<li>Clear pass or fail status with expected versus actual values.</li>
-</ul>
-<p><strong>MoniMkt fixture:</strong> The example configuration will use the existing MoniMkt scripts and cell layouts as a reference. No MoniMkt contract or frontend changes are part of this grant.</p>
-<h2><a name="p-28024-h-6-what-this-proposal-does-not-include-6" class="anchor" href="https://talk.nervos.org#p-28024-h-6-what-this-proposal-does-not-include-6" aria-label="Heading link"></a>6. What This Proposal Does Not Include</h2>
-<p>This is a standalone validation tool proposal. It does not include:</p>
-<ul>
-<li>Frontend redesign or frontend state management.</li>
-<li>User testing or community beta campaigns.</li>
-<li>Market operations or hosted services.</li>
-<li>Oracle keeper operation or monitoring.</li>
-<li>Security hardening or an external audit.</li>
-<li>Mainnet deployment.</li>
-<li>Token issuance, incentives, or reward pools.</li>
-<li>Changes to the MoniMkt product.</li>
-</ul>
-<p>The only product-related use of MoniMkt is as a reference fixture for the tool.</p>
-<h2><a name="p-28024-h-7-execution-plan-4-weeks-7" class="anchor" href="https://talk.nervos.org#p-28024-h-7-execution-plan-4-weeks-7" aria-label="Heading link"></a>7. Execution Plan: 4 Weeks</h2>
-<p><strong>Week 1: Runner and scenario format</strong></p>
-<p>Define the CLI, scenario schema, fixture model, and assertion API. Implement the basic runner on <code>ckb-testtool</code> with a small example transaction.</p>
-<p>Milestone: one clean local scenario runs from a config file.</p>
-<p><strong>Week 2: Fixtures, adapters, and core scenarios</strong></p>
-<p>Add fixture builders for market state, tokens, vaults, accounts, positions, approvals, and oracle cells. Add the devnet adapter. Implement the first core lending scenarios.</p>
-<p>Milestone: core supply, withdraw, borrow, and repay scenarios pass on the reference fixture.</p>
-<p><strong>Week 3: Failure cases and reports</strong></p>
-<p>Add failure scenarios for stale oracle, wrong witness, malformed data, insufficient collateral, wrong action, and capacity edge cases. Implement JSON and HTML reports.</p>
-<p>Milestone: at least 10 scenarios run and produce deterministic reports.</p>
-<p><strong>Week 4: CI, docs, and release</strong></p>
-<p>Add a CI template, scenario authoring guide, integration guide, and a five-minute verification guide. Publish the first release with the MoniMkt example configuration.</p>
-<p>Milestone: a clean checkout can run the suite and generate reports with one command.</p>
-<h2><a name="p-28024-h-8-required-funding-and-breakdown-8" class="anchor" href="https://talk.nervos.org#p-28024-h-8-required-funding-and-breakdown-8" aria-label="Heading link"></a>8. Required Funding and Breakdown</h2>
-<p><strong>Requested: USD 930, payable in CKB.</strong></p>
-<p>This is within Spark’s normal $1,000 range. It is deliberately scoped as one standalone tool with four weekly milestones. No operational budget, user testing budget, or frontend budget is included.</p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th style="text-align:right">Amount</th>
-<th>Use</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>CLI and scenario format</td>
-<td style="text-align:right">$250</td>
-<td>Runner, scenario schema, fixture model, assertion API</td>
-</tr>
-<tr>
-<td>Fixtures and adapters</td>
-<td style="text-align:right">$250</td>
-<td><code>ckb-testtool</code> adapter, devnet adapter, lending cell fixture builders</td>
-</tr>
-<tr>
-<td>Scenario library</td>
-<td style="text-align:right">$250</td>
-<td>Core lending flows and failure cases, at least 10 documented scenarios</td>
-</tr>
-<tr>
-<td>Reports, CI, and docs</td>
-<td style="text-align:right">$180</td>
-<td>JSON and HTML reports, CI template, integration and verification guides</td>
-</tr>
-<tr>
-<td><strong>Total</strong></td>
-<td style="text-align:right"><strong>$930</strong></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-</div><h2><a name="p-28024-h-9-deliverables-and-how-to-verify-9" class="anchor" href="https://talk.nervos.org#p-28024-h-9-deliverables-and-how-to-verify-9" aria-label="Heading link"></a>9. Deliverables and How to Verify</h2>
-<p><strong>Deliverables</strong></p>
-<ol>
-<li>Open-source CKB Lending Validation Kit repository.</li>
-<li>CLI with scenario listing, validation, and report generation.</li>
-<li>Scenario format and fixture documentation.</li>
-<li><code>ckb-testtool</code> and local devnet adapters.</li>
-<li>At least 10 documented scenarios covering core flows and failure cases.</li>
-<li>JSON and HTML report examples.</li>
-<li>CI template.</li>
-<li>MoniMkt example configuration only, with no product changes.</li>
-<li>Five-minute verification guide.</li>
-</ol>
-<p><strong>How to verify without code review</strong></p>
-<ul>
-<li>Clone the repository and run the published one-command verification.</li>
-<li>Inspect the generated JSON and HTML reports.</li>
-<li>Confirm that expected and actual cell values are shown for each scenario.</li>
-<li>Run the suite twice and compare the deterministic results.</li>
-<li>Open the CI template and confirm it runs the same command on every push.</li>
-<li>Read the integration guide and confirm the tool can be pointed at another CKB lending configuration.</li>
-</ul>
-<h2><a name="p-28024-h-10-current-state-vs-funded-work-10" class="anchor" href="https://talk.nervos.org#p-28024-h-10-current-state-vs-funded-work-10" aria-label="Heading link"></a>10. Current State vs Funded Work</h2>
-<p><strong>Already built</strong></p>
-<ul>
-<li>MoniMkt is deployed on CKB testnet.</li>
-<li>13 scripts are deployed with Type ID.</li>
-<li>112 local and integration tests exist in the MoniMkt repository.</li>
-<li>The market has been exercised end to end on testnet.</li>
-</ul>
-<p><strong>Funded by this grant</strong></p>
-<ul>
-<li>A new reusable validation kit.</li>
-<li>Scenario format, fixtures, adapters, assertions, reports, CI, and docs.</li>
-<li>A MoniMkt example configuration as a reference fixture.</li>
-</ul>
-<p><strong>Not funded</strong></p>
-<ul>
-<li>MoniMkt frontend work.</li>
-<li>User testing.</li>
-<li>Oracle operations.</li>
-<li>Security hardening.</li>
-<li>Mainnet work.</li>
-<li>Ongoing support.</li>
-</ul>
-<h2><a name="p-28024-h-11-ckb-alignment-11" class="anchor" href="https://talk.nervos.org#p-28024-h-11-ckb-alignment-11" aria-label="Heading link"></a>11. CKB Alignment</h2>
-<p>The toolkit validates native CKB behavior: cell transitions, type scripts, lock scripts, capacity, token conservation, vault state, approvals, and oracle freshness. It helps CKB lending teams test the exact properties that make the cell model different from account-based chains.</p>
-<p>This is a reusable public good for CKB application builders. It does not require a new token, a hosted service, or ongoing operational funding after completion.</p>
-<h2><a name="p-28024-h-12-closing-12" class="anchor" href="https://talk.nervos.org#p-28024-h-12-closing-12" aria-label="Heading link"></a>12. Closing</h2>
-<p>This proposal is intentionally narrow. It is a standalone validation tool, not a lending product, frontend project, beta, or security engagement.</p>
-<p>The result is an open-source harness that CKB lending teams can use to validate their markets reproducibly, with clear reports and a documented example based on MoniMkt.</p>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/spark-program-ckb-lending-validation-kit-a-reusable-test-harness-for-cell-based-lending-markets/11411">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/spark-program-ckb-lending-validation-kit-a-reusable-test-harness-for-cell-based-lending-markets/11411</link>
-          <pubDate>Wed, 02 Dec 2026 12:19:35 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11411</guid>
-          <source url="https://talk.nervos.org/t/spark-program-ckb-lending-validation-kit-a-reusable-test-harness-for-cell-based-lending-markets/11411.rss">Spark Program | CKB Lending Validation Kit: A Reusable Test Harness for Cell-Based Lending Markets</source>
         </item>
   </channel>
 </rss>
