@@ -5,8 +5,211 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Sun, 13 Dec 2026 09:03:32 +0000</lastBuildDate>
+      <lastBuildDate>Mon, 14 Dec 2026 05:19:33 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>What Else Could a Cell Become? [2] : The Price of Expressiveness</title>
+          <dc:creator><![CDATA[ArthurZhang]]></dc:creator>
+          <category>Infrastructure</category>
+          <description><![CDATA[
+            <p><em>On covenants, composability, and knowing where to stop.</em></p>
+<h2><a name="p-28288-i-a-rather-sophisticated-brick-1" class="anchor" href="https://talk.nervos.org#p-28288-i-a-rather-sophisticated-brick-1" aria-label="Heading link"></a>I. A rather sophisticated brick</h2>
+<p>Towards the end of <a href="https://talk.nervos.org/t/what-else-could-a-cell-become-1-polytype-metatype/11370">my previous article</a>, I made a somewhat flippant observation about Polytype/Metatype: three perfectly respectable protocols, each behaving exactly as intended, could quite easily leave us with an asset that nobody could ever spend.</p>
+<p>I have since become rather interested in that brick.</p>
+<p>One of the appealing features of the original Cell model is its <strong>optional</strong> Type. An ordinary payment needs little more than Capacity and a Lock. An asset may acquire a Type, a spending policy or a further contractual obligation as the need arises. Each change consumes the old Cell and creates a successor, subject to its existing obligations.<br>
+</p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/a/a383d4aa37c034cfcbc82f63e59938d76e475c7f.png" data-download-href="https://talk.nervos.org/uploads/default/a383d4aa37c034cfcbc82f63e59938d76e475c7f" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/a/a383d4aa37c034cfcbc82f63e59938d76e475c7f_2_690x263.png" alt="image" data-base62-sha1="nkwgY77soMfjo6pJHXXms14Umbt" width="690" height="263" srcset="https://talk.nervos.org/uploads/default/optimized/2X/a/a383d4aa37c034cfcbc82f63e59938d76e475c7f_2_690x263.png, https://talk.nervos.org/uploads/default/optimized/2X/a/a383d4aa37c034cfcbc82f63e59938d76e475c7f_2_1035x394.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/a/a383d4aa37c034cfcbc82f63e59938d76e475c7f_2_1380x526.png 2x" data-dominant-color="F4F6F7"></a></div><p></p>
+<p>I think of this as <em>dimensionality on demand</em>. A Cell should be able to take on new rules as needed, with some way of removing them once the obligations they enforce have been fulfilled.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/8/8738eb7ac2ebb37fd2b6e233a19d9a8de5489c08.png" data-download-href="https://talk.nervos.org/uploads/default/8738eb7ac2ebb37fd2b6e233a19d9a8de5489c08" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/8/8738eb7ac2ebb37fd2b6e233a19d9a8de5489c08_2_690x338.png" alt="image" data-base62-sha1="jiepl4VEETQmNY3Zhk3zXVJKEZy" width="690" height="338" srcset="https://talk.nervos.org/uploads/default/optimized/2X/8/8738eb7ac2ebb37fd2b6e233a19d9a8de5489c08_2_690x338.png, https://talk.nervos.org/uploads/default/optimized/2X/8/8738eb7ac2ebb37fd2b6e233a19d9a8de5489c08_2_1035x507.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/8/8738eb7ac2ebb37fd2b6e233a19d9a8de5489c08_2_1380x676.png 2x" data-dominant-color="F3F6F8"></a></div><p></p>
+<p>Consider three independent protocols, A, B and C. A transaction involving their common Cell must satisfy the intersection of their requirements.</p>
+<p>Even if we can construct a transaction that satisfies all three sets of rules today, there may still be no way out. A required signer might disappear, or one protocol might forbid the very transaction needed to remove a restriction imposed by another.</p>
+<p>When I pledge an asset as collateral, I voluntarily give up some of my freedom to spend it. The creditor needs to be able to rely on that restriction. Once I’ve repaid the debt, however, I should be free to use the asset again. Much of finance works by imposing and subsequently lifting restrictions of this sort.</p>
+<h2><a name="p-28288-ii-the-same-problem-elsewhere-2" class="anchor" href="https://talk.nervos.org#p-28288-ii-the-same-problem-elsewhere-2" aria-label="Heading link"></a>II. The same problem, elsewhere</h2>
+<p>Bitcoin developers were already discussing similar questions in 2016. A covenant restricts the transaction that spends an output, potentially imposing conditions upon its successors. This makes vaults and other forms of commitment possible, whilst raising questions about the duration and inheritance of restrictions.</p>
+<p>In April 2016, responding to the Bitcoin Vaults proposal, Jérôme Legoupil wrote on the bitcoin-dev mailing list:</p>
+<blockquote>
+<p>Unfortunately, this proposal isn’t fungibility friendly and could lead Bitcoin to undesirable outcomes.</p>
+</blockquote>
+<p><a href="https://www.learnbitcoin.com/archive/t/2016/private-merkle-vaults-for-the-bitcoin-system">Private “Merkle” Vaults for the Bitcoin system, 24 April 2016</a>.</p>
+<p>At Scaling Bitcoin in Milan that October, Emin Gün Sirer acknowledged that covenants could impair fungibility, but argued that wallets and social conventions could constrain their adoption:</p>
+<blockquote>
+<p>It’s protected by social consensus that we must have fungibility.</p>
+</blockquote>
+<p><a href="https://scalingbitcoin.org/transcript/milan2016/covenants">Bitcoin Covenants: Opportunities and Challenges, October 2016</a>.</p>
+<p>Who decides which obligations a coin carries, and under what conditions can they be removed?</p>
+<p>The proposed mechanisms differ in expressive power. <a href="https://bips.dev/119/">BIP-119</a>, for example, constrains spending transactions through template commitments. Bitcoin’s existing Script does not generally provide the validation context of a CKB Type Group.</p>
+<p>Cardano has run into a similar problem with programmable tokens. Its native multi-asset UTxOs can contain several tokens. <a href="https://cips.cardano.org/cip/CIP-0113">CIP-113</a> adds programmable transfer obligations through an application-level validation architecture.</p>
+<p>The May 2026 audit, <a href="https://github.com/cardano-foundation/cip113-programmable-tokens/issues/63">Finding 11</a>, identified a problem when multiple programmable tokens share a UTxO. Their independent transfer validators may collectively impose incompatible transaction requirements, leaving the output effectively locked on the normal transfer path.</p>
+<p>The specification now includes an operation called <code>UnfrackingAct</code>. Subject to the relevant policy’s authorisation, an owner can separate one policy’s tokens from co-resident assets whilst preserving ownership and value. A restriction on one asset need no longer immobilise everything sharing its UTxO.</p>
+<h2><a name="p-28288-iii-retiring-a-pocket-3" class="anchor" href="https://talk.nervos.org#p-28288-iii-retiring-a-pocket-3" aria-label="Heading link"></a>III. Retiring a Pocket</h2>
+<p><a class="mention" href="https://talk.nervos.org/u/ticoworld">@Ticoworld</a>’s QuotaCell offers a good example. A Pocket allows delegates to make payments against a shared allowance. Its owner might later wish to introduce a lower payment ceiling, revoke a delegate or close the arrangement.</p>
+<p>In my Metatype v0.1.1 experiment, Profile E attached a new cap to a Pocket that had already completed its first delegated payment. A candidate payment of 62 CKB passed before attachment and failed afterwards. A matched payment of 61 CKB passed on both sides.</p>
+<p>The Quota ELF, physical Type, namespace, fund Lock and quota state remained unchanged. The policy Cell’s Manifest and OutPoint changed.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/f/f173edf94adfc312f7a3d915e7a0ff79f3522722.png" data-download-href="https://talk.nervos.org/uploads/default/f173edf94adfc312f7a3d915e7a0ff79f3522722" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/f/f173edf94adfc312f7a3d915e7a0ff79f3522722_2_690x341.png" alt="image" data-base62-sha1="yrZrNwRxslUqMXjTXHhvNVspv4m" width="690" height="341" srcset="https://talk.nervos.org/uploads/default/optimized/2X/f/f173edf94adfc312f7a3d915e7a0ff79f3522722_2_690x341.png, https://talk.nervos.org/uploads/default/optimized/2X/f/f173edf94adfc312f7a3d915e7a0ff79f3522722_2_1035x511.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/f/f173edf94adfc312f7a3d915e7a0ff79f3522722.png 2x" data-dominant-color="F7F7F8"></a></div><p></p>
+<p>Attempting to remove the cap whilst the policy survived was rejected. Authorised closure of the entire Pocket was permitted.</p>
+<p>There was, naturally, a price.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/8/868466fc0404ec8fd6590f3d8f92f05ca4bfe385.png" data-download-href="https://talk.nervos.org/uploads/default/868466fc0404ec8fd6590f3d8f92f05ca4bfe385" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/8/868466fc0404ec8fd6590f3d8f92f05ca4bfe385_2_690x432.png" alt="image" data-base62-sha1="jbZEoQ2hQD7866TlPjMy5gz50WN" width="690" height="432" srcset="https://talk.nervos.org/uploads/default/optimized/2X/8/868466fc0404ec8fd6590f3d8f92f05ca4bfe385_2_690x432.png, https://talk.nervos.org/uploads/default/optimized/2X/8/868466fc0404ec8fd6590f3d8f92f05ca4bfe385_2_1035x648.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/8/868466fc0404ec8fd6590f3d8f92f05ca4bfe385_2_1380x864.png 2x" data-dominant-color="F6F7F8"></a></div><p></p>
+<p>Adding the cap increased the size of the matched 61 CKB payment by 102 bytes and its measured execution cost by 260,996 cycles. The Capacity occupied by the inline policy rose from 517 to 582 CKB. Signature verification contributes to cycle variation, and shared deployment costs are excluded from those Capacity figures. These are unaudited devnet results for this implementation.</p>
+<p>The original QuotaCell profile retained 134 CKB of occupied policy Capacity after closure. Both the conventional alternative and the Metatype alternatives retained zero, using independent owner recovery authority. That authority also permits withdrawal whilst the policy remains active, changing the original security guarantees. Payments updating the same shared allowance still contend for the quota Cell.</p>
+<p>The current Metatype implementation uses an immutable adapter table, and the new cap was already admitted by the deployment. The dispatcher reconstructs logical Script Groups from the actual transaction within explicit resource limits. There is also the question of transaction layout. The cap was flexible about references to payment outputs, whilst Quota retained its existing positional requirements.</p>
+<p>Every applicable input and output Type must be included in validation. A Type being removed must still get to examine the transaction that removes it, just as a new Type can examine its creation. Metatype has to preserve this rule for logical Script Groups.</p>
+<p>The experiment and negative cases are documented in the <a href="https://github.com/a19q3/quotacell-metatype-experiment/blob/main/RESULTS-v0.1.1.md">v0.1.1 results</a>. See also the <a href="https://github.com/a19q3/ckb-metatype/blob/main/SPEC.md">Metatype specification</a> and <a href="https://github.com/a19q3/ckb-metatype/blob/main/SECURITY.md">security model</a>.</p>
+<h2><a name="p-28288-iv-ways-of-describing-a-cell-4" class="anchor" href="https://talk.nervos.org#p-28288-iv-ways-of-describing-a-cell-4" aria-label="Heading link"></a>IV. Ways of describing a Cell</h2>
+<p>Imagine a more elaborate Pocket holding two application resources: a payment balance and a fee reserve. The spending policy governs the payment balance, a reserve policy governs the fees, and a settlement policy may need to inspect both.</p>
+<p>How would we express this arrangement using different Cell structures?</p>
+<p><strong>Here are a few possible Cell structures, including the one we already use.</strong></p>
+<h3><a name="p-28288-monotype-5" class="anchor" href="https://talk.nervos.org#p-28288-monotype-5" aria-label="Heading link"></a>Monotype</h3>
+<pre><code class="lang-auto">struct MonotypeCell {
+    capacity: u64,
+    lock: Script,
+    type_: Option&lt;Script&gt;,
+    data: Bytes,
+}
+
+</code></pre>
+<p>The single Type can implement the spending, reserve and settlement rules in one program.</p>
+<h3><a name="p-28288-metatype-6" class="anchor" href="https://talk.nervos.org#p-28288-metatype-6" aria-label="Heading link"></a>Metatype</h3>
+<pre><code class="lang-auto">struct MetatypeCell {
+    capacity: u64,
+    lock: Script,
+    type_: Option&lt;Script&gt;,
+    data: Bytes,
+}
+
+// Logical representation, not the physical Cell layout.
+struct Manifest {
+    types: Vec&lt;Script&gt;,
+}
+
+</code></pre>
+<p>Where composition is needed, the physical Type invokes a dispatcher that resolves a Manifest stored inline or in a shared Cell referenced through CellDep. The Manifest describes the logical Types; the actual implementation also specifies their adapters, layout and bindings.</p>
+<h3><a name="p-28288-polytype-7" class="anchor" href="https://talk.nervos.org#p-28288-polytype-7" aria-label="Heading link"></a>Polytype</h3>
+<pre><code class="lang-auto">struct PolytypeCell {
+    capacity: u64,
+    lock: Script,
+    types: Vec&lt;Script&gt;,
+    data: Bytes,
+}
+
+</code></pre>
+<p>The spending, reserve and settlement Types acquire independent native identities. They still need an agreed interpretation of the resources encoded in Data.</p>
+<h3><a name="p-28288-nexotype-8" class="anchor" href="https://talk.nervos.org#p-28288-nexotype-8" aria-label="Heading link"></a>Nexotype</h3>
+<pre><code class="lang-auto">struct NexotypeCell {
+    capacity: u64,
+    lock: Script,
+    types: Vec&lt;TypeBinding&gt;,
+    data: Vec&lt;Resource&gt;,
+}
+
+struct Resource {
+    id: ResourceId,
+    data: Bytes,
+}
+
+struct TypeBinding {
+    script: Script,
+    scope: TypeScope,
+}
+
+enum TypeScope {
+    WholeCell,
+    Resources(Vec&lt;ResourceId&gt;),
+}
+
+</code></pre>
+<p>The spending Type is bound to the payment balance, the reserve Type to the fee reserve, and the settlement Type to both. Developers no longer need a separate application convention for naming these resources or discovering which Types govern them.</p>
+<h3><a name="p-28288-relations-between-cells-9" class="anchor" href="https://talk.nervos.org#p-28288-relations-between-cells-9" aria-label="Heading link"></a>Relations between Cells</h3>
+<p>Suppose the balance and fee reserve occupy separate Cells. A relation record identifies both as members and carries the settlement Type. Here, CellId denotes a persistent logical identity, distinct from the OutPoint of any particular version; the ledger would have to enforce its continuity.</p>
+<p>CKB can already express such a relationship using Type Scripts and CellDeps. With a native, authenticated membership index, the ledger could look up the applicable relation Types whenever either Cell is consumed. Updating the relation need not rewrite the participating Cells, provided existing obligations are respected and any new ones are authorised. This is a hypothetical extension and could equally be combined with multiple Types or resource bindings.<br>
+</p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/f/fabb85eb67b60dce77ee90038aa1b432e52c91df.png" data-download-href="https://talk.nervos.org/uploads/default/fabb85eb67b60dce77ee90038aa1b432e52c91df" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/f/fabb85eb67b60dce77ee90038aa1b432e52c91df_2_672x499.png" alt="image" data-base62-sha1="zM58ji52pklHUKBbncuIX2sHJ9l" width="672" height="499" srcset="https://talk.nervos.org/uploads/default/optimized/2X/f/fabb85eb67b60dce77ee90038aa1b432e52c91df_2_672x499.png, https://talk.nervos.org/uploads/default/optimized/2X/f/fabb85eb67b60dce77ee90038aa1b432e52c91df_2_1008x748.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/f/fabb85eb67b60dce77ee90038aa1b432e52c91df_2_1344x998.png 2x" data-dominant-color="F4F7F8"></a></div><p></p>
+<p>Nexotype’s bindings can be encoded in Polytype Data, and Polytype’s logical validators can be mediated through Metatype. A whole-Cell Type can also be represented in Nexotype using whole-Cell scope. Any such encoding must preserve the lifecycle rules discussed in Section III. Bitcoin is a useful boundary case because its present Script capabilities cannot reproduce arbitrary CKB state-transition semantics.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/5/51041d141dde288b32c9ce7cd492f3114fef177b.png" data-download-href="https://talk.nervos.org/uploads/default/51041d141dde288b32c9ce7cd492f3114fef177b" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/5/51041d141dde288b32c9ce7cd492f3114fef177b_2_690x302.png" alt="image" data-base62-sha1="byHuhwb0z89sBdYNexJIxDu6wZB" width="690" height="302" srcset="https://talk.nervos.org/uploads/default/optimized/2X/5/51041d141dde288b32c9ce7cd492f3114fef177b_2_690x302.png, https://talk.nervos.org/uploads/default/optimized/2X/5/51041d141dde288b32c9ce7cd492f3114fef177b_2_1035x453.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/5/51041d141dde288b32c9ce7cd492f3114fef177b_2_1380x604.png 2x" data-dominant-color="F1F3F4"></a></div><p></p>
+<p>If the rules allow it, putting the payment balance and fee reserve in separate Cells lets us spend either independently. We’ll need some extra metadata and may have to coordinate updates across the two Cells. If both resources live in the same Cell, we have to consume the Cell as a whole.</p>
+<h2><a name="p-28288-v-the-price-of-expressiveness-10" class="anchor" href="https://talk.nervos.org#p-28288-v-the-price-of-expressiveness-10" aria-label="Heading link"></a>V. The price of expressiveness</h2>
+<p>Suppose we have an asset governed by four independent business rules. In CKB today, we could put all four in a single Type Script, sharing intermediate results and paying the cost of invocation only once. With native Polytype, we could give each rule its own Type and let the execution engine schedule them independently.</p>
+<p>How far should we take this?</p>
+<p>We can borrow two quantities from parallel computing: work, <span class="math">W</span>, the total amount of computation, and span, <span class="math">D</span>, the length of the longest dependency path. Given <span class="math">p</span> identical processing units:</p>
+<div class="math">
+T_p \geq \max\left(\frac{W}{p},D\right)
+</div>
+<p>The ratio <span class="math">W/D</span> gives us the average parallelism available. I would be rather careful about optimising for this figure alone; an exceptionally wasteful computation may possess an impressive degree of parallelism.</p>
+<p>Let’s take a small example. We have four independent business checks and one spending-authorisation check. Each takes two units of computation, each invocation costs one unit, and settlement takes a further unit once validation is complete.</p>
+<p>For Monotype, I’ve assumed that the four business checks run sequentially within a single invocation. Metatype adds a dispatcher and invokes four adapters sequentially. Polytype allows the execution engine to schedule all five checks independently. For Nexotype, I’ve chosen to split each business check into two smaller tasks, each with its own invocation cost.</p>
+<h3><a name="p-28288-validation-work-and-ideal-four-core-scheduling-11" class="anchor" href="https://talk.nervos.org#p-28288-validation-work-and-ideal-four-core-scheduling-11" aria-label="Heading link"></a>Validation work and ideal four-core scheduling</h3>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/4/4e6f691189c8408ddbb43547748832efc62791ce.png" data-download-href="https://talk.nervos.org/uploads/default/4e6f691189c8408ddbb43547748832efc62791ce" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/4/4e6f691189c8408ddbb43547748832efc62791ce_2_608x500.png" alt="image" data-base62-sha1="bbRWbjv3uouuNf2hUH49BAf4fmK" width="608" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/4/4e6f691189c8408ddbb43547748832efc62791ce_2_608x500.png, https://talk.nervos.org/uploads/default/optimized/2X/4/4e6f691189c8408ddbb43547748832efc62791ce_2_912x750.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/4/4e6f691189c8408ddbb43547748832efc62791ce_2_1216x1000.png 2x" data-dominant-color="F5F6F8"></a></div><p></p>
+<p>On four cores, Polytype finishes in seven units compared with ten for Monotype, at the cost of roughly 23% more work. Splitting the checks further in the Nexotype example adds another 25% to the workload without reducing execution time. On a single core, Monotype would be the cheapest of the four. The results depend on how we partition and schedule the checks. Nexotype’s resource bindings needn’t dictate the granularity of execution, and a Metatype dispatcher could equally support parallel validation.</p>
+<h2><a name="p-28288-vi-where-to-stop-12" class="anchor" href="https://talk.nervos.org#p-28288-vi-where-to-stop-12" aria-label="Heading link"></a><strong>VI. Where to stop</strong></h2>
+<p>I have come to think of these pan-Cell models as different ways of representing obligations. Where to draw the boundary between Types depends partly on how the rules are validated and how they evolve. If two rules share much of their validation work and tend to change together, I’d be quite happy to put them in a single Type. If either needs to be amended or retired independently, there’s a good reason to keep them separate. Ideally, we could revisit these choices over the lifetime of an asset, wherever the ledger supports such transitions and the existing obligations permit them. I’d quite like to explore how much of this could eventually be left to the compiler.</p>
+            <p><small>2 posts - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/what-else-could-a-cell-become-2-the-price-of-expressiveness/11465">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/what-else-could-a-cell-become-2-the-price-of-expressiveness/11465</link>
+          <pubDate>Mon, 14 Dec 2026 05:19:33 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11465</guid>
+          <source url="https://talk.nervos.org/t/what-else-could-a-cell-become-2-the-price-of-expressiveness/11465.rss">What Else Could a Cell Become? [2] : The Price of Expressiveness</source>
+        </item>
+        <item>
+          <title>CellScript Recipes: Declarative Composition for CKB</title>
+          <dc:creator><![CDATA[ArthurZhang]]></dc:creator>
+          <category>Infrastructure</category>
+          <description><![CDATA[
+            <p>Last week, <a class="mention" href="https://talk.nervos.org/u/matt_ckb">@matt_ckb</a> mentioned the idea of Recipes for organising combinations of CKB Type Scripts in our <a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/19">discussion on cryptographic agility</a>. I’ve spent the past few days building a version of this idea in CellScript, using much of what we already have in ProtocolBundle, ProofPlan and the effect system. I’ve also started migrating the DeFi contract suite to use Recipes.</p>
+<h2><a name="p-28287-why-recipes-1" class="anchor" href="https://talk.nervos.org#p-28287-why-recipes-1" aria-label="Heading link"></a>Why Recipes?</h2>
+<p>When writing a CKB application, much of the work involved in composing protocols ends up in the transaction builder. Developers need to know which Cells belong to which protocol, how to arrange them, which witnesses each Script expects, and how the assets move between them.</p>
+<p>A Recipe describes which actions a transaction needs to perform and how they depend on one another’s resources. We can use Recipes to combine individual contracts or describe the kinds of transactions a subsystem allows.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/0/009e338f95eaa7058a88a18593b0132c584e08a8.svg" data-download-href="https://talk.nervos.org/uploads/default/009e338f95eaa7058a88a18593b0132c584e08a8" title="01-structured-composition"><img src="https://talk.nervos.org/uploads/default/original/2X/0/009e338f95eaa7058a88a18593b0132c584e08a8.svg" alt="01-structured-composition" data-base62-sha1="5sWApJ9H2NQAmQpjZduVzLdckU" width="690" height="385"></a></div><p></p>
+<p><em>Figure 1. Protocol subsystems and possible interoperability paths.</em></p>
+<h2><a name="p-28287-composing-actions-2" class="anchor" href="https://talk.nervos.org#p-28287-composing-actions-2" aria-label="Heading link"></a>Composing actions</h2>
+<p>Suppose Alice has a Claim on 600 units of asset A in a vault. She wants to redeem 202 A and exchange them for 301 B through an AMM. The swap depends on the principal released by the redemption.</p>
+<p>Both actions can settle in one CKB transaction. With compatible validators, the intermediate principal can remain a logical value; the transaction creates the final vault and pool states, Alice’s residual Claim and her payout.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/d/d2a8167fa155a0308858aa5f5323512c13df9caa.svg" data-download-href="https://talk.nervos.org/uploads/default/d2a8167fa155a0308858aa5f5323512c13df9caa" title="02-claim-swap"><img src="https://talk.nervos.org/uploads/default/original/2X/d/d2a8167fa155a0308858aa5f5323512c13df9caa.svg" alt="02-claim-swap" data-base62-sha1="u3yow1k463o3EjqjkF1rTdzg1GG" width="690" height="431"></a></div><p></p>
+<p><em>Figure 2. Claim-funded swap. Funding Cells, fees and full reserve transitions are omitted.</em></p>
+<p>In pseudocode:</p>
+<pre><code class="lang-auto">recipe ClaimSwap {
+    release = Claim.redeem(amount: 202)
+
+    swap = Pool.swap(
+        funding: release.principal,
+        minimum_out: 301
+    )
+
+    require swap.payout
+}
+
+</code></pre>
+<p>The <a href="https://github.com/CellScript-Labs/CellScript/blob/532fbcebb86752be63f146925c7b45292c3c163e/examples/ckb-sdk-builder/examples/finance_node/claim_pool_recipe.rs">current SDK implementation</a> uses RecipeAction, RecipeRole and explicit result dependencies. The financial calculations and witness encoders remain in their respective protocol packages.</p>
+<p>I’ve also been looking at Daml and Canton’s exercise nodes. A similar idea works on CKB: parent actions require child actions and their results, while the dependencies between those results form a graph. The planner resolves this graph into physical Cell roles and Script groups. Each Lock and Type Script validates its own part of the transaction.</p>
+<h2><a name="p-28287-checking-composition-3" class="anchor" href="https://talk.nervos.org#p-28287-checking-composition-3" aria-label="Heading link"></a>Checking composition</h2>
+<p>Using typed roles, ProofPlan and inferred EffectFacts, the planner can check which Cells each action needs, how many it needs, whether they can be shared, where they must appear in the transaction and how much of each asset an action can claim.</p>
+<p>Two protocols can read the same oracle Cell. If they both claim exclusive payment from a supply of 100 units, however, their combined allocations cannot exceed 100.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/9/937bf4ebd29e42ba2de3c617d3e2fa1f9355cba3.svg" data-download-href="https://talk.nervos.org/uploads/default/937bf4ebd29e42ba2de3c617d3e2fa1f9355cba3" title="03-roles-and-allocation"><img src="https://talk.nervos.org/uploads/default/original/2X/9/937bf4ebd29e42ba2de3c617d3e2fa1f9355cba3.svg" alt="03-roles-and-allocation" data-base62-sha1="l2HLnCSAXQllbSTRgZMgp5yf1Xd" width="690" height="417"></a></div><p></p>
+<p><em>Figure 3. Examples of shared observation, compatible allocation and an unsatisfiable exclusive allocation.</em></p>
+<p>The planner reports compatible, conflicting or unknown. If it encounters a predicate it can’t inspect or a dynamic role it doesn’t support, it leaves that check unresolved. It can only approve the composition once all required checks have been resolved successfully.</p>
+<p>When one action relies on another validator’s result, we need to know exactly where that result came from: the Script, its deployment, the operation and the relevant bytes. Our Work Order example already has one producer and two readers across three Type groups.</p>
+<p>This relates to my earlier post on <a href="https://talk.nervos.org/t/compiling-for-the-post-quantum-era-semantic-cryptographic-optimisation-in-cellscript/11432">semantic cryptographic optimisation</a>. <strong>Explicit proof obligations and authorisation scopes may help us identify where cryptographic evidence can safely be reused.</strong> Each Script group’s execution and authorisation requirements still have to be satisfied.</p>
+<h2><a name="p-28287-on-chain-cost-4" class="anchor" href="https://talk.nervos.org#p-28287-on-chain-cost-4" aria-label="Heading link"></a>On-chain cost</h2>
+<p>The resolved Recipe produces a ProtocolBundle, which goes through the existing SDK transaction construction and signing paths.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/9/9c6fc0570e9de1f9e436c756d8cfd1a502469dc0.svg" data-download-href="https://talk.nervos.org/uploads/default/9c6fc0570e9de1f9e436c756d8cfd1a502469dc0" title="04-materialisation-and-cost"><img src="https://talk.nervos.org/uploads/default/original/2X/9/9c6fc0570e9de1f9e436c756d8cfd1a502469dc0.svg" alt="04-materialisation-and-cost" data-base62-sha1="mjTUvPCbsWA5QP6uUh1j4HAuSHe" width="690" height="478"></a></div><p></p>
+<p><em>Figure 4. Equivalent transaction construction paths and the archived regression corpus.</em></p>
+<p><strong>For equivalent transactions, the additional on-chain abstraction cost is zero.</strong> The planner does its work off-chain, where it has its own costs. I’ve tested this on a local node against pinned versions, with independent machine checks for some of the results.</p>
+<p>The details are in the <a href="https://github.com/CellScript-Labs/CellScript/blob/532fbcebb86752be63f146925c7b45292c3c163e/docs/CELLSCRIPT_RECIPE_DESIGN.md">Recipe design document</a> and <a href="https://github.com/CellScript-Labs/CellScript/blob/532fbcebb86752be63f146925c7b45292c3c163e/docs/reports/0.36/DEFI_ROADMAP_IMPLEMENTATION.md#defi-acceptance-after-the-recipe-migration">migration report</a>.</p>
+<h2><a name="p-28287-where-id-like-to-go-next-5" class="anchor" href="https://talk.nervos.org#p-28287-where-id-like-to-go-next-5" aria-label="Heading link"></a>Where I’d like to go next</h2>
+<p>I’d like to experiment with a Recipe Registry. Builders could publish versioned compositions, and wallets could resolve them against live Cells. An AMM, a lending protocol and a vault developed by separate teams could then be combined into a new financial product with explicit resource and authorisation requirements.</p>
+<p>Existing CKB protocols should also be able to participate through checked adapters or by passing raw bytes through. Witness compatibility, signing coverage and dynamic result binding still need work.</p>
+<p>In the <a href="https://github.com/CellScript-Labs/CellScript/issues/182">second phase of the financial roadmap</a>, I will try some more involved Recipes, such as collecting fees and migrating a liquidity position in one transaction, or combining Claims, AMM swaps and order fills. I’d be interested to hear which protocol combinations other CKB builders currently find difficult to implement.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/cellscript-recipes-declarative-composition-for-ckb/11464">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/cellscript-recipes-declarative-composition-for-ckb/11464</link>
+          <pubDate>Mon, 14 Dec 2026 04:21:20 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11464</guid>
+          <source url="https://talk.nervos.org/t/cellscript-recipes-declarative-composition-for-ckb/11464.rss">CellScript Recipes: Declarative Composition for CKB</source>
+        </item>
         <item>
           <title>Pocket Node for iPhone: testers wanted for the TestFlight beta</title>
           <dc:creator><![CDATA[Jnr6]]></dc:creator>
@@ -2070,10 +2273,9 @@ cd ts &amp;&amp; npm install &amp;&amp; npm test
 </table>
 </div><p>An ML-DSA-65 signature is <strong>51.7 times the size of a BIP340 Schnorr signature</strong>. Add the full public key and the raw cryptographic material comes to 5,261 bytes. Every additional copy placed in a transaction increases its size, with consequences for network propagation and historical storage.</p>
 <h2><a name="p-28098-h-02-what-does-a-compiler-know-that-a-cryptographic-library-doesnt-2" class="anchor" href="https://talk.nervos.org#p-28098-h-02-what-does-a-compiler-know-that-a-cryptographic-library-doesnt-2" aria-label="Heading link"></a>02 / What does a compiler know that a cryptographic library doesn’t?</h2>
-<p>Engineering improvements have repeatedly changed the economics of cryptography. <a href="https://doi.org/10.1090/S0025-5718-1985-0777282-X">Montgomery multiplication</a> made modular arithmetic cheaper; <a href="https://www.intel.com/content/www/us/en/developer/articles/tool/intel-advanced-encryption-standard-aes-instructions-set.html">AES-NI</a> accelerated AES in hardware. The AVX2 implementation of <a href="https://pq-crystals.org/dilithium/">CRYSTALS-Dilithium</a> uses vector instructions to speed up polynomial arithmetic. On Ethereum, <a href="https://eips.ethereum.org/EIPS/eip-1108">EIP-1108</a> reduced the price of an elliptic-curve scalar multiplication precompile from 40,000 to 6,000 gas, helping lower the cost of certain zero-knowledge proof applications.</p>
 <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/b/b1cfcf2dacdfd5240774f10b30cae54b346cc0d8.svg" data-download-href="https://talk.nervos.org/uploads/default/b1cfcf2dacdfd5240774f10b30cae54b346cc0d8" title="pqc-cryptography-history"><img src="https://talk.nervos.org/uploads/default/original/2X/b/b1cfcf2dacdfd5240774f10b30cae54b346cc0d8.svg" alt="pqc-cryptography-history" data-base62-sha1="pmZJYN9rs0Tv4ZkqGqr3Vwl9s2A" width="690" height="276"></a></div><br>
 <em>Figure 2. Selected milestones in the history of cryptographic implementation.</em><p></p>
-<p>For CellScript, I want to build on audited cryptographic libraries and find ways to reduce the amount of work that applications ask them to do.</p>
+<p>For CellScript’s coming release, I want to build on audited cryptographic libraries and find ways to reduce the amount of work that applications ask them to do.</p>
 <p>Return to the lending transaction. A signature verifier receives a public key, a message and a signature. It can tell us whether the signature is valid. The lending protocol knows something else: which operation the user has authorised, and which parts of the transaction rely on that evidence.</p>
 <p>LLVM can already eliminate repeated computations when it can establish that their inputs and effects are equivalent. But by the time a program reaches LLVM, many of the original state transitions and authorisation requirements may have been expressed as low-level instructions. CellScript can analyse those relationships earlier, when they are still explicit.</p>
 <p>CellScript already has two useful starting points. Its Effect System records what a program may read or do. ProofPlan describes the conditions a contract needs to establish for a transition to be valid. I want to extend them so the compiler can track which pieces of cryptographic evidence satisfy those conditions.</p>
@@ -2174,13 +2376,7 @@ verify(owner_key, upgrade_message, signature)
 <p>Resource exhaustion needs separate treatment: an optimisation may make an otherwise authorised transaction fit within the cycle limit. Any execution cost that a program can observe and use in its validity decision must still be treated as an effect. We should also measure the worst-case cost of rejecting invalid transactions; a faster success path should not conceal an expensive failure path.</p>
 <p>If an optimisation changes the witness layout, we must compare the business operations represented by the old and new transactions. Every operation accepted by the new representation must be authorised under the original rules, and every originally permitted operation must still have a valid representation.</p>
 <p>When the compiler cannot establish the semantics of an external verifier, it should keep the original call. An auditor should be able to see why each removed verification was redundant.</p>
-<h1><a name="p-28098-h-08-beyond-zero-cost-abstractions-8" class="anchor" href="https://talk.nervos.org#p-28098-h-08-beyond-zero-cost-abstractions-8" aria-label="Heading link"></a>08 / Beyond Zero-Cost Abstractions</h1>
-<p>Over the past few weeks, I have been drawing on Rust’s approach to zero-cost abstractions whilst pursuing a similar line of research in CellScript, using handwritten implementations as a baseline. Rust’s monomorphisation of generics is a familiar example: generating specialised code for concrete types at compile time can avoid certain forms of runtime dispatch.</p>
-<p>I would like to take the idea a little further. If the structure expressed by a domain-specific language contains knowledge that would be difficult to recover from low-level code, could that knowledge itself become a source of optimisation?</p>
-<p>A skilled Rust or C programmer could, in principle, easily and proficiently implement the same transformations by hand. I therefore see no inherent performance advantage over an expert’s carefully optimised, fixed implementation. <strong>The stronger case for a compiler emerges when we consider how a protocol changes over time.</strong></p>
-<p>A lending protocol might begin with simple deposits and withdrawals, then introduce liquidations and collateral from other protocols. As its functionality evolves, so might the scope of the messages that users sign. If verification sharing was established by hand, the developer must remember to re-examine its security assumptions after each such change. A single oversight can become a vulnerability. Where those assumptions are represented as explicit proof obligations, the compiler can instead re-examine them whenever the program is rebuilt.</p>
-<p><strong>I would like developers to be able to change a contract without having to remember every optimisation they made several months ago.</strong> If the compiler can check those assumptions afresh, auditors will also have a clearer trail to follow. There is a saving in engineering time here, too.</p>
-<h2><a name="p-28098-research-references-9" class="anchor" href="https://talk.nervos.org#p-28098-research-references-9" aria-label="Heading link"></a>Research references</h2>
+<h2><a name="p-28098-research-references-8" class="anchor" href="https://talk.nervos.org#p-28098-research-references-8" aria-label="Heading link"></a>Research references</h2>
 <ul>
 <li><a href="https://csrc.nist.gov/pubs/fips/204/final">NIST FIPS 204 — Module-Lattice-Based Digital Signature Standard</a></li>
 <li><a href="https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki">BIP340 — Schnorr Signatures for secp256k1</a></li>
@@ -3464,475 +3660,6 @@ node --env-file=.env packages/stealth/scripts/testnet-lifecycle.mjs spend "0x&lt
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11415</guid>
           <source url="https://talk.nervos.org/t/update-stealth-address-extension-for-ccc-full-testnet-cycle-working-and-a-proposed-identifier-format/11415.rss">Update: Stealth Address Extension for CCC — full testnet cycle working, and a proposed identifier format</source>
-        </item>
-        <item>
-          <title>CKBA Presents: Question Time with TEX Labs and CKBolt</title>
-          <dc:creator><![CDATA[JackyLHH]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/d/da2c5d9dfd65d83658cc5a18eba37a480e95fd87.jpeg" data-download-href="https://talk.nervos.org/uploads/default/da2c5d9dfd65d83658cc5a18eba37a480e95fd87" title="title_TEX"><img src="https://talk.nervos.org/uploads/default/optimized/2X/d/da2c5d9dfd65d83658cc5a18eba37a480e95fd87_2_690x388.jpeg" alt="title_TEX" data-base62-sha1="v838MmIJRilUsuAdvgnzpAPOUEn" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/d/da2c5d9dfd65d83658cc5a18eba37a480e95fd87_2_690x388.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/d/da2c5d9dfd65d83658cc5a18eba37a480e95fd87_2_1035x582.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/d/da2c5d9dfd65d83658cc5a18eba37a480e95fd87_2_1380x776.jpeg 2x" data-dominant-color="2E314A"></a></div><p></p>
-<p><strong>In simple terms:</strong></p>
-<p>CKBolt (developed by TEX Labs) is a browser-based application and cross-network hub that connects Bitcoin’s Lightning Network with the Fiber Network on Nervos CKB.</p>
-<p>Bitcoin Lightning is a Layer-2 payment network on Bitcoin. Fiber is a peer-to-peer, multi-asset payment and swap network built on Nervos CKB, that also uses off-chain payment channels.</p>
-<p>Normally these two networks couldn’t talk to each other, but Fiber has a basic link to Lightning for wrapped BTC, and until now there’s been no way to pay a Lightning invoice with CKB, or pay a CKB merchant from a Lightning wallet.</p>
-<p><strong>CKBolt acts like a bridge so you can:</strong></p>
-<ul>
-<li>
-<p>Pay CKB merchants or swap BTC on Lightning into Fiber assets (CKB, cWBTC, RUSD, etc.).</p>
-</li>
-<li>
-<p>Pay Lightning invoices or swap from Fiber assets back to BTC on Lightning.</p>
-</li>
-<li>
-<p>Run a Fiber node directly in the browser.</p>
-</li>
-<li>
-<p>Manage testnet assets and open/fund payment channels with the CKBolt hub.</p>
-</li>
-<li>
-<p>Send/receive direct payments between Fiber nodes.</p>
-</li>
-</ul>
-<p>It works so that either both sides of the payment go through, or your money is automatically refunded.</p>
-<p>It uses HTLCs (Hash Time-Locked Contracts) / shared SHA-256 payment hashes. Both sides of a payment are locked to the same hash: the payment settles on both networks when the preimage is revealed, or the payer is refunded if it fails. A quote engine prices routes (median exchange prices and spread). The hub runs both a Lightning node and a Fiber node.</p>
-<p><strong>Right now, it’s only a testnet demo (play money, not real funds) that you can try in your browser.</strong></p>
-<h1><a name="p-28029-lets-begin-the-qa-1" class="anchor" href="https://talk.nervos.org#p-28029-lets-begin-the-qa-1" aria-label="Heading link"></a><strong>Let’s begin the Q&amp;A:</strong></h1>
-<p><strong>Hello hello TEX Team, how are things? Let’s start with your personal statements, shall we? Who are you, what are your positions/backgrounds?</strong></p>
-<p>Hello! We’re all doing great. Thank you for asking!</p>
-<p>We are TEX Labs (Tech Expansion), a software and blockchain development team based in Hanoi, Vietnam, established in 2024. Our team currently consists of five core members:</p>
-<ul>
-<li>
-<p>Long Tran – Senior Blockchain Engineer</p>
-</li>
-<li>
-<p>Hiep Tran – Senior DevOps Engineer</p>
-</li>
-<li>
-<p>Bach Trinh – Engineering Manager</p>
-</li>
-<li>
-<p>Minh Le Dinh – Business Development</p>
-</li>
-<li>
-<p>Trung Pham – Senior Software Engineer</p>
-</li>
-</ul>
-<p>Our team has hands-on experience across multiple blockchain ecosystems, including Cardano, Ethereum, Midnight, Oasis, and Nervos CKB, with expertise in smart contract development, decentralized applications (dApps), blockchain infrastructure, DeFi, and cloud infrastructure.</p>
-<p><strong>Featured Products and Projects:</strong></p>
-<ul>
-<li>
-<p><strong><a href="https://midnightexplorer.com/">midnightexplorer.com</a>:</strong> A blockchain explorer within the Midnight ecosystem and a partner of the Midnight Foundation.</p>
-</li>
-<li>
-<p><strong><a href="https://api-management.midnightexplorer.com/">api-management.midnightexplorer.com</a>:</strong> A blockchain data API platform for developers, providing API access, authentication, rate limiting, and usage analytics.</p>
-</li>
-<li>
-<p><strong><a href="https://ckbolt.texlabs.org/">ckbolt.texlabs.org</a>:</strong> A solution connecting Bitcoin Lightning Network with Nervos CKB’s Fiber Network, enabling payments and asset swaps.</p>
-</li>
-<li>
-<p><strong><a href="https://fiberfly.texlabs.org/">fiberfly.texlabs.org</a>:</strong> A browser-based game integrated with Fiber Network, allowing players to earn CKB rewards.</p>
-</li>
-</ul>
-<p><strong>Key Achievements:</strong></p>
-<ul>
-<li>
-<p>Successfully secured 165,000 ADA in funding through Cardano’s Project Catalyst in 2024.</p>
-</li>
-<li>
-<p>Established a partnership with the Midnight Foundation through the Midnight Explorer project.</p>
-</li>
-<li>
-<p>Actively engaged in research, product development, and contributions to open-source blockchain ecosystems.</p>
-</li>
-</ul>
-<p>TEX Labs follows a product-driven development model, focusing on building practical technology products, platforms, and scalable infrastructure with long-term growth potential.</p>
-<p><strong>Wonderful, I can see you’ve all been busy with CKBolt. How did your team become CKBuilders, how did you all meet, and what is it like working around other CKBuilders in the group?</strong></p>
-<p>Yes, it’s quite an interesting story!</p>
-<p>It all started when Yan Tirta was referred by Mr. Tien Nguyen Anh to BPSC in Hanoi to organize the offchain workshop. The <a href="https://www.facebook.com/bpsclub.utc/?googsrc=ai-uk">Blockchain Pioneer Student Club</a> (BPSC) is an academic student club focused on Blockchain and Web3 research and projects at the University of Transport and Communications (UTC) in Cau Giay District, Hanoi.</p>
-<p>At BPSC, we believe that organizing events involving international partners requires thorough research and a strong understanding of their ecosystems.</p>
-<p>While researching Nervos CKB, Long Tran discovered that its DAO governance model shared similarities with Cardano, an ecosystem in which TEX Labs already had considerable experience.</p>
-<p>As part of our annual goal to expand into a multichain development team, we published several posts on Nervos Talk to explore innovative product opportunities, identify gaps within the CKB ecosystem, and discover what we could build to help CKB compete with other major blockchain ecosystems.</p>
-<p>Shortly afterward, Neon reached out to Long Tran and invited us to join the CKBuilders program. Eventually, the entire TEX Labs team joined the program.</p>
-<p><strong>What interests TEX Labs about CKB?</strong></p>
-<p>One thing that really impressed us was the strong support from the CKB community, especially when we started building CKBolt’s presence on X.</p>
-<p>At TEX Labs, we believe that a product is only truly valuable when it solves real problems and delivers meaningful value to its users. That’s why our product development efforts always go hand in hand with marketing, community building, and real user acquisition.</p>
-<p>We’ve received tremendous support through quote posts, reposts, and positive engagement from the CKB community. This reflects a collaborative, welcoming, and forward-thinking community that genuinely supports builders and ecosystem growth.</p>
-<p>That is something we truly appreciate about the CKB ecosystem.</p>
-<p><strong>What advice would you give to anyone looking to build on CKB, and what AI tools would you advise to help them on their journey to build on the cell model?</strong></p>
-<p>Our advice is to focus on building products that genuinely deliver value to users and the community, rather than simply building to secure grants and complete milestones.</p>
-<p>Across various blockchain ecosystems, we’ve seen many promising proposals whose products never make it to mainnet, achieve real adoption, or deliver meaningful value to users.</p>
-<p>Today, product development is increasingly limited not by technical capabilities, but by the quality of ideas. With the rapid advancement of AI tools like Claude and Codex, developers can build products in a remarkably short amount of time.</p>
-<p>However, we strongly recommend not relying entirely on AI-generated code, as it may contain hidden vulnerabilities and security risks. Thorough testing, human code reviews, and independent security audits are essential before deploying to mainnet.</p>
-<p>Ultimately, success should not be measured by how many grants you’ve secured or milestones you’ve completed, but by the real-world impact your product creates for users and the ecosystem.</p>
-<p><strong>What’s the main problem CKBolt is solving that existing Fiber or Lightning tools don’t already cover?</strong></p>
-<p>Currently, there is no solution that allows Lightning users to pay merchants directly in CKB, or CKB holders to pay Lightning invoices. <strong>CKBolt fills this gap.</strong></p>
-<p>Fiber’s Cross-Chain Hub (CCH) connects Lightning and Fiber using a single wrapped BTC token at a fixed 1:1 exchange rate, requiring operators to run their own nodes. Existing Lightning wallets and swap services do not currently support CKB.</p>
-<p>CKBolt provides dynamic pricing for each swap route, enabling users to exchange BTC on Lightning for CKB, RUSD, or cWBTC on Fiber, and vice versa.</p>
-<p>Merchants can receive CKB or RUSD from any Lightning wallet without holding BTC or operating a Lightning node. Every transaction is atomic: either both sides complete successfully, or the payer receives a refund.</p>
-<p>CKBolt does not compete with CCH. Both use the same hash-lock mechanism, and CCH operators can serve as liquidity providers for CKBolt.</p>
-<p>CKBolt’s roadmap runs in stages. The next one, Stage 5, expands it into an infrastructure platform.</p>
-<p><strong>Stage 5:</strong> expands CKBolt into an infrastructure platform for wallets, merchants, and third-party applications:</p>
-<ul>
-<li>
-<p><strong>Payment API with webhooks:</strong> Enables seamless integration with wallets, POS systems, and other applications.</p>
-</li>
-<li>
-<p><strong>Hosted Fiber nodes:</strong> Allows merchants to receive payments without operating their own nodes.</p>
-</li>
-<li>
-<p><strong>On-chain BTC support:</strong> Enables submarine swaps for users who have not yet adopted Lightning.</p>
-</li>
-<li>
-<p><strong>Ethereum integration via Perun:</strong> Enables CKB ↔ ETH swaps through state channels, built on the open-source go-perun framework and Perun CKB backend. Ethereum will become the third supported network, following Lightning and Fiber.</p>
-</li>
-</ul>
-<p><strong>Can you walk us through a simple real-world example of how someone would use CKBolt today on testnet (e.g., paying a merchant or doing a small swap), and what the user experience is like from start to finish?</strong></p>
-<p><strong>One-time Testnet Setup:</strong></p>
-<ul>
-<li>
-<p>Set up an Alby Hub Lightning wallet on Mutinynet and obtain test sats from a faucet.</p>
-</li>
-<li>
-<p>Create a Fiber node directly in your browser and fund it with approximately 1,300 testnet CKB via JoyID.</p>
-</li>
-<li>
-<p>Open a payment channel with the CKBolt hub.</p>
-</li>
-</ul>
-<p><strong>How to Use CKBolt:</strong></p>
-<ul>
-<li>
-<p><strong>Merchant Payments:</strong> Go to <em>Get Paid</em> and enter the amount of CKB or RUSD you want to receive. The app generates both Lightning and Fiber QR codes. Customers pay using their Lightning wallets, while merchants receive CKB or RUSD, and see the payment status change to <em>Paid</em>.</p>
-</li>
-<li>
-<p><strong>Cross-Network Swaps:</strong> Enter the amount of sats, click <em>Swap</em>, and pay the invoice using Alby Hub to receive CKB in your Fiber node. To reverse the direction, click ⇅ and paste a Lightning invoice to receive sats in your Lightning wallet. Each swap takes only a few seconds.</p>
-</li>
-<li>
-<p><strong>Pay Lightning Invoices with CKB:</strong> Go to <em>Pay</em>, paste a Lightning invoice, review the required CKB amount and fees, and click <em>Pay</em>.</p>
-</li>
-</ul>
-<p>All transactions are atomic: either both sides complete successfully, or the funds are automatically refunded. Every outgoing payment from the user’s node requires explicit confirmation.</p>
-<p>Lightning-to-Fiber transactions may occasionally require a retry due to Lightning routing limitations. Stage 5 aims to improve this experience through on-chain BTC support and hosted Fiber nodes.</p>
-<p><strong>Coming in Stage 5:</strong> CKBolt will also support CKB ↔ ETH swaps through Perun state channels, available directly within the application and through its API, providing the same seamless experience as Lightning swaps.</p>
-<p><strong>Full User Guide:</strong> <a href="https://ckbolt.texlabs.org/app/guide" class="inline-onebox">CKBolt app - Testnet guide</a></p>
-<p><strong>How exactly does the shared SHA-256 hash-lock / HTLC mechanism work across Lightning and Fiber so that a payment either settles on both sides or fully refunds? Are there any practical timing or failure modes you’ve had to handle carefully?</strong></p>
-<p><strong>How It Works:</strong></p>
-<p>Each swap consists of two payment legs: payer → hub and hub → recipient.</p>
-<p>Both legs are locked using the same SHA-256 payment hash, with the preimage known only to the recipient.</p>
-<p>The hub receives the payer’s funds through a hold invoice, without settling it, and then initiates the payment to the recipient. When the recipient reveals the preimage to claim the funds, the hub uses that same preimage to settle the incoming payment.</p>
-<p>If the payout fails, the hub cancels the hold invoice, returning the funds to the payer. Since the hub does not know the preimage in advance, it cannot claim the incoming funds without completing the outgoing payment.</p>
-<p><strong>Key Technical Considerations:</strong></p>
-<ul>
-<li>
-<p><strong>Timelock management:</strong> The incoming payment must expire later than the outgoing payment, ensuring the hub has sufficient time to settle after obtaining the preimage.</p>
-</li>
-<li>
-<p><strong>LDK routing limitations:</strong> LDK-based wallets, such as Alby Hub, impose CLTV limits that can prevent wallets from finding a valid payment route to the hub. This is the primary cause of Lightning-to-Fiber transaction failures on testnet. All failed transactions are refunded.</p>
-</li>
-<li>
-<p><strong>Uncertain payout status:</strong> In the event of a timeout or hub restart, the hub must avoid refunding while a payout is still in progress, prevent duplicate payments, and verify the preimage before settling.</p>
-</li>
-<li>
-<p><strong>Hub downtime during swaps:</strong> Upon restarting, the hub automatically recovers pending swaps and either completes or refunds them. In the worst-case scenario, funds remain temporarily locked until the hold invoice expires rather than being lost.</p>
-</li>
-</ul>
-<p><strong>The hub currently runs both a Lightning node and a Fiber node. How do you plan to evolve this architecture toward something more decentralized or multi-hub (especially looking at later roadmap stages)?</strong></p>
-<p>Currently, CKBolt operates through a single hub managed by one operator. Thanks to the hold invoice mechanism, the hub cannot claim the payer’s funds without completing the outgoing payment. However, it remains a centralized point for pricing, liquidity, and service availability.</p>
-<p>Users are not locked into the platform: they can use any Lightning wallet and independently operate their own Fiber nodes.</p>
-<p><strong>Development Roadmap:</strong></p>
-<ul>
-<li><strong>Stage 5 – Infrastructure Expansion:</strong></li>
-</ul>
-<p>The hub will no longer exclusively serve the CKBolt application. The Payment API and hosted Fiber nodes will enable third-party wallets, merchants, and applications to integrate with CKBolt.</p>
-<ul>
-<li>
-<p><strong>Stage 6 – Mainnet &amp; Decentralization:</strong></p>
-<ul>
-<li>
-<p>Multiple independent hubs will operate simultaneously, allowing the application and API to compare quotes and select the best available route.</p>
-</li>
-<li>
-<p>Liquidity will come from multiple sources, including CKBolt hubs, CCH operators, and independent liquidity providers, who can earn fees for providing liquidity.</p>
-</li>
-<li>
-<p>An SDK will enable wallets, POS systems, and dApps to connect directly to any supported hub.</p>
-</li>
-</ul>
-</li>
-</ul>
-<p>Each swap will continue to use the same payment hash across both payment legs, regardless of which hub processes the transaction. This preserves atomicity: either both payments are completed successfully, or the payer receives a refund.</p>
-<p>Hubs do not need to trust one another, and users do not need to entrust their funds to any individual hub.</p>
-<p><strong>How does pricing/quoting work in practice? Where do the rates come from, how much spread does the hub take?</strong></p>
-<p><strong>Pricing:</strong> The hub calculates the median price from CoinGecko, Binance, and KuCoin. A price is accepted only when at least two sources provide fresh data and the price deviation between sources does not exceed 3%, preventing a single inaccurate source from manipulating the price. We plan to integrate decentralized oracles in the future to enable independent price verification.</p>
-<p><strong>Fees:</strong> The fee structure consists of a 0.5% hub fee and an asset-specific option premium (0.5% by default and 0% for cWBTC). Routing fees are already included in the quote. Users can review the payment amount, expected received amount, and applicable fees before confirming a transaction.</p>
-<p><strong>How do you protect against volatility while a hold invoice is open?</strong></p>
-<p><strong>Price Volatility Protection:</strong> Each quote is cryptographically signed and valid for 180 seconds. Payments received after the quote expires are refunded, preventing users from holding invoices to take advantage of price movements. The option premium compensates for price volatility during the lock period. On mainnet, premiums will be dynamically calculated based on lock duration and asset volatility, with shorter quote validity periods.</p>
-<p><strong>What are the biggest trust or risk assumptions users are making when they use the CKBolt hub right now (even on testnet), and how do you see those changing on mainnet?</strong></p>
-<p><strong>Current Risks and Assumptions:</strong></p>
-<ul>
-<li>
-<p><strong>User Funds:</strong> The hub cannot claim the payer’s funds without completing the outgoing payment. The hold invoice mechanism ensures atomicity: either both payment legs complete successfully or the payer receives a refund. Users do not need to trust the hub with their funds.</p>
-</li>
-<li>
-<p><strong>Liquidity:</strong> This is currently the most significant assumption. A single hub provides liquidity across all supported assets and swap directions. If liquidity is insufficient, swaps are rejected or refunded. Each swap is currently limited to between 1,000 and 100,000 sats.</p>
-</li>
-<li>
-<p><strong>Hub Availability:</strong> If the hub goes offline during a swap, funds are not lost but may remain temporarily locked until the hold invoice expires.</p>
-</li>
-<li>
-<p><strong>Pricing:</strong> The hub determines prices using multiple market data sources, and users can review their quotes before confirming payments.</p>
-</li>
-<li>
-<p><strong>Browser-Based Fiber Node:</strong> Private keys are stored locally in the browser and encrypted with a password. The current browser-based node is intended for testnet funds only, and users are responsible for maintaining backups.</p>
-</li>
-<li>
-<p><strong>Code Security:</strong> The codebase has undergone four independent security reviews but has not yet undergone a formal security audit by the TEX Labs team. (A security review evaluates whether security controls are appropriate, effective, and aligned with actual risks, while a security audit formally checks whether controls and practices comply with predefined standards, policies, or regulations.)</p>
-</li>
-</ul>
-<p><strong>Mainnet Risk Mitigation — Stage 6:</strong></p>
-<ul>
-<li>
-<p><strong>Distributed Liquidity:</strong> Liquidity will come from multiple sources, including CKBolt hubs, CCH operators, and independent liquidity providers. Multiple hubs will operate simultaneously, allowing users to select the best available quote and reducing dependency on any single hub’s liquidity or availability.</p>
-</li>
-<li>
-<p><strong>Operational Security:</strong> Independent security audits, transaction limits, continuous monitoring, and liquidity rebalancing mechanisms will be implemented.</p>
-</li>
-<li>
-<p><strong>Decentralized Pricing:</strong> We plan to integrate decentralized oracles to improve pricing transparency, verifiability, and resilience.</p>
-</li>
-</ul>
-<p><strong>What trade-offs did you have to make by building on Fiber’s existing primitives (hold invoices, hash locks, token channels) versus designing something more custom? Where does that approach help or constrain you?</strong></p>
-<p><strong>Benefits:</strong></p>
-<ul>
-<li>
-<p>Hash locks and hold invoices are proven mechanisms already used by Lightning and CCH. CKBolt does not need to develop custom smart contracts or introduce additional on-chain code requiring an audit.</p>
-</li>
-<li>
-<p>Compatible with existing Lightning wallets and Fiber nodes, eliminating the need for users to install a new wallet.</p>
-</li>
-<li>
-<p>CKBolt directly benefits from future Fiber Network upgrades. We also actively contribute to Fiber’s development, including <a href="https://github.com/nervosnetwork/fiber/pull/1765">PR #1765</a>.</p>
-</li>
-</ul>
-<p><strong>Limitations:</strong></p>
-<ul>
-<li>
-<p>Differences in timelock requirements between the two networks require longer hold invoice durations, which can prevent some Lightning wallets from finding a valid route to the hub. Stage 5 aims to address these limitations through on-chain BTC payments and hosted Fiber nodes.</p>
-</li>
-<li>
-<p>Each supported token requires a dedicated payment channel with a portion of CKB locked to reserve capacity.</p>
-</li>
-<li>
-<p>Fiber currently supports only whitelisted tokens, and browser-based Fiber nodes do not yet have watchtower support.</p>
-</li>
-</ul>
-<p><strong>Why We Build on Fiber:</strong></p>
-<p>Developing a proprietary mechanism would require new smart contracts, security audits from scratch, and additional wallet integrations.</p>
-<p>Building on Fiber allows CKBolt to leverage proven security mechanisms, existing infrastructure, and wallet compatibility while accelerating development and adoption.</p>
-<p><strong>How do you handle liquidity balancing between the Lightning side and the Fiber side? Do you ever run into situations where you have plenty of liquidity on one network but not enough on the other, and how do you plan to solve that long-term?</strong></p>
-<p>Bidirectional swaps naturally help rebalance liquidity. Lightning → Fiber swaps increase the hub’s BTC liquidity on Lightning while reducing its CKB liquidity on Fiber. Fiber → Lightning swaps have the opposite effect.</p>
-<p>Liquidity imbalances occur when payment flows are predominantly in one direction, for example, when many merchants receive CKB from customers paying through Lightning.</p>
-<p>Currently, the hub only accepts swaps when sufficient liquidity is available for the outgoing payment, accounting for liquidity already reserved for pending swaps. If liquidity is insufficient, the request is rejected at the quoting stage, preventing users’ funds from becoming locked.</p>
-<p><strong>Stage 6 will introduce additional liquidity management mechanisms:</strong></p>
-<ul>
-<li>
-<p>Continuous liquidity monitoring and rebalancing, including on-chain liquidity transfers through submarine swaps.</p>
-</li>
-<li>
-<p>Automatic closure of inactive payment channels to recover locked capital.</p>
-</li>
-<li>
-<p>Diversified liquidity sources across multiple independent hubs and liquidity providers.</p>
-</li>
-</ul>
-<p>We are also considering reducing fees for swaps in the direction that helps restore liquidity balance, creating economic incentives for users to contribute to natural rebalancing.</p>
-<p><strong>What incentives exist (or will exist) for people to open channels with the CKBolt hub or provide liquidity? Are you thinking of fee sharing, yield, or something else so node operators and LPs are motivated to participate?</strong></p>
-<p>CKBolt has no native token and does not rely on artificial yield incentives. Instead, its economic incentives are driven by real transaction fees and genuine user demand.</p>
-<ul>
-<li>
-<p><strong>Liquidity providers and CCH operators:</strong> In Stage 6, they will provide liquidity to hubs and earn a share of the fees generated by swaps utilizing their liquidity.</p>
-</li>
-<li>
-<p><strong>Merchants:</strong> Merchants are incentivized to open payment channels because they can receive payments directly from Lightning users. With hosted Fiber nodes introduced in Stage 5, merchants will not even need to open or manage their own channels.</p>
-</li>
-</ul>
-<p>This creates a sustainable economic model driven by actual payment activity rather than token emissions or speculative incentives.</p>
-<p><strong>How capital-intensive is running a CKBolt-style hub in practice? Roughly how much liquidity do you think a hub needs on both sides to be useful for real payments and swaps, and does that create a high barrier for others who might want to run their own hubs later?</strong></p>
-<p>The hub requires capital on both sides, with a minimum liquidity requirement determined by the maximum swap size multiplied by the number of concurrent swaps it can support.</p>
-<p>On testnet, each swap is limited to between 1,000 and 100,000 sats. Each token channel (RUSD or cWBTC) also requires approximately 180 CKB in reserve capacity. This capital is not consumed; it remains locked in the channel and can be recovered when the channel is closed.</p>
-<p>At mainnet launch, we will initially introduce conservative transaction limits to keep capital requirements manageable. The actual capital requirements will be determined based on real transaction data and liquidity demand.</p>
-<p>To lower the entry barrier for future hub operators, our multi-hub architecture will allow operators to access liquidity from independent liquidity providers (LPs) and CCH operators, rather than requiring them to supply all the capital themselves.</p>
-<p><strong>Great answers, team! Thank you for taking the time to answer these questions. What are your next steps or plans for continued development on CKB?</strong></p>
-<p><strong>Next Steps:</strong></p>
-<ul>
-<li>
-<p><strong>Stage 5</strong> – Infrastructure Expansion (16 weeks, subject to approval):</p>
-<ul>
-<li>
-<p>Payment API.</p>
-</li>
-<li>
-<p>Hosted Fiber nodes.</p>
-</li>
-<li>
-<p>On-chain BTC payments.</p>
-</li>
-<li>
-<p>CKB ↔ ETH swaps via Perun state channels.</p>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>Stage 6</strong> – Mainnet Launch:</p>
-<ul>
-<li>
-<p>Independent security audit.</p>
-</li>
-<li>
-<p>Multi-hub architecture with diversified liquidity sources.</p>
-</li>
-<li>
-<p>SDK for wallets, POS systems, and dApps.</p>
-</li>
-<li>
-<p>Decentralized oracle integration for pricing.</p>
-</li>
-</ul>
-</li>
-</ul>
-<p><strong>Our further Contributions to the CKB Ecosystem:</strong></p>
-<ul>
-<li>
-<p>Continue contributing to Fiber Network through PRs and RFCs, while further developing FiberFly.</p>
-</li>
-<li>
-<p>Continue educational initiatives and organize additional Hanoi offchain workshops to onboard more Vietnamese builders into the ecosystem.</p>
-</li>
-</ul>
-<p>Thank you, TEX Team, for all your answers and your work among the CKB community and through the CKBuilders initiative. That work is vital for growing the ecosystem and helping others understand CKB.</p>
-<p><strong>The Common Knowledge Base Association (CKBA) does not endorse, recommend, or promote any projects mentioned. We simply highlight them for informational, educational, and awareness purposes only. Coverage does not imply partnership, affiliation, approval, or any form of endorsement. Always do your own research and exercise independent judgment.</strong></p>
-<p><strong>Main project:</strong></p>
-<ul>
-<li>
-<p><strong><a href="https://ckbolt.texlabs.org/">Official site / live testnet demo</a></strong></p>
-</li>
-<li>
-<p><strong><a href="https://ckbolt.texlabs.org/#roadmap">Roadmap</a></strong></p>
-</li>
-<li>
-<p><strong><a href="https://ckbolt.texlabs.org/app">App endpoint</a></strong></p>
-</li>
-<li>
-<p><strong><a href="https://talk.nervos.org/t/ckbolt-connecting-bitcoin-lightning-and-fiber-network-on-nervos-ckb/11144">Nervos Talk announcement</a></strong></p>
-</li>
-<li>
-<p><strong><a href="https://github.com/Tech-Expansion/CKBolt">GitHub</a></strong></p>
-</li>
-<li>
-<p><strong><a href="https://github.com/Tech-Expansion">GitHub organization</a></strong></p>
-</li>
-<li>
-<p><strong><a href="https://www.texlabs.org/">TEX Labs website</a></strong></p>
-</li>
-<li>
-<p><strong><a href="https://www.youtube.com/watch?v=XxjpwfOWgrM">YouTube walkthrough</a></strong></p>
-</li>
-<li>
-<p><strong><a href="https://x.com/CKBoltNetwork">X account</a></strong></p>
-</li>
-<li>
-<p><strong><a href="https://ckbolt-faucet.texlabs.org/">Testnet faucet (mentioned in the repo)</a></strong></p>
-</li>
-</ul>
-            <p><small>2 posts - 2 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/ckba-presents-question-time-with-tex-labs-and-ckbolt/11414">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/ckba-presents-question-time-with-tex-labs-and-ckbolt/11414</link>
-          <pubDate>Wed, 02 Dec 2026 13:14:37 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11414</guid>
-          <source url="https://talk.nervos.org/t/ckba-presents-question-time-with-tex-labs-and-ckbolt/11414.rss">CKBA Presents: Question Time with TEX Labs and CKBolt</source>
-        </item>
-        <item>
-          <title>Rebuilding CKB&#39;s genesis system scripts from source: they match byte for byte</title>
-          <dc:creator><![CDATA[xiaomao]]></dc:creator>
-          <category>Infrastructure</category>
-          <description><![CDATA[
-            <p>On CKB, a script is identified by a hash. With <code>hash_type = data</code>, <code>data1</code> or <code>data2</code>, the <code>code_hash</code> is the hash of the exact binary stored in the code cell. That makes a useful property possible: anyone can rebuild a script from its source and confirm it is the code that is actually deployed, without trusting whoever deployed it. But that only works if the build is reproducible, meaning the same source always produces the same bytes.</p>
-<p>I ran into this while working on a Groth16 verifier for CKB with <a class="mention" href="https://talk.nervos.org/u/mulandi_cecilia">@Mulandi_Cecilia</a>, where two of us built the same commit and got different binaries (more on that below). So I wanted to know whether the scripts everyone relies on are reproducible: the system scripts in the mainnet genesis block.</p>
-<h2><a name="p-28028-what-i-did-1" class="anchor" href="https://talk.nervos.org#p-28028-what-i-did-1" aria-label="Heading link"></a>What I did</h2>
-<p>Mainnet genesis bundles <code>ckb-system-scripts</code> v0.5.4 (the <code>ckb</code> repo pins <code>ckb-system-scripts = "=0.5.4"</code>). That repo builds its scripts inside a Docker image pinned by digest, so I built that version with its own Docker build:</p>
-<pre data-code-wrap="sh"><code class="lang-sh">git clone https://github.com/nervosnetwork/ckb-system-scripts
-cd ckb-system-scripts
-git checkout v0.5.4
-git submodule update --init --recursive
-make all-via-docker
-</code></pre>
-<p>The image is <code>nervos/ckb-riscv-gnu-toolchain@sha256:7b168b4b109a0f741078a71b7c4dddaf1d283a5244608f7851f5714fbad273ba</code>. I ran it on an Apple Silicon Mac with Colima, so the x86 image ran under emulation.</p>
-<p>Then I hashed the rebuilt binaries with CKB’s hash (BLAKE2b-256, personalization <code>ckb-default-hash</code>):</p>
-<pre data-code-wrap="python"><code class="lang-python">import hashlib, sys
-for p in sys.argv[1:]:
-    print(hashlib.blake2b(open(p,'rb').read(), digest_size=32, person=b'ckb-default-hash').hexdigest(), p)
-</code></pre>
-<h2><a name="p-28028-result-2" class="anchor" href="https://talk.nervos.org#p-28028-result-2" aria-label="Heading link"></a>Result</h2>
-<p>All three rebuilt scripts match the genesis hashes that the crate records for its bundled binaries:</p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Script</th>
-<th>Genesis hash</th>
-<th>Rebuilt from source</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>secp256k1_blake160_sighash_all</td>
-<td><code>709f3fda12f561cfacf92273c57a98fede188a3f1a59b1f888d113f9cce08649</code></td>
-<td>match</td>
-</tr>
-<tr>
-<td>secp256k1_blake160_multisig_all</td>
-<td><code>43400de165f0821abf63dcac299bbdf7fd73898675ee4ddb099b0a0d8db63bfb</code></td>
-<td>match</td>
-</tr>
-<tr>
-<td>dao</td>
-<td><code>32064a14ce10d95d4b7343054cc19d73b25b16ae61a6c681011ca781a60c7923</code></td>
-<td>match</td>
-</tr>
-</tbody>
-</table>
-</div><p>So the genesis system scripts are reproducible byte for byte, years later, on a different machine and CPU architecture. The pinned Docker image is what makes this work: the compiler comes from the image, not from whoever runs the build.</p>
-<p>Two limits of this check: I compared against the hashes recorded in the crate’s <code>build.rs</code>, not against the genesis cells read directly from a node, and <code>secp256k1_data</code> (a generated data table, not a script) is not rebuilt by this build.</p>
-<h2><a name="p-28028-when-it-doesnt-hold-a-real-example-3" class="anchor" href="https://talk.nervos.org#p-28028-when-it-doesnt-hold-a-real-example-3" aria-label="Heading link"></a>When it doesn’t hold: a real example</h2>
-<p>The contrast came from <a href="https://github.com/CECILIA-MULANDI/groth16-ckb" rel="noopener nofollow ugc">groth16-ckb</a>, the Groth16 verifier I contributed a verification change to. Its build script pins the Rust toolchain (1.94.1) and uses <code>--locked</code>, which looks reproducible. But <code>ckb-std</code> also compiles a small C file (<code>libc.c</code>, which provides <code>memcpy</code>, <code>memset</code> and friends) during the build, using whatever C compiler the machine has.</p>
-<p>The maintainer built with gcc 13 on Ubuntu and I built with clang 18 on macOS. Same commit, same Rust version:</p>
-<ul>
-<li>the binaries had the same size but different hashes</li>
-<li>the cycle cost of one verification differed by about 2.6 to 3 million cycles, because the two compilers produce different <code>memcpy</code> code, and pairing verification copies a lot of data</li>
-</ul>
-<p>Rebuilding with a RISC-V gcc brought my cycle numbers in line with hers, which confirmed the C compiler was the cause. A change to pin the C toolchain in that build is planned.</p>
-<h2><a name="p-28028-takeaway-for-script-developers-4" class="anchor" href="https://talk.nervos.org#p-28028-takeaway-for-script-developers-4" aria-label="Heading link"></a>Takeaway for script developers</h2>
-<p>Pinning Rust is not enough if anything in your build compiles C. To make a script verifiable by others:</p>
-<ol>
-<li>Build inside a Docker image pinned by digest, not by a tag like <code>latest</code>. <a href="https://github.com/cryptape/ckb-script-templates" rel="noopener nofollow ugc">ckb-script-templates</a> includes a <code>reproducible_build_docker</code> script for this.</li>
-<li>Publish the hashes of your release binaries next to the source commit.</li>
-<li>Ideally, check once that a fresh build on another machine gives the same hash.</li>
-</ol>
-<p>The system scripts already do this. It would be good to know how many third-party scripts deployed on mainnet do too. If anyone has looked into that, I’d be interested to hear.</p>
-            <p><small>2 posts - 2 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/rebuilding-ckbs-genesis-system-scripts-from-source-they-match-byte-for-byte/11413">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/rebuilding-ckbs-genesis-system-scripts-from-source-they-match-byte-for-byte/11413</link>
-          <pubDate>Wed, 02 Dec 2026 12:58:16 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11413</guid>
-          <source url="https://talk.nervos.org/t/rebuilding-ckbs-genesis-system-scripts-from-source-they-match-byte-for-byte/11413.rss">Rebuilding CKB&#39;s genesis system scripts from source: they match byte for byte</source>
         </item>
   </channel>
 </rss>
