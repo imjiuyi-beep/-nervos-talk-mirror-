@@ -1,0 +1,274 @@
+Skip to where you left off (last reply, post 7)
+Skip to top
+Skip to main content
+CellScript Roadmap: Expanding the Frontier of CKB-Native DeFi
+Infrastructure
+CKB
+CellScript
+DeFi
+Log In
+​
+Topics
+More
+CATEGORIES
+Announcements & Meta
+Infrastructure
+Applications & Ecosystem
+Cryptoeconomics & Mechanism Design
+Miners Pub
+DAOs & Funding
+All categories
+TAGS
+lang-zh
+lang-en
+CKB
+dapp
+lang-es
+All tags
+​
+​
+
+The forum now supports rendering Mermaid diagrams directly in posts, and the Babel Reunited translation plugin has completed an important fix to the underlying rendering layer.
+
+This feature came from community suggestions and analysis: @ArthurZhang raised the need in Forum tooling suggestion: Mermaid diagram support for technical posts, identified the official component, and pinpointed its compatibility issue with the translation plugin; @phroi’s ongoing testing feedback helped us dig out the root cause of the rendering problem. Thanks to both of you.
+
+You can now draw diagrams like this:
+
+Just write a ```mermaid code block in your post and it will automatically render as a diagram after publishing. For example, a flowchart:
+
+​
+
+Write a mermaid block
+
+Post it
+
+Rendered as SVG
+
+Fullscreen on hover
+
+Other diagram types such as sequence diagrams are also supported:
+
+​
+Translator
+Forum
+Author
+Translator
+Forum
+Author
+Diagram source is protected
+Post with a diagram
+Translate the prose
+Translated text
+Same diagram, translated prose
+
+For syntax reference, see the Mermaid official documentation. You can see the rendered result in real time in the editor preview.
+
+A few notes:
+
+Hovering over a diagram shows a fullscreen button; syntax errors won’t break the page — they’ll just display an error message box.
+Also shipping with this release is a fix to the underlying rendering layer: post body content now goes through Discourse’s core rendering pipeline in full. Features that had stopped working in translation-enabled categories are restored — the copy/fullscreen buttons in the top-right corner of code blocks, click-to-enlarge for images, and so on — and they work in translated views as well. You can verify this by switching the language tab at the top of this post: diagrams render correctly in the translated version too.
+Text inside diagrams is intentionally left untranslated. This is a deliberate trade-off: diagram source code is structure-sensitive, and having a model translate labels can easily corrupt the diagram. Better to leave it untranslated than to translate it badly.
+
+Feel free to give it a try.
+
+CellScript Roadmap: Expanding the Frontier of CKB-Native DeFi
+Infrastructure
+CKB
+CellScript
+DeFi
+322
+views
+17
+likes
+5
+links
+read
+8 min
+Oct 11
+6 / 6
+Dec 14
+3h ago
+post by ArthurZhang on Oct 11
+1 month later
+post by ArthurZhang on Nov 11
+post by psawyerberlin on Nov 12
+post by ArthurZhang on Nov 12
+11 days later
+post by ArthurZhang on Nov 23
+ArthurZhang
+2
+20d
+Original · English
+简体中文
+Español
+Part 2 Completion
+
+Part 2 of the roadmap, Basic Pools, Orders and Settlement, has completed bounded validation on the CellScript 0.36 development line.
+
+The examples now cover constant-product pools, LP deposits and redemptions, escrowed orders with partial fills and cancellation, atomic order-to-pool settlement, shared payments, and two-pool routing.
+
+The acceptance runs replayed 282 archived transactions and committed 60 transactions on a pinned local CKB node. Finance packages · Acceptance record
+
+What does writing a swap look like?
+
+Start by describing which Cells the transaction spends and what must replace them. A swap spends the current pool state, the two reserve Cells tied to it, and the trader’s funding Cells. It creates the next pool state and reserves, gives the trader the purchased asset, and returns any change. That input-to-output transition is what the scripts verify.
+
+Suppose the pool holds 1,000 A and 2,000 B. A trader swaps 100 A with a minimum receive of 180 B. At a fee of 30 basis points, the integer quote is 181 B. These are the lines that compute it in the example pool Lock. a and b are the old reserves, and a_max is the exact A input in this swap mode.
+
+let scaled = a_max * (10000 - fee) as u128;
+let received = mul_div_floor(b, scaled, a * 10000 + scaled);
+
+
+The Lock checks that the actual successor reserves are 1,100 A and 1,819 B, that the trader’s B output includes the quoted 181 B, and that LP supply stays the same. The asset and reserve scripts verify their own rules against the same transaction. This is how the quote becomes an enforceable trade. Pool verifier
+
+
+
+2
+​
+​
+CKB Ecosystem Biweekly Update
+20 days later
+post by ArthurZhang 3 hours ago
+ArthurZhang
+3h
+Original · English
+简体中文
+Español
+Parts 3–5 completed
+
+Parts 3–5 are now complete. All eleven corresponding issues have been closed as completed, with implementation and executable acceptance evidence recorded for the supported profiles.
+
+[x] Part 3 — Concentrated liquidity (#61–#65)
+[x] Part 4 — Multi-operation accounting, claims and native CKB (#66–#68)
+[x] Part 5 — Hooks, dynamic fees and custom accounting (#69–#71)
+
+These parts establish the foundations for Uniswap v3-style concentrated liquidity, transaction-local capital reuse and Uniswap v4-inspired programmable markets on CKB. The financial rules live in ordinary CellScript protocol packages; the compiler, generated SDKs and verification infrastructure remain general-purpose.
+
+Part 3 — Concentrated liquidity
+
+We now have reference implementations for permissionless concentrated-liquidity pools with canonical identities, independently owned range positions, authenticated tick indexes and checked swap mathematics.
+
+Pool identity and pricing (#61, #62). Different asset pairs and configurations can share a deployed implementation while retaining separate authenticated reserve and state Cells. Ordinary trades do not require a global factory Cell. The mathematical library covers tick pricing, square-root prices, fixed-point arithmetic, liquidity funding and swap steps with explicit rounding. The independent model, generated TypeScript witness codec and CKB-VM verifier agree across 8,516 recorded executions within the admitted numeric domain.
+
+Tick authentication (#63). On CKB, the SDK must prove that a trade has accounted for every relevant initialised tick. Our sparse index authenticates both the existence of a boundary and its position as the next boundary in the selected direction. Each crossing commits the updated state used by the next step. The recorded experiments include an 8,193-tick index; the wallet-funded swap profile admits up to eight nearest-boundary records per transaction.
+
+Position ownership and fees (#64). Providers can open, fund, reduce, transfer, collect fees from, reopen and close independently identified positions. Overlapping positions, including identical ranges owned by different parties, retain separate entitlements and fractional fee carry.
+
+Cross-tick settlement (#65). Both trading directions and exact-input/exact-output modes are supported. The user’s signed price and amount limits constrain final settlement. Private-node experiments include crossing a live boundary until active liquidity is exhausted and reversing the trade to restore liquidity.
+
+image
+1847×1645 120 KB
+
+Concentrated-liquidity implementation and tick-proof evidence
+
+Part 4 — Multi-operation accounting, claims and native CKB
+
+This part establishes a transaction-local financial ledger. A bounded, authenticated sequence of operations can reuse assets received earlier in that sequence. Each real Cell is consumed once; the participating Scripts reconcile the logical intermediate states against the final outputs.
+
+Multi-owner and multi-pool settlement (#66). Multiple independently signing wallets can combine swaps, payments, donations, liquidity operations and Claim-funded settlement. Each posting is associated with its owner, asset and pool. Spending future credit, inventing an opening balance or diverting a payment is rejected.
+
+One recorded concentrated-liquidity experiment settles eight operations involving four wallets. Two wallets begin with zero balances in both traded assets and fund their operations using authorised payments from preceding steps. The transaction has twelve inputs, thirteen outputs and uses approximately 9.01 million VM cycles. A separate multi-pool profile verifies three trades involving four wallets and obtains the same final financial state under two receipt architectures; partitioned curve verification uses 9.64% fewer cycles than complete replay by every receipt in that fixture.
+
+Fully backed claims (#67). Assets held in authenticated custody Cells can support transferable claims. The reference protocol supports issuance, transfer, splitting, merging, redemption and payments to another holder. The outstanding supply is reconciled with the actual underlying reserve. Claims can also fund swaps and liquidity provision.
+
+Native CKB custody (#68). Native CKB accounting distinguishes tradable principal, occupied storage capacity, claim backing, refundable capacity and transaction fees. The reference protocols cover CKB/token trading, LP entry and withdrawal, native claims, owner-funded storage growth and contraction, and authorised pool retirement with explicit capacity refunds.
+
+These primitives provide a basis for batch auctions, capital-efficient routing, asset-backed settlement accounts and more complex financial transactions involving multiple owners.
+
+image
+1378×1436 104 KB
+
+Part 5 — Hooks, dynamic fees and custom accounting
+
+Lifecycle hooks (#69). The reference architecture supports ten check-only callback points, before and after initialisation, liquidity addition, liquidity removal, swaps and donations, together with four separately granted financial return permissions.
+
+We implemented two CKB-native delivery architectures: exact external child execution and mandatory Type-based state transitions. Both authenticate the relevant operation, hook policy and state transition. The latter saves roughly 256,000–273,000 cycles per operation in the recorded lifecycle comparison. These callbacks are logical phases established by authenticated transaction semantics; they do not assume EVM-style synchronous contract calls.
+
+Fee policy (#70). Pools can use governed fee schedules, per-swap fee selection, separate LP and protocol fee liabilities, extension charges and funded rebates. The fee SDK agrees with 2,160 independent BigInt cases. The signed experiments include independently held treasuries, reserve-backed fee claims and mixed wallet/Claim settlement.
+
+Custom pricing and accounting (#71). An ordinary CellScript package can define an alternative pricing algorithm and participate in a pool’s settlement under explicit result permissions. We have implemented a reference linear inventory market with direct evaluation, exact-child execution and a receipt Type. Each compiler setting was checked against 12,096 independent per-unit pricing vectors and 24 boundary cases.
+
+The reference inventory profiles also support authorised before-swap and after-swap balance adjustments, post-add and post-remove charges or rebates, shared LP ownership and governed return permissions. Deferred rebates are backed by actual asset Cells, with separately verified redemption or mutual cancellation.
+
+image
+1379×722 63.3 KB
+
+
+image
+1331×533 43.8 KB
+
+
+image
+1314×584 40.2 KB
+
+Hook implementation and comparison · Return-delta permissions · Inventory pricing · Deferred rebates
+
+What this enables for CKB builders
+Application	Available protocol primitives
+Concentrated-liquidity DEX	Range positions, authenticated ticks, cross-tick swaps and fee collection
+Programmable DEX	Lifecycle hooks, governed fees, custom pricing and settlement deltas
+Batch settlement engine	Ordered multi-owner and multi-pool accounting, intra-transaction capital reuse
+Asset custody and payment protocols	Transferable fully backed claims and native CKB accounting
+Inventory-based market makers	Alternative curves, shared liquidity, permissioned charges and rebates
+Permissioned liquidity markets	Authenticated hook policies and explicit authorisation boundaries
+
+The broader DeFi regression campaign recorded 68 paired runs and 1,448 transaction commitments per assurance mode.
+
+The acceptance campaign after the Recipe migration includes 74 frozen Developer bundle replays and 98 independently verified Architect ELF instances.
+
+The full implementation record here contains the pinned compiler, node, SDK, artifact and transaction identities, resource measurements and rejection cases.
+
+
+
+​
+​
+Reply
+
+
+New & Unread Topics
+Topic list, column headers with buttons are sortable.
+Topic	Replies	Views	Activity
+
+Optimized SP1 Verifier for ckb-vm
+Infrastructure
+CKB
+CKB-VM
+lang-en
+	3	219	Apr 9
+
+[CN/EN] CTO - 去中心化的链上时间预言机 Decentralized On-Chain Time Oracle
+Infrastructure
+CKB
+dapp
+lang-zh
+	3	293	Apr 26
+
+Introducing Backr — creator memberships and paid content on Nervos CKB
+Infrastructure
+CKB
+fiber
+lang-en
+	0	72	Apr 20
+
+[Fiber] 比特币闪电网络的钱包与支付研究
+Infrastructure
+lang-zh
+	4	270	May 25
+
+[Fiber] 从一个简单的用户故事看 Fiber 还缺什么
+Infrastructure
+lang-zh
+	4	276	Jun 8
+
+Scryve: From CKB-Native to Multi-Chain - A Platform Update
+Infrastructure
+CKB
+NFT
+dapp
+lang-en
+partnership
+	5	362	Feb 11
+Want to read more? Browse other topics in 
+Infrastructure
+ or view latest topics.
+Powered by Discourse
