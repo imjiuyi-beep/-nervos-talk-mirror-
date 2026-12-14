@@ -1,0 +1,349 @@
+Skip to last reply
+Skip to top
+Skip to main content
+Sign Up
+Log In
+​
+Topics
+More
+CATEGORIES
+Announcements & Meta
+Infrastructure
+Applications & Ecosystem
+Cryptoeconomics & Mechanism Design
+Miners Pub
+DAOs & Funding
+All categories
+TAGS
+lang-zh
+lang-en
+CKB
+dapp
+lang-es
+All tags
+​
+​
+
+The forum now supports rendering Mermaid diagrams directly in posts, and the Babel Reunited translation plugin has completed an important fix to the underlying rendering layer.
+
+This feature came from community suggestions and analysis: @ArthurZhang raised the need in Forum tooling suggestion: Mermaid diagram support for technical posts, identified the official component, and pinpointed its compatibility issue with the translation plugin; @phroi’s ongoing testing feedback helped us dig out the root cause of the rendering problem. Thanks to both of you.
+
+You can now draw diagrams like this:
+
+Just write a ```mermaid code block in your post and it will automatically render as a diagram after publishing. For example, a flowchart:
+
+​
+
+Write a mermaid block
+
+Post it
+
+Rendered as SVG
+
+Fullscreen on hover
+
+Other diagram types such as sequence diagrams are also supported:
+
+​
+Translator
+Forum
+Author
+Translator
+Forum
+Author
+Diagram source is protected
+Post with a diagram
+Translate the prose
+Translated text
+Same diagram, translated prose
+
+For syntax reference, see the Mermaid official documentation. You can see the rendered result in real time in the editor preview.
+
+A few notes:
+
+Hovering over a diagram shows a fullscreen button; syntax errors won’t break the page — they’ll just display an error message box.
+Also shipping with this release is a fix to the underlying rendering layer: post body content now goes through Discourse’s core rendering pipeline in full. Features that had stopped working in translation-enabled categories are restored — the copy/fullscreen buttons in the top-right corner of code blocks, click-to-enlarge for images, and so on — and they work in translated views as well. You can verify this by switching the language tab at the top of this post: diagrams render correctly in the translated version too.
+Text inside diagrams is intentionally left untranslated. This is a deliberate trade-off: diagram source code is structure-sensitive, and having a model translate labels can easily corrupt the diagram. Better to leave it untranslated than to translate it badly.
+
+Feel free to give it a try.
+
+What Else Could a Cell Become? [2] : The Price of Expressiveness
+Infrastructure
+CKB
+Cell
+Dec 14
+1 / 2
+Dec 14
+2h ago
+post by ArthurZhang 2 hours ago
+ArthurZhang
+5
+2h
+Original · English
+简体中文
+Español
+
+On covenants, composability, and knowing where to stop.
+
+I. A rather sophisticated brick
+
+Towards the end of my previous article, I made a somewhat flippant observation about Polytype/Metatype: three perfectly respectable protocols, each behaving exactly as intended, could quite easily leave us with an asset that nobody could ever spend.
+
+I have since become rather interested in that brick.
+
+One of the appealing features of the original Cell model is its optional Type. An ordinary payment needs little more than Capacity and a Lock. An asset may acquire a Type, a spending policy or a further contractual obligation as the need arises. Each change consumes the old Cell and creates a successor, subject to its existing obligations.
+
+
+image
+1404×536 56 KB
+
+I think of this as dimensionality on demand. A Cell should be able to take on new rules as needed, with some way of removing them once the obligations they enforce have been fulfilled.
+
+image
+1418×695 75.4 KB
+
+Consider three independent protocols, A, B and C. A transaction involving their common Cell must satisfy the intersection of their requirements.
+
+Even if we can construct a transaction that satisfies all three sets of rules today, there may still be no way out. A required signer might disappear, or one protocol might forbid the very transaction needed to remove a restriction imposed by another.
+
+When I pledge an asset as collateral, I voluntarily give up some of my freedom to spend it. The creditor needs to be able to rely on that restriction. Once I’ve repaid the debt, however, I should be free to use the asset again. Much of finance works by imposing and subsequently lifting restrictions of this sort.
+
+II. The same problem, elsewhere
+
+Bitcoin developers were already discussing similar questions in 2016. A covenant restricts the transaction that spends an output, potentially imposing conditions upon its successors. This makes vaults and other forms of commitment possible, whilst raising questions about the duration and inheritance of restrictions.
+
+In April 2016, responding to the Bitcoin Vaults proposal, Jérôme Legoupil wrote on the bitcoin-dev mailing list:
+
+Unfortunately, this proposal isn’t fungibility friendly and could lead Bitcoin to undesirable outcomes.
+
+Private “Merkle” Vaults for the Bitcoin system, 24 April 2016.
+
+At Scaling Bitcoin in Milan that October, Emin Gün Sirer acknowledged that covenants could impair fungibility, but argued that wallets and social conventions could constrain their adoption:
+
+It’s protected by social consensus that we must have fungibility.
+
+Bitcoin Covenants: Opportunities and Challenges, October 2016.
+
+Who decides which obligations a coin carries, and under what conditions can they be removed?
+
+The proposed mechanisms differ in expressive power. BIP-119, for example, constrains spending transactions through template commitments. Bitcoin’s existing Script does not generally provide the validation context of a CKB Type Group.
+
+Cardano has run into a similar problem with programmable tokens. Its native multi-asset UTxOs can contain several tokens. CIP-113 adds programmable transfer obligations through an application-level validation architecture.
+
+The May 2026 audit, Finding 11, identified a problem when multiple programmable tokens share a UTxO. Their independent transfer validators may collectively impose incompatible transaction requirements, leaving the output effectively locked on the normal transfer path.
+
+The specification now includes an operation called UnfrackingAct. Subject to the relevant policy’s authorisation, an owner can separate one policy’s tokens from co-resident assets whilst preserving ownership and value. A restriction on one asset need no longer immobilise everything sharing its UTxO.
+
+III. Retiring a Pocket
+
+@Ticoworld’s QuotaCell offers a good example. A Pocket allows delegates to make payments against a shared allowance. Its owner might later wish to introduce a lower payment ceiling, revoke a delegate or close the arrangement.
+
+In my Metatype v0.1.1 experiment, Profile E attached a new cap to a Pocket that had already completed its first delegated payment. A candidate payment of 62 CKB passed before attachment and failed afterwards. A matched payment of 61 CKB passed on both sides.
+
+The Quota ELF, physical Type, namespace, fund Lock and quota state remained unchanged. The policy Cell’s Manifest and OutPoint changed.
+
+image
+1297×641 65.8 KB
+
+Attempting to remove the cap whilst the policy survived was rejected. Authorised closure of the entire Pocket was permitted.
+
+There was, naturally, a price.
+
+image
+1552×972 79.8 KB
+
+Adding the cap increased the size of the matched 61 CKB payment by 102 bytes and its measured execution cost by 260,996 cycles. The Capacity occupied by the inline policy rose from 517 to 582 CKB. Signature verification contributes to cycle variation, and shared deployment costs are excluded from those Capacity figures. These are unaudited devnet results for this implementation.
+
+The original QuotaCell profile retained 134 CKB of occupied policy Capacity after closure. Both the conventional alternative and the Metatype alternatives retained zero, using independent owner recovery authority. That authority also permits withdrawal whilst the policy remains active, changing the original security guarantees. Payments updating the same shared allowance still contend for the quota Cell.
+
+The current Metatype implementation uses an immutable adapter table, and the new cap was already admitted by the deployment. The dispatcher reconstructs logical Script Groups from the actual transaction within explicit resource limits. There is also the question of transaction layout. The cap was flexible about references to payment outputs, whilst Quota retained its existing positional requirements.
+
+Every applicable input and output Type must be included in validation. A Type being removed must still get to examine the transaction that removes it, just as a new Type can examine its creation. Metatype has to preserve this rule for logical Script Groups.
+
+The experiment and negative cases are documented in the v0.1.1 results. See also the Metatype specification and security model.
+
+IV. Ways of describing a Cell
+
+Imagine a more elaborate Pocket holding two application resources: a payment balance and a fee reserve. The spending policy governs the payment balance, a reserve policy governs the fees, and a settlement policy may need to inspect both.
+
+How would we express this arrangement using different Cell structures?
+
+Here are a few possible Cell structures, including the one we already use.
+
+Monotype
+struct MonotypeCell {
+    capacity: u64,
+    lock: Script,
+    type_: Option<Script>,
+    data: Bytes,
+}
+
+
+
+The single Type can implement the spending, reserve and settlement rules in one program.
+
+Metatype
+struct MetatypeCell {
+    capacity: u64,
+    lock: Script,
+    type_: Option<Script>,
+    data: Bytes,
+}
+
+// Logical representation, not the physical Cell layout.
+struct Manifest {
+    types: Vec<Script>,
+}
+
+
+
+Where composition is needed, the physical Type invokes a dispatcher that resolves a Manifest stored inline or in a shared Cell referenced through CellDep. The Manifest describes the logical Types; the actual implementation also specifies their adapters, layout and bindings.
+
+Polytype
+struct PolytypeCell {
+    capacity: u64,
+    lock: Script,
+    types: Vec<Script>,
+    data: Bytes,
+}
+
+
+
+The spending, reserve and settlement Types acquire independent native identities. They still need an agreed interpretation of the resources encoded in Data.
+
+Nexotype
+struct NexotypeCell {
+    capacity: u64,
+    lock: Script,
+    types: Vec<TypeBinding>,
+    data: Vec<Resource>,
+}
+
+struct Resource {
+    id: ResourceId,
+    data: Bytes,
+}
+
+struct TypeBinding {
+    script: Script,
+    scope: TypeScope,
+}
+
+enum TypeScope {
+    WholeCell,
+    Resources(Vec<ResourceId>),
+}
+
+
+
+The spending Type is bound to the payment balance, the reserve Type to the fee reserve, and the settlement Type to both. Developers no longer need a separate application convention for naming these resources or discovering which Types govern them.
+
+Relations between Cells
+
+Suppose the balance and fee reserve occupy separate Cells. A relation record identifies both as members and carries the settlement Type. Here, CellId denotes a persistent logical identity, distinct from the OutPoint of any particular version; the ledger would have to enforce its continuity.
+
+CKB can already express such a relationship using Type Scripts and CellDeps. With a native, authenticated membership index, the ledger could look up the applicable relation Types whenever either Cell is consumed. Updating the relation need not rewrite the participating Cells, provided existing obligations are respected and any new ones are authorised. This is a hypothetical extension and could equally be combined with multiple Types or resource bindings.
+
+
+image
+1669×1240 163 KB
+
+Nexotype’s bindings can be encoded in Polytype Data, and Polytype’s logical validators can be mediated through Metatype. A whole-Cell Type can also be represented in Nexotype using whole-Cell scope. Any such encoding must preserve the lifecycle rules discussed in Section III. Bitcoin is a useful boundary case because its present Script capabilities cannot reproduce arbitrary CKB state-transition semantics.
+
+image
+3079×1352 197 KB
+
+If the rules allow it, putting the payment balance and fee reserve in separate Cells lets us spend either independently. We’ll need some extra metadata and may have to coordinate updates across the two Cells. If both resources live in the same Cell, we have to consume the Cell as a whole.
+
+V. The price of expressiveness
+
+Suppose we have an asset governed by four independent business rules. In CKB today, we could put all four in a single Type Script, sharing intermediate results and paying the cost of invocation only once. With native Polytype, we could give each rule its own Type and let the execution engine schedule them independently.
+
+How far should we take this?
+
+We can borrow two quantities from parallel computing: work, 𝑊
+, the total amount of computation, and span, 𝐷
+, the length of the longest dependency path. Given 𝑝
+ identical processing units:
+
+𝑇𝑝≥max⁡(
+𝑊
+𝑝
+,𝐷)
+
+The ratio 𝑊/𝐷
+ gives us the average parallelism available. I would be rather careful about optimising for this figure alone; an exceptionally wasteful computation may possess an impressive degree of parallelism.
+
+Let’s take a small example. We have four independent business checks and one spending-authorisation check. Each takes two units of computation, each invocation costs one unit, and settlement takes a further unit once validation is complete.
+
+For Monotype, I’ve assumed that the four business checks run sequentially within a single invocation. Metatype adds a dispatcher and invokes four adapters sequentially. Polytype allows the execution engine to schedule all five checks independently. For Nexotype, I’ve chosen to split each business check into two smaller tasks, each with its own invocation cost.
+
+Validation work and ideal four-core scheduling
+
+image
+1800×1480 164 KB
+
+On four cores, Polytype finishes in seven units compared with ten for Monotype, at the cost of roughly 23% more work. Splitting the checks further in the Nexotype example adds another 25% to the workload without reducing execution time. On a single core, Monotype would be the cheapest of the four. The results depend on how we partition and schedule the checks. Nexotype’s resource bindings needn’t dictate the granularity of execution, and a Metatype dispatcher could equally support parallel validation.
+
+VI. Where to stop
+
+I have come to think of these pan-Cell models as different ways of representing obligations. Where to draw the boundary between Types depends partly on how the rules are validated and how they evolve. If two rules share much of their validation work and tend to change together, I’d be quite happy to put them in a single Type. If either needs to be amended or retired independently, there’s a good reason to keep them separate. Ideally, we could revisit these choices over the lifetime of an asset, wherever the ledger supports such transitions and the existing obligations permit them. I’d quite like to explore how much of this could eventually be left to the compiler.
+
+
+
+1
+​
+​
+16
+views
+read
+5 min
+post by ArthurZhang 2 hours ago
+Reply
+
+
+New & Unread Topics
+Topic list, column headers with buttons are sortable.
+Topic	Replies	Views	Activity
+
+[RFC] CellScript 的包管理：一个 Go 语言风格的、基于 GitHub 的 CKB 合约包管理注册表
+Infrastructure
+CKB
+CKB-VM
+CellScript
+lang-zh
+	3	308	May 31
+
+CKB Action Links: a draft protocol for shareable CKB transaction URLs
+Infrastructure
+CKB
+dapp
+lang-en
+	2	164	May 29
+
+CKB Explorer Lite Preview Release
+Infrastructure
+lang-en
+	1	119	Jun 2
+
+Introducing Obscell Privacy Mixer: a zero-knowledge withdrawal mixer prototype on Nervos CKB
+Infrastructure
+CKB
+dapp
+lang-en
+testnet
+	2	163	Jul 24
+
+Deep Dive Into CKB-VM Spawn Syscall
+Infrastructure
+CKB-VM
+	0	66	Jul 26
+
+Deep Dive Into CKB-VM Cycles
+Infrastructure
+CKB-VM
+	0	91	Aug 2
+Want to read more? Browse other topics in 
+Infrastructure
+ or view latest topics.
+Powered by Discourse
