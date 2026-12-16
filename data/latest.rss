@@ -5,8 +5,30 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Tue, 15 Dec 2026 14:05:14 +0000</lastBuildDate>
+      <lastBuildDate>Wed, 16 Dec 2026 05:36:07 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>What would make a regression test worth paying for?</title>
+          <dc:creator><![CDATA[Ridwannurudeen]]></dc:creator>
+          <category>Infrastructure</category>
+          <description><![CDATA[
+            <p>Hi XuJiandong and other Molecule maintainers,</p>
+<p>I’m building Proofdesk for the Fiber hackathon and want to understand how you actually review reports. When was the last time you had to check someone else’s report, and what took the longest?</p>
+<p>Take a harmless example: a counter shows “1 reports” instead of “1 report.” If I gave you a test that failed on the old version and passed on the fix, what else would you need before accepting it?</p>
+<p>Would your team pay for a test like that? If so, roughly how much and who would approve it? If not, why?</p>
+<p>May I quote your reply in my submission, with your name or anonymously?</p>
+<p>Thanks, Ridwan</p>
+            <p><small>2 posts - 2 participants</small></p>
+            <p><a href="https://talk.nervos.org/t/what-would-make-a-regression-test-worth-paying-for/11478">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/what-would-make-a-regression-test-worth-paying-for/11478</link>
+          <pubDate>Wed, 16 Dec 2026 05:36:07 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11478</guid>
+          <source url="https://talk.nervos.org/t/what-would-make-a-regression-test-worth-paying-for/11478.rss">What would make a regression test worth paying for?</source>
+        </item>
         <item>
           <title>DAO资助是否需暂停复盘下？</title>
           <dc:creator><![CDATA[Fai]]></dc:creator>
@@ -26,7 +48,7 @@
 <p>本来社区基金是鼓励大家承担创业风险、共建生态的，现在却变成了“包赚不赔”的生意。这种导向最终会让所有人都只想来拿钱，一点创业的斗志都没有，生态也就不可能会产生爆款项目；同时，这也让那些原本默默奉献的人产生强烈的不公感，渐渐失去继续付出的想法。</p>
 <p>我不相信多拿10小时都嫌时间长的人，对CKB及社区有多热爱；也不相信对工作/项目没有热爱的人，能把工作和产品做好。</p>
 <p><strong>把DAO的钱批给纯为套现而来的人，最后无非是拿到币就砸盘，把价格砸得更低，把社区信心彻底磨光。</strong></p>
-            <p><small>9 posts - 7 participants</small></p>
+            <p><small>12 posts - 8 participants</small></p>
             <p><a href="https://talk.nervos.org/t/dao/11476">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/dao/11476</link>
@@ -748,7 +770,7 @@ T_p \geq \max\left(\frac{W}{p},D\right)
 <p>On four cores, Polytype finishes in seven units compared with ten for Monotype, at the cost of roughly 23% more work. Splitting the checks further in the Nexotype example adds another 25% to the workload without reducing execution time. On a single core, Monotype would be the cheapest of the four. The results depend on how we partition and schedule the checks. Nexotype’s resource bindings needn’t dictate the granularity of execution, and a Metatype dispatcher could equally support parallel validation.</p>
 <h2><a name="p-28288-vi-where-to-stop-12" class="anchor" href="https://talk.nervos.org#p-28288-vi-where-to-stop-12" aria-label="Heading link"></a><strong>VI. Where to stop</strong></h2>
 <p>I have come to think of these pan-Cell models as different ways of representing obligations. Where to draw the boundary between Types depends partly on how the rules are validated and how they evolve. If two rules share much of their validation work and tend to change together, I’d be quite happy to put them in a single Type. If either needs to be amended or retired independently, there’s a good reason to keep them separate. Ideally, we could revisit these choices over the lifetime of an asset, wherever the ledger supports such transitions and the existing obligations permit them. I’d quite like to explore how much of this could eventually be left to the compiler.</p>
-            <p><small>4 posts - 2 participants</small></p>
+            <p><small>3 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/what-else-could-a-cell-become-2-the-price-of-expressiveness/11465">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/what-else-could-a-cell-become-2-the-price-of-expressiveness/11465</link>
@@ -3558,44 +3580,6 @@ case 9 fail pays the remote instead of refunding local: REJECT
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11425</guid>
           <source url="https://talk.nervos.org/t/introducing-trycove-what-happens-after-a-ckb-project-ships/11425.rss">Introducing Trycove: What happens after a CKB project ships?</source>
-        </item>
-        <item>
-          <title>UTXOPlay - A Community-led Future: Looking for Co-founders</title>
-          <dc:creator><![CDATA[ArthurZhang]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>Hi, community</p>
-<p>During its brief initial launch, UTXOPlay hosted 16 games and recorded over 200 plays.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/2/2c24133baab36e69335cf9320e2f1b338ce8bd1c.jpeg" data-download-href="https://talk.nervos.org/uploads/default/2c24133baab36e69335cf9320e2f1b338ce8bd1c" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/2/2c24133baab36e69335cf9320e2f1b338ce8bd1c_2_690x388.jpeg" alt="image" data-base62-sha1="6iuiyxnzQHakuqF79VbYAozeYuE" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/2/2c24133baab36e69335cf9320e2f1b338ce8bd1c_2_690x388.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/2/2c24133baab36e69335cf9320e2f1b338ce8bd1c_2_1035x582.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/2/2c24133baab36e69335cf9320e2f1b338ce8bd1c_2_1380x776.jpeg 2x" data-dominant-color="5D5D82"></a></div><p></p>
-<p>However, with my growing commitments to CellScript and protocol development, I am considering handing over much of UTXOPlay’s governance and development to the wider community. I am therefore looking for co-founders to take the lead and share the workload.</p>
-<p>My only essential requirement is a genuine passion for games.</p>
-<p>The vision for UTXOPlay remains unchanged:</p>
-<ul>
-<li><strong>From the community, by the community, for the community.</strong></li>
-<li><strong>Community-driven rather than profit-driven.</strong></li>
-<li><strong>Both a blockchain gaming platform and a testing ground for emerging technologies.</strong></li>
-</ul>
-<p>Should UTXOPlay generate profits, 100% of its net profits will be allocated to two funds: a Development Fund (DevFund) and an Ecosystem Fund (EcoFund).</p>
-<p>I will remain actively involved and continue providing technical support, including:</p>
-<ul>
-<li>Overall architectural design.</li>
-<li>Stateful NFT channels powered by Spore V3 (coming soon) and Morph, with potential Fiber routing integration further down the line.</li>
-<li>Myelin integration and the technological possibilities outlined in my <a href="https://talk.nervos.org/t/myelin-is-in-production-where-could-it-take-us-next/11090">Myelin roadmap</a>.</li>
-</ul>
-<p>Also, please note that UTXOPlay is currently offline, as my personal cloud resources have expired. The domain is currently under my personal ownership and can be transferred to community custody at any time. The source code is publicly available on <a href="https://github.com/UTXOPlay/UTXOPlay?utm_source=chatgpt.com">GitHub</a>.</p>
-<p>Going forward, we will likely need dedicated cloud infrastructure to operate UTXOPlay. If anyone in the community would be willing to sponsor or provide cloud resources, that would be greatly appreciated.</p>
-<p>If you share this vision, I’d love to hear from you and build alongside you.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/6/6f5e6b03512532b6e155e78ea2b067fb1380c25d.jpeg" data-download-href="https://talk.nervos.org/uploads/default/6f5e6b03512532b6e155e78ea2b067fb1380c25d" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/6/6f5e6b03512532b6e155e78ea2b067fb1380c25d_2_666x500.jpeg" alt="image" data-base62-sha1="fTdhUvnEuIOK05nN4wxU977JV8x" width="666" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/6/6f5e6b03512532b6e155e78ea2b067fb1380c25d_2_666x500.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/6/6f5e6b03512532b6e155e78ea2b067fb1380c25d_2_999x750.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/6/6f5e6b03512532b6e155e78ea2b067fb1380c25d_2_1332x1000.jpeg 2x" data-dominant-color="5B5C8C"></a></div><p></p>
-            <p><small>6 posts - 3 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/utxoplay-a-community-led-future-looking-for-co-founders/11423">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/utxoplay-a-community-led-future-looking-for-co-founders/11423</link>
-          <pubDate>Fri, 04 Dec 2026 07:44:23 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11423</guid>
-          <source url="https://talk.nervos.org/t/utxoplay-a-community-led-future-looking-for-co-founders/11423.rss">UTXOPlay - A Community-led Future: Looking for Co-founders</source>
         </item>
   </channel>
 </rss>
