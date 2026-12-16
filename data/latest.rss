@@ -5,8 +5,104 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Wed, 16 Dec 2026 05:36:07 +0000</lastBuildDate>
+      <lastBuildDate>Wed, 16 Dec 2026 17:23:48 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>CKB Mines: a mines game on testnet where the operator can&#39;t rig the board or keep your winnings</title>
+          <dc:creator><![CDATA[bach_trinh]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>Hi everyone <img src="https://talk.nervos.org/images/emoji/apple/waving_hand.png?v=15" title=":waving_hand:" class="emoji" alt=":waving_hand:" loading="lazy" width="20" height="20"> I’m Bach, a builder in the CKBuilders programme. I’ve been building <strong>CKB Mines</strong>, a 3x3 mines game on CKB testnet where the operator can’t rig the board and can’t keep your winnings. It’s live, and I’d love for you to play it and tell me what you think.</p>
+<p><strong>Play:</strong> <a href="https://ckb-mines.vercel.app" rel="noopener nofollow ugc">https://ckb-mines.vercel.app</a> (testnet, tokens have no value)<br>
+<strong>Code:</strong> <a href="https://github.com/Bachhsunkid/ckbuilder/tree/main/my-project" class="inline-onebox" rel="noopener nofollow ugc">ckbuilder/my-project at main · Bachhsunkid/ckbuilder · GitHub</a><br>
+<strong>Review request:</strong> <a href="https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/59" class="inline-onebox" rel="noopener nofollow ugc">CKB Mines: a 3x3 mines game where the operator cannot rig the board or keep winnings · Issue #59 · Nervos-Community-Catalyst/CKBuilder-projects · GitHub</a></p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/7/70de9a5fd444b4d6901b45eec76a4e63030626ab.png" data-download-href="https://talk.nervos.org/uploads/default/70de9a5fd444b4d6901b45eec76a4e63030626ab" title="Stats tab"><img src="https://talk.nervos.org/uploads/default/optimized/2X/7/70de9a5fd444b4d6901b45eec76a4e63030626ab_2_690x497.png" alt="Stats tab" data-base62-sha1="g6uoTfPVQMiOMs6Zc1epeOQ02zF" width="690" height="497" srcset="https://talk.nervos.org/uploads/default/optimized/2X/7/70de9a5fd444b4d6901b45eec76a4e63030626ab_2_690x497.png, https://talk.nervos.org/uploads/default/optimized/2X/7/70de9a5fd444b4d6901b45eec76a4e63030626ab_2_1035x745.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/7/70de9a5fd444b4d6901b45eec76a4e63030626ab.png 2x" data-dominant-color="EAEBEE"></a></div><p></p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/4/4940fda66c3e83fcc77dcba237308056766f495f.png" data-download-href="https://talk.nervos.org/uploads/default/4940fda66c3e83fcc77dcba237308056766f495f" title="Leaderboard"><img src="https://talk.nervos.org/uploads/default/optimized/2X/4/4940fda66c3e83fcc77dcba237308056766f495f_2_581x500.png" alt="Leaderboard" data-base62-sha1="as262V3dgVUHxm4b5X5dHFfld39" width="581" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/4/4940fda66c3e83fcc77dcba237308056766f495f_2_581x500.png, https://talk.nervos.org/uploads/default/optimized/2X/4/4940fda66c3e83fcc77dcba237308056766f495f_2_871x750.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/4/4940fda66c3e83fcc77dcba237308056766f495f_2_1162x1000.png 2x" data-dominant-color="EDEEF1"></a></div><p></p>
+<h2><a name="p-28367-why-i-built-it-1" class="anchor" href="https://talk.nervos.org#p-28367-why-i-built-it-1" aria-label="Heading link"></a>Why I built it</h2>
+<p>In most online games with money on them, you trust the operator. It deals the cards, it holds the money, and you can’t check either. I wanted a small game where the operator does not need to be trusted: the board is fixed before you pick, and if the operator disappears, you can still get your winnings without them.</p>
+<h2><a name="p-28367-what-it-is-2" class="anchor" href="https://talk.nervos.org#p-28367-what-it-is-2" aria-label="Heading link"></a>What it is</h2>
+<p>You pick a difficulty (how many mines on the 3x3 grid) and a stake, then open tiles. Each safe tile raises the payout, a mine loses the stake, and you can cash out any time after the first safe tile.</p>
+<ul>
+<li><strong>Sessions:</strong> deposit once, play as many rounds as you like, withdraw in one transaction. Rounds are signed off-chain, so there is no wallet popup per round.</li>
+<li><strong>Verify tab:</strong> re-check any finished round against the chain (five checks).</li>
+<li><strong>Leaderboard and Stats tabs:</strong> live numbers from the operator.</li>
+<li><strong>Wallets:</strong> JoyID and private-key wallets, through CCC.</li>
+<li><strong>How to play</strong> is in the app.</li>
+</ul>
+<h2><a name="p-28367-how-ckb-makes-it-fair-3" class="anchor" href="https://talk.nervos.org#p-28367-how-ckb-makes-it-fair-3" aria-label="Heading link"></a>How CKB makes it fair</h2>
+<ul>
+<li><strong>One Cell holds both sides’ money.</strong> A session Cell holds the player’s deposit and the operator’s deposit (250 times the chosen max bet, so the operator can always pay the best case). The lock script <code>mines-session</code> is the only thing that can move it.</li>
+<li><strong>The board is committed before you pick.</strong> The operator seals the layout up front, and after a round anyone can check that the board was not changed.</li>
+<li><strong>Each round is a newer state.</strong> Both sides sign it, you with a session key generated in your browser, the operator with its key. A round takes about 36 ms locally and about 1.2 s on the free public deployment.</li>
+<li><strong>Without the operator.</strong> You post your latest co-signed state, and after a challenge window (<code>since</code>) anyone can settle it. If the operator answers with an older state, a later one wins. If you lost, the operator proves the mine from the seed. Payouts always go to the wallet lock stored in the session args.</li>
+</ul>
+<p>The locks are written in TypeScript and run on ckb-js-vm. The game rules are one pure TypeScript package shared by the lock, the server and the web app.</p>
+<h2><a name="p-28367-status-on-testnet-4" class="anchor" href="https://talk.nervos.org#p-28367-status-on-testnet-4" aria-label="Heading link"></a>Status on testnet</h2>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mines-session</code> lock (type)</td>
+<td><code>0xded4d77aa3f167ede81fb645e01a0f28aa37533557a2aa98fd4549e6d98ce11c</code></td>
+</tr>
+<tr>
+<td><code>mines-lock</code> (single game, type)</td>
+<td><code>0x61099b4eaf55abe66cb28d19a919e79cc89e4e29b101dfcd7dac8aab5126db11</code></td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>120/120 (protocol 28, chain 26, lock scripts 62, server 4)</td>
+</tr>
+<tr>
+<td>Cash-out to confirmed payout</td>
+<td>32.3 to 45.5 s on the public site (4 session withdrawals)</td>
+</tr>
+<tr>
+<td>Players so far</td>
+<td>10 wallets, 26 sessions, 128 rounds (2026-12-13)</td>
+</tr>
+</tbody>
+</table>
+</div><p>Failure drills on testnet:</p>
+<ul>
+<li><strong>Operator killed mid-round:</strong> the player collects 153.39 CKB alone. <a href="https://testnet.explorer.nervos.org/transaction/0xced84c7bde7db9a92fea03419998156b48fcb91c84c1a2c49449d435224d2049" rel="noopener nofollow ugc">Settle tx</a></li>
+<li><strong>Stale state posted:</strong> the player answers with a newer one and collects 151.36 CKB. <a href="https://testnet.explorer.nervos.org/transaction/0xa9ff4c0c98b50f77b5e0ac68def4f7f2bc0d0dc71feba74685562c28d4c5031e" rel="noopener nofollow ugc">Settle tx</a></li>
+</ul>
+<h2><a name="p-28367-what-i-learned-on-ckb-5" class="anchor" href="https://talk.nervos.org#p-28367-what-i-learned-on-ckb-5" aria-label="Heading link"></a>What I learned on CKB</h2>
+<ul>
+<li><strong>Nothing is updated in place.</strong> Coming from an account model, “a transaction consumes Cells and creates new ones” took a while to click. It is also what made this design possible: each round is just a newer state of the same Cell.</li>
+<li><strong>The minimum Cell size depends on the lock.</strong> I assumed 61 CKB. A JoyID Cell needs 63, and a real session got stuck because of it.</li>
+<li><strong>A lock has to constrain the outputs.</strong> My first lock script did not, so funds could have been redirected. I fixed it in week 6 of the programme.</li>
+</ul>
+<h2><a name="p-28367-what-is-still-trusted-and-what-id-like-feedback-on-6" class="anchor" href="https://talk.nervos.org#p-28367-what-is-still-trusted-and-what-id-like-feedback-on-6" aria-label="Heading link"></a>What is still trusted, and what I’d like feedback on</h2>
+<ul>
+<li>The operator has to be online to sign rounds. If it isn’t, the player can exit, but only after the challenge window.</li>
+<li>It is testnet only, and I’ve only seen 10 wallets play, so there are no concurrency numbers beyond 4 players.</li>
+</ul>
+<p>Feedback I’d most like:</p>
+<ol>
+<li>Is one session Cell holding both deposits a sound way to build a two-party state channel on CKB? Anything you would do differently in the <code>mines-session</code> lock?</li>
+<li>What would be needed before something like this could handle real funds?</li>
+<li>Anything confusing or broken when you play. Reply here or comment on the tracker issue.</li>
+</ol>
+<p>Next I want to finish the house pool and fix bugs. Thanks for reading!</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/ckb-mines-a-mines-game-on-testnet-where-the-operator-cant-rig-the-board-or-keep-your-winnings/11484">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/ckb-mines-a-mines-game-on-testnet-where-the-operator-cant-rig-the-board-or-keep-your-winnings/11484</link>
+          <pubDate>Wed, 16 Dec 2026 17:23:48 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11484</guid>
+          <source url="https://talk.nervos.org/t/ckb-mines-a-mines-game-on-testnet-where-the-operator-cant-rig-the-board-or-keep-your-winnings/11484.rss">CKB Mines: a mines game on testnet where the operator can&#39;t rig the board or keep your winnings</source>
+        </item>
         <item>
           <title>What would make a regression test worth paying for?</title>
           <dc:creator><![CDATA[Ridwannurudeen]]></dc:creator>
@@ -48,7 +144,7 @@
 <p>本来社区基金是鼓励大家承担创业风险、共建生态的，现在却变成了“包赚不赔”的生意。这种导向最终会让所有人都只想来拿钱，一点创业的斗志都没有，生态也就不可能会产生爆款项目；同时，这也让那些原本默默奉献的人产生强烈的不公感，渐渐失去继续付出的想法。</p>
 <p>我不相信多拿10小时都嫌时间长的人，对CKB及社区有多热爱；也不相信对工作/项目没有热爱的人，能把工作和产品做好。</p>
 <p><strong>把DAO的钱批给纯为套现而来的人，最后无非是拿到币就砸盘，把价格砸得更低，把社区信心彻底磨光。</strong></p>
-            <p><small>12 posts - 8 participants</small></p>
+            <p><small>14 posts - 10 participants</small></p>
             <p><a href="https://talk.nervos.org/t/dao/11476">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/dao/11476</link>
@@ -3429,157 +3525,6 @@ case 9 fail pays the remote instead of refunding local: REJECT
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11426</guid>
           <source url="https://talk.nervos.org/t/spark-program-validating-fiber-signer-an-external-policy-signer-for-fiber-channels/11426.rss">Spark Program | validating-fiber-signer — An External Policy Signer for Fiber Channels</source>
-        </item>
-        <item>
-          <title>Introducing Trycove: What happens after a CKB project ships?</title>
-          <dc:creator><![CDATA[Ticoworld]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>While building QuotaCell and other projects on CKB, I’ve experienced how difficult it can be to get people to try an application and provide useful feedback.</p>
-<p>A recent conversation about DevRel and collaboration within the CKB ecosystem also got me thinking about how products could discover and complement each other.</p>
-<p>That’s what led me to build <strong>Trycove</strong>.</p>
-<aside class="onebox allowlistedgeneric" data-onebox-src="https://trycove.netlify.app">
-  <header class="source">
-
-      <a href="https://trycove.netlify.app" target="_blank" rel="noopener nofollow ugc">Trycove</a>
-  </header>
-
-  <article class="onebox-body">
-    <div class="aspect-image" style="--aspect-ratio:690/361;"><img src="https://talk.nervos.org/uploads/default/optimized/2X/d/d25784d63ead3bbb37d6fa52e2a9c6b4fc6c3c6f_2_690x362.png" class="thumbnail" alt="" data-dominant-color="EDE8DE" width="690" height="362"></div>
-
-<h3><a href="https://trycove.netlify.app" target="_blank" rel="noopener nofollow ugc">Discover, connect and test CKB projects</a></h3>
-
-  <p>Find useful apps, explore collaborations and try guided application tests across CKB.</p>
-
-
-  </article>
-
-  <div class="onebox-metadata">
-    
-    
-  </div>
-
-  <div style="clear: both"></div>
-</aside>
-
-<p>Trycove focuses on two things.</p>
-<h2><a name="p-28080-h-1-product-to-product-1" class="anchor" href="https://talk.nervos.org#p-28080-h-1-product-to-product-1" aria-label="Heading link"></a>1. Product to Product</h2>
-<p>The Problem Map groups CKB projects by what they help users and developers accomplish, making it easier to discover relevant applications and tools.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/2/231ec6d4bd219c30c2ef04780feb21fb2eada61d.jpeg" data-download-href="https://talk.nervos.org/uploads/default/231ec6d4bd219c30c2ef04780feb21fb2eada61d" title="01-trycove-problem-map"><img src="https://talk.nervos.org/uploads/default/optimized/2X/2/231ec6d4bd219c30c2ef04780feb21fb2eada61d_2_657x500.jpeg" alt="01-trycove-problem-map" data-base62-sha1="50GEjomMsRfF5Hm94c9s793hnad" width="657" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/2/231ec6d4bd219c30c2ef04780feb21fb2eada61d_2_657x500.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/2/231ec6d4bd219c30c2ef04780feb21fb2eada61d_2_985x750.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/2/231ec6d4bd219c30c2ef04780feb21fb2eada61d_2_1314x1000.jpeg 2x" data-dominant-color="CDD1C6"></a></div><p></p>
-<p>The Connections section goes a little further by documenting product needs, existing relationships and potential collaborations.</p>
-<p>Some examples already on Trycove:</p>
-<ul>
-<li>
-<p>Crowns’ existing use of ckb-cycle-tools to profile its game scripts.</p>
-</li>
-<li>
-<p>Sigsheet’s request for feedback on its multisig specification.</p>
-</li>
-<li>
-<p>ShareCut identifying FiberFlow, built by Ebube, as a possible option for checkout invoices and payment events. I previously tested a FiberLatch integration with FiberFlow.</p>
-</li>
-</ul>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/d/d8a21a6b159a48e41b6ac27c64f683635a1c53f4.jpeg" data-download-href="https://talk.nervos.org/uploads/default/d8a21a6b159a48e41b6ac27c64f683635a1c53f4" title="02-trycove-connections"><img src="https://talk.nervos.org/uploads/default/optimized/2X/d/d8a21a6b159a48e41b6ac27c64f683635a1c53f4_2_656x499.jpeg" alt="02-trycove-connections" data-base62-sha1="uUqra6LdkMzAakLTnA6G2ZXcPRy" width="656" height="499" srcset="https://talk.nervos.org/uploads/default/optimized/2X/d/d8a21a6b159a48e41b6ac27c64f683635a1c53f4_2_656x499.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/d/d8a21a6b159a48e41b6ac27c64f683635a1c53f4_2_984x748.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/d/d8a21a6b159a48e41b6ac27c64f683635a1c53f4_2_1312x998.jpeg 2x" data-dominant-color="F3EAD3"></a></div><p></p>
-<p>These are documented opportunities and relationships, not necessarily collaborations facilitated by Trycove.</p>
-<h2><a name="p-28080-h-2-product-to-people-2" class="anchor" href="https://talk.nervos.org#p-28080-h-2-product-to-people-2" aria-label="Heading link"></a>2. Product to People</h2>
-<p>Instead of simply sharing an application link and hoping someone figures out what to test, builders can create guided trials through Trycove.</p>
-<p>Testers follow defined steps, record what works or where they get stuck, and choose which feedback to share with the builder.</p>
-<h2><a name="p-28080-trying-it-with-quotacell-3" class="anchor" href="https://talk.nervos.org#p-28080-trying-it-with-quotacell-3" aria-label="Heading link"></a>Trying it with QuotaCell</h2>
-<p>I’ve set up a trial for <a href="https://talk.nervos.org/t/11002/23">QuotaCell</a>, where anyone can explore a live Pudge testnet Pocket without installing a wallet or obtaining testnet CKB.</p>
-<p><strong>Try it here:</strong></p>
-<aside class="onebox allowlistedgeneric" data-onebox-src="https://trycove.netlify.app/trials/rooms/quotacell-pocket-walkthrough">
-  <header class="source">
-
-      <a href="https://trycove.netlify.app/trials/rooms/quotacell-pocket-walkthrough" target="_blank" rel="noopener nofollow ugc">Trycove</a>
-  </header>
-
-  <article class="onebox-body">
-    <div class="aspect-image" style="--aspect-ratio:690/361;"><img src="https://talk.nervos.org/uploads/default/optimized/2X/d/d25784d63ead3bbb37d6fa52e2a9c6b4fc6c3c6f_2_690x362.png" class="thumbnail" alt="" data-dominant-color="EDE8DE" width="690" height="362"></div>
-
-<h3><a href="https://trycove.netlify.app/trials/rooms/quotacell-pocket-walkthrough" target="_blank" rel="noopener nofollow ugc">Try QuotaCell</a></h3>
-
-  <p>Explore a live QuotaCell Pocket, inspect its shared spending budget, delegate limits and payment history without connecting a wallet.</p>
-
-
-  </article>
-
-  <div class="onebox-metadata">
-    
-    
-  </div>
-
-  <div style="clear: both"></div>
-</aside>
-
-<p>The trial covers the shared budget, delegate permissions and payment history. On supported desktop browsers, you can open a floating testing guide alongside the application.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/9/9d62703e3aa93d6db21b032658ea9d19ec44acb6.jpeg" data-download-href="https://talk.nervos.org/uploads/default/9d62703e3aa93d6db21b032658ea9d19ec44acb6" title="03-trycove-guided-testing"><img src="https://talk.nervos.org/uploads/default/optimized/2X/9/9d62703e3aa93d6db21b032658ea9d19ec44acb6_2_690x329.jpeg" alt="03-trycove-guided-testing" data-base62-sha1="mshRHVr0e8J1VsU2FniF5YGumCW" width="690" height="329" srcset="https://talk.nervos.org/uploads/default/optimized/2X/9/9d62703e3aa93d6db21b032658ea9d19ec44acb6_2_690x329.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/9/9d62703e3aa93d6db21b032658ea9d19ec44acb6_2_1035x493.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/9/9d62703e3aa93d6db21b032658ea9d19ec44acb6_2_1380x658.jpeg 2x" data-dominant-color="F0F2F4"></a></div><p></p>
-<p>This is a read-only trial using the existing QuotaCell application. No changes to QuotaCell were required to set it up.</p>
-<p>Builders can receive shared feedback, respond and manage their trials from their workspace.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/c/c5034ecef7e1768e2bd8e85b4c6e18f3331aa52c.jpeg" data-download-href="https://talk.nervos.org/uploads/default/c5034ecef7e1768e2bd8e85b4c6e18f3331aa52c" title="04-trycove-builder-workspace"><img src="https://talk.nervos.org/uploads/default/optimized/2X/c/c5034ecef7e1768e2bd8e85b4c6e18f3331aa52c_2_568x500.jpeg" alt="04-trycove-builder-workspace" data-base62-sha1="s6R9dCyetPithm87OX9KX47OuLO" width="568" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/c/c5034ecef7e1768e2bd8e85b4c6e18f3331aa52c_2_568x500.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/c/c5034ecef7e1768e2bd8e85b4c6e18f3331aa52c_2_852x750.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/c/c5034ecef7e1768e2bd8e85b4c6e18f3331aa52c_2_1136x1000.jpeg 2x" data-dominant-color="E9EEE2"></a></div><p></p>
-<p>Here’s an example report from my own walkthrough:</p>
-<aside class="onebox allowlistedgeneric" data-onebox-src="https://trycove.netlify.app/share/%5C_bU0j34-8dryorg127XOCTSJ5MGB1m6CrJE5v3I0Jag">
-  <header class="source">
-
-      <a href="https://trycove.netlify.app/share/%5C_bU0j34-8dryorg127XOCTSJ5MGB1m6CrJE5v3I0Jag" target="_blank" rel="noopener nofollow ugc">Trycove</a>
-  </header>
-
-  <article class="onebox-body">
-    <div class="aspect-image" style="--aspect-ratio:690/361;"><img src="https://talk.nervos.org/uploads/default/optimized/2X/d/d25784d63ead3bbb37d6fa52e2a9c6b4fc6c3c6f_2_690x362.png" class="thumbnail" alt="" data-dominant-color="EDE8DE" width="690" height="362"></div>
-
-<h3><a href="https://trycove.netlify.app/share/%5C_bU0j34-8dryorg127XOCTSJ5MGB1m6CrJE5v3I0Jag" target="_blank" rel="noopener nofollow ugc">Trycove — CKB products, connections and guided trials</a></h3>
-
-  <p>Explore CKB products, discover possible collaborators, and take part in guided application tests.</p>
-
-
-  </article>
-
-  <div class="onebox-metadata">
-    
-    
-  </div>
-
-  <div style="clear: both"></div>
-</aside>
-
-<h2><a name="p-28080-whats-next-4" class="anchor" href="https://talk.nervos.org#p-28080-whats-next-4" aria-label="Heading link"></a>What’s next?</h2>
-<p>Trycove is an early public beta. Prepared testnet access for applications requiring wallet signing and transactions is still being worked on.</p>
-<p>Rather than continue building in isolation, I’d like to get it into the hands of other CKB builders and see where it can genuinely help.</p>
-<p>If you’re building on CKB and would like people to try your application, drop your app link below. I’d be happy to help set up a trial.</p>
-<p>You can also try the QuotaCell walkthrough and let me know what feels unclear or cumbersome.</p>
-<aside class="onebox allowlistedgeneric" data-onebox-src="https://trycove.netlify.app">
-  <header class="source">
-
-      <a href="https://trycove.netlify.app" target="_blank" rel="noopener nofollow ugc">Trycove</a>
-  </header>
-
-  <article class="onebox-body">
-    <div class="aspect-image" style="--aspect-ratio:690/361;"><img src="https://talk.nervos.org/uploads/default/optimized/2X/d/d25784d63ead3bbb37d6fa52e2a9c6b4fc6c3c6f_2_690x362.png" class="thumbnail" alt="" data-dominant-color="EDE8DE" width="690" height="362"></div>
-
-<h3><a href="https://trycove.netlify.app" target="_blank" rel="noopener nofollow ugc">Discover, connect and test CKB projects</a></h3>
-
-  <p>Find useful apps, explore collaborations and try guided application tests across CKB.</p>
-
-
-  </article>
-
-  <div class="onebox-metadata">
-    
-    
-  </div>
-
-  <div style="clear: both"></div>
-</aside>
-
-            <p><small>5 posts - 3 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/introducing-trycove-what-happens-after-a-ckb-project-ships/11425">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/introducing-trycove-what-happens-after-a-ckb-project-ships/11425</link>
-          <pubDate>Fri, 04 Dec 2026 12:44:09 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11425</guid>
-          <source url="https://talk.nervos.org/t/introducing-trycove-what-happens-after-a-ckb-project-ships/11425.rss">Introducing Trycove: What happens after a CKB project ships?</source>
         </item>
   </channel>
 </rss>
