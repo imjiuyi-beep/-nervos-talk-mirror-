@@ -1,6 +1,6 @@
 {
-"ts": 1797516041,
-"info": {"ok":true,"data":{"network":{"network":"signet","height":335597,"blockHash":"0000000dc28f3b04bb64df767f607f43369b1600470e1fc6350f9205f7b343ba"},"address":"tb1pnhwguzfawwf4juvauqtf6j952ezxdsl2vkfrcetkem8r5dqnnras3dnw89","info":{"ready":true,"network":"signet","protocol":"RGB_L1","methods":["getInfo","getAddress","listAssets","getAssetBalance","listTransfers","blindReceive","witnessReceive","decodeRgbInvoice","getReceivedMint"],"receivedMintVerificationVersion":1},"capabilities":{"contractRegistration":{"status":"available"},"contractExport":{"status":"available"},"receivedMintVerification":{"status":"available"},"bip322":{"status":"unavailable","reason":"Message authorization is not configured"}}}},
+"ts": 1797533809,
+"info": {"ok":true,"data":{"network":{"network":"signet","height":335627,"blockHash":"00000012c8ff156707fd2c55bf4db3cde84e2728e2056138b0fbdae0b0e84bbe"},"address":"tb1pnhwguzfawwf4juvauqtf6j952ezxdsl2vkfrcetkem8r5dqnnras3dnw89","info":{"ready":true,"network":"signet","protocol":"RGB_L1","methods":["getInfo","getAddress","listAssets","getAssetBalance","listTransfers","blindReceive","witnessReceive","decodeRgbInvoice","getReceivedMint"],"receivedMintVerificationVersion":1},"capabilities":{"contractRegistration":{"status":"available"},"contractExport":{"status":"available"},"receivedMintVerification":{"status":"available"},"bip322":{"status":"unavailable","reason":"Message authorization is not configured"}}}},
 "assets": {"ok":true,"data":[]},
 "balance": {"ok":true,"data":{"vanilla":{"settled":"0","future":"0","spendable":"0"},"colored":{"settled":"2897131","future":"2897131","spendable":"2897131"}}}
 }
