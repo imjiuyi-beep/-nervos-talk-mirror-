@@ -5,8 +5,132 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Wed, 16 Dec 2026 17:23:48 +0000</lastBuildDate>
+      <lastBuildDate>Thu, 17 Dec 2026 01:40:12 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>CKB KeyWay: email sign-in, a CKB account and a Fiber node for every user of your React app</title>
+          <dc:creator><![CDATA[ChrisMG]]></dc:creator>
+          <category>Infrastructure</category>
+          <description><![CDATA[
+            <p>Hi everyone,</p>
+<p>I’m Chris, the builder of CKB KeyWay. KeyWay placed 2nd in Category 1 (Wallet &amp; Payment UX Infrastructure) at the Gone in 60ms hackathon in July (<a href="https://talk.nervos.org/t/gone-in-60ms-fiber-network-infrastructure-hackathon-results/10671">results</a>). I’ve been quietly building it since. This post covers the current product and where feedback would be most appreciated.</p>
+<h2><a name="p-28373-what-it-is-1" class="anchor" href="https://talk.nervos.org#p-28373-what-it-is-1" aria-label="Heading link"></a>What it is</h2>
+<p>KeyWay is an embedded wallet for CKB and Fiber Network, shipped as a React SDK: <a href="https://www.npmjs.com/package/@ckb-keyway/react" rel="noopener nofollow ugc"><code>@ckb-keyway/react</code></a>.</p>
+<p>Your users sign in with a code sent to their email. There is no seed phrase, no browser extension and no wallet to install. Each user gets:</p>
+<ul>
+<li><strong>A CKB account</strong> with the same address on every device, and a <a href="https://github.com/ckb-devrel/ccc" rel="noopener nofollow ugc">CCC</a> signer for transactions and messages. Nothing is signed before the user sees it in an approval dialog.</li>
+<li><strong>Their own Fiber node</strong>: channels, invoices and routed payments. KeyWay hosts the node by default, so it stays online after the tab closes. It can also run in the browser, as WebAssembly.</li>
+</ul>
+<p>You add one provider and a few hooks. There is no backend for you to run.</p>
+<p><strong>KeyWay runs on CKB testnet only. It has not been audited and is not ready for funds of real value.</strong></p>
+<h2><a name="p-28373-what-it-looks-like-in-code-2" class="anchor" href="https://talk.nervos.org#p-28373-what-it-looks-like-in-code-2" aria-label="Heading link"></a>What it looks like in code</h2>
+<pre data-code-wrap="bash"><code class="lang-bash">npm install @ckb-keyway/react
+</code></pre>
+<pre data-code-wrap="tsx"><code class="lang-tsx">import { KeyWayLoginButton, KeyWayProvider, useCkbWallet, useFiber } from "@ckb-keyway/react";
+
+export function App() {
+  return (
+    &lt;KeyWayProvider appId="keyway_..." appName="Acme Pay"&gt;
+      &lt;KeyWayLoginButton /&gt;
+      &lt;Wallet invoice="fibt1..." /&gt;
+    &lt;/KeyWayProvider&gt;
+  );
+}
+
+function Wallet({ invoice }: { invoice: string }) {
+  const account = useCkbWallet();
+  const fiber = useFiber();
+  if (!account.address) return null;
+
+  return (
+    &lt;&gt;
+      &lt;p&gt;{account.address}&lt;/p&gt;
+      &lt;button onClick={() =&gt; fiber.start()}&gt;Start Fiber&lt;/button&gt;
+      &lt;button onClick={() =&gt; fiber.openChannel({ fundingAmount: 500n * 100_000_000n })}&gt;Open a channel&lt;/button&gt;
+      &lt;button onClick={() =&gt; fiber.payInvoice(invoice)}&gt;Pay&lt;/button&gt;
+    &lt;/&gt;
+  );
+}
+</code></pre>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/2/23ff3e963fa384d0bac9049c84fc4a4464f4bd38.png" data-download-href="https://talk.nervos.org/uploads/default/23ff3e963fa384d0bac9049c84fc4a4464f4bd38" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/2/23ff3e963fa384d0bac9049c84fc4a4464f4bd38_2_690x462.png" alt="image" data-base62-sha1="58rzm0HnU9TYLRT8SzD7zn7ifrO" width="690" height="462" srcset="https://talk.nervos.org/uploads/default/optimized/2X/2/23ff3e963fa384d0bac9049c84fc4a4464f4bd38_2_690x462.png, https://talk.nervos.org/uploads/default/optimized/2X/2/23ff3e963fa384d0bac9049c84fc4a4464f4bd38_2_1035x693.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/2/23ff3e963fa384d0bac9049c84fc4a4464f4bd38_2_1380x924.png 2x" data-dominant-color="B5B8C0"></a></div><p></p>
+<p>The app ID comes from the <a href="https://ckbkeyway.dev/dashboard" rel="noopener nofollow ugc">developer console</a> and is public, not a secret. The <a href="https://docs.ckbkeyway.dev/quickstart" rel="noopener nofollow ugc">quickstart</a> has the full setup for Next.js and Vite.</p>
+<h2><a name="p-28373-what-you-can-build-with-it-today-3" class="anchor" href="https://talk.nervos.org#p-28373-what-you-can-build-with-it-today-3" aria-label="Heading link"></a>What you can build with it today</h2>
+<ul>
+<li><strong>Email sign-in for a CKB app.</strong> <code>useCkbWallet().signer</code> is a CCC signer, so CCC code you already have works with it: sending CKB, tokens (xUDT and sUDT), Spore NFTs, Nervos DAO deposits and withdrawals, and signed messages.</li>
+<li><strong>Fiber payments inside your app.</strong> Open and close channels, create invoices, estimate a route and its fee, and pay. <code>useFiber().node</code> exposes the user’s node with Fiber’s own method names, the same for a hosted and a browser node.</li>
+<li><strong>Your own interface.</strong> Every dialog can be replaced with your own.</li>
+<li><strong>Transaction limits the user controls.</strong> A daily send limit, with an emailed code required above it.</li>
+<li><strong>A way to recover funds that doesn’t depend on KeyWay.</strong> A user can add an EVM wallet or a JoyID passkey as a backup. That backup can move their funds through the <a href="https://ckbkeyway.dev/rescue" rel="noopener nofollow ugc">rescue page</a>, even if KeyWay is unavailable.</li>
+</ul>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/2/23ff3e963fa384d0bac9049c84fc4a4464f4bd38.png" data-download-href="https://talk.nervos.org/uploads/default/23ff3e963fa384d0bac9049c84fc4a4464f4bd38" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/2/23ff3e963fa384d0bac9049c84fc4a4464f4bd38_2_690x462.png" alt="image" data-base62-sha1="58rzm0HnU9TYLRT8SzD7zn7ifrO" width="690" height="462" srcset="https://talk.nervos.org/uploads/default/optimized/2X/2/23ff3e963fa384d0bac9049c84fc4a4464f4bd38_2_690x462.png, https://talk.nervos.org/uploads/default/optimized/2X/2/23ff3e963fa384d0bac9049c84fc4a4464f4bd38_2_1035x693.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/2/23ff3e963fa384d0bac9049c84fc4a4464f4bd38_2_1380x924.png 2x" data-dominant-color="B5B8C0"></a></div><p></p>
+<h2><a name="p-28373-what-is-proven-and-what-is-in-preview-4" class="anchor" href="https://talk.nervos.org#p-28373-what-is-proven-and-what-is-in-preview-4" aria-label="Heading link"></a>What is proven, and what is in preview</h2>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network</td>
+<td>CKB testnet only</td>
+</tr>
+<tr>
+<td>CKB channels and payments</td>
+<td>Run end to end on testnet, with hosted and browser nodes</td>
+</tr>
+<tr>
+<td>Token channels (xUDT, including RUSD)</td>
+<td>In preview: not yet run end to end</td>
+</tr>
+<tr>
+<td>Mainnet</td>
+<td>Not supported</td>
+</tr>
+</tbody>
+</table>
+</div><p>Hosted nodes are testnet infrastructure with limited capacity, so a new user can be refused one; the SDK can fall back to a browser node when that happens.</p>
+<h2><a name="p-28373-security-stated-plainly-5" class="anchor" href="https://talk.nervos.org#p-28373-security-stated-plainly-5" aria-label="Heading link"></a>Security, stated plainly</h2>
+<p>KeyWay is experimental and unaudited. The main things to know before you build on it:</p>
+<ul>
+<li>The account key lives in <a href="https://litprotocol.com" rel="noopener nofollow ugc">Lit Protocol</a>’s trusted hardware. KeyWay’s backend builds and checks each transaction, then asks a pinned Lit Action to sign it. KeyWay’s Lit Actions never return the key to the browser or to the backend.</li>
+<li>KeyWay’s backend is trusted to authorize signing with Lit. It never holds the account key. It does hold the keys of hosted Fiber nodes.</li>
+<li>Whoever controls a user’s email can sign in as them.</li>
+<li>Approval dialogs run in your app’s page, and the session token is kept in your app’s <code>localStorage</code>. A script-injection bug in your app can act as the user within their limits.</li>
+<li>Account recovery uses Omnilock and KeyWay’s own on-chain verifiers. Neither has a public audit.</li>
+</ul>
+<p>The full model and the current limits are in <a href="https://github.com/officialcmg/ckb-keyway/blob/main/docs/SECURITY_MODEL.md" rel="noopener nofollow ugc">SECURITY_MODEL.md</a>. I know a lot has to be done as far as the security model is concerned to bring this closer to production ready.</p>
+<h2><a name="p-28373-since-the-hackathon-6" class="anchor" href="https://talk.nervos.org#p-28373-since-the-hackathon-6" aria-label="Heading link"></a>Since the hackathon</h2>
+<p>The hackathon version ran each user’s Fiber node in the browser. Since then KeyWay has added hosted nodes (now the default), account recovery with the rescue page, send limits, token channels in preview, and a <a href="https://docs.ckbkeyway.dev" rel="noopener nofollow ugc">documentation site</a>.</p>
+<h2><a name="p-28373-try-it-and-tell-me-what-breaks-7" class="anchor" href="https://talk.nervos.org#p-28373-try-it-and-tell-me-what-breaks-7" aria-label="Heading link"></a>Try it, and tell me what breaks</h2>
+<ul>
+<li><strong>Demo wallet:</strong> <a href="https://ckbkeyway.dev/app" class="inline-onebox" rel="noopener nofollow ugc">Live demo · CKB KeyWay</a> (you need testnet CKB from the <a href="https://faucet.nervos.org" rel="noopener nofollow ugc">faucet</a> to open a channel)</li>
+<li><strong>Docs:</strong> <a href="https://docs.ckbkeyway.dev" rel="noopener nofollow ugc">https://docs.ckbkeyway.dev</a></li>
+<li><strong>Developer console:</strong> <a href="https://ckbkeyway.dev/dashboard" class="inline-onebox" rel="noopener nofollow ugc">Dashboard · CKB KeyWay</a></li>
+<li><strong>npm:</strong> <a href="https://www.npmjs.com/package/@ckb-keyway/react" rel="noopener nofollow ugc">https://www.npmjs.com/package/@ckb-keyway/react</a></li>
+<li><strong>Code (MIT):</strong> <a href="https://github.com/officialcmg/ckb-keyway" class="inline-onebox" rel="noopener nofollow ugc">GitHub - officialcmg/ckb-keyway: Email-native CKB wallet infrastructure that lets React applications onboard users and provide routed Fiber payments through one SDK. · GitHub</a></li>
+<li><strong>Site:</strong> <a href="https://ckbkeyway.dev" rel="noopener nofollow ugc">https://ckbkeyway.dev</a></li>
+</ul>
+<p>Three things I would most like to hear:</p>
+<ol>
+<li>If you try the quickstart, where did you get stuck?</li>
+<li>What would you build with an email-sign-in wallet and a Fiber node per user, and what is missing for it?</li>
+<li>Any general feedback.</li>
+</ol>
+<p>Bug reports are welcome in this thread or on <a href="https://github.com/officialcmg/ckb-keyway/issues" rel="noopener nofollow ugc">GitHub</a>. I will post updates here occasionally as I continue shipping.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/ckb-keyway-email-sign-in-a-ckb-account-and-a-fiber-node-for-every-user-of-your-react-app/11487">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/ckb-keyway-email-sign-in-a-ckb-account-and-a-fiber-node-for-every-user-of-your-react-app/11487</link>
+          <pubDate>Thu, 17 Dec 2026 01:40:12 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11487</guid>
+          <source url="https://talk.nervos.org/t/ckb-keyway-email-sign-in-a-ckb-account-and-a-fiber-node-for-every-user-of-your-react-app/11487.rss">CKB KeyWay: email sign-in, a CKB account and a Fiber node for every user of your React app</source>
+        </item>
         <item>
           <title>CKB Mines: a mines game on testnet where the operator can&#39;t rig the board or keep your winnings</title>
           <dc:creator><![CDATA[bach_trinh]]></dc:creator>
@@ -144,7 +268,7 @@
 <p>本来社区基金是鼓励大家承担创业风险、共建生态的，现在却变成了“包赚不赔”的生意。这种导向最终会让所有人都只想来拿钱，一点创业的斗志都没有，生态也就不可能会产生爆款项目；同时，这也让那些原本默默奉献的人产生强烈的不公感，渐渐失去继续付出的想法。</p>
 <p>我不相信多拿10小时都嫌时间长的人，对CKB及社区有多热爱；也不相信对工作/项目没有热爱的人，能把工作和产品做好。</p>
 <p><strong>把DAO的钱批给纯为套现而来的人，最后无非是拿到币就砸盘，把价格砸得更低，把社区信心彻底磨光。</strong></p>
-            <p><small>14 posts - 10 participants</small></p>
+            <p><small>16 posts - 10 participants</small></p>
             <p><a href="https://talk.nervos.org/t/dao/11476">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/dao/11476</link>
@@ -3287,244 +3411,6 @@ verify(owner_key, upgrade_message, signature)
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11427</guid>
           <source url="https://talk.nervos.org/t/ckb/11427.rss">Ckb的抗量子攻击</source>
-        </item>
-        <item>
-          <title>Spark Program | validating-fiber-signer — An External Policy Signer for Fiber Channels</title>
-          <dc:creator><![CDATA[ebubedev]]></dc:creator>
-          <category>Spark Program</category>
-          <description><![CDATA[
-            <h2><a name="p-28081-h-1-project-overview-1" class="anchor" href="https://talk.nervos.org#p-28081-h-1-project-overview-1" aria-label="Heading link"></a>1. Project Overview</h2>
-<p><strong>Name:</strong> validating-fiber-signer</p>
-<p><strong>One sentence:</strong> A separate Rust signer process holds a Fiber channel seed and signs real v2 CKB commitment and revocation transactions only after independently verifying the transition, preimage, commitment-lock hash, and nonce rules.</p>
-<p><strong>Type:</strong> Developer tool (security prototype)</p>
-<p><strong>Length:</strong> 3 weeks. <strong>Funding:</strong> $900, paid in CKB.</p>
-<h2><a name="p-28081-h-2-team-profile-2" class="anchor" href="https://talk.nervos.org#p-28081-h-2-team-profile-2" aria-label="Heading link"></a>2. Team Profile</h2>
-<p><strong>Applicant:</strong> Chukwuma Ebube (ebubedev) — design and implementation</p>
-<p>Software engineer with five years of experience. I have been building on Nervos CKB for the past year. The Community Fund funded Fiber Studio under the Fiber Desktop v1 grant and the app is still maintained at <a href="https://getfiberstudio.com" rel="noopener nofollow ugc">getfiberstudio.com</a>. The same Fiber work continues in <a href="https://talk.nervos.org/t/twine-update-non-custodial-p2p-for-nervos-ckb-on-nostr-and-fiber/11416">Twine</a>, a non-custodial CKB market on Nostr and Fiber, and also <a href="https://talk.nervos.org/t/receive-ckb-on-fiber-without-a-channel-or-inbound-liquidity/11375">Studio LSP</a></p>
-<p>This proposal comes directly from that Fiber work. Channel v2 already enforces commitment ordering, nonce context binding in <code>guarded_sign</code>, and stored snapshot checks in <code>commitment_snapshot</code>. However, the channel keys still live inside <code>ChannelActorData.signer</code> as an <code>InMemorySigner</code>—whose own doc comment notes: <em>“This implementation performs no policy checks and is insufficient by itself as a secure external signer.”</em> This prototype moves that channel seed and commitment policy enforcement into a separate process.</p>
-<p><strong>Contact</strong></p>
-<ul>
-<li>Discord: ebubedev</li>
-<li>Email: <a href="mailto:chukwuma619@gmail.com">chukwuma619@gmail.com</a></li>
-<li>GitHub: <a href="https://github.com/chukwuma619" rel="noopener nofollow ugc">https://github.com/chukwuma619</a></li>
-<li>Telegram: ebubedev</li>
-</ul>
-<h2><a name="p-28081-h-3-project-background-3" class="anchor" href="https://talk.nervos.org#p-28081-h-3-project-background-3" aria-label="Heading link"></a>3. Project Background</h2>
-<p>A Fiber node signs commitment transactions that spend the 2-of-2 MuSig2 funding cell. For a CKB channel, a v2 commitment transaction has one input (the funding outpoint) and one output (the commitment cell, with capacity equal to total channel CKB minus the commitment fee).</p>
-<p>The local balance, remote balance, and active TLCs are not plaintext fields on the transaction. Instead, <code>build_settlement_data</code> computes a <code>SettlementData</code> struct, <code>settlement_data_witness</code> encodes it, and its 20-byte <code>blake160</code> hash is embedded inside the 58-byte v2 commitment-lock script args alongside the aggregated pubkey hash, delay epoch, commitment number, and v2 feature byte (<code>0x01</code>).</p>
-<p>For one offered TLC on a CKB channel, <code>build_settlement_data</code> produces three outcomes:</p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>TLC state</th>
-<th>Local amount</th>
-<th>Remote amount</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Pending</td>
-<td>Reduced by the TLC amount</td>
-<td>Unchanged</td>
-</tr>
-<tr>
-<td>Fulfilled</td>
-<td>Reduced by the TLC amount</td>
-<td>Increased by the TLC amount</td>
-</tr>
-<tr>
-<td>Failed</td>
-<td>Unchanged</td>
-<td>Unchanged</td>
-</tr>
-</tbody>
-</table>
-</div><p>Reserved CKB is added after those amounts and does not move with the TLC.</p>
-<p>Channel v2 already enforces important in-process invariants: it rejects out-of-order commitment numbers, binds each MuSig2 nonce to <code>(keys, agg_nonce, message)</code> in <code>guarded_sign</code>, releases a revocation partial signature only after the new local commitment is installed, and verifies stored snapshots via <code>commitment_snapshot</code>.</p>
-<p><strong>The remaining gap:</strong> Because <code>ChannelActorData.signer</code> (<code>InMemorySigner</code>) holds <code>funding_key</code>, <code>tlc_base_key</code>, and <code>commitment_seed</code> in the same process and database as the node, a compromised node can bypass those checks—signing a commitment that steals the channel balance, faking a TLC fulfillment without a preimage, reusing a MuSig2 nonce (leaking the private key), or releasing an early revocation that triggers a penalty sweep.</p>
-<p>The wallet key is separate: external funding already lets another wallet sign the funding inputs. This proposal addresses the <strong>channel seed</strong> and moves v2 commitment and revocation policy checks outside the node.</p>
-<h2><a name="p-28081-h-4-solution-4" class="anchor" href="https://talk.nervos.org#p-28081-h-4-solution-4" aria-label="Heading link"></a>4. Solution</h2>
-<p><code>validating-fiber-signer</code> is a standalone process that owns one channel seed and exposes only public keys, nonces, and policy-approved signatures over a structured stdin/stdout JSON protocol. A local test harness sends requests representing real Fiber v2 commitment and revocation steps; the signer returns a MuSig2 partial signature (or full v2 revocation payload) or rejects the request.</p>
-<p><strong>What the signer persists across runs:</strong></p>
-<ul>
-<li>Channel setup accepted once: funding outpoint, local/remote opening balances and reserved CKB, commitment fee, delay epoch, remote funding/TLC pubkeys, and remote shutdown script.</li>
-<li>Active offered TLC state: TLC ID, amount, <code>payment_hash</code>, <code>hash_algorithm</code>, expiry, and lifecycle status (<code>Pending</code>, <code>Fulfilled</code>, <code>Failed</code>).</li>
-<li>Independent local and remote commitment cursors (tracking <code>for_remote = true</code> outgoing commitments and <code>for_remote = false</code> local commitments separately, matching Fiber v2).</li>
-<li>Allocated MuSig2 nonces and their bound <code>(keys, agg_nonce, message)</code> contexts and cached signatures.</li>
-<li>Released revocations.</li>
-</ul>
-<p><strong>Policy rules enforced before signing:</strong></p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Request</th>
-<th>What the signer verifies before signing</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Sign remote commitment (<code>Add</code>)</td>
-<td>Commitment number advances by 1; local balance reduced by TLC amount, remote unchanged, TLC present in <code>settlement_data_witness</code>; candidate CKB tx matches funding outpoint, capacity minus fee, and exact 58-byte v2 lock args</td>
-</tr>
-<tr>
-<td>Sign remote commitment (<code>Fulfill</code>)</td>
-<td>Provided <code>payment_preimage</code> hashes to the stored <code>payment_hash</code> under <code>hash_algorithm</code>; TLC removed and amount moved to remote balance; candidate CKB tx matches recomputed v2 lock args</td>
-</tr>
-<tr>
-<td>Sign remote commitment (<code>Fail</code>)</td>
-<td>TLC removed and amount restored to local balance; candidate CKB tx matches recomputed v2 lock args</td>
-</tr>
-<tr>
-<td>Idempotent retry</td>
-<td>Same commitment number, nonce, and identical signing context returns the cached signature</td>
-</tr>
-<tr>
-<td>Install local commitment <code>N+1</code> &amp; revoke <code>N</code></td>
-<td>Peer’s partial signature on local commitment <code>N+1</code> verifies against the signer’s recomputed tx message and v2 lock args; only after <code>N+1</code> is verified and persisted does the signer sign the v2 revocation digest (paying to <code>remote_shutdown_script</code>) for <code>N</code> and return <code>(revocation_partial_signature, revocation_nonce, next_per_commitment_point, next_commitment_nonce)</code></td>
-</tr>
-</tbody>
-</table>
-</div><p><strong>Always rejected:</strong></p>
-<ul>
-<li>Older or skipped commitment numbers.</li>
-<li>Reusing a MuSig2 nonce on any different message or aggregate nonce.</li>
-<li>Any balance delta that disagrees with the signer’s own transition calculation.</li>
-<li>A <code>Fulfill</code> with a missing or wrong preimage.</li>
-<li>A CKB transaction whose funding outpoint, output capacity, or 58-byte v2 commitment-lock args do not match the approved settlement.</li>
-<li>Revoking local commitment <code>N</code> before a peer-signed local commitment <code>N+1</code> is verified and stored.</li>
-</ul>
-<p>For these three weeks, the local harness drives the signer over offline fixtures. The message schema and verification logic are aligned directly with Fiber v2’s signing call sites (<code>prepare_outgoing_v2</code>, <code>accept_commitment_v2</code>, <code>accept_ack_v2</code>) so a future Fiber PR can swap <code>InMemorySigner</code> behind a signer trait without redesigning the protocol. The Fiber node repository itself remains unchanged at the end of week 3.</p>
-<h2><a name="p-28081-h-5-technical-approach-5" class="anchor" href="https://talk.nervos.org#p-28081-h-5-technical-approach-5" aria-label="Heading link"></a>5. Technical Approach</h2>
-<p><strong>Stack:</strong> Rust, <code>secp256k1</code>, <code>musig2</code>, <code>ckb-types</code>, <code>ckb-hash</code>, <code>serde</code>. Inter-process communication uses newline-delimited JSON over stdin/stdout. All tests run offline with no CKB node, wallet, or network dependency.</p>
-<p><strong>Fiber v2 compatibility:</strong> All fixtures construct real CKB <code>packed::Transaction</code> structures, exact 58-byte v2 commitment-lock args, <code>settlement_data_witness</code> encodings, <code>compute_tx_message</code> digests (raw tx with empty <code>cell_deps</code>), v2 revocation digests, and MuSig2 partial signatures verified with <code>musig2::verify_partial</code> (using sorted keys for funding spends and directional key order <code>[local, remote]</code> / <code>[remote, local]</code> for commitment-lock args and revocations).</p>
-<p><strong>Modules:</strong></p>
-<ul>
-<li><strong>Key store:</strong> Holds one 32-byte channel seed and derives <code>funding_key</code>, <code>tlc_base_key</code>, and <code>commitment_seed</code> using Fiber’s derivation scheme; never exports secret material.</li>
-<li><strong>Channel record:</strong> Durable state file written atomically by the signer and reloaded across process restarts; opening parameters are immutable once accepted.</li>
-<li><strong>Settlement &amp; tx verifier:</strong> Independently computes the next <code>SettlementData</code> for one offered TLC (<code>Add</code>, <code>Fulfill</code> with preimage verification, <code>Fail</code>), encodes <code>settlement_data_witness</code>, rebuilds the 58-byte v2 commitment-lock args, checks the funding outpoint and output capacity, and computes <code>compute_tx_message</code> itself.</li>
-<li><strong>Signing &amp; revocation engine:</strong> Allocates purpose-scoped MuSig2 nonces (<code>Commitment</code>, <code>Revocation</code>), enforces one-context-per-nonce binding, verifies peer partial signatures before installing local commitment <code>N+1</code>, and gates revocation of <code>N</code> on that persisted state.</li>
-<li><strong>Verification runner:</strong> <code>make verify</code> executes the 9 offline fixtures across process boundaries and verifies every returned partial signature cryptographically.</li>
-</ul>
-<p>Scope: one CKB-only v2 channel, one offered TLC lifecycle, English documentation.</p>
-<h2><a name="p-28081-h-6-execution-plan-6" class="anchor" href="https://talk.nervos.org#p-28081-h-6-execution-plan-6" aria-label="Heading link"></a>6. Execution Plan</h2>
-<p>Each week ends with verifiable code and tests in the repository.</p>
-<p><strong>Week 1 — Key store, durable record, and signing/revocation invariants.</strong><br>
-Protocol messages, seed derivation, immutable channel setup, nonce allocation/context binding, commitment monotonicity, peer partial-signature verification for local commitment <code>N+1</code>, and gated v2 revocation release. Rejects old commitments, reused nonces, and early revocations; accepts idempotent retries.</p>
-<p><strong>Week 2 — Pending settlement and CKB v2 transaction verification.</strong><br>
-<code>Add</code> transition for one offered TLC, <code>settlement_data_witness</code> encoding, 58-byte v2 commitment-lock args and funding outpoint/capacity verification, and internal <code>compute_tx_message</code> hashing. <code>make verify</code> passes cases 1 through 6.</p>
-<p><strong>Week 3 — Fulfill (with preimage verification), Fail, and delivery.</strong><br>
-<code>Fulfill</code> (preimage check + remote credit) and <code>Fail</code> (local refund) outcomes matching <code>build_settlement_data</code>, cases 7 through 9, English operator &amp; integration note (mapping the RPC/IPC boundary to Fiber’s <code>channel.rs</code> call sites), terminal recording of <code>make verify</code>, and completion report on Nervos Talk.</p>
-<p>Estimated completion: 3 weeks from approval.</p>
-<h2><a name="p-28081-h-7-required-funding-7" class="anchor" href="https://talk.nervos.org#p-28081-h-7-required-funding-7" aria-label="Heading link"></a>7. Required Funding</h2>
-<p><strong>Total:</strong> $900 USD, paid 100% in CKB. The CKB amount is fixed at the rate the committee uses on approval. Disbursement follows the program schedule.</p>
-<p>100% of the budget covers engineering time. Week 2 carries the largest share because it implements the full Fiber v2 settlement witness encoding and CKB commitment transaction verification.</p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Week</th>
-<th>Work</th>
-<th>Amount</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Key store, durable record, commitment order, nonce binding, gated v2 revocation</td>
-<td>$250</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Pending settlement (<code>Add</code>), v2 commitment-lock &amp; tx verification, cases 1–6</td>
-<td>$350</td>
-</tr>
-<tr>
-<td>3</td>
-<td><code>Fulfill</code> (preimage check) &amp; <code>Fail</code>, cases 7–9, integration note, recording, report</td>
-<td>$300</td>
-</tr>
-<tr>
-<td></td>
-<td><strong>Total</strong></td>
-<td><strong>$900</strong></td>
-</tr>
-</tbody>
-</table>
-</div><h2><a name="p-28081-h-8-deliverables-and-verification-8" class="anchor" href="https://talk.nervos.org#p-28081-h-8-deliverables-and-verification-8" aria-label="Heading link"></a>8. Deliverables and Verification</h2>
-<p><strong>Deliverables</strong></p>
-<ol>
-<li>Public MIT-licensed repository containing <code>validating-fiber-signer</code>, the harness, 9 offline Fiber v2 fixtures, and <code>make verify</code>.</li>
-<li>Process-isolated signer that persists the seed and channel state across runs; the harness cannot read secret keys or mutate opening balances.</li>
-<li>All 9 fixture outcomes verified below, including cryptographic verification (<code>musig2::verify_partial</code>) of every approved commitment and revocation partial signature.</li>
-<li>Concise English documentation covering the threat model, the three <code>build_settlement_data</code> transitions, exact Fiber v2 transaction/revocation checks, and the trait/IPC integration map for wiring into <code>fiber-lib</code> later.</li>
-<li>Terminal recording of <code>make verify</code> and completion report on Nervos Talk.</li>
-</ol>
-<p><strong>How to verify</strong></p>
-<ol>
-<li>Clone the repository.</li>
-<li>Install Rust with <code>rustup</code> (stable).</li>
-<li>Run <code>make verify</code>.</li>
-</ol>
-<pre><code class="lang-plaintext">case 1 opening plus one offered TLC add (valid v2 tx): APPROVE
-case 2 old commitment number: REJECT
-case 3 reused musig2 nonce on different context: REJECT
-case 4 add amount differs from pending delta: REJECT
-case 5 tampered commitment-lock args / wrong outpoint: REJECT
-case 6 early revocation before local commitment N+1 is installed: REJECT
-case 7 fulfill with valid preimage moves TLC amount to remote: APPROVE
-case 8 fulfill with invalid preimage: REJECT
-case 9 fail pays the remote instead of refunding local: REJECT
-9 passed, 0 failed
-</code></pre>
-<p>The command exits <code>0</code> only if all 9 cases match (and all <code>APPROVE</code> partial signatures pass <code>musig2::verify_partial</code>). Works on macOS and Linux with no CKB node or network access.</p>
-<h2><a name="p-28081-h-9-current-state-vs-funded-work-9" class="anchor" href="https://talk.nervos.org#p-28081-h-9-current-state-vs-funded-work-9" aria-label="Heading link"></a>9. Current State vs. Funded Work</h2>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Now</th>
-<th>After week 3</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Channel seed</td>
-<td>Stored in <code>ChannelActorData.signer</code> (<code>InMemorySigner</code>) inside the node</td>
-<td>Held in a separate <code>validating-fiber-signer</code> process</td>
-</tr>
-<tr>
-<td>Settlement &amp; tx policy</td>
-<td>Computed and trusted in-process by the node</td>
-<td>Independently recomputed and verified against real v2 CKB tx bytes &amp; preimages by the signer</td>
-</tr>
-<tr>
-<td>Fiber node</td>
-<td>Signs with in-process <code>InMemorySigner</code></td>
-<td>Unchanged (integration interface documented for follow-up)</td>
-</tr>
-<tr>
-<td>Repository</td>
-<td>Identity-proof repo, no signer yet</td>
-<td>Signer binary, harness, 9 v2 fixtures, <code>make verify</code>, docs</td>
-</tr>
-</tbody>
-</table>
-</div><p>Explicitly left for a follow-up phase: integrating a <code>ChannelSigner</code> trait into <code>fiber-lib</code> to remove <code>InMemorySigner</code> from persisted channel records, covering the remaining <code>funding_key</code> sites (reconnect nonces, channel announcements, cooperative shutdown), supporting multiple concurrent/received TLCs and UDT channels, and redesigning watchtower settlement key handling (since <code>SettlementTlc</code> and <code>ChannelData</code> currently embed private keys).</p>
-<h2><a name="p-28081-h-10-ckb-alignment-10" class="anchor" href="https://talk.nervos.org#p-28081-h-10-ckb-alignment-10" aria-label="Heading link"></a>10. CKB Alignment</h2>
-<p>Fiber channel funds sit in a 2-of-2 MuSig2 CKB funding cell and unwind through v2 commitment cells carrying a 58-byte commitment-lock script. This prototype validates the exact CKB transaction bytes spending that funding cell—verifying the funding outpoint, commitment output capacity, <code>settlement_data_witness</code> hash in the lock args, and <code>compute_tx_message</code> digest—before emitting a MuSig2 partial signature or v2 revocation. Because the fixtures use Fiber’s actual CKB v2 transaction and signature layouts offline, anyone can verify the security properties directly without running a CKB node.</p>
-            <p><small>2 posts - 2 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/spark-program-validating-fiber-signer-an-external-policy-signer-for-fiber-channels/11426">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/spark-program-validating-fiber-signer-an-external-policy-signer-for-fiber-channels/11426</link>
-          <pubDate>Fri, 04 Dec 2026 13:10:29 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11426</guid>
-          <source url="https://talk.nervos.org/t/spark-program-validating-fiber-signer-an-external-policy-signer-for-fiber-channels/11426.rss">Spark Program | validating-fiber-signer — An External Policy Signer for Fiber Channels</source>
         </item>
   </channel>
 </rss>
