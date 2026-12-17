@@ -5,8 +5,157 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Thu, 17 Dec 2026 01:40:12 +0000</lastBuildDate>
+      <lastBuildDate>Thu, 17 Dec 2026 14:52:47 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</title>
+          <dc:creator><![CDATA[mitch]]></dc:creator>
+          <category>Cryptoeconomics &amp; Mechanism Design</category>
+          <description><![CDATA[
+            <p><strong>Discussion TL;DR: Should the on-chain Treasury fund one-off proposals or fixed-term recurring programs?</strong></p>
+<p>Hi everyone,</p>
+<p>I’m Mitch, Senior Technical Governance Coordinator at CKBA on the Ecosystem team. This is my first topic (of many <img src="https://talk.nervos.org/images/emoji/apple/grinning_face.png?v=15" title=":grinning_face:" class="emoji" alt=":grinning_face:" loading="lazy" width="20" height="20"> ), so here’s a quick introduction of myself.</p>
+<p>I’ve been in crypto since 2014 and working actively in blockchain for over 6 years. Before joining CKBA I led DAO Operations and Product at <a href="https://www.giveth.io/" rel="noopener nofollow ugc">Giveth</a>. I was reward systems lead at the <a href="https://github.com/CommonsBuild" rel="noopener nofollow ugc">Token Engineering Commons</a> (RIP), and in 2023 to 2024 I was a grants reviewer in several rounds of <a href="https://paragraph.com/@the-optimism-collective/introducing-the-citizens-house-10m-op-to-public-goods" rel="noopener nofollow ugc">Optimism’s retroactive public goods funding experiments</a>.</p>
+<p>A large part of my role at CKBA is working with the community to launch the on-chain CKB Treasury, I’d like you all involved early in shaping it.</p>
+<p>My intention is to facilitate an open discussion and hear what the community thinks before anything is decided.</p>
+<h2><a name="p-28395-where-the-treasury-stands-1" class="anchor" href="https://talk.nervos.org#p-28395-where-the-treasury-stands-1" aria-label="Heading link"></a>Where the Treasury stands</h2>
+<p>The engineering work is in progress and public in the <a href="https://github.com/nervosnetwork/ckb-treasury-lab" rel="noopener nofollow ugc">ckb-treasury-lab repository</a>. Its <a href="https://github.com/nervosnetwork/ckb-treasury-lab/tree/main/solution1" rel="noopener nofollow ugc"><code>solution1</code></a> folder holds a draft on-chain voting system, where proposals, votes and vote counting are all handled by on-chain scripts.</p>
+<p>There is a <a href="https://github.com/chenyukang/ckb-treasury-lab/tree/treasury-local-demo/solution1/demo" rel="noopener nofollow ugc">local demo</a> that adds native Treasury issuance and connects approved proposals to payouts from Treasury cells. In it you can create a proposal, vote, count votes, challenge a result, pay out a grant, and burn expired Treasury cells.</p>
+<p>It could be <em><strong>up to 1 year</strong></em> until we see the implementation ready** and see a proposal to hard-fork the chain, turning on the distribution of a designated portion of secondary issuance to the Treasury.</p>
+<p>This post doesn’t go into the technical design. It focuses on one governance question: how the Treasury should fund the programs and teams that may come to rely on it.</p>
+<h1><a name="p-28395-the-question-2" class="anchor" href="https://talk.nervos.org#p-28395-the-question-2" aria-label="Heading link"></a>The question <img src="https://talk.nervos.org/images/emoji/apple/red_question_mark.png?v=15" title=":red_question_mark:" class="emoji" alt=":red_question_mark:" loading="lazy" width="20" height="20"></h1>
+<p><strong>Should the Treasury fund one-off proposals, the way our current programs do, or provide fixed-term recurring funding to larger programs?</strong></p>
+<h2><a name="p-28395-how-funding-works-today-3" class="anchor" href="https://talk.nervos.org#p-28395-how-funding-works-today-3" aria-label="Heading link"></a>How funding works today</h2>
+<p>The Community Fund DAO, Spark and other programs have all used one-off proposals. A proposal asks for a set amount, sometimes in USD and sometimes in CKB, for a specific entity and a defined scope, deliverables or outcome. That works well for projects and initiatives with a defined “end state”.</p>
+<p>What I can see within CKBA is that there are many different programs and initiatives, and they have different standards. They differ in how discussions are managed, how accountability is enforced and how they think voting should be handled. Within each there are many perspectives on how those programs should evolve.</p>
+<p>I believe in the long-term the Treasury should be a distinct mechanism, separate from a funding program, a DAO or foundation.</p>
+<p>From the <a href="https://nervosnetwork.github.io/rfcs/rfcs/0001-positioning/0001-positioning.html#46-treasury" rel="noopener nofollow ugc">Nervos Network positioning paper</a> the scope of the Treasury is defined in section 4.6 as:</p>
+<blockquote>
+<p>”The treasury fund will be used to fund ongoing research and development of the protocol, as well as building the ecosystem of the Nervos Network. The use of the treasury funds will be open, transparent and on-chain for everyone to see.”</p>
+</blockquote>
+<h2><a name="p-28395-a-distributor-to-distributors-4" class="anchor" href="https://talk.nervos.org#p-28395-a-distributor-to-distributors-4" aria-label="Heading link"></a>A distributor to distributors</h2>
+<p>It’s worth considering a model where the Treasury is a “distributor to distributors”. It would fund the programs that then fund teams and individuals.</p>
+<p>That means:</p>
+<ul>
+<li>Low admin overhead and minimal governance requirements at the Treasury level.</li>
+<li>Continuous funding for larger initiatives that need long-term, sustainable funding.</li>
+<li>Programs downstream that pass funding on to teams and individuals, through their own mechanisms.</li>
+</ul>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/d/dfd4ae165879c07b03bb46ecfe5efe87f2bab689.png" data-download-href="https://talk.nervos.org/uploads/default/dfd4ae165879c07b03bb46ecfe5efe87f2bab689" title="Example of how received secondary issuance would be distributed via fixed-term recurring funding"><img src="https://talk.nervos.org/uploads/default/optimized/2X/d/dfd4ae165879c07b03bb46ecfe5efe87f2bab689_2_690x264.png" alt="Example of how received secondary issuance would be distributed via fixed-term recurring funding" data-base62-sha1="vW68J7lhyp03j4ysTAmuSjgVuvT" width="690" height="264" srcset="https://talk.nervos.org/uploads/default/optimized/2X/d/dfd4ae165879c07b03bb46ecfe5efe87f2bab689_2_690x264.png, https://talk.nervos.org/uploads/default/optimized/2X/d/dfd4ae165879c07b03bb46ecfe5efe87f2bab689_2_1035x396.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/d/dfd4ae165879c07b03bb46ecfe5efe87f2bab689_2_1380x528.png 2x" data-dominant-color="EEF1F2"></a></div><p></p>
+<h2><a name="p-28395-why-keep-the-treasury-lean-5" class="anchor" href="https://talk.nervos.org#p-28395-why-keep-the-treasury-lean-5" aria-label="Heading link"></a>Why keep the Treasury lean</h2>
+<p>This reduces the technical roadmap, since the Treasury mechanism can stay lean. Programs downstream can build the features they think are best, such as milestone reporting, a different way of counting votes, or experimental versions of liquid democracy.</p>
+<p>They can trial these things, and if something seems reasonable we can always add it to the Treasury later.</p>
+<p>It also lets programs, teams and ecosystem initiatives compete, evolve, spin up new ones and deprecate old ones in a much more fluid way, without the Treasury having to do anything different.</p>
+<p>Some history from this forum is a big part of why I think this.</p>
+<h2><a name="p-28395-what-past-experiments-tell-us-6" class="anchor" href="https://talk.nervos.org#p-28395-what-past-experiments-tell-us-6" aria-label="Heading link"></a>What past experiments tell us <img src="https://talk.nervos.org/images/emoji/apple/test_tube.png?v=15" title=":test_tube:" class="emoji" alt=":test_tube:" loading="lazy" width="20" height="20"></h2>
+<p>The Community Fund DAO has already received proposals to change its own structure at least twice recently.</p>
+<p>In April 2025 we saw the <a href="https://talk.nervos.org/t/proposal-for-community-fund-dao-v2/8737">Proposal for Community Fund DAO v2</a>. It kept direct voting, added the option to delegate voting power to community representatives, and set out community-funded roles and treasury mechanisms. The discussion ran for several months, including three public community calls in June and July 2025. Development is still in progress.</p>
+<p>In September 2025 the <a href="https://talk.nervos.org/t/dis-community-fund-dao-v1-1-web5-community-fund-dao-v1-1-web5-optimization-proposal/8973">Community Fund DAO v1.1 Web5 Optimization Proposal</a> asked for about $100,000 to replace the forum and Metaforo process with a new governance platform, a steward team and new payment rules. The March 2026 mainnet launch was <a href="https://talk.nervos.org/t/statement-on-dao-v1-1-platform-launch/10096">postponed</a> after a community code review raised issues. In April 2026 the team <a href="https://talk.nervos.org/t/discontinuation-of-the-dao-v1-1-project/10204">stopped development</a>, citing a “significant divergence between community expectations and the proposal team’s objectives.”</p>
+<p>What I take from this is that both attempts try to change the rules for the whole fund at once. With a single program, that is the only way to try a new structure. If the Treasury can fund diverse programs this allows for different “experiments” to run concurrently. For example:</p>
+<ul>
+<li>A DAO that wants to use a system of delegation or stewards.</li>
+<li>A program that wants to weight votes differently or pilot a new voting platform</li>
+<li>A Community Fund that wants to support more wallets to be able to vote</li>
+<li>A technical team working on frontier blockchain research</li>
+</ul>
+<p>There’s no reason (barring the technical) any successful experiment or feature can’t be added to the Treasury, this allows experiments to run at less risk to the parent Treasury mechanism that’s baked into the chain’s code.</p>
+<h2><a name="p-28395-where-governance-debates-have-stalled-7" class="anchor" href="https://talk.nervos.org#p-28395-where-governance-debates-have-stalled-7" aria-label="Heading link"></a>Where governance debates have stalled</h2>
+<p>A few questions keep coming back on this forum:</p>
+<ul>
+<li><strong>How long a deposit has been held.</strong> In 2023 the Community Fund DAO <a href="https://talk.nervos.org/t/dis-changing-how-votes-are-calculated/7120">changed how votes are calculated</a> to use current Nervos DAO deposits. That proposal said weighting by deposit duration would be fairer, but “factoring in deposit duration would complicate the calculation,” so it was left for later. In November 2026 the <a href="https://talk.nervos.org/t/discussion-improving-the-fairness-and-resilience-of-ckb-community-fund-dao-governance-ckb-community-fund-dao/11376">fairness and resilience discussion</a> raised it again.</li>
+<li><strong>Who can vote.</strong> In 2023 there were proposals to let <a href="https://talk.nervos.org/t/dis-meta-rule-change-exchanges-can-vote-with-1-of-ckb-they-hold/7241">exchanges</a> or <a href="https://talk.nervos.org/t/dis-meta-rule-change-ckb-in-circulation-can-vote-with-a-weight-of-1-ckb-1/7253">CKB outside the Nervos DAO</a> vote at 1% weight. Edge cases like double voting came up.</li>
+<li><strong>Paying in CKB or USD.</strong> In 2024 there were proposals to <a href="https://talk.nervos.org/t/dis-10-ckb-if-the-price-fluctuates-by-more-than-10-a-recalculation-of-the-ckb-quantity-is-required-at-the-time-of-payment/7849">recalculate payouts if the price moves more than 10%</a> and to <a href="https://dao.ckb.community/thread/vot-use-usd-amounts-for-dao-payouts-calculated-on-the-date-of-ckb-payment-53431" rel="noopener nofollow ugc">price grants in USD</a>. The two 2024 pricing polls did not pass: neither reached the 185 million CKB participation threshold for rule changes. In November 2025 volatility was still described as <a href="https://talk.nervos.org/t/community-dao-v0-milestone-payments-addressing-price-volatility-prior-to-v1-1-release/9702">a “well known issue”</a>. v1.1 was meant to fix it, and while it was being built the <a href="https://talk.nervos.org/t/transitional-policy-statement-community-fund-dao-v1-1/9736">transitional policy</a> said the issue “cannot be resolved within the existing rules,” so it was handled with a personal subsidy outside the rules.</li>
+</ul>
+<p>These are just a few examples of my investigation. Each one is a meta-rule change for the whole DAO. Under the current Community Fund rules that needs 67% approval and at least 185 million CKB of voting weight.</p>
+<h2><a name="p-28395-following-up-on-outcomes-8" class="anchor" href="https://talk.nervos.org#p-28395-following-up-on-outcomes-8" aria-label="Heading link"></a>Following up on outcomes</h2>
+<p>Accountability is the other area where I think programs are better placed than the Treasury.</p>
+<p>The Community Fund DAO added <a href="https://talk.nervos.org/t/dis-meta-rule-change-implement-staged-payments-for-proposals-with-a-budget-exceeding-10-000-10000/7251">staged payments</a> in 2023. The first payment is capped at 20% of the budget, or $10,000, and proposers submit a progress report at the end of each stage. Follow-up after that has mostly depended on individuals raising it.</p>
+<p>In the recent thread on <a href="https://talk.nervos.org/t/dao/11261">proposal fairness</a>, a community member asked about funded projects: “Is the project still being used? Is anyone maintaining it?” The answer was that the next step would be a meta-rule proposal. Only a few days ago a <a href="https://talk.nervos.org/t/dao/11476">similar topic has emerged which debates whether to pause funding through the Community Fund DAO</a>.</p>
+<p>Spark shows another way to do this. It is a separate program with committee review, grants usually around $1,000, and its own expectations at close-out. Its <a href="https://talk.nervos.org/t/spark-community-fund-dao/11372">November 2026 summary</a> reports close to 100 applications and 24 funded projects, with links to what completed projects shared. Spark set those standards for itself without changing the Community Fund DAO’s meta-rules.</p>
+<p>If each funded program owns its own reporting and follow-up, the Treasury only needs to ask one question at each reset: <em>Should this program keep its share?</em></p>
+<p>Participants can look at the outcomes to weigh their decision. <strong>Recipients are incentivized to be efficient and results driven or risk losing their funding.</strong></p>
+<h2><a name="p-28395-burn-by-default-9" class="anchor" href="https://talk.nervos.org#p-28395-burn-by-default-9" aria-label="Heading link"></a>Burn by default <img src="https://talk.nervos.org/images/emoji/apple/fire.png?v=15" title=":fire:" class="emoji" alt=":fire:" loading="lazy" width="20" height="20"></h2>
+<p>The recurring funding Treasury mechanism burns by default. We know more or less how much it will get per month from secondary issuance (~91M CKB), and under this model that amount is divided by percentages among recipients such as development teams, ecosystem funding programs or even DAOs that want to spin up within the network.</p>
+<p>If no recipients are defined, or the allocations add up to less than 100%, the remainder is burned.</p>
+<h2><a name="p-28395-fixed-terms-and-programmed-resets-10" class="anchor" href="https://talk.nervos.org#p-28395-fixed-terms-and-programmed-resets-10" aria-label="Heading link"></a>Fixed terms and programmed resets</h2>
+<p>By “fixed term” I mean time based resets, expressed in blocks, for example at 6 months, 1 year, 3 years or whatever is decided by the community. At each reset everything goes back to 100% burn, and a new distribution would need to be voted on and passed.</p>
+<p>This prevents funding from going on in perpetuity if the community is incapable of or apathetic to changing the distribution, so entrenched programs don’t just continue to accumulate CKB.</p>
+<p>Here are some FICTIONAL visualizations on how this could work in practice.</p>
+<h4><a name="p-28395-h-1-every-6-months-defined-at-some-future-block-height-a-hard-reset-occurs-11" class="anchor" href="https://talk.nervos.org#p-28395-h-1-every-6-months-defined-at-some-future-block-height-a-hard-reset-occurs-11" aria-label="Heading link"></a>1. Every 6 months (defined at some future block height) a hard reset occurs</h4>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/0/0c6147c3687b344bbcf9be1bb822afc1a3c7b5ae.png" data-download-href="https://talk.nervos.org/uploads/default/0c6147c3687b344bbcf9be1bb822afc1a3c7b5ae" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/0/0c6147c3687b344bbcf9be1bb822afc1a3c7b5ae_2_690x283.png" alt="image" data-base62-sha1="1Lw9prLaXw21KfN16B8eAnCxX9s" width="690" height="283" srcset="https://talk.nervos.org/uploads/default/optimized/2X/0/0c6147c3687b344bbcf9be1bb822afc1a3c7b5ae_2_690x283.png, https://talk.nervos.org/uploads/default/original/2X/0/0c6147c3687b344bbcf9be1bb822afc1a3c7b5ae.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/0/0c6147c3687b344bbcf9be1bb822afc1a3c7b5ae.png 2x" data-dominant-color="F0E9E9"></a></div><p></p>
+<h4><a name="p-28395-h-2-a-new-distribution-would-need-to-be-proposed-to-the-on-chain-treasury-to-be-voted-on-12" class="anchor" href="https://talk.nervos.org#p-28395-h-2-a-new-distribution-would-need-to-be-proposed-to-the-on-chain-treasury-to-be-voted-on-12" aria-label="Heading link"></a>2. A new distribution would need to be proposed to the on-chain treasury to be voted on.</h4>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/1/1d14d31610a99fc720f5788cb3c6a11994307b10.png" data-download-href="https://talk.nervos.org/uploads/default/1d14d31610a99fc720f5788cb3c6a11994307b10" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/1/1d14d31610a99fc720f5788cb3c6a11994307b10_2_690x223.png" alt="image" data-base62-sha1="49gsHX88TWR00qnsyvZAiyOyMkE" width="690" height="223" srcset="https://talk.nervos.org/uploads/default/optimized/2X/1/1d14d31610a99fc720f5788cb3c6a11994307b10_2_690x223.png, https://talk.nervos.org/uploads/default/optimized/2X/1/1d14d31610a99fc720f5788cb3c6a11994307b10_2_1035x334.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/1/1d14d31610a99fc720f5788cb3c6a11994307b10.png 2x" data-dominant-color="F3EDED"></a></div><p></p>
+<h2><a name="p-28395-how-voting-would-work-13" class="anchor" href="https://talk.nervos.org#p-28395-how-voting-would-work-13" aria-label="Heading link"></a>How voting would work</h2>
+<p>Voting would take the form of proposing a change to the current distribution. A proposal could:</p>
+<ul>
+<li>Add a new recipient and define a percentage, reducing the percentage from one or several existing recipients to make room.</li>
+<li>Reduce or change the existing recipients.</li>
+<li>Eliminate a recipient entirely.</li>
+</ul>
+<h4><a name="p-28395-example-adding-a-new-recipient-to-the-distribution-adjust-existing-distributions-14" class="anchor" href="https://talk.nervos.org#p-28395-example-adding-a-new-recipient-to-the-distribution-adjust-existing-distributions-14" aria-label="Heading link"></a>EXAMPLE: Adding a new recipient to the distribution, adjust existing distributions</h4>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/4/496dc435c9ec5c52a05625ba2757e8a7259e5caa.png" data-download-href="https://talk.nervos.org/uploads/default/496dc435c9ec5c52a05625ba2757e8a7259e5caa" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/4/496dc435c9ec5c52a05625ba2757e8a7259e5caa_2_690x218.png" alt="image" data-base62-sha1="atA1MY68OXPOY1mWYgbnDpWRWI2" width="690" height="218" srcset="https://talk.nervos.org/uploads/default/optimized/2X/4/496dc435c9ec5c52a05625ba2757e8a7259e5caa_2_690x218.png, https://talk.nervos.org/uploads/default/optimized/2X/4/496dc435c9ec5c52a05625ba2757e8a7259e5caa_2_1035x327.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/4/496dc435c9ec5c52a05625ba2757e8a7259e5caa_2_1380x436.png 2x" data-dominant-color="EDF0F0"></a></div><p></p>
+<h4><a name="p-28395-example-eliminating-a-recipient-from-the-distribution-15" class="anchor" href="https://talk.nervos.org#p-28395-example-eliminating-a-recipient-from-the-distribution-15" aria-label="Heading link"></a>EXAMPLE: Eliminating a recipient from the distribution</h4>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/1/19a8a86e57972fb89ef0aac8f0d29e7fdc536f8e.png" data-download-href="https://talk.nervos.org/uploads/default/19a8a86e57972fb89ef0aac8f0d29e7fdc536f8e" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/1/19a8a86e57972fb89ef0aac8f0d29e7fdc536f8e_2_690x250.png" alt="image" data-base62-sha1="3EZhEsbpy1IWrj47jQubz0Hw3LM" width="690" height="250" srcset="https://talk.nervos.org/uploads/default/optimized/2X/1/19a8a86e57972fb89ef0aac8f0d29e7fdc536f8e_2_690x250.png, https://talk.nervos.org/uploads/default/optimized/2X/1/19a8a86e57972fb89ef0aac8f0d29e7fdc536f8e_2_1035x375.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/1/19a8a86e57972fb89ef0aac8f0d29e7fdc536f8e.png 2x" data-dominant-color="ECEFF0"></a></div><p></p>
+<h1><a name="p-28395-one-off-proposals-vs-recurring-funding-magnifying_glass_tilted_left-16" class="anchor" href="https://talk.nervos.org#p-28395-one-off-proposals-vs-recurring-funding-magnifying_glass_tilted_left-16" aria-label="Heading link"></a>One-off proposals vs. recurring funding <img src="https://talk.nervos.org/images/emoji/apple/magnifying_glass_tilted_left.png?v=15" title=":magnifying_glass_tilted_left:" class="emoji" alt=":magnifying_glass_tilted_left:" loading="lazy" width="20" height="20"></h1>
+<p>With that in mind, here is how I see the trade-offs. This isn’t a complete list, and I’d like to hear what I’ve missed.</p>
+<h3><a name="p-28395-one-off-proposals-17" class="anchor" href="https://talk.nervos.org#p-28395-one-off-proposals-17" aria-label="Heading link"></a>One-off proposals</h3>
+<p>What works well:</p>
+<ul>
+<li>Easier to manage, scope and vote on</li>
+<li>Matches how current programs work, so applicants and voters already know the process</li>
+<li>Limits how much CKB, and how much voting or political power, any one entity can accumulate</li>
+<li>More resistant to long-term capture</li>
+</ul>
+<p>What’s harder:</p>
+<ul>
+<li>Downstream initiatives spend more of their time in the governance process just to stay funded</li>
+<li>Long-running work like protocol development has no predictable budget</li>
+<li>A proposal can fail because of voter apathy or a lack of quorum</li>
+<li>Large requests are hard to pass under the current 3x rule, which pushes teams toward many small proposals</li>
+</ul>
+<h3><a name="p-28395-fixed-term-recurring-funding-18" class="anchor" href="https://talk.nervos.org#p-28395-fixed-term-recurring-funding-18" aria-label="Heading link"></a>Fixed-term recurring funding</h3>
+<p>What works well:</p>
+<ul>
+<li>Less governance participation is needed, since funds keep flowing over a known period of time</li>
+<li>Programs and teams get predictable funding</li>
+<li>Unallocated funds are burned by default, and a programmed reset gives a regular point to re-decide</li>
+</ul>
+<p>What’s harder:</p>
+<ul>
+<li>Entities could accumulate CKB over a term</li>
+<li>It’s a big change in how funding works, for applicants, programs and voters</li>
+<li>It needs new contract work: something that splits incoming funds by percentage, and a way to vote on changes to that split</li>
+<li>Capture risk is concentrated in one place: the vote that changes the distribution</li>
+</ul>
+<p>I don’t think either option wins on every point. Some of these costs can be reduced by design, and I’d like to hear which ones you think matter most.</p>
+<h2><a name="p-28395-why-this-matters-long-term-19" class="anchor" href="https://talk.nervos.org#p-28395-why-this-matters-long-term-19" aria-label="Heading link"></a>Why this matters long term</h2>
+<p>This is important because once the hard fork is activated, the Treasury mechanism will be enshrined into the chain.</p>
+<p>I believe it’s better to leave it simpler to start and less open to untested implementations on meta-governance rules or technical features, and allow DAOs and programs to flexibly move underneath it.</p>
+<p>This will make it more sustainable in the long term, and allow DAOs/Programs/Teams to keep experimenting with less upstream risk to the Treasury itself. There’s no reason we can’t use what we learn from those experiments to make better informed decisions on the technical roadmap for the Treasury.</p>
+<p>The long-term vision is that this could sustainably fund the core initiatives of the chain and other programs the ecosystem finds worthwhile.</p>
+<h2><a name="p-28395-questions-for-the-community-thinking-20" class="anchor" href="https://talk.nervos.org#p-28395-questions-for-the-community-thinking-20" aria-label="Heading link"></a>Questions for the community <img src="https://talk.nervos.org/images/emoji/apple/thinking.png?v=15" title=":thinking:" class="emoji" alt=":thinking:" loading="lazy" width="20" height="20"></h2>
+<ol>
+<li>Should the Treasury provide one-off grants or recurring funding for a fixed term?</li>
+<li>What risks do you see with recurring funding compared to one-off proposals, and how should we handle them?</li>
+<li>If you believe fixed-term recurring funding is the right option, at what interval should the distribution hard reset?</li>
+</ol>
+<p><strong>What I’d like to table for future discussion</strong> <img src="https://talk.nervos.org/images/emoji/apple/raised_hand.png?v=15" title=":raised_hand:" class="emoji" alt=":raised_hand:" loading="lazy" width="20" height="20"></p>
+<ul>
+<li>Which specific programs should receive funding</li>
+<li>Specific meta-governance parameter values</li>
+</ul>
+<p>I look forward to hearing your views, including disagreements. <img src="https://talk.nervos.org/images/emoji/apple/ear.png?v=15" title=":ear:" class="emoji" alt=":ear:" loading="lazy" width="20" height="20"></p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489</link>
+          <pubDate>Thu, 17 Dec 2026 14:52:47 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11489</guid>
+          <source url="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489.rss">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</source>
+        </item>
         <item>
           <title>CKB KeyWay: email sign-in, a CKB account and a Fiber node for every user of your React app</title>
           <dc:creator><![CDATA[ChrisMG]]></dc:creator>
@@ -268,7 +417,7 @@ function Wallet({ invoice }: { invoice: string }) {
 <p>本来社区基金是鼓励大家承担创业风险、共建生态的，现在却变成了“包赚不赔”的生意。这种导向最终会让所有人都只想来拿钱，一点创业的斗志都没有，生态也就不可能会产生爆款项目；同时，这也让那些原本默默奉献的人产生强烈的不公感，渐渐失去继续付出的想法。</p>
 <p>我不相信多拿10小时都嫌时间长的人，对CKB及社区有多热爱；也不相信对工作/项目没有热爱的人，能把工作和产品做好。</p>
 <p><strong>把DAO的钱批给纯为套现而来的人，最后无非是拿到币就砸盘，把价格砸得更低，把社区信心彻底磨光。</strong></p>
-            <p><small>16 posts - 10 participants</small></p>
+            <p><small>17 posts - 11 participants</small></p>
             <p><a href="https://talk.nervos.org/t/dao/11476">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/dao/11476</link>
@@ -1786,9 +1935,9 @@ offckb qr-lock spend --amount 100 --to ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt
           <description><![CDATA[
             <h2><a name="p-28203-h-1-project-overview-1" class="anchor" href="https://talk.nervos.org#p-28203-h-1-project-overview-1" aria-label="Heading link"></a>1. Project Overview</h2>
 <ul>
-<li><strong>Name:</strong> CKB Quantum Exposure Index</li>
-<li><strong>One line:</strong> An open-source scanner and a public report, refreshed every week, that measure how much CKB sits under locks whose public key is already visible on-chain, next to how much has moved to the post-quantum SPHINCS+ lock.</li>
-<li><strong>Type:</strong> Developer tool and open data (Rust CLI, methodology doc, static report site).</li>
+<li><strong>Name:</strong> CKB Quantum Exposure Index (phase 1)</li>
+<li><strong>One line:</strong> A reproducible measurement, with a public aggregate report, of how much CKB under the default lock and in Nervos DAO sits behind public keys that are already published on-chain, next to how much has moved to the post-quantum SPHINCS+ lock.</li>
+<li><strong>Type:</strong> Developer tool and open data (open-source scripts, methodology doc, aggregate report).</li>
 </ul>
 <h2><a name="p-28203-h-2-team-profile-2" class="anchor" href="https://talk.nervos.org#p-28203-h-2-team-profile-2" aria-label="Heading link"></a>2. Team Profile</h2>
 <p><strong>Applicant:</strong> Chukwuma Ebube (ebubedev)<br>
@@ -1810,100 +1959,49 @@ I have been building on Nervos CKB for the past year. The Community Fund funded 
 </ul>
 <p>CKB has no such number. Scryve’s September 2026 series says: “Nobody has published the equivalent for CKB. Not the foundation, not CKB Explorer, not any third party I could find.” QRI’s Nervos report (labelled an AI-generated draft on its page) lists among its critical blockers: “No public migration coverage data exists.”</p>
 <p>The question is current. In the <a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/12">Q-Day thread</a>, <a class="mention" href="https://talk.nervos.org/u/janx">@janx</a> argues for hybrid multisig as a migration path so that “PQ locks accumulate real-world use before they have to stand alone”. <a href="https://github.com/nervosnetwork/rfcs/pull/448" rel="noopener nofollow ugc">RFC 448</a> (Arbitrary multisig, by Xuejie Xiao; still an open, unmerged pull request, with Status: Proposal in its own header) gives a 2-of-2 secp256k1 + SPHINCS+ example. Any migration plan, hybrid or not, needs to know three things: how much value is exposed, where it is, and whether it is moving. Today nobody can answer that with data.</p>
-<h2><a name="p-28203-h-4-solution-4" class="anchor" href="https://talk.nervos.org#p-28203-h-4-solution-4" aria-label="Heading link"></a>4. Solution</h2>
-<p>A reproducible index. Each weekly snapshot reports:</p>
+<h2><a name="p-28203-h-4-solution-phase-1-4" class="anchor" href="https://talk.nervos.org#p-28203-h-4-solution-phase-1-4" aria-label="Heading link"></a>4. Solution (phase 1)</h2>
+<p>One snapshot, fully reproducible, reporting:</p>
 <ol>
-<li><strong>Live CKB by lock family:</strong> default secp256k1, the multisig versions, ACP, Omnilock, JoyID, PW-lock, Nostr, RGB++ and SPHINCS+.</li>
-<li><strong>Exposed vs not-yet-exposed CKB</strong> for each signature-based lock (definitions below).</li>
-<li><strong>Nervos DAO deposits</strong> by lock and by exposure.</li>
-<li><strong>SPHINCS+ adoption:</strong> capacity, cell count, distinct locks, DAO share, and the trend over time.</li>
-<li><strong>Upgrade authority:</strong> for each widely used lock referenced by <code>type</code>, which lock controls its code cell (unspendable, classical multisig, and so on). This is a small, fully public table.</li>
-<li><strong>Issuer exposure:</strong> for xUDT and sUDT, the lock class of each token’s owner (mint authority).</li>
-<li><strong>RGB++:</strong> how many RGB++ cells are bound to Bitcoin outputs that expose their key (P2TR) and how many do not.</li>
+<li><strong>Default lock (secp256k1_blake160):</strong> live CKB, number of locks, and the CKB and locks whose public key is published on-chain (Level-1, defined below). This is a full count of every lock, which replaces the v1 sample.</li>
+<li><strong>Nervos DAO:</strong> DAO CKB by lock family and by phase (deposited or withdrawing), and for the default-lock part, published-key vs not-published.</li>
+<li><strong>SPHINCS+ adoption:</strong> capacity, cells, distinct locks, and DAO share.</li>
+<li><strong>Method and validation:</strong> the methodology doc, scripts that rerun every number against a public RPC, and a validation report (section 5).</li>
 </ol>
-<p><strong>Users:</strong> holders deciding whether to migrate; wallet teams (Neuron, JoyID, Quantum Purse) deciding when to ship PQ or hybrid support; RFC 448 and hybrid-lock authors who need a baseline; and the readiness indexes (Hardy, QRI), which today score CKB’s exposure without a published measurement, as well as analysts such as Scryve who have asked for this number.</p>
-<p><strong>How this differs from existing work:</strong> I know of no CKB tool that publishes this (Scryve and QRI say the same). CKB Explorer publishes supply, address, DAO and similar chain stats, but I found no exposure metric on it. Project Eleven publishes per-address lists for Bitcoin. <strong>This index publishes aggregates only, never address lists.</strong></p>
+<p><strong>What “exposed” means, in every output:</strong> <em>the public key has been published on-chain.</em> It does not mean stolen, at risk today, or breakable with any computer that exists now. The report states observations first (which locks have spent, and so which keys can be recovered from chain data) and keeps any quantum interpretation in a separate, clearly conditional section (“if a cryptographically relevant quantum computer existed, these keys would be the ones it could target”). It makes no timeline claim.</p>
+<p><strong>Users:</strong> wallet teams (Neuron, JoyID, Quantum Purse) and RFC 448/hybrid-lock authors who need a baseline; the readiness indexes (Hardy, QRI) and analysts such as Scryve, which today discuss CKB’s exposure without a published measurement; holders who want to know whether their own lock has published its key (the scanner checks a single lock locally).</p>
+<p><strong>How this differs from existing work:</strong> I know of no CKB tool that publishes this (Scryve and QRI say the same). CKB Explorer publishes supply, address, DAO and similar chain stats, but I found no exposure metric on it. <strong>Aggregates only, never address lists.</strong></p>
 <h2><a name="p-28203-h-5-technical-approach-5" class="anchor" href="https://talk.nervos.org#p-28203-h-5-technical-approach-5" aria-label="Heading link"></a>5. Technical Approach</h2>
-<p><strong>Stack:</strong> Rust CLI (<code>ckb-jsonrpc-types</code>, blake2b, <code>secp256k1</code> recovery), run against my own CKB mainnet full node and its built-in indexer, with the public RPC as a fallback for spot checks. Output is versioned JSON snapshots in the repo plus a static site (GitHub Pages) built from those snapshots.</p>
-<p><strong>When each lock reveals its key, and the v1 rule:</strong></p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Lock</th>
-<th>What args commit to</th>
-<th>When the key becomes visible</th>
-<th>Rule</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>secp256k1_blake160 (default)</td>
-<td>blake160(pubkey)</td>
-<td>First spend: the recoverable signature gives the pubkey</td>
-<td>Exposed once any cell under that args is spent, or the same key hash is seen exposed under another lock</td>
-</tr>
-<tr>
-<td>Multisig (legacy; the V2 build is assumed to use the same format, to be confirmed)</td>
-<td>blake160(multisig_script)</td>
-<td>On spend, the witness reveals the script (member key <em>hashes</em>) and M recoverable signatures</td>
-<td>Count members with known keys. Exposed when known keys ≥ M</td>
-</tr>
-<tr>
-<td>ACP</td>
-<td>blake160(pubkey) + optional minimums</td>
-<td>Owner spend (receiving needs no signature)</td>
-<td>Same as default lock</td>
-</tr>
-<tr>
-<td>Omnilock (<a href="https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0042-omnilock/0042-omnilock.md" rel="noopener nofollow ugc">RFC 42</a>)</td>
-<td>1-byte auth flag + 20-byte hash</td>
-<td>0x00 CKB secp, 0x01 Ethereum, 0x03 Tron, 0x04 Bitcoin (P2PKH, P2WPKH, P2SH-P2WPKH; no Taproot), 0x05 Dogecoin are all verified by recovering the secp256k1 public key from the signature (<a href="https://github.com/nervosnetwork/ckb-auth/blob/main/c/auth.c" rel="noopener nofollow ugc">ckb-auth</a>), so the key is revealed on spend. 0x06 = multisig rule. 0xFC owner-lock = inherits the owner lock. 0xFD/0xFE = depends on the target</td>
-<td>Per flag. For 0x01/0x04 the key may already be exposed on Ethereum or Bitcoin, so CKB data alone is a lower bound</td>
-</tr>
-<tr>
-<td>PW-lock</td>
-<td>Ethereum-style address (last 20 bytes of the key hash)</td>
-<td>Recoverable secp256k1 on spend (<a href="https://github.com/lay2dev/pw-lock" rel="noopener nofollow ugc">pw-lock README</a>)</td>
-<td>Same as Omnilock 0x01</td>
-</tr>
-<tr>
-<td>JoyID</td>
-<td>2-byte algorithm index + 20-byte key hash (<a href="https://github.com/nervina-labs/joyid-lib-demo" rel="noopener nofollow ugc">joyid-lib-demo</a>)</td>
-<td>The witness carries the secp256r1 (P-256) pubkey (<a href="https://docs.joyid.dev/guide/ckb/smart-contract" rel="noopener nofollow ugc">JoyID docs</a>, error 6). P-256 is also broken by Shor</td>
-<td>A main-key spend exposes the main key. A sub-key spend exposes the sub-key; whether it also reveals the main key is not documented (the contract is not open source), so I count the main key as exposed only after a main-key spend</td>
-</tr>
-<tr>
-<td>RGB++</td>
-<td>BTC out_index + txid</td>
-<td>No CKB key. Control follows the bound BTC output</td>
-<td>P2TR outputs show their output key at creation (exposed). P2WPKH outputs are exposed only after spend or reuse</td>
-</tr>
-<tr>
-<td>SPHINCS+ (<a href="https://github.com/nervosnetwork/quantum-resistant-lock-script" rel="noopener nofollow ugc">repo</a>)</td>
-<td>Hash-based PQ key</td>
-<td>Not Shor-vulnerable</td>
-<td>Counted as protected. Its own upgrade path is reported separately</td>
-</tr>
-</tbody>
-</table>
-</div><p><strong>Two levels of exposure:</strong></p>
+<p><strong>Data source:</strong> the public mainnet RPC (<code>https://mainnet.ckb.dev/</code>, with its built-in indexer) and the CKB Explorer API. Phase 1 needs no node of my own: on 17 Dec 2026 the preview pack ran the census in about 1.5 minutes, and the Level-1 step (cell enumeration plus 18,649 lock checks) in about 18 minutes, with 4 parallel requests. A full count of all default locks (roughly 110,000 locks; my estimate from the sample, about 1,648 locks per 1,000 of 65,536 buckets plus 1,283 large-cell locks) should take a few hours at the same polite rate. A node is only needed for the key-level witness scan, which is deferred.</p>
+<p><strong>Implementation:</strong> phase 1 is delivered with the Python scripts in the repo, which already produce every figure in section 9. The v1 plan’s Rust CLI is deferred to phase 2.</p>
+<p><strong>Level-1 rule (default lock):</strong> a lock is exposed if any committed transaction has consumed a cell under that exact lock. The default lock’s args are blake160(compressed pubkey), and every spend carries a 65-byte recoverable signature in the first witness of the input group, so a spend publishes the key that hashes to the args (<a href="https://github.com/nervosnetwork/ckb-system-scripts/blob/master/c/secp256k1_blake160_sighash_all.c" rel="noopener nofollow ugc">secp256k1_blake160_sighash_all.c</a>). Level-1 is a lower bound: a key revealed through another lock, or off CKB, is not counted (methodology section 6).</p>
+<p><strong>Validation (classifications, not just totals):</strong></p>
+<ol>
+<li><strong>Raw-transaction check of “exposed”.</strong> For a random sample of exposed locks (seeded, at least 100 per class: large cells, small cells, DAO), fetch the spending transaction, rebuild the sighash-all message from the raw transaction, recover the public key from the witness signature, and confirm that blake160(key) equals the lock args. This does not use the indexer’s input flag, so it independently tests the rule.</li>
+<li><strong>Independent check of “not exposed”.</strong> For the same number of not-exposed locks, list every transaction of the address through the CKB Explorer API (a separate database) and confirm the address never appears among inputs. Truncated input lists are resolved from the raw transaction.</li>
+<li><strong>Independent cross-check by a separate data source.</strong> The signature-recovery check (1) and the CKB Explorer check (2) both verify the classification without using the RPC indexer’s input flag, so together they play the role of a second implementation. In addition, the explorer’s transaction count for each sampled address is compared with the RPC indexer’s, and any difference is resolved from raw transactions. Across runs, exposure can only go from “not exposed” to “exposed” over time, so any lock exposed in an earlier run and not exposed in a later one is a bug by definition. Every disagreement is resolved with the raw-transaction check and reported by category.</li>
+<li><strong>Uncertainty is reported, not hidden.</strong> With 0 errors in n checks, the 95% upper bound on the misclassification rate is about 3/n (rule of three); with errors, an exact binomial interval. The sample-based v1 estimate is kept as a check: the full count should fall inside its bootstrap interval. Undetermined locks (none so far) are reported separately, never folded in. Totals are cross-checked too: Nervos DAO deposit cells against the explorer’s <code>total_deposit</code>.</li>
+<li><strong>Hand checks.</strong> The seeded sample lists are generated by the scripts, so anyone can redo them. Because the lists contain addresses, they are not published; I can share them privately with the committee on request.</li>
+</ol>
+<p>The preview pack already runs checks 1, 2 and the DAO cross-check (results in section 9).</p>
+<h2><a name="p-28203-h-6-to-do-list-2-weeks-two-deliverables-6" class="anchor" href="https://talk.nervos.org#p-28203-h-6-to-do-list-2-weeks-two-deliverables-6" aria-label="Heading link"></a>6. To-Do List (2 weeks, two deliverables)</h2>
+<p>Why 2 weeks: the heavy parts of the v1 plan are out of phase 1, and the census, Level-1 and validation scripts already exist and are public. The runtime is not the constraint. Measured on 17 Dec 2026 against the public RPC with 4 parallel requests, the census took about 1.5 minutes, the Level-1 step (18,649 lock checks) about 18 minutes, and the validation about 12 minutes for 200 checks. A rerun at 13:02 WAT the same day took about 1.5 minutes for the census, 13.5 minutes for Level-1 and 4 minutes for validation. At that rate, a full count of all default locks (roughly 110,000 locks, my estimate from the sample) and of the default-lock DAO locks takes a few hours, and validation of at least 100 locks per class and label (6 × 100 = 600 checks) well under an hour. The development time goes into the full-count code, the per-class validation, cross-checks and the report.</p>
 <ul>
-<li><strong>Level 1 (lock-level):</strong> has this exact lock ever been an input? The indexer answers this cheaply, and the feasibility run below uses it.</li>
-<li><strong>Level 2 (key-level):</strong> recover the public key from every secp256k1 signature in chain history, build the set of exposed blake160 hashes, and apply it across the default lock, ACP, Omnilock 0x00 and multisig members. This catches keys exposed through a different lock than the one now holding funds.</li>
+<li><strong>Week 1, Deliverable 1: census + full Level-1 exposure count ($300)</strong>
+<ul>
+<li>Census: default-lock total, DAO by lock and phase, SPHINCS+ metrics, every figure with its block height; DAO deposits cross-checked against the explorer.</li>
+<li>Full Level-1 count (no sampling) for every default lock and every default-lock DAO lock, aggregates only.</li>
+<li>The full count compared with the sample-based estimate and its bootstrap interval.</li>
 </ul>
-<p><strong>Hardest part:</strong> the full-history witness pass. My estimate from two random samples of 300 blocks each is about 29–33M non-cellbase transactions, 81–92M inputs and roughly 107–180 GB of serialized blocks. The two samples disagree by up to 1.7×, so treat this as an order of magnitude only. The ECDSA recoveries themselves are cheap; syncing and reading the chain from a local node is the real cost, which is why the budget includes a server.</p>
-<p><strong>Ethics:</strong> only aggregates are published: totals, shares, and histograms by balance bucket. No address lists, no top-N exposed accounts. The scanner can check a single lock locally for anyone who wants to check their own address.</p>
-<h2><a name="p-28203-h-6-to-do-list-5-weeks-6" class="anchor" href="https://talk.nervos.org#p-28203-h-6-to-do-list-5-weeks-6" aria-label="Heading link"></a>6. To-Do List (5 weeks)</h2>
+</li>
+<li><strong>Week 2, Deliverable 2: validation + public aggregate report ($300)</strong>
 <ul>
-<li><strong>Week 1:</strong> Public repo with this methodology doc v1, a lock registry (code hashes and sources), and a script that reproduces every feasibility number below. Start the node sync.</li>
-<li><strong>Week 2:</strong> Census module: live capacity by lock family, DAO by lock and phase, SPHINCS+ metrics. The first snapshot JSON is published. <strong>Milestone 1: census v1.</strong></li>
-<li><strong>Week 3:</strong> Level-1 exposure for every signature-based lock, run as a full enumeration (no sampling) from the indexer. Upgrade-authority table, xUDT/sUDT owner classification and RGB++ BTC-output classification.</li>
-<li><strong>Week 4:</strong> Level-2 exposure (witness scan with pubkey recovery), multisig member accounting and Omnilock per-flag handling. <strong>Milestone 2: exposure v1.</strong></li>
-<li><strong>Week 5:</strong> Static report site, weekly refresh job on the server that commits a snapshot, third-party reproduction guide, cross-checks (DAO total against the explorer, lock totals against <code>get_cells_capacity</code>), and the Nervos Talk report post. <strong>Milestone 3: public report.</strong></li>
+<li>Validation: at least 100 locks per class (large cells, small cells, DAO) and per label (exposed, not exposed), checked against raw transactions and the CKB Explorer; error intervals; undetermined locks reported separately.</li>
+<li>Methodology v1, third-party reproduction guide, public aggregate report (Markdown + JSON in the repo, plus a one-off static report page on GitHub Pages built from the same snapshot files: no server, no cost, no automatic refresh), and the Talk report post.</li>
+</ul>
+</li>
 </ul>
 <h2><a name="p-28203-h-7-required-funding-breakdown-7" class="anchor" href="https://talk.nervos.org#p-28203-h-7-required-funding-breakdown-7" aria-label="Heading link"></a>7. Required Funding &amp; Breakdown</h2>
-<p><strong>Total: $1,000</strong></p>
+<p><strong>Total: $700</strong> (2 weeks, all development)</p>
 <div class="md-table">
 <table>
 <thead>
@@ -1914,16 +2012,20 @@ I have been building on Nervos CKB for the past year. The Community Fund funded 
 </thead>
 <tbody>
 <tr>
-<td>Development: census, exposure engine, report site, docs (5 weeks)</td>
-<td>$800</td>
+<td>Deliverable 1 (end of week 1): census + full Level-1 exposure count</td>
+<td>$300</td>
 </tr>
 <tr>
-<td>Server for a mainnet full node + indexer, 3 months (5-week build + about 8 weeks of public refresh)</td>
-<td>$200</td>
+<td>Deliverable 2 (end of week 2): validation + public aggregate report</td>
+<td>$300</td>
+</tr>
+<tr>
+<td>Infrastructure</td>
+<td>$0</td>
 </tr>
 </tbody>
 </table>
-</div><p>No paid data sources. RPC and chain data come from my own node. The site is hosted for free on GitHub Pages.</p>
+</div><p><strong>Infrastructure:</strong> phase 1 runs entirely on the public RPC and the CKB Explorer API (timings in section 5), from my own machine. The report lives in the GitHub repo, with a static report page served free by GitHub Pages. No paid data sources. For reference, a node would only be needed for the deferred witness scan. Nervos docs list at least 150 GB of disk, 2 cores and 8 GB RAM for a mainnet full node (figures dated May 2025). On Hetzner Cloud today that is a CPX32 (4 vCPU, 8 GB, 160 GB NVMe) from €30.49/month, or, with room for chain growth and indexing, a CPX42 (8 vCPU, 16 GB, 320 GB NVMe) from €59.49/month, both excl. VAT; about $33 and $64 at the ECB rate of 16 Dec 2026. That cost belongs to phase 2, if there is one.</p>
 <h2><a name="p-28203-h-8-deliverables-how-to-verify-8" class="anchor" href="https://talk.nervos.org#p-28203-h-8-deliverables-how-to-verify-8" aria-label="Heading link"></a>8. Deliverables + How to Verify</h2>
 <div class="md-table">
 <table>
@@ -1937,81 +2039,80 @@ I have been building on Nervos CKB for the past year. The Community Fund funded 
 <tbody>
 <tr>
 <td>Open-source scanner (MIT/Apache-2.0)</td>
-<td><code>cargo build</code> and <code>cargo test</code> pass. <code>qei snapshot --rpc &lt;url&gt;</code> writes a snapshot JSON</td>
-<td>Run it against any mainnet node. Totals match <code>get_cells_capacity</code> for the same block within rounding</td>
+<td>The scripts write snapshot JSON with block heights, including the full count</td>
+<td><code>./reproduce.sh</code> against the public RPC. Figures drift a little with the chain; each file states its heights</td>
 </tr>
 <tr>
 <td>Methodology doc</td>
-<td>Every lock family has a definition, a primary source and known limits</td>
-<td>Read it. Each code hash links to a deployment source</td>
-</tr>
-<tr>
-<td>Weekly snapshots</td>
-<td>JSON with block number and hash, in the repo</td>
-<td>Pick any figure and re-query that lock’s capacity at the stated block</td>
-</tr>
-<tr>
-<td>Report site</td>
-<td>Charts for supply by lock, exposed share, DAO by exposure, SPHINCS+ trend, upgrade-authority table</td>
-<td>Open the URL. Every chart links to its snapshot file</td>
-</tr>
-<tr>
-<td>Talk report post</td>
-<td>Findings, method and limits</td>
+<td>Exact definitions (Level-1, args-to-key mapping, what “exposed” does and does not mean), blind spots</td>
 <td>Read it</td>
 </tr>
 <tr>
-<td>Spot checks</td>
-<td>The DAO deposit total equals the explorer’s <code>total_deposit</code> at the same height</td>
+<td>Exposure snapshot</td>
+<td>Full count for the default lock and default-lock DAO locks, aggregates only</td>
+<td>Check any lock you control by calling <code>lock_has_spent</code> in <code>qei/common.py</code> for it. Recompute shares from the published aggregates</td>
+</tr>
+<tr>
+<td>Validation report</td>
+<td>Per-class sample results, agreement with the Explorer and raw-transaction checks, intervals</td>
+<td>Rerun <code>validate</code> with the published seed and compare counts</td>
+</tr>
+<tr>
+<td>Public aggregate report + Talk post</td>
+<td>Findings, method and limits, with the “published on-chain ≠ stolen or breakable today” wording</td>
+<td>Read it in the repo or on the static report page. Every figure links to a snapshot file</td>
+</tr>
+<tr>
+<td>Spot check</td>
+<td>DAO deposit total equals the explorer’s <code>total_deposit</code></td>
 <td>Compare the two numbers</td>
 </tr>
 </tbody>
 </table>
-</div><p><strong>Environment:</strong> any Linux or macOS machine with Rust and access to a CKB mainnet RPC. Checking the census needs only the public RPC. Re-running Level 2 needs a synced node.</p>
+</div><p><strong>Environment:</strong> any Linux or macOS machine with Python 3.10+ and internet access. No node needed.</p>
 <h2><a name="p-28203-h-9-current-state-vs-funded-work-9" class="anchor" href="https://talk.nervos.org#p-28203-h-9-current-state-vs-funded-work-9" aria-label="Heading link"></a>9. Current State vs. Funded Work</h2>
-<p><strong>Done (not funded):</strong> a feasibility run against mainnet RPC on 2026-12-06 (blocks 21,196,461–21,196,527):</p>
+<p><strong>Done (not funded): preview pack at <a href="https://github.com/chukwuma619/repro," rel="noopener nofollow ugc">https://github.com/chukwuma619/repro,</a></strong> rerun on 17 Dec 2026 against the public RPC (blocks 21,281,324–21,281,423):</p>
 <ul>
-<li>secp256k1_blake160 holds 46,938,330,118 CKB (93.8% of the 50.03B circulating supply reported by CKB Explorer). SPHINCS+ holds 239,113,454 CKB (0.48%), and 93% of that is in Nervos DAO.</li>
-<li>Level-1 exposure for the default lock: all 2,541 cells of ≥1M CKB were enumerated (42.74B CKB across 1,288 locks). 74.2% of that CKB sits under locks that have spent before. A random 1/65 sample of the smaller cells gives 64.0%.</li>
-<li><strong>v0 estimate:</strong> about 34.4B CKB (~73% of default-lock CKB) sits under locks that have already spent. The 31.7B from large cells is a full count. The remaining 2.7B is extrapolated from the sample, so it is an estimate: a bootstrap over the sampled buckets gives roughly 70–75% overall (my calculation), and even with no sampling assumption the share is between about 67% and 77%. The full-enumeration figure is a lower bound on CKB behind revealed keys, because it only sees a spend of the same lock; keys revealed through another lock, or on Ethereum or Bitcoin, are not counted. The funded work replaces the extrapolation with a full count and adds the key-level view.</li>
-<li>The code cells of the default lock, legacy multisig, Nervos DAO and sUDT are held by an all-zero lock script, which in practice cannot be spent. ACP, Omnilock, JoyID, PW-lock and Nostr are upgradable by classical secp256k1 multisigs. The SPHINCS+ lock is upgradable by a multisig-v2 lock.</li>
+<li>secp256k1_blake160 holds 46,998,140,059 CKB (93.8% of the 50.10B circulating supply reported by CKB Explorer). SPHINCS+ holds 265,885,080 CKB (0.53%), and 93.4% of that is in Nervos DAO.</li>
+<li>Nervos DAO: 22,327 cells, 9,402,471,604 CKB (8,516,324,440 deposited, equal to the explorer’s <code>total_deposit</code>; 886,147,163 withdrawing). Of the 8,762,800,856 DAO CKB under the default lock (16,697 locks, full count), 2,229,129,977 CKB (25.4%; 2,160 locks) sits under locks that have spent before.</li>
+<li>Default lock, cells ≥1M CKB, full count: 2,635 cells, 1,283 locks, 42,828,552,734 CKB; 74.5% of that CKB sits under locks that have spent before.</li>
+<li>Default lock, cells &lt;1M CKB, sample of 1,000 of 65,536 args-prefix buckets (seed 20261206): 1,648 locks, 54.4% of sampled CKB exposed.</li>
+<li><strong>Estimate:</strong> 34.16B CKB, <strong>72.7%</strong> of default-lock CKB (v1 said ~73% on 6 Dec). Bootstrap 95% interval over buckets: 70.4–74.4%. With no sampling assumption at all: 67.9–76.7%. The large-cell part is a full count; the rest is an estimate.</li>
+<li>Validation preview: A random sample of 100 “exposed” locks (drawn from all 18,649 locks checked, seed 20261217) all passed the signature-recovery check against raw transactions, and a random sample of 100 “not exposed” locks all passed the Explorer check. Zero errors in 100 puts the 95% upper bound on each misclassification rate at about 3% (rule of three); phase 1 will sample per class and more widely.</li>
 </ul>
-<p><strong>Funded:</strong></p>
+<p><strong>Funded (phase 1):</strong> the full count (no sampling), the validation report and the public aggregate report, built on the public Python tooling.</p>
+<p><strong>Deferred to a possible phase 2</strong> (separate proposal, only if phase 1 proves useful):</p>
 <ul>
-<li>Turning these one-off scripts into a maintained scanner.</li>
-<li>Full enumeration instead of sampling.</li>
-<li>Level-2 key-level exposure.</li>
-<li>Issuer and RGB++ breakdowns.</li>
-<li>The weekly public report.</li>
+<li>Key-level (Level-2) exposure: recovering keys from all historical witnesses and applying them across locks. Needs a synced node.</li>
+<li>Other lock classes: legacy multisig and multisig v2, ACP, Omnilock per auth flag, JoyID, PW-lock, Nostr lock.</li>
+<li>Issuer (mint authority) exposure for xUDT and sUDT.</li>
+<li>Upgrade-authority table for type-id-deployed locks, including SPHINCS+.</li>
+<li>RGB++ classification by bound Bitcoin output type.</li>
+<li>A live report site with a weekly refresh, and maintaining it (phase 1 publishes only a one-off static page).</li>
+<li>A Rust CLI version of the scanner (in v1 this was the main implementation; phase 1 uses the Python scripts already published).</li>
 </ul>
-<p><strong>Out of scope:</strong></p>
-<ul>
-<li>Wallet features.</li>
-<li>Any migration tool.</li>
-<li>Address-level publication.</li>
-<li>Exposure of keys on Ethereum or Bitcoin for Omnilock/PW-lock users (noted as a known lower-bound limit, possible follow-up).</li>
-</ul>
+<p><strong>Out of scope:</strong> wallet features, migration tools, address-level publication, and exposure of keys on other chains.</p>
 <h2><a name="p-28203-h-10-ckb-alignment-10" class="anchor" href="https://talk.nervos.org#p-28203-h-10-ckb-alignment-10" aria-label="Heading link"></a>10. CKB Alignment</h2>
-<p>This is a measurement only CKB’s design makes interesting. Locks are programs, so CKB can migrate to post-quantum signatures without a fork, but nobody can force that migration (<a href="https://hardyindex.com/chains/nervos-ckb" rel="noopener nofollow ugc">Hardy Index</a> scores CKB “Tier 2: Shipping”). A permissionless migration needs a public scoreboard: exposed supply next to PQ-protected supply. The index uses CKB specifics directly: the cell model’s lock-hash commitment (keys stay hidden until spend), the recoverable-signature witness format, Omnilock’s auth flags, type-id upgradability, Nervos DAO cells, and RGB++ bindings.</p>
+<p>Locks are programs, so CKB can migrate to post-quantum signatures without a fork, but nobody can force that migration (<a href="https://hardyindex.com/chains/nervos-ckb" rel="noopener nofollow ugc">Hardy Index</a> scores CKB “Tier 2: Shipping”). A permissionless migration needs a public number: how much value has published keys, next to how much has moved to SPHINCS+. Phase 1 measures that for the lock that holds about 94% of supply and for Nervos DAO, using CKB specifics directly: the lock-hash commitment in the cell model (keys stay hidden until spend), the recoverable-signature witness format, and Nervos DAO cells.</p>
 <h2><a name="p-28203-h-11-risks-and-maintenance-11" class="anchor" href="https://talk.nervos.org#p-28203-h-11-risks-and-maintenance-11" aria-label="Heading link"></a>11. Risks and Maintenance</h2>
 <ul>
-<li><strong>Definitions get contested.</strong> Each rule is published with its source and limits, and the report shows Level 1 and Level 2 separately rather than as one blended number.</li>
-<li><strong>Misuse as a target list.</strong> Only aggregates are published. Per-lock checks run locally only.</li>
-<li><strong>Node sync takes longer than planned.</strong> Weeks 1 to 2 run on the indexer and public RPC, so the census does not depend on the sync.</li>
-<li><strong>Maintenance:</strong> after the grant, I keep the weekly refresh running for at least 3 months (the server is budgeted to cover about 8 weeks of it). The code and method are open, so anyone can re-run it. If I stop, I will say so on the Talk thread.</li>
+<li><strong>Definitions get contested.</strong> Each rule is published with its source and limits, Level-1 is labelled a lower bound, and “published on-chain” is never presented as “at risk today”.</li>
+<li><strong>Misuse as a target list.</strong> Only aggregates are published. Per-lock results stay local.</li>
+<li><strong>The public RPC throttles or fails.</strong> The scan is resumable and polite (few parallel requests). If needed I can run it more slowly or against another public endpoint (<code>mainnet.ckbapp.dev</code> also answered indexer calls when I checked); no budget change.</li>
+<li><strong>Maintenance:</strong> the repo and method stay public so anyone can rerun them. Ongoing refreshes are not promised in phase 1; they are part of the deferred phase 2.</li>
 </ul>
 <p><strong>References:</strong></p>
 <ul>
 <li>Deloitte: <a href="https://www.deloitte.com/nl/en/services/consulting-risk/perspectives/quantum-computers-and-the-bitcoin-blockchain.html" class="inline-onebox" rel="noopener nofollow ugc">Quantum computers and the Bitcoin blockchain | Deloitte</a></li>
 <li>Chaincode Labs: <a href="https://chaincode.com/bitcoin-post-quantum.pdf" rel="noopener nofollow ugc">https://chaincode.com/bitcoin-post-quantum.pdf</a></li>
 <li>Project Eleven: <a href="https://bitcoin-risq-list.projecteleven.com/" rel="noopener nofollow ugc">https://bitcoin-risq-list.projecteleven.com/</a></li>
-<li>Scryve: <a href="https://scryvehq.com/article/ckb-and-quantum-threat-mtocs277" class="inline-onebox" rel="noopener nofollow ugc">CKB and Quantum Threat | Scryve</a></li>
+<li>Scryve: <a href="https://scryvehq.com/article/ckb-and-quantum-threat-mtocs277" rel="noopener nofollow ugc">https://scryvehq.com/article/ckb-and-quantum-threat-mtocs277</a></li>
 <li>QRI: <a href="https://qrindex.org/projects/nervos-network/" class="inline-onebox" rel="noopener nofollow ugc">Nervos Network QRI: 53/100, Stage 3 | QRI</a></li>
 <li>Hardy: <a href="https://hardyindex.com/chains/nervos-ckb" class="inline-onebox" rel="noopener nofollow ugc">Is Nervos CKB quantum-safe? Hardy Score 76.0 | The Hardy Index</a></li>
 <li>RFC 448: <a href="https://github.com/nervosnetwork/rfcs/pull/448" class="inline-onebox" rel="noopener nofollow ugc">Arbitrary multisig, a multisig design for CKB which supports multiple digital signature algorithms by xxuejie · Pull Request #448 · nervosnetwork/rfcs · GitHub</a></li>
 <li>Q-Day thread: <a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384" class="inline-onebox">Q-Day: A Worst-Case Analysis of Crypto Agility</a></li>
 </ul>
-            <p><small>1 post - 1 participant</small></p>
+            <p><small>3 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453</link>
@@ -2531,7 +2632,7 @@ Timeline: 4 weeks from approval</p>
 <li>Type: the 2026 template lists developer tools and npm packages as project types, and asks a general tool to say so honestly: this is a developer tool for people writing CKB scripts.</li>
 <li>Not a mature product being promoted: the profiler exists, but the Action has never run outside my repositories. The grant is for that first step, and anything longer-term would go to the Community Fund DAO.</li>
 </ul>
-            <p><small>2 posts - 2 participants</small></p>
+            <p><small>4 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446</link>
@@ -3394,23 +3495,6 @@ verify(owner_key, upgrade_message, signature)
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11430</guid>
           <source url="https://talk.nervos.org/t/spark-program-fiberstream-pay-drop-in-http-402-fiber-micropayment-sdk-merchant-checkout-developer-pitfalls-guide/11430.rss">Spark Program | FiberStream Pay — Drop-In HTTP 402 Fiber Micropayment SDK, Merchant Checkout &amp; Developer Pitfalls Guide</source>
-        </item>
-        <item>
-          <title>Ckb的抗量子攻击</title>
-          <dc:creator><![CDATA[hao_zhang]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>ckb的抗量子计算钱包有做充分的测试和审计了吗？（不能再出现又一个RGB++漏洞了）</p>
-            <p><small>3 posts - 3 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/ckb/11427">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/ckb/11427</link>
-          <pubDate>Fri, 04 Dec 2026 21:17:12 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11427</guid>
-          <source url="https://talk.nervos.org/t/ckb/11427.rss">Ckb的抗量子攻击</source>
         </item>
   </channel>
 </rss>
