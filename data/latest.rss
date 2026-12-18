@@ -5,8 +5,30 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Fri, 18 Dec 2026 12:55:02 +0000</lastBuildDate>
+      <lastBuildDate>Fri, 18 Dec 2026 18:19:55 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Try Packet: lucky money for group chats on Fiber (testnet)</title>
+          <dc:creator><![CDATA[Soham_Juneja]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>Hi all, I’m Soham, building Packet with Tejasv Singh for Show Me the Use Case.</p>
+<p>Packet brings red packets (hongbao, shagun, duit raya, lì xì) to Fiber. You pay one Fiber invoice, share a link, and everyone in the group opens a share with one tap. No wallet is needed to open it; shares wait in a pocket and cash out over Fiber.</p>
+<p>Why Fiber: red packets on L1 (pckt, JoyGift) need a 61 CKB cell per claim. On Fiber a 3 CKB share settles in under 100 ms.</p>
+<p>Open one here (testnet): <a href="https://packetfi.indiasouthcentral.cloudapp.azure.com/p/LIRicMW9zebG" class="inline-onebox" rel="noopener nofollow ugc">Soham Juneja sent you a Packet</a><br>
+How it works, including what’s custodial: <a href="https://packetfi.indiasouthcentral.cloudapp.azure.com/how" class="inline-onebox" rel="noopener nofollow ugc">How Packet uses Fiber · Packet</a></p>
+<p>Feedback on anything confusing is very welcome.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/try-packet-lucky-money-for-group-chats-on-fiber-testnet/11507">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/try-packet-lucky-money-for-group-chats-on-fiber-testnet/11507</link>
+          <pubDate>Fri, 18 Dec 2026 18:19:55 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11507</guid>
+          <source url="https://talk.nervos.org/t/try-packet-lucky-money-for-group-chats-on-fiber-testnet/11507.rss">Try Packet: lucky money for group chats on Fiber (testnet)</source>
+        </item>
         <item>
           <title>Crowdcue: stream effects you pay for only if they fire, over Fiber</title>
           <dc:creator><![CDATA[O.O_Jae]]></dc:creator>
@@ -290,7 +312,7 @@
 <li>Specific meta-governance parameter values</li>
 </ul>
 <p>I look forward to hearing your views, including disagreements. <img src="https://talk.nervos.org/images/emoji/apple/ear.png?v=15" title=":ear:" class="emoji" alt=":ear:" loading="lazy" width="20" height="20"></p>
-            <p><small>4 posts - 2 participants</small></p>
+            <p><small>6 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489</link>
@@ -562,7 +584,7 @@ function Wallet({ invoice }: { invoice: string }) {
 <p>本来社区基金是鼓励大家承担创业风险、共建生态的，现在却变成了“包赚不赔”的生意。这种导向最终会让所有人都只想来拿钱，一点创业的斗志都没有，生态也就不可能会产生爆款项目；同时，这也让那些原本默默奉献的人产生强烈的不公感，渐渐失去继续付出的想法。</p>
 <p>我不相信多拿10小时都嫌时间长的人，对CKB及社区有多热爱；也不相信对工作/项目没有热爱的人，能把工作和产品做好。</p>
 <p><strong>把DAO的钱批给纯为套现而来的人，最后无非是拿到币就砸盘，把价格砸得更低，把社区信心彻底磨光。</strong></p>
-            <p><small>20 posts - 12 participants</small></p>
+            <p><small>22 posts - 12 participants</small></p>
             <p><a href="https://talk.nervos.org/t/dao/11476">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/dao/11476</link>
@@ -2777,7 +2799,7 @@ Timeline: 4 weeks from approval</p>
 <li>Type: the 2026 template lists developer tools and npm packages as project types, and asks a general tool to say so honestly: this is a developer tool for people writing CKB scripts.</li>
 <li>Not a mature product being promoted: the profiler exists, but the Action has never run outside my repositories. The grant is for that first step, and anything longer-term would go to the Community Fund DAO.</li>
 </ul>
-            <p><small>4 posts - 3 participants</small></p>
+            <p><small>5 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446</link>
@@ -3138,170 +3160,6 @@ Timeline: 4 weeks from approval</p>
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11441</guid>
           <source url="https://talk.nervos.org/t/rfc-448-arbitrary-multisig-who-is-building-the-hybrid-secp256k1-pq-root-script/11441.rss">RFC 448 (Arbitrary multisig): who is building the hybrid secp256k1 + PQ root script?</source>
-        </item>
-        <item>
-          <title>Spark Program | ed25519-ccc: Native CKB Accounts for Solana, Stellar and Sui Wallets</title>
-          <dc:creator><![CDATA[cyber]]></dc:creator>
-          <category>Spark Program</category>
-          <description><![CDATA[
-            <h1><a name="p-28130-ed25519-ccc-native-ckb-accounts-for-solana-stellar-and-sui-wallets-1" class="anchor" href="https://talk.nervos.org#p-28130-ed25519-ccc-native-ckb-accounts-for-solana-stellar-and-sui-wallets-1" aria-label="Heading link"></a>ed25519-ccc: Native CKB Accounts for Solana, Stellar and Sui Wallets</h1>
-<p><strong>Project:</strong> ed25519-ccc<br>
-<strong>Applicant:</strong> Charles Mbhele (<code>tx-cyber</code> on GitHub: <a href="https://github.com/tx-cyber" rel="noopener nofollow ugc">https://github.com/tx-cyber</a> )<br>
-<strong>Repository:</strong> <a href="https://github.com/tx-cyber/ed25519-ccc" rel="noopener nofollow ugc">https://github.com/tx-cyber/ed25519-ccc</a><br>
-<strong>Category:</strong> CKB Infrastructure / Wallet Reach &amp; CCC Signers<br>
-<strong>License:</strong> MIT<br>
-<strong>Funding requested:</strong> $560 USD equivalent in CKB (20% upfront upon approval, 80% across milestone deliveries)<br>
-<strong>Payout address:</strong> Will provide upon approval<br>
-<strong>Timeline:</strong> 4 weeks (weekly text progress updates posted on this thread)<br>
-<strong>Contact:</strong> Nervos Talk (<code>adegbonoadelookman@gmail.com</code>)</p>
-<hr>
-<h2><a name="p-28130-team-2" class="anchor" href="https://talk.nervos.org#p-28130-team-2" aria-label="Heading link"></a>Team</h2>
-<p>I am Charles Mbhele (<code>tx-cyber</code> on GitHub: <a href="https://github.com/tx-cyber" class="inline-onebox" rel="noopener nofollow ugc">tx-cyber (Cyber) · GitHub</a> ), a full-stack and blockchain developer based in Bloemfontein, South Africa working mostly with Rust and TypeScript. I have worked across Solana, Stellar/Soroban, Sui, Starknet and EVM. On CKB, I have written a few scripts in Rust (<code>ckb-std</code>) including the <code>ed25519-lock</code> contract, <code>ckb-testtool</code> suite and <code>@ckb-ccc/ed25519-signer</code> prototype in <a href="https://github.com/tx-cyber/ed25519-ccc" class="inline-onebox" rel="noopener nofollow ugc">GitHub - tx-cyber/ed25519-ccc · GitHub</a> .<br>
-<strong>Contact:</strong> Nervos Talk (<code>adegbonoadelookman@gmail.com</code>)</p>
-<hr>
-<h2><a name="p-28130-overview-3" class="anchor" href="https://talk.nervos.org#p-28130-overview-3" aria-label="Heading link"></a>Overview</h2>
-<p><code>ckb-devrel/ccc</code> already ships signers for EVM, BTC, Doge and Nostr, but it has no ed25519 signer for Solana (Phantom), Stellar (Freighter) or Sui wallets (<code>ckb-devrel/ccc #357</code>). <code>ed25519-ccc</code> lets users from Solana, Stellar and Sui connect through CCC, sign standard CKB transactions using their existing browser wallet’s <code>signMessage</code> prompt and hold or spend CKB and Spore cells with no CKB wallet install and no external relay server.</p>
-<hr>
-<h2><a name="p-28130-why-not-ckb-auth-or-omnilock-directly-4" class="anchor" href="https://talk.nervos.org#p-28130-why-not-ckb-auth-or-omnilock-directly-4" aria-label="Heading link"></a>Why Not <code>ckb-auth</code> or <code>Omnilock</code> Directly?</h2>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Component</th>
-<th>What Already Exists</th>
-<th>What Is Missing (What <code>ed25519-ccc</code> Solves)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong><code>ckb-auth</code></strong></td>
-<td>Documents Solana <code>signMessage</code> verification in C/Rust</td>
-<td>No Stellar SEP-53 (<code>sha256("Stellar Signed Message:\n" + hex)</code>), no Sui <code>PersonalMessage</code> (<code>blake2b([3, 0, 0, 64] + hex)</code>) and no <code>@ckb-ccc/core</code> signer</td>
-</tr>
-<tr>
-<td><strong><code>Omnilock</code></strong></td>
-<td>Supports CKB, EVM, BTC, Doge, Tron and EOS</td>
-<td>Does not expose Stellar SEP-53 or Sui <code>PersonalMessage</code> verification modes</td>
-</tr>
-<tr>
-<td><strong><code>ckb-devrel/ccc</code></strong></td>
-<td><code>SignerEvm</code>, <code>SignerBtc</code>, <code>SignerDoge</code>, <code>SignerNostr</code></td>
-<td>No <code>SignerSolana</code>, <code>SignerStellar</code> or <code>SignerSui</code> (<code>#357</code> open)</td>
-</tr>
-</tbody>
-</table>
-</div><p><code>ed25519-ccc</code> keeps zero external messaging servers: standard browser <code>signMessage</code> signs CKB’s <code>sighash_all</code> locally and submits straight to CKB RPC via <code>WitnessArgs.lock</code>.</p>
-<hr>
-<h2><a name="p-28130-current-state-vs-grant-scope-5" class="anchor" href="https://talk.nervos.org#p-28130-current-state-vs-grant-scope-5" aria-label="Heading link"></a>Current State vs Grant Scope</h2>
-<h3><a name="p-28130-already-built-and-verified-prototype-node-testnet-proofs-6" class="anchor" href="https://talk.nervos.org#p-28130-already-built-and-verified-prototype-node-testnet-proofs-6" aria-label="Heading link"></a>Already Built and Verified (Prototype &amp; Node Testnet Proofs)</h3>
-<ol>
-<li><strong><code>ed25519-lock</code> Rust Script (<code>contracts/ed25519-lock</code>, <code>82,088</code> bytes, <code>-C target-feature=-a</code>):</strong>
-<ul>
-<li>Deployed on Pudge Testnet (<code>deployments.testnet.json</code>): <code>0x8e5144bed23529f169813bb56eca02a6ff004f0c585c4b2b0b9b82bea56a0c93</code></li>
-<li><code>ckb-testtool</code> (<code>3/3</code> tests passing, including multi-input <code>GroupInput</code> and negative edge cases): Solana <code>1,989,435</code>, Stellar SEP-53 <code>1,991,965</code> and Sui PersonalMessage <code>1,977,593</code> cycles.</li>
-</ul>
-</li>
-<li><strong>Automated Node Pudge Testnet Spends (<code>proofs.testnet.json</code>):</strong>
-<ul>
-<li>Executed via <code>SignerEd25519PrivateKey</code> (<code>ts/src/node.ts</code>):
-<ul>
-<li>Solana (<code>0x00</code>): <code>0x9063cece4ba0d4473c5b59ab7bb9c7e2a2f9f1da5a4977c0ebfb1bb0c319b8f4</code></li>
-<li>Stellar SEP-53 (<code>0x01</code>): <code>0x36c9677d1a0b9713d14f4eb5f9f0d0f54cb02fe6579eddd55e6bab7e94271620</code></li>
-<li>Sui PersonalMessage (<code>0x02</code>): <code>0xf9a10976fc39db032647ca4b974d3d8103a52500f4284a3f02ec308ce61d784a</code></li>
-</ul>
-</li>
-</ul>
-</li>
-</ol>
-<h3><a name="p-28130-what-this-grant-funds-4-weeks-7" class="anchor" href="https://talk.nervos.org#p-28130-what-this-grant-funds-4-weeks-7" aria-label="Heading link"></a>What This Grant Funds (4 Weeks)</h3>
-<p>So far, only the Node test signer (<code>SignerEd25519PrivateKey</code>) has been executed on Pudge Testnet. The three browser extension providers (<code>SignerSolanaPhantom</code>, <code>SignerStellarFreighter</code>, <code>SignerSuiWallet</code>) have not yet been verified against live browser extensions in a hosted dApp. This grant funds finishing and verifying the full browser-to-CKB integration:</p>
-<ol>
-<li><strong>Week 1: Contract Hardening, <code>ckb-auth</code> Interop Benchmark &amp; Adversarial Tests</strong>
-<ul>
-<li>Redeploy hardened <code>ed25519-lock</code> (<code>WitnessArgs</code> 3-field header validation), benchmark <code>ed25519-lock</code> vs <code>ckb-auth</code> cycle/capacity cost in <code>BENCHMARKS.md</code> and expand <code>ckb-testtool</code> coverage for tampered outputs and malformed Molecule offsets.</li>
-</ul>
-</li>
-<li><strong>Week 2: Live Browser Extension Verification &amp; <code>@ckb-ccc/connector</code> Hooks</strong>
-<ul>
-<li>Test and harden <code>SignerSolanaPhantom</code>, <code>SignerStellarFreighter</code> (real Freighter SEP-53) and <code>SignerSuiWallet</code> (Wallet Standard <code>sui:signPersonalMessage</code>) against real browser extensions, including <code>signMessageRaw</code>, account-switch detection and clean disconnect handling.</li>
-</ul>
-</li>
-<li><strong>Week 3: Hosted Pudge Testnet Web Demo (Extension Connect → Mint Spore DOB)</strong>
-<ul>
-<li>Deploy a public HTTPS web app where a real Phantom, Freighter or Sui Wallet browser extension connects via CCC, receives Testnet CKB, mints a Spore DOB and transfers it on Pudge Testnet.</li>
-<li>Verifiable deliverable: 3 live Pudge Testnet Spore mint/transfer transaction hashes signed from real browser extensions.</li>
-</ul>
-</li>
-<li><strong>Week 4: Standalone npm Package, Upstream <code>ckb-devrel/ccc</code> PR &amp; Demo Video</strong>
-<ul>
-<li>Publish <code>@ckb-ccc/ed25519-signer</code> to npm so dApps can install it immediately, open a CI-passing upstream PR to <code>ckb-devrel/ccc</code> referencing <code>#357</code> (without blocking grant acceptance on external maintainer merge timing), record an unedited 2-minute browser walkthrough across Phantom, Freighter and Sui Wallet and publish the closing report.</li>
-</ul>
-</li>
-</ol>
-<hr>
-<h2><a name="p-28130-how-to-verify-8" class="anchor" href="https://talk.nervos.org#p-28130-how-to-verify-8" aria-label="Heading link"></a>How to Verify</h2>
-<pre data-code-wrap="bash"><code class="lang-bash">git clone https://github.com/tx-cyber/ed25519-ccc.git
-cd ed25519-ccc
-make test
-make lint
-cd ts &amp;&amp; npm install &amp;&amp; npm test
-</code></pre>
-<p>Inspect the deployed Pudge Testnet contract (<code>0x8e5144bed23529f169813bb56eca02a6ff004f0c585c4b2b0b9b82bea56a0c93</code>) and the three live spends in <code>proofs.testnet.json</code> on Pudge Testnet Explorer.</p>
-<hr>
-<h2><a name="p-28130-deliverable-milestones-560-total-9" class="anchor" href="https://talk.nervos.org#p-28130-deliverable-milestones-560-total-9" aria-label="Heading link"></a>Deliverable Milestones ($560 Total)</h2>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Stage</th>
-<th>Scope &amp; Deliverables</th>
-<th>Amount</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Upfront (20%)</strong></td>
-<td>Initial disbursement upon Spark approval (Pudge deployment &amp; demo hosting setup)</td>
-<td>$112</td>
-</tr>
-<tr>
-<td><strong>M1 (Week 1)</strong></td>
-<td>Hardened <code>ed25519-lock</code> Pudge redeploy, adversarial <code>ckb-testtool</code> suite &amp; <code>ckb-auth</code> cycle benchmark</td>
-<td>$112</td>
-</tr>
-<tr>
-<td><strong>M2 (Week 2)</strong></td>
-<td>Live-tested Phantom, Freighter &amp; Sui Wallet CCC signers (<code>signMessageRaw</code>, account-switch &amp; browser bundle)</td>
-<td>$128</td>
-</tr>
-<tr>
-<td><strong>M3 (Week 3)</strong></td>
-<td>Public HTTPS Pudge Testnet demo + 3 extension-signed Spore mint/transfer tx hashes on Explorer</td>
-<td>$112</td>
-</tr>
-<tr>
-<td><strong>M4 (Week 4)</strong></td>
-<td>Published npm package, CI-passing upstream <code>ckb-devrel/ccc</code> PR (<code>#357</code>), 2-minute demo video &amp; closing report</td>
-<td>$96</td>
-</tr>
-<tr>
-<td><strong>Total</strong></td>
-<td></td>
-<td><strong>$560</strong></td>
-</tr>
-</tbody>
-</table>
-</div>
-            <p><small>2 posts - 2 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/spark-program-ed25519-ccc-native-ckb-accounts-for-solana-stellar-and-sui-wallets/11437">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/spark-program-ed25519-ccc-native-ckb-accounts-for-solana-stellar-and-sui-wallets/11437</link>
-          <pubDate>Sun, 06 Dec 2026 09:52:17 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11437</guid>
-          <source url="https://talk.nervos.org/t/spark-program-ed25519-ccc-native-ckb-accounts-for-solana-stellar-and-sui-wallets/11437.rss">Spark Program | ed25519-ccc: Native CKB Accounts for Solana, Stellar and Sui Wallets</source>
         </item>
   </channel>
 </rss>
