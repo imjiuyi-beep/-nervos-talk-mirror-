@@ -5,8 +5,186 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Fri, 18 Dec 2026 18:19:55 +0000</lastBuildDate>
+      <lastBuildDate>Fri, 18 Dec 2026 23:21:57 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Vowd: refundable RSVP holds for free events, live on Fiber testnet and mainnet</title>
+          <dc:creator><![CDATA[AnasKaleem]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>Hi everyone,</p>
+<p>I’m Anas. Together with Arham Khan, I built <strong>Vowd</strong> for the Fiber Network Product Hackathon. Arham leads the Fiber and backend side, and I look after the product, outreach and growth. We wanted to share what we built, what we learned, and ask for your help with one thing at the end.</p>
+<h4><a name="p-28470-why-we-built-it-1" class="anchor" href="https://talk.nervos.org#p-28470-why-we-built-it-1" aria-label="Heading link"></a>Why we built it</h4>
+<p>Reading event reports on this forum, we kept seeing the same problem. The Kisumu CKB Builders Workshop had <a href="https://talk.nervos.org/t/11012">37 people walk in from 70 RSVPs</a>. The Kaze x CKB Unitour in Machakos planned for 70-100 and <a href="https://talk.nervos.org/t/10736/33">180 showed up</a>. And when the Spark committee reviewed a meetup in Thika, the attendance evidence was <a href="https://talk.nervos.org/t/10807">mostly photos and videos</a>.</p>
+<p>Free RSVPs are easy to give and easy to break. Organisers end up guessing, and food, rooms and grant budgets get planned on that guess.</p>
+<h4><a name="p-28470-what-vowd-does-2" class="anchor" href="https://talk.nervos.org#p-28470-what-vowd-does-2" aria-label="Heading link"></a>What Vowd does</h4>
+<p>A guest reserves a free seat by holding a small refundable bond:</p>
+<ol>
+<li><strong>Reserve:</strong> open the event link, enter a name and email, and tap Reserve. One passkey prompt starts a Fiber node inside the page, with no wallet app, no seed phrase and no faucet.</li>
+<li><strong>Hold:</strong> the bond is locked as a <strong>Fiber hold invoice</strong> from the guest’s own channel. Nothing is paid; it’s held.</li>
+<li><strong>Check in:</strong> the host scans the guest’s QR code at the door on any phone. The hold is cancelled instantly: nothing moves, and the fee is 0.</li>
+<li><strong>No-show:</strong> only if a guest doesn’t come is their hold settled to the host, after the event ends plus a grace period.</li>
+<li><strong>Can’t come?</strong> Release the seat for free before the cutoff, and it goes to the next person on the waitlist.</li>
+</ol>
+<p>The host gets a headcount they can plan around and a signed, hash-chained attendance log that anyone can verify. That’s much easier to put in front of a grant committee than photos.</p>
+<h4><a name="p-28470-why-fiber-3" class="anchor" href="https://talk.nervos.org#p-28470-why-fiber-3" aria-label="Heading link"></a>Why Fiber</h4>
+<p>This only works because of Fiber’s hold invoices. The money never leaves the guest’s channel unless the outcome says it should, and check-in is a cancelled payment rather than a refund. With cards or a smart-contract deposit, you need custody, fees and a refund step. With Fiber, showing up costs nothing at all.</p>
+<h4><a name="p-28470-whats-live-4" class="anchor" href="https://talk.nervos.org#p-28470-whats-live-4" aria-label="Heading link"></a>What’s live</h4>
+<ul>
+<li><strong>Testnet, open to anyone:</strong> <a href="https://vowd.online" rel="noopener nofollow ugc">https://vowd.online</a></li>
+<li><strong>Mainnet, with real CKB:</strong> <a href="https://mainnet.vowd.online" rel="noopener nofollow ugc">https://mainnet.vowd.online</a>. It’s invite only for now, with small bonds while we onboard hosts.</li>
+</ul>
+<p>Hosts can also set:</p>
+<ul>
+<li>minimum turnout, and doors that close with a late-arrival share;</li>
+<li>guest approvals, and trusted guests who skip the bond;</li>
+<li>kept bonds sent to a charity’s node;</li>
+<li>stablecoin bonds;</li>
+<li>attendance badges minted as Spores;</li>
+<li>Luma sync and recurring events.</li>
+</ul>
+<p>On the safety side:</p>
+<ul>
+<li>a watchtower guards guest channels while the page is closed;</li>
+<li>if a guest clears their browser, the same passkey restores the same wallet and the money comes back;</li>
+<li>every hold is resolved before Fiber’s own deadline.</li>
+</ul>
+<h4><a name="p-28470-things-we-learned-about-fiber-along-the-way-5" class="anchor" href="https://talk.nervos.org#p-28470-things-we-learned-about-fiber-along-the-way-5" aria-label="Heading link"></a>Things we learned about Fiber along the way</h4>
+<p>A few practical notes for other builders:</p>
+<ul>
+<li><strong>Trampoline flag:</strong> hold invoices on a receiving node need <code>allow_trampoline_routing: true</code>, or fnn rejects the payer’s hop hint.</li>
+<li><strong>Private channels:</strong> <code>update_channel</code> refuses them, so set the fee and <code>tlc_expiry_delta</code> when you call <code>open_channel</code>.</li>
+<li><strong>Settling offline:</strong> a successful <code>settle_invoice</code> is final even if the invoice still reads <code>Received</code> while the payer is offline.</li>
+<li><strong>Restarts:</strong> hold-invoice crash recovery isn’t merged upstream yet, so never restart a node while holds are live.</li>
+</ul>
+<p>We’ve written up more of these in the repo’s README and SECURITY.md if they’re useful.</p>
+<h4><a name="p-28470-try-it-in-5-minutes-6" class="anchor" href="https://talk.nervos.org#p-28470-try-it-in-5-minutes-6" aria-label="Heading link"></a>Try it in 5 minutes</h4>
+<ol>
+<li>Open the always-open judge event: <a href="https://vowd.online/e/judge-demo" class="inline-onebox" rel="noopener nofollow ugc">Vowd judge session (always open) · Vowd</a> (desktop Chrome).</li>
+<li>Reserve and approve the passkey. The wallet sets itself up in about 2-3 minutes the first time.</li>
+<li>Get the venue code from <a href="https://vowd.online/door/self/judge-demo" class="inline-onebox" rel="noopener nofollow ugc">Self check-in · Vowd</a> , enter it on your ticket, and watch the hold release.</li>
+</ol>
+<h4><a name="p-28470-honest-limits-7" class="anchor" href="https://talk.nervos.org#p-28470-honest-limits-7" aria-label="Heading link"></a>Honest limits</h4>
+<ul>
+<li><strong>Testnet money:</strong> testnet bonds use test CKB from our treasury, so they can’t show real deterrence. That’s what the mainnet pilots are for.</li>
+<li><strong>Devices:</strong> desktop Chrome is the tested path. Real phones and real passkey providers are next on our list.</li>
+<li><strong>Mainnet limits:</strong> mainnet is capped and invite only while the first hosts run their events.</li>
+</ul>
+<h4><a name="p-28470-how-you-can-help-8" class="anchor" href="https://talk.nervos.org#p-28470-how-you-can-help-8" aria-label="Heading link"></a>How you can help</h4>
+<p><strong>If you run free meetups, workshops, campus sessions or community calls,</strong> we’d love to run a bonded lane at your next one. It’s free, we set it up and run it with you, and you get a firm headcount and a signed attendance log you can attach to a grant or sponsor report. We’re starting on testnet, then moving willing hosts to mainnet.</p>
+<p>DM me, or find us at <a href="https://x.com/UseVowd" rel="noopener nofollow ugc">x.com/UseVowd</a>.</p>
+<p>Feedback of any kind is welcome, especially from organisers who’ve dealt with no-shows. We’d love to hear how you handle them today.</p>
+<p>Thanks for reading <img src="https://talk.nervos.org/images/emoji/apple/folded_hands.png?v=15" title=":folded_hands:" class="emoji" alt=":folded_hands:" loading="lazy" width="20" height="20"><br>
+Anas &amp; Arham, Vowd</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/vowd-refundable-rsvp-holds-for-free-events-live-on-fiber-testnet-and-mainnet/11512">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/vowd-refundable-rsvp-holds-for-free-events-live-on-fiber-testnet-and-mainnet/11512</link>
+          <pubDate>Fri, 18 Dec 2026 23:21:57 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11512</guid>
+          <source url="https://talk.nervos.org/t/vowd-refundable-rsvp-holds-for-free-events-live-on-fiber-testnet-and-mainnet/11512.rss">Vowd: refundable RSVP holds for free events, live on Fiber testnet and mainnet</source>
+        </item>
+        <item>
+          <title>Proba | Get Paid to Test Apps, or Get Real Testers for Yours | Live on CKB Mainnet / 按步骤付费的真人测试平台，现已上线 CKB 主网</title>
+          <dc:creator><![CDATA[Emad_Qureshi]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>Hi everyone, I’m Emad. My team and I (Ibrahim and Seher) just submitted Proba to the Show Me the Use Case hackathon, and I wanted to share it properly here, since this community is pretty much where the idea came from.</p>
+<p>If you’ve spent any time in the builder chats, you’ve seen it: “can a few people try my app?” A few people say yes, maybe one actually opens it, and nobody gets paid for their time. Outside crypto it’s the same problem with a deadline attached: a new Google Play developer needs 12 testers for 14 days before they can publish, and most of them end up buying a pack of testers who install and never open the app.</p>
+<p>So we built Proba. A builder lists the steps they want tested, testers complete them with a recording or a payment proof, and every step the builder approves is paid out in about a second over Fiber. No PayPal, no two-week wait, no minimum payout. It’s live on CKB mainnet today.</p>
+<p><strong>If you want to test apps and get paid</strong></p>
+<ul>
+<li>Join with a passkey. No wallet to install, no seed phrase, no faucet. Your wallet is a Fiber node running in your own browser.</li>
+<li>Pick a step (record your first run, make a payment inside the app, report a bug), complete it, and submit.</li>
+<li>Every step the builder approves pays you within seconds.</li>
+<li>Try an open campaign now (20 places, testnet): <a href="https://testnet.proba.fyi/c/proba-sample-shop-first-4h4fk" class="inline-onebox" rel="noopener nofollow ugc">Proba: pay testers per verified step</a></li>
+<li>Or with real CKB (2 places, mainnet): <a href="https://proba.fyi/c/proba-sample-shop-first-d4pca" class="inline-onebox" rel="noopener nofollow ugc">Proba: pay testers per verified step</a></li>
+</ul>
+<p><strong>If you’re building something and want real testers</strong></p>
+<ul>
+<li>Set up a campaign in about two minutes: choose a template, write your steps, and set what each one pays.</li>
+<li>Your budget stays locked in your own wallet. You only pay for the steps you approve, and anything unused comes back to you.</li>
+<li>Every paid step comes with a recording, a payment proof or a reproducible bug, plus a public report you can drop into a grant or milestone update.</li>
+<li>Your first round on testnet is free: <a href="https://testnet.proba.fyi" rel="noopener nofollow ugc">https://testnet.proba.fyi</a> (choose “I build apps”)</li>
+</ul>
+<p><strong>Building on CKB or Fiber? It fits especially well.</strong> Point a campaign at your dApp, wallet or Fiber app, and add steps like “complete onboarding”, “make a payment in the app” or “open a channel and send a transfer”. When your app accepts Fiber payments, testers pay your app’s own invoice from their Proba wallet, and the payment proof verifies the step by itself, with no manual checking. It’s a quick way to get real people through your on-chain flows, with receipts you can show in a Spark, DAO or hackathon milestone report.</p>
+<p>One rule we don’t bend: no step can ever pay for a rating, a review or a public install. Only real people genuinely using your app.</p>
+<p><strong>What we’re working on next</strong></p>
+<ul>
+<li>Stablecoin payouts, once a stablecoin is live on Fiber mainnet.</li>
+<li>Payouts that reach testers even when their browser is closed (a hosted LSP).</li>
+<li>Tester reputation, so builders can find testers with a proven record.</li>
+<li>Support for Google Play’s 12-tester requirement and TestFlight, so mobile developers can run their closed tests here.</li>
+<li>Better Windows support for passkey sign-up. We’re testing it right now, so if anything breaks for you, tell us.</li>
+</ul>
+<p><strong>Links</strong></p>
+<ul>
+<li>Website: <a href="https://proba.fyi" rel="noopener nofollow ugc">https://proba.fyi</a></li>
+<li>Updates: <a href="https://x.com/TryProba" rel="noopener nofollow ugc">https://x.com/TryProba</a></li>
+</ul>
+<p>If you’re building something and want testers, or you just want to try testing for a bit, reply here or message <span class="mention">@Thecorgod</span> or <span class="mention">@SeherArtpixil</span> on Telegram. We’ll help you set up your first round. Honest feedback is very welcome too, that’s the whole point of the thing.</p>
+<p>With Love!, Emad.</p>
+<hr>
+<p>大家好，我是 Emad。我们团队刚刚把 Proba 提交到了 Show Me the Use Case 黑客松。</p>
+<p>Proba 是一个按步骤付费的真人测试平台：开发者列出想要测试的步骤，测试者完成后提交录屏或支付证明。开发者每批准一个步骤，测试者大约一秒内就能通过 Fiber 收到报酬。不用 PayPal，不用等两周，也没有最低提现金额。目前已上线 CKB 主网。</p>
+<ul>
+<li><strong>想做测试赚报酬</strong>：使用通行密钥（passkey）加入即可，无需安装钱包，也不需要助记词。现在就可以试试： <a href="https://testnet.proba.fyi/c/proba-sample-shop-first-4h4fk" class="inline-onebox" rel="noopener nofollow ugc">Proba: pay testers per verified step</a></li>
+<li><strong>想找真实的测试者</strong>：两分钟即可创建测试活动，自行设定每个步骤的报酬，只为你批准的步骤付费。首轮在测试网上免费：<a href="https://testnet.proba.fyi" rel="noopener nofollow ugc">https://testnet.proba.fyi</a></li>
+<li><strong>特别适合 CKB 和 Fiber 项目</strong>：可以让测试者完成注册、在应用内付款、开通通道并转账等链上操作。如果你的应用接受 Fiber 付款，测试者会直接支付你的应用开出的发票，支付证明会自动验证该步骤。这些记录也可以用在 Spark、DAO 或黑客松的里程碑报告中。</li>
+</ul>
+<p>欢迎在下方回复，或通过 Telegram 联系 <span class="mention">@Thecorgod</span> 和 <span class="mention">@SeherArtpixil</span>。</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/proba-get-paid-to-test-apps-or-get-real-testers-for-yours-live-on-ckb-mainnet-ckb/11510">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/proba-get-paid-to-test-apps-or-get-real-testers-for-yours-live-on-ckb-mainnet-ckb/11510</link>
+          <pubDate>Fri, 18 Dec 2026 22:27:12 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11510</guid>
+          <source url="https://talk.nervos.org/t/proba-get-paid-to-test-apps-or-get-real-testers-for-yours-live-on-ckb-mainnet-ckb/11510.rss">Proba | Get Paid to Test Apps, or Get Real Testers for Yours | Live on CKB Mainnet / 按步骤付费的真人测试平台，现已上线 CKB 主网</source>
+        </item>
+        <item>
+          <title>Swiftlet — Send CKB by chat, even when the recipient is offline</title>
+          <dc:creator><![CDATA[RikoKurnia]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>GM Nervos! <img src="https://talk.nervos.org/images/emoji/apple/waving_hand.png?v=15" title=":waving_hand:" class="emoji" alt=":waving_hand:" loading="lazy" width="20" height="20"></p>
+<p><strong>You owe Maya 100 CKB for a design bounty. She’s asleep, and all you have is her Telegram handle. How do you pay her?</strong></p>
+<p>I built <strong>Swiftlet</strong> for the Fiber Network Product Hackathon so you can leave a payment in the same conversation where the work happened. You can pay an invoice, send CKB to a saved contact, or share a private claim link, all through one AI chat.</p>
+<p><a href="https://youtu.be/bVH73y9o3b4" rel="noopener nofollow ugc">Watch the 2-minute demo</a> · <a href="https://swiftlet.vercel.app/app" rel="noopener nofollow ugc">Try the web app</a> · <a href="https://github.com/rikokurnia/swiftlet" rel="noopener nofollow ugc">GitHub</a></p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/1/187bed542459475ab082ecb66e0e1b9c8c610692.jpeg" data-download-href="https://talk.nervos.org/uploads/default/187bed542459475ab082ecb66e0e1b9c8c610692" title="Swiftlet overview and three ways to pay"><img src="https://talk.nervos.org/uploads/default/optimized/2X/1/187bed542459475ab082ecb66e0e1b9c8c610692_2_690x388.jpeg" alt="Swiftlet overview and three ways to pay" data-base62-sha1="3uAYfBWGSwmaO2kwfFIftD4xAJ4" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/1/187bed542459475ab082ecb66e0e1b9c8c610692_2_690x388.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/1/187bed542459475ab082ecb66e0e1b9c8c610692_2_1035x582.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/1/187bed542459475ab082ecb66e0e1b9c8c610692_2_1380x776.jpeg 2x" data-dominant-color="163A5C"></a></div><p></p>
+<h2><a name="p-28461-how-id-pay-maya-1" class="anchor" href="https://talk.nervos.org#p-28461-how-id-pay-maya-1" aria-label="Heading link"></a>How I’d pay Maya</h2>
+<p>I’d open Swiftlet’s Chrome side panel beside Telegram and type in my own language:</p>
+<blockquote>
+<p>Create a 100 CKB claim link for Maya. Give her 24 hours.</p>
+</blockquote>
+<p>The AI prepares a review card. I check the amount, route and expiry, then confirm. Only then does Swiftlet reserve the CKB. I paste the link into Maya’s private chat. <strong>Anyone with the link can redeem it</strong>, so I keep it out of the group chat.</p>
+<p>When Maya wakes up, she can claim on her phone using a CKB address or a Fiber invoice. She doesn’t need the extension or a Swiftlet account.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/9/9c252869259f56d12fd7f2f929186bf11c58a028.jpeg" data-download-href="https://talk.nervos.org/uploads/default/9c252869259f56d12fd7f2f929186bf11c58a028" title="From a chat request to a confirmed payment or claim link"><img src="https://talk.nervos.org/uploads/default/optimized/2X/9/9c252869259f56d12fd7f2f929186bf11c58a028_2_690x388.jpeg" alt="From a chat request to a confirmed payment or claim link" data-base62-sha1="mhk5VYbdsaJPuVmfxGxR3fCcN4c" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/9/9c252869259f56d12fd7f2f929186bf11c58a028_2_690x388.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/9/9c252869259f56d12fd7f2f929186bf11c58a028_2_1035x582.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/9/9c252869259f56d12fd7f2f929186bf11c58a028_2_1380x776.jpeg 2x" data-dominant-color="173C5C"></a></div><p></p>
+<h2><a name="p-28461-why-fiber-2" class="anchor" href="https://talk.nervos.org#p-28461-why-fiber-2" aria-label="Heading link"></a>Why Fiber?</h2>
+<p><a href="https://talk.nervos.org/t/dular-what-mobile-money-users-taught-us-building-on-fiber/10717">Dular’s field test</a> put numbers to a familiar frustration. Of 23 respondents, 19 said they’d use Dular again, yet <strong>reliability scored lowest at 3.39/5</strong>. The team described repeated delays when recipients were offline and users being told to keep their wallets open.</p>
+<p><strong>What if the payment could wait for Maya?</strong></p>
+<p>A direct Fiber payment needs a route to the receiver. With <strong>Fiber Hold Invoices</strong>, Swiftlet reserves the CKB between its two nodes until Maya claims it. If the link expires or I cancel it before she claims, the funds unlock.</p>
+<p>For an on-chain claim, Swiftlet’s relay waits for the CKB transaction to commit before settling the hold. That’s how Maya can receive CKB without opening a Fiber channel.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/e/e6446787ab15395cdaf842546fdc7628a4d2856f.jpeg" data-download-href="https://talk.nervos.org/uploads/default/e6446787ab15395cdaf842546fdc7628a4d2856f" title="How Swiftlet connects the AI chat, Fiber nodes and CKB Layer 1"><img src="https://talk.nervos.org/uploads/default/optimized/2X/e/e6446787ab15395cdaf842546fdc7628a4d2856f_2_690x388.jpeg" alt="How Swiftlet connects the AI chat, Fiber nodes and CKB Layer 1" data-base62-sha1="wR2nbAT1gMID3FN9QkVphD3IHRZ" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/e/e6446787ab15395cdaf842546fdc7628a4d2856f_2_690x388.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/e/e6446787ab15395cdaf842546fdc7628a4d2856f_2_1035x582.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/e/e6446787ab15395cdaf842546fdc7628a4d2856f_2_1380x776.jpeg 2x" data-dominant-color="CBDAE8"></a></div><p></p>
+<p>On <strong>Pudge testnet</strong>, a 3 CKB invoice settled over Fiber in <strong>56 ms</strong> in one run. I also tested a <a href="https://pudge.explorer.nervos.org/transaction/0xf262169e72f3583ccbe8a7ad8cc8722167b1462f8ecac1364fa6faadf7f9e8aa" rel="noopener nofollow ugc">100 CKB on-chain claim</a> and cancelled an unclaimed link with <strong>zero Fiber fees</strong>.</p>
+<p>The demo uses a shared testnet vault and a Swiftlet-operated relay. You can <a href="https://swiftlet.vercel.app/Swiftlet.zip" rel="noopener nofollow ugc">try the Chrome extension</a> or <a href="https://swiftlet.vercel.app/guide" rel="noopener nofollow ugc">follow the browser walkthrough</a> without funding a wallet.</p>
+<p><strong>If you run community bounties, what would you want to see on the review card before confirming a payout?</strong> I’d love to hear how you handle this today.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/swiftlet-send-ckb-by-chat-even-when-the-recipient-is-offline/11509">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/swiftlet-send-ckb-by-chat-even-when-the-recipient-is-offline/11509</link>
+          <pubDate>Fri, 18 Dec 2026 22:19:57 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11509</guid>
+          <source url="https://talk.nervos.org/t/swiftlet-send-ckb-by-chat-even-when-the-recipient-is-offline/11509.rss">Swiftlet — Send CKB by chat, even when the recipient is offline</source>
+        </item>
         <item>
           <title>Try Packet: lucky money for group chats on Fiber (testnet)</title>
           <dc:creator><![CDATA[Soham_Juneja]]></dc:creator>
@@ -163,7 +341,7 @@ How it works, including what’s custodial: <a href="https://packetfi.indiasouth
 <li><strong>Cheating while offline.</strong> With the app killed, the counterparty broadcast a revoked state. The watchtower published the penalty transaction four blocks later and swept the full channel (1,249.99 CKB, including the peer’s side) to the phone’s address before the app was reopened.</li>
 </ul>
 <p>If you have an arm64 Android phone, install it and tell me what breaks and what sync times you get. Reviews of <a href="https://github.com/nervosnetwork/fiber/pull/1766" rel="noopener nofollow ugc">#1766</a> and <a href="https://github.com/chukwuma619/fiber-ffi" rel="noopener nofollow ugc">fiber-ffi</a> are very welcome too.</p>
-            <p><small>1 post - 1 participant</small></p>
+            <p><small>2 posts - 1 participant</small></p>
             <p><a href="https://talk.nervos.org/t/fiber-studio-mobile-a-non-custodial-fiber-wallet-on-android-testnet-poc/11496">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/fiber-studio-mobile-a-non-custodial-fiber-wallet-on-android-testnet-poc/11496</link>
@@ -312,7 +490,7 @@ How it works, including what’s custodial: <a href="https://packetfi.indiasouth
 <li>Specific meta-governance parameter values</li>
 </ul>
 <p>I look forward to hearing your views, including disagreements. <img src="https://talk.nervos.org/images/emoji/apple/ear.png?v=15" title=":ear:" class="emoji" alt=":ear:" loading="lazy" width="20" height="20"></p>
-            <p><small>6 posts - 3 participants</small></p>
+            <p><small>18 posts - 5 participants</small></p>
             <p><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489</link>
@@ -3037,129 +3215,6 @@ Timeline: 4 weeks from approval</p>
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11445</guid>
           <source url="https://talk.nervos.org/t/builder-story-no-01-ideas-cast-adrift-arthur-and-the-search-for-open-systems-arthur/11445.rss">Builder Story No. 01-Ideas Cast Adrift: Arthur and the search for open systems | 把想法装进漂流瓶：Arthur 与开放系统的探索</source>
-        </item>
-        <item>
-          <title>Does an AI app builder make sense for a small personal project?</title>
-          <dc:creator><![CDATA[sarahdavis]]></dc:creator>
-          <category>General</category>
-          <description><![CDATA[
-            <p>I want to build a simple personal app for tracking my hobby stuff, nothing fancy, just a few screens and some saved data. I have no real coding background, so the idea of describing it in plain language and getting a working app is appealing. What I can’t work out is whether these AI app builders actually let you keep and change the code afterward, or if you end up locked into whatever they generate. I also don’t know what the pricing usually looks like once a free tier runs out, since it would only be me using it. I’d like to host it myself eventually rather than depend on the tool forever. If you’ve used something like this for a small personal app, how did it hold up when you wanted to edit things later, and was the cost reasonable for a single user?</p>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/does-an-ai-app-builder-make-sense-for-a-small-personal-project/11444">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/does-an-ai-app-builder-make-sense-for-a-small-personal-project/11444</link>
-          <pubDate>Mon, 07 Dec 2026 08:16:57 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11444</guid>
-          <source url="https://talk.nervos.org/t/does-an-ai-app-builder-make-sense-for-a-small-personal-project/11444.rss">Does an AI app builder make sense for a small personal project?</source>
-        </item>
-        <item>
-          <title>Builder Story: stories of the people building what comes next</title>
-          <dc:creator><![CDATA[yixiu.ckbfans.bit]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/3/3c860710c939be5f20cd61431e471856d52a616f.png" data-download-href="https://talk.nervos.org/uploads/default/3c860710c939be5f20cd61431e471856d52a616f" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/3/3c860710c939be5f20cd61431e471856d52a616f_2_690x230.png" alt="image" data-base62-sha1="8DpNFb9Eahm8o3ZPnbrx9peFzUr" width="690" height="230" srcset="https://talk.nervos.org/uploads/default/optimized/2X/3/3c860710c939be5f20cd61431e471856d52a616f_2_690x230.png, https://talk.nervos.org/uploads/default/optimized/2X/3/3c860710c939be5f20cd61431e471856d52a616f_2_1035x345.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/3/3c860710c939be5f20cd61431e471856d52a616f_2_1380x460.png 2x" data-dominant-color="EDD9CE"></a></div><p></p>
-<p><img src="https://talk.nervos.org/images/emoji/apple/backhand_index_pointing_right.png?v=15" title=":backhand_index_pointing_right:" class="emoji" alt=":backhand_index_pointing_right:" loading="lazy" width="20" height="20"> <a href="https://talk.nervos.org/t/builder-story-stories-of-the-people-building-what-comes-next/11443/2">中文介绍</a></p>
-<p>Behind every technology are people with ideas, questions, challenges, and stories worth telling.</p>
-<p><strong>Builder Story</strong> is a storytelling series by the CKB community, featuring the people who build, explore, and push the boundaries of technology.</p>
-<p>We go beyond project introductions and technical achievements. We explore the journeys behind the work: what inspires builders, the problems they choose to solve, the ideas that shape their decisions, and the lessons they discover along the way. From open systems and blockchain infrastructure to applications, tools, and entirely new experiments, every story offers a glimpse into the minds of those shaping what comes next.</p>
-<p>We believe great ideas deserve to be shared, and meaningful work deserves to be seen. <strong>Because today’s stories may inspire tomorrow’s builders.</strong></p>
-<p><strong>Build. Explore. Share.</strong></p>
-<h2><a name="p-28146-how-it-is-published-1" class="anchor" href="https://talk.nervos.org#p-28146-how-it-is-published-1" aria-label="Heading link"></a>How it is published</h2>
-<ul>
-<li>Publishing will be slow at first; <strong>we are aiming for one story every two weeks</strong>. First published in the Builder Story section of CKBdapps: <a href="https://ckbdapps.com/en/stories">ckbdapps.com/en/stories</a></li>
-<li>Each story is mirrored here so you can comment, ask questions and talk with the builder directly</li>
-<li>Stories are bilingual (English and Chinese), reviewed and approved by the builder before publication</li>
-</ul>
-<h2><a name="p-28146-be-the-next-builder-2" class="anchor" href="https://talk.nervos.org#p-28146-be-the-next-builder-2" aria-label="Heading link"></a>Be the next builder</h2>
-<p>If you are building on CKB — a product, a protocol, a tool, an experiment — we would love to hear your story. <a href="https://talk.nervos.org/new-message?username=yixiu.ckbfans.bit&amp;title=My+Builder+Story">Message Yixiu, the host, on Nervos Talk</a>; we reply within a week.</p>
-<h2><a name="p-28146-published-stories-3" class="anchor" href="https://talk.nervos.org#p-28146-published-stories-3" aria-label="Heading link"></a>Published stories</h2>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>No.</th>
-<th>Story</th>
-<th>Builder</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>No. 01</td>
-<td><a href="https://talk.nervos.org/t/ideas-cast-adrift-arthur-and-the-search-for-open-systems-arthur/11445">Ideas Cast Adrift: Arthur and the search for open systems</a></td>
-<td><a class="mention" href="https://talk.nervos.org/u/arthurzhang">@ArthurZhang</a></td>
-</tr>
-</tbody>
-</table>
-</div><p><em>This table is updated as new stories come out.</em></p>
-            <p><small>4 posts - 2 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/builder-story-stories-of-the-people-building-what-comes-next/11443">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/builder-story-stories-of-the-people-building-what-comes-next/11443</link>
-          <pubDate>Mon, 07 Dec 2026 08:13:58 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11443</guid>
-          <source url="https://talk.nervos.org/t/builder-story-stories-of-the-people-building-what-comes-next/11443.rss">Builder Story: stories of the people building what comes next</source>
-        </item>
-        <item>
-          <title>RFC 448 (Arbitrary multisig): who is building the hybrid secp256k1 + PQ root script?</title>
-          <dc:creator><![CDATA[ebubedev]]></dc:creator>
-          <category>User Support</category>
-          <description><![CDATA[
-            <p>Hi all, I’m Ebube, a developer building on CKB and Fiber.</p>
-<p><a class="mention" href="https://talk.nervos.org/u/janx">@janx</a>’s post in the Q-Day thread asks for a general multisig lock that can combine secp256k1 with post-quantum locks:</p>
-<aside class="quote no-group" data-username="janx" data-post="12" data-topic="11384">
-<div class="title">
-<div class="quote-controls"></div>
-<img alt="" width="24" height="24" src="https://talk.nervos.org/letter_avatar_proxy/v4/letter/j/b9bd4f/48.png" class="avatar"><a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/12">Q-Day: A Worst-Case Analysis of Crypto Agility</a></div>
-<blockquote>
-<p>Any PQC lock is new code, and users can’t fully trust it on day one. That hesitation is (I guess) what keeps assets from moving. PQC algorithms will also keep changing for the foreseeable future, so more PQC locks will keep appearing, and each one faces the same <strong>trust cold start</strong>.</p>
-</blockquote>
-</aside>
-<aside class="quote no-group" data-username="janx" data-post="12" data-topic="11384">
-<div class="title">
-<div class="quote-controls"></div>
-<img alt="" width="24" height="24" src="https://talk.nervos.org/letter_avatar_proxy/v4/letter/j/b9bd4f/48.png" class="avatar"><a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/12">Q-Day: A Worst-Case Analysis of Crypto Agility</a></div>
-<blockquote>
-<p>Later the pairing can shift to PQ + PQ across two families. A general multisig lock can hold either, which is the reason to build that rather than hard-code one hybrid.</p>
-</blockquote>
-</aside>
-<p>That post also describes 2-of-2 secp256k1 + SPHINCS+, where funds are at risk only if both fail. I want to find out what already exists and what is still missing before anyone writes code. Everything below comes from the repos and RFCs linked here, as of Dec 6, 2026.</p>
-<p><strong>What exists</strong></p>
-<ul>
-<li><a href="https://github.com/nervosnetwork/rfcs/pull/448" rel="noopener nofollow ugc">RFC PR 448, “Arbitrary multisig”</a> by Xuejie Xiao (listed as RFC 56, status Proposal, PR still open). It describes a root script that runs the multisig flow and calls leaf scripts that only verify signatures. ALGO_ID 0–14 map to ckb-auth, 48–59 to FIPS 205 (SPHINCS+), 60–62 are reserved for FIPS 204, and 63 spawns a custom leaf script. Its own example is a 2-of-2 SPHINCS+ + secp256k1 setup. So the hybrid design is already written down. It composes signature-verifying leaf scripts, not arbitrary locks.</li>
-<li><a href="https://github.com/nervosnetwork/rfcs/pull/446" rel="noopener nofollow ugc">RFC PR 446, CKB_TX_MESSAGE_ALL</a> (RFC 55, Proposal, PR open), the signing message the SPHINCS+ lock uses.</li>
-<li>The <a href="https://github.com/nervosnetwork/quantum-resistant-lock-script" rel="noopener nofollow ugc">mainnet SPHINCS+ lock</a> is a root script with 12 SPHINCS+ leaf scripts. It is multisig by design and can mix SPHINCS+ parameter sets using spawn. It accepts only param IDs 48–59, so it can’t include a secp256k1 key or an external leaf.</li>
-<li><a href="https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0042-omnilock/0042-omnilock.md" rel="noopener nofollow ugc">Omnilock</a> can delegate to one other authenticator (auth flags 0xFC owner lock, 0xFD exec, 0xFE dynamic linking). It does not require two different schemes together with a threshold.</li>
-<li><a class="mention" href="https://talk.nervos.org/u/jm9k">@jm9k</a>’s drill lock requires two post-quantum signatures, <a href="https://github.com/jordanmack/ckb-hybrid-pq-lock" rel="noopener nofollow ugc">HAETAE-5 and QR-UOV</a>, both valid. It is a testnet demo, not audited, and the pair is fixed.</li>
-</ul>
-<p><strong>What I could not find</strong> (GitHub search and RFC PR comments; I can’t rule out private work)</p>
-<ul>
-<li>A root script for RFC 448 that accepts secp256k1 (ALGO_ID 0–14) or ID 63.</li>
-<li>A secp256k1 leaf script that speaks RFC 448’s root-and-leaf protocol. ckb-auth has a spawn mode, but I did not find that protocol in it.</li>
-</ul>
-<p><strong>Questions</strong></p>
-<ol>
-<li><a class="mention" href="https://talk.nervos.org/u/xxuejie">@xxuejie</a>, <a class="mention" href="https://talk.nervos.org/u/xjd">@xjd</a>: is Cryptape already building a root script that supports ID 0–14 and 63? If so, how can the community help (test vectors, review, wallet integration)? If not, would a community reference implementation be welcome, and should the first target be a testnet 2-of-2 secp256k1 + SPHINCS+ lock?</li>
-<li>For secp256k1, should the leaf be a new script, or should ckb-auth gain support for the RFC 448 protocol?</li>
-<li>Budget: the default tx-pool limit is 70M cycles per transaction. By my own arithmetic from the lock README (not measured), three SPHINCS+ sha2-256s verifications are about 77M cycles. A hybrid with one SPHINCS+ signature at the smaller parameter sets looks comfortable. Does that match your numbers?</li>
-<li><a class="mention" href="https://talk.nervos.org/u/janx">@janx</a>’s toolchain question, whether one wallet can derive both keys from one seed, is open. Quantum Purse and other wallets derive keys differently today. Is a shared derivation scheme worth specifying?</li>
-</ol>
-<p>I’m happy to write conformance vectors for RFC 448 and a testnet prototype if that helps, but I don’t want to duplicate work that is already under way. Corrections to anything above are very welcome.</p>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/rfc-448-arbitrary-multisig-who-is-building-the-hybrid-secp256k1-pq-root-script/11441">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/rfc-448-arbitrary-multisig-who-is-building-the-hybrid-secp256k1-pq-root-script/11441</link>
-          <pubDate>Sun, 06 Dec 2026 19:53:41 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11441</guid>
-          <source url="https://talk.nervos.org/t/rfc-448-arbitrary-multisig-who-is-building-the-hybrid-secp256k1-pq-root-script/11441.rss">RFC 448 (Arbitrary multisig): who is building the hybrid secp256k1 + PQ root script?</source>
         </item>
   </channel>
 </rss>
