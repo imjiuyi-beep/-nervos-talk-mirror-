@@ -5,8 +5,389 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Sun, 20 Dec 2026 01:15:44 +0000</lastBuildDate>
+      <lastBuildDate>Sun, 20 Dec 2026 12:43:53 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>[DIS] Rypto — CKB Content &amp; Advocacy Campaign (Phase 2)</title>
+          <dc:creator><![CDATA[Rypto]]></dc:creator>
+          <category>CKB Community Fund DAO</category>
+          <description><![CDATA[
+            <h2><a name="p-28510-summary-1" class="anchor" href="https://talk.nervos.org#p-28510-summary-1" aria-label="Heading link"></a>Summary</h2>
+<p>This proposal requests a grant of <strong>$6,000 over 4 months ($1,500/month)</strong> to continue and expand the CKB content and advocacy campaign led by Rypto (<span class="mention">@RyptoCrypto</span>).</p>
+<p>Phase 1 of this campaign (July–November 2026) delivered 43 dedicated CKB posts and a CKCon presentation, generating over 113,000 impressions and 32,000 dedicated video views during one of the worst stretches of market sentiment in recent memory. The full campaign report is available in the <a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign/10364">original proposal thread</a>.</p>
+<p>Phase 2 will build on the audience and momentum established in Phase 1, with expanded deliverables including a monthly CKB AMA/X Space and continued short-form video production, at a time when CKB’s visibility and narrative relevance are higher than they have been in years.</p>
+<ul>
+<li><strong>Grant Amount Requested:</strong> $6,000</li>
+<li><strong>Duration:</strong> 4 months (December 2026 – March 2027)</li>
+<li><strong>Monthly Payment:</strong> $1,500</li>
+<li><strong>Funding Address:</strong> ckb1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsq287phmg5ucstsrn652w6trfp5f9qql4zs5saesn</li>
+</ul>
+<blockquote>
+<p><strong>Note on timing:</strong> This proposal is submitted with the request that it be approved retroactively to include December 2026 as Month 1. CKB content production has continued without interruption since Phase 1 ended, and multiple posts have already been published in December. Rather than leave a gap in coverage during one of the most important narrative windows for CKB, I continued the work at the same pace and am requesting that the grant period reflect this.</p>
+</blockquote>
+<hr>
+<h2><a name="p-28510-why-now-a-once-in-a-decade-opportunity-2" class="anchor" href="https://talk.nervos.org#p-28510-why-now-a-once-in-a-decade-opportunity-2" aria-label="Heading link"></a>Why Now? A Once-in-a-Decade Opportunity</h2>
+<p>The quantum computing threat to blockchain security has become one of the dominant narratives in crypto. NSA, NIST and CISA have all issued statements urging accelerated transitions to post-quantum cryptography. Research estimates that roughly 35% of Bitcoin’s circulating supply sits in wallets with exposed public keys. The Ethereum Foundation is targeting 2029 for full quantum protection. The broader market has responded with fear. the Fear &amp; Greed index hit 3 in early December, and BTC dropped over 20% in a single week.</p>
+<p><strong>CKB is one of the very few established blockchains already designed with quantum resistance in mind.</strong> And the market has noticed, CKB surged over 40% in a single day in early December while most of the market was in freefall, with volume spiking nearly 400%.</p>
+<p>The price action over the full duration of Phase 1 tells the same story. Over the past 5 months (July to December 18, 2026), CKB is up roughly 55–68%, rising from a July 2026 trading range of 0.000820–0.000889 to $0.001376. Against Bitcoin, the outperformance is even more striking — CKB/BTC is up approximately 119% over the same period, climbing from 1.40 sats to 3.06 sats, with a peak of 4.19 sats on December 6.</p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Reference Point</th>
+<th>Date</th>
+<th>CKB Price (USD)</th>
+<th>Change to Dec 18</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>July 2026 Open</td>
+<td>Jul 1, 2026</td>
+<td>$0.000889</td>
+<td>+54.78%</td>
+</tr>
+<tr>
+<td>July 2026 Close</td>
+<td>Jul 31, 2026</td>
+<td>$0.000820</td>
+<td>+67.80%</td>
+</tr>
+<tr>
+<td>Current Price</td>
+<td>Dec 18, 2026</td>
+<td>$0.001376</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div><p>As Jackie said at the recent CKBA Ecosystem Monthly Call, <strong>this is a once-in-a-decade opportunity</strong> to show the value of CKB to a mainstream crypto audience that is actively looking for quantum-safe infrastructure.</p>
+<p>Looking ahead, I believe the broader market is overdue for a momentum shift. Historically, crypto has bounced back strongly from fear-driven sell-offs, and the industry’s response to the quantum threat has been rapid and effective, major chains are already announcing post-quantum roadmaps, standards bodies are acting, and the conversation has shifted from panic to solutions. As confidence returns and new capital flows back into the space, CKB needs to be as loud as possible. The projects that are visible during a recovery are the ones that capture new investors’ attention, and CKB has the strongest quantum-resistance story of any established chain. This is the window to make sure people know that. <em>(This reflects my personal view of market direction and is not financial advice.)</em></p>
+<p>This is exactly the kind of moment that content campaigns are built for, and this one is already running.</p>
+<hr>
+<h2><a name="p-28510-what-phase-1-delivered-3" class="anchor" href="https://talk.nervos.org#p-28510-what-phase-1-delivered-3" aria-label="Heading link"></a>What Phase 1 Delivered</h2>
+<p>The first grant (July–November 2026, $4,500) established a consistent CKB content presence on X, reaching an audience that was largely unfamiliar with Nervos:</p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Phase 1 Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CKB posts</td>
+<td>43 + 1 CKCon presentation</td>
+</tr>
+<tr>
+<td>Total impressions</td>
+<td>113,105</td>
+</tr>
+<tr>
+<td>Dedicated video views</td>
+<td>32,424</td>
+</tr>
+<tr>
+<td>Total likes</td>
+<td>2,701</td>
+</tr>
+<tr>
+<td>Total reposts</td>
+<td>704</td>
+</tr>
+<tr>
+<td>Total comments</td>
+<td>110</td>
+</tr>
+<tr>
+<td>Total engagements</td>
+<td>3,515</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>Key outcomes:</strong></p>
+<ul>
+<li>Account-wide engagement rate climbed to <strong>3.8%</strong> (up 35% period-over-period), with CKB-specific content achieving a <strong>5.1% engagement rate</strong> — well above industry benchmarks</li>
+<li>Total account engagements reached <strong>54.9K</strong> (up 109%) with <strong>1.4M impressions</strong> (up 54%) over the 3-month reporting window</li>
+<li>CKB content engagement consistently matched or outperformed account-wide averages</li>
+<li>Covered all three content pillars consistently: simplification &amp; onboarding, narrative positioning (including quantum resistance), and ecosystem updates</li>
+<li>Presented at CKCon in Kuala Lumpur (recorded presentation)</li>
+<li>Content continued beyond the grant, multiple CKB videos published in December at no additional cost, demonstrating commitment to CKB beyond contractual obligations</li>
+<li>Every monthly milestone report delivered on time with full transparency, links, analytics, and cumulative tracking in a consistent professional format</li>
+</ul>
+<p>The audience built during a downturn is a more durable one. These aren’t hype-cycle followers, they engaged with CKB content when there was no price action to ride.</p>
+<hr>
+<h2><a name="p-28510-project-introduction-4" class="anchor" href="https://talk.nervos.org#p-28510-project-introduction-4" aria-label="Heading link"></a>Project Introduction</h2>
+<p>CKB’s challenge has never been its technology, it’s visibility and comprehension. Most of the broader crypto audience still doesn’t understand what Nervos is, how the Cell model works, why CKB is quantum-resistant, or what’s being built on it.</p>
+<p>Phase 1 proved that accessible, consistent content can close that gap. Phase 2 continues the work at a time when the audience is actively seeking this information. The quantum narrative has put CKB on some people’s radar for the first time, but awareness without understanding doesn’t stick. The job now is to convert that curiosity into real comprehension before the news cycle moves on.</p>
+<hr>
+<h2><a name="p-28510-team-roles-5" class="anchor" href="https://talk.nervos.org#p-28510-team-roles-5" aria-label="Heading link"></a>Team &amp; Roles</h2>
+<p><strong>Rypto (Lead — Content &amp; Advocacy)</strong></p>
+<ul>
+<li>Crypto content creator running the Rypto channel (<span class="mention">@RyptoCrypto</span>) on X.</li>
+<li>33,600 followers with 3,600 verified followers.</li>
+<li>4+ years building the channel as a solo operation</li>
+<li>Delivered Phase 1 of this grant on time, with full monthly reporting and 100% organic engagement, every milestone report submitted professionally with detailed analytics</li>
+<li>Continued producing CKB content through December beyond the grant period, showing genuine commitment to the ecosystem</li>
+</ul>
+<p><strong>Mark (Assistant — Editing &amp; Management)</strong></p>
+<ul>
+<li>Video editor and business development support for Rypto content</li>
+<li>Assists with content management, administration, and campaign coordination</li>
+</ul>
+<hr>
+<h2><a name="p-28510-content-strategy-6" class="anchor" href="https://talk.nervos.org#p-28510-content-strategy-6" aria-label="Heading link"></a>Content Strategy</h2>
+<p>The same three content pillars from Phase 1, now with sharper relevance:</p>
+<p><strong>1. Simplification &amp; Onboarding</strong> Making CKB’s technology accessible to people encountering it for the first time, the Cell model, tokenomics, how CKB relates to Bitcoin, why the halving matters. With new eyes on CKB, this pillar is more important than ever.</p>
+<p><strong>2. Narrative Positioning</strong> Positioning CKB within the broader crypto conversation. The quantum resistance narrative is now mainstream, and CKB is one of the few chains that can credibly claim it. This pillar also covers CKB’s relationship to Bitcoin, its PoW consensus, and long-term infrastructure positioning.</p>
+<p><strong>3. Ecosystem Coverage</strong> Covering what’s being built, Fiber Network, RGB++, QuotaCell, hackathon projects, developer tooling, and any new ecosystem launches. This keeps the community informed and shows external audiences that CKB is an active, building ecosystem.</p>
+<hr>
+<h2><a name="p-28510-content-formats-cadence-7" class="anchor" href="https://talk.nervos.org#p-28510-content-formats-cadence-7" aria-label="Heading link"></a>Content Formats &amp; Cadence</h2>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Cadence</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Short-form video (X)</td>
+<td>~8–10 per month (minimum)</td>
+<td>Core deliverable — 60–90 second explainers and commentary. These are minimum targets — for context, 9 CKB videos were published by December 18 alone.</td>
+</tr>
+<tr>
+<td>Written X posts/threads</td>
+<td>2 per month (minimum)</td>
+<td>Deeper dives, data breakdowns, or timely commentary</td>
+</tr>
+<tr>
+<td>Monthly AMA / X Space</td>
+<td>1 per month (NEW)</td>
+<td>Live Q&amp;A with the CKB community — open format, taking questions on CKB tech, ecosystem, and narrative</td>
+</tr>
+<tr>
+<td>Pinned CKB video (NEW)</td>
+<td>Ongoing</td>
+<td>A CKB video will be pinned to the top of the <span class="mention">@RyptoCrypto</span> profile at all times, ensuring any new visitor sees CKB content immediately</td>
+</tr>
+<tr>
+<td>CKBA Ecosystem Monthly Call (NEW)</td>
+<td>Monthly</td>
+<td>Commitment to join each monthly call to stay in the loop on ecosystem developments and, where relevant, report or summarize key takeaways for the broader community</td>
+</tr>
+<tr>
+<td>Meetups &amp; conferences</td>
+<td>Subject to availability</td>
+<td>Available to attend and represent CKB at in-person events when opportunities arise, subject to scheduling and logistics</td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+<h2><a name="p-28510-key-benefits-to-the-ckb-ecosystem-8" class="anchor" href="https://talk.nervos.org#p-28510-key-benefits-to-the-ckb-ecosystem-8" aria-label="Heading link"></a>Key Benefits to the CKB Ecosystem</h2>
+<ul>
+<li><strong>Capitalising on the quantum narrative</strong> — CKB is in the spotlight. Consistent content ensures the conversation doesn’t fade when the news cycle moves on.</li>
+<li><strong>Onboarding new audiences</strong> — People hearing about CKB for the first time need accessible explanations, not documentation. That’s what this campaign delivers.</li>
+<li><strong>Community engagement via AMAs</strong> — Monthly live sessions give the community a direct line to discuss CKB, ask questions, and stay engaged.</li>
+<li><strong>Always-visible CKB presence</strong> — A CKB video pinned to the profile means every new visitor lands on CKB content first.</li>
+<li><strong>Plugged into the ecosystem</strong> — Monthly attendance at the CKBA Ecosystem Monthly Call keeps content aligned with the latest developments and allows key updates to be reported back to the wider community.</li>
+<li><strong>Proven track record</strong> — Phase 1 delivered measurable results with full transparency. This isn’t a cold start — it’s a continuation of work that’s already producing.</li>
+</ul>
+<hr>
+<h2><a name="p-28510-deliverables-milestones-9" class="anchor" href="https://talk.nervos.org#p-28510-deliverables-milestones-9" aria-label="Heading link"></a>Deliverables &amp; Milestones</h2>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Month</th>
+<th>Period</th>
+<th>Videos</th>
+<th>Written Posts</th>
+<th>AMA/Space</th>
+<th>Report</th>
+<th>Payment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Month 1</td>
+<td>Dec 2026</td>
+<td>~8–10</td>
+<td>2</td>
+<td>1 AMA</td>
+<td>Content links + analytics</td>
+<td>$1,500</td>
+</tr>
+<tr>
+<td>Month 2</td>
+<td>Jan 2027</td>
+<td>~8–10</td>
+<td>2</td>
+<td>1 AMA</td>
+<td>Content links + analytics</td>
+<td>$1,500</td>
+</tr>
+<tr>
+<td>Month 3</td>
+<td>Feb 2027</td>
+<td>~8–10</td>
+<td>2</td>
+<td>1 AMA</td>
+<td>Content links + analytics</td>
+<td>$1,500</td>
+</tr>
+<tr>
+<td>Month 4</td>
+<td>Mar 2027</td>
+<td>~8–10</td>
+<td>2</td>
+<td>1 AMA</td>
+<td>Content links + analytics + campaign summary</td>
+<td>$1,500</td>
+</tr>
+</tbody>
+</table>
+</div><p>All deliverable targets listed above are <strong>minimums</strong>. Output may exceed these figures in any given month depending on narrative developments and ecosystem news.</p>
+<p>Month 1 (December 2026) is already underway — CKB content has been published continuously since Phase 1 ended, and the Month 1 report will be submitted as normal once the grant is approved. As December’s work will already be complete or near-complete by the time of approval, I would request that the Month 1 milestone payment be processed promptly upon approval.</p>
+<p><strong>Monthly reports will include:</strong></p>
+<ul>
+<li>Table of all CKB content produced with links</li>
+<li>Impressions, video views, likes, reposts, comments per post</li>
+<li>Monthly totals and engagement rate</li>
+<li>Account-wide growth comparison (month-over-month)</li>
+<li>Topics covered by pillar</li>
+<li>Cumulative campaign totals (Phase 1 + Phase 2)</li>
+</ul>
+<hr>
+<h2><a name="p-28510-budget-breakdown-10" class="anchor" href="https://talk.nervos.org#p-28510-budget-breakdown-10" aria-label="Heading link"></a>Budget Breakdown</h2>
+<p><strong>Monthly budget:</strong> $1,500<br>
+<strong>Total (4 months):</strong> $6,000</p>
+<p><strong>Cost breakdown:</strong></p>
+<ul>
+<li><strong>Content production</strong> (~8–10 videos + 2 written posts per month): $1,125/month</li>
+<li><strong>Monthly AMA / X Space</strong> (NEW): $225/month</li>
+<li><strong>CKBA Call attendance, pinned profile content &amp; community reporting</strong> (NEW): $150/month</li>
+</ul>
+<p>Estimated cost per content piece: ~$10–11 (based on ~10 videos + 2 posts + 1 AMA = ~13 pieces/month)</p>
+<p>All engagement is 100% organic. No budget is allocated to paid promotion, boosted posts, or artificial engagement of any kind.</p>
+<hr>
+<h2><a name="p-28510-whats-changed-since-phase-1-11" class="anchor" href="https://talk.nervos.org#p-28510-whats-changed-since-phase-1-11" aria-label="Heading link"></a>What’s Changed Since Phase 1</h2>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Phase 1</th>
+<th>Phase 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monthly budget</td>
+<td>$1,125</td>
+<td>$1,500 (+$375)</td>
+</tr>
+<tr>
+<td>New deliverable</td>
+<td>—</td>
+<td>Monthly AMA / X Space</td>
+</tr>
+<tr>
+<td>Market conditions</td>
+<td>Low sentiment, sideways action</td>
+<td>Quantum narrative driving attention to CKB</td>
+</tr>
+<tr>
+<td>Engagement rate</td>
+<td>3.1% → 3.6%</td>
+<td>3.8% account-wide, 5.1% on CKB content</td>
+</tr>
+<tr>
+<td>CKB content track record</td>
+<td>None</td>
+<td>43 posts, 113K impressions, proven engagement</td>
+</tr>
+</tbody>
+</table>
+</div><p>The $375/month increase reflects both expanded deliverables and the proven value of the campaign. Phase 2 adds a monthly AMA, regular attendance at the CKBA Ecosystem Monthly Call with community reporting, and a permanently pinned CKB video on a profile with 33,600 followers — none of which were part of Phase 1. At ~$10–11 per content piece with all deliverable targets treated as minimums, this remains strong value for a campaign that has already demonstrated its impact on CKB’s visibility. The additional budget allows me and my team to dedicate more time to CKB, focus on over-delivering rather than hitting the floor, and continue building on the momentum and commitment shown throughout Phase 1 and beyond.</p>
+<hr>
+<h2><a name="p-28510-risk-mitigation-12" class="anchor" href="https://talk.nervos.org#p-28510-risk-mitigation-12" aria-label="Heading link"></a>Risk &amp; Mitigation</h2>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quantum narrative fades from mainstream attention</td>
+<td>Content pillars are diversified — simplification and ecosystem coverage continue regardless of which narrative is trending</td>
+</tr>
+<tr>
+<td>Content fatigue / repetition</td>
+<td>Rotating topics across all three pillars, covering new ecosystem developments as they launch</td>
+</tr>
+<tr>
+<td>Low engagement on individual posts</td>
+<td>Consistent volume approach — not every post will perform, but the aggregate reach compounds over time</td>
+</tr>
+<tr>
+<td>Algorithm suppression</td>
+<td>Consistent posting cadence and diversified content formats (video, written threads, live Spaces) reduce dependency on any single algorithm cycle</td>
+</tr>
+<tr>
+<td>Overlap with other CKB creators</td>
+<td>Rypto’s audience is primarily outside the existing CKB community — the content is designed to bring new people in, not compete for existing attention</td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+<h2><a name="p-28510-month-1-status-already-underway-13" class="anchor" href="https://talk.nervos.org#p-28510-month-1-status-already-underway-13" aria-label="Heading link"></a>Month 1 Status — Already Underway</h2>
+<p>This proposal requests retroactive approval from December 2026. Rather than pause content production while the proposal goes through the approval process, I chose to continue at the same pace — the quantum narrative window is too important to leave unfilled.</p>
+<p><strong>December CKB content already published includes:</strong></p>
+<ul>
+<li>9 CKB videos posted by December 18, already meeting the monthly minimum with nearly two weeks still remaining</li>
+<li>Topics covered: RGB++, RISC-V, CKB’s security model, quantum resistance, and more</li>
+<li>Real-time coverage of the quantum threat narrative as it develops</li>
+<li>Active participation in the CKBA Ecosystem Monthly Call</li>
+</ul>
+<p>The Month 1 milestone report will be submitted in the same format as Phase 1, with full links and analytics, once the grant is approved.</p>
+<hr>
+<h2><a name="p-28510-closing-14" class="anchor" href="https://talk.nervos.org#p-28510-closing-14" aria-label="Heading link"></a>Closing</h2>
+<p>Phase 1 proved the model: consistent, accessible CKB content can reach audiences outside the existing community, build durable engagement, and position CKB’s narrative in the broader crypto conversation — even during the worst market conditions.</p>
+<p>Phase 2 arrives at the best possible moment. The quantum computing threat has put blockchain security — and CKB’s quantum-resistant design — at the centre of the crypto conversation. New people are discovering CKB every day. The job now is to make sure they understand what they’ve found.</p>
+<p>I’m asking for the community’s support to continue this work, with an expanded scope (monthly AMAs) and a proven track record behind it.</p>
+<p>Happy to answer any questions from the community.</p>
+<p>— Rypto (<span class="mention">@RyptoCrypto</span>)</p>
+<hr>
+<h2><a name="p-28510-supporting-links-15" class="anchor" href="https://talk.nervos.org#p-28510-supporting-links-15" aria-label="Heading link"></a>Supporting Links</h2>
+<p><strong>Phase 1 Reports (full thread):</strong> <a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign/10364">Original proposal and monthly reports</a></p>
+<p><strong>Recent CKB Content (December 2026):</strong></p>
+<ul>
+<li><a href="https://x.com/RyptoCrypto/status/2128588971613515968" rel="noopener nofollow ugc">RGB++ on CKB</a></li>
+<li><a href="https://x.com/RyptoCrypto/status/2128242970272870600" rel="noopener nofollow ugc">RISC-V and CKB</a></li>
+<li><a href="https://x.com/RyptoCrypto/status/2128143181795541364" rel="noopener nofollow ugc">CKB’s security model vs Bitcoin mining centralisation</a></li>
+</ul>
+<p><strong>Channel:</strong></p>
+<ul>
+<li>X: <a href="https://x.com/RyptoCrypto" rel="noopener nofollow ugc">@RyptoCrypto</a></li>
+</ul>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523</link>
+          <pubDate>Sun, 20 Dec 2026 12:43:53 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11523</guid>
+          <source url="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523.rss">[DIS] Rypto — CKB Content &amp; Advocacy Campaign (Phase 2)</source>
+        </item>
         <item>
           <title>A fresh example of repeatedly seeking funding through small projects</title>
           <dc:creator><![CDATA[CDEX]]></dc:creator>
@@ -35,7 +416,7 @@
 <p>At the previous NEAR hackathon, the corresponding projects were <a href="https://github.com/Aliyaan-Nasir/Parry" rel="noopener nofollow ugc">Parry</a>, <a href="https://github.com/ArhamKhan117/Hushd" rel="noopener nofollow ugc">Hushd</a>, and <a href="https://github.com/grinchchristmasinc/emadqureshikhi--tredio" rel="noopener nofollow ugc">Tredio</a>. All three repositories had <code>AGENTS.md</code>, <code>JUDGES.md</code>, <code>MAINNET.md</code>, and <code>SECURITY.md</code>, all used <code>pnpm verify</code>, and all <strong>566 commits</strong> carried a UTC+3 offset. The automatic wallet top-up modules in <a href="https://github.com/Aliyaan-Nasir/Parry/blob/main/services/src/topup.ts" rel="noopener nofollow ugc">Parry</a> and <a href="https://github.com/ArhamKhan117/Hushd/blob/main/services/src/topup.ts" rel="noopener nofollow ugc">Hushd</a> also share the same path and opening comment.</p>
 <p>The three NEAR projects consolidated testnet funds from <strong>128, 23, and 32 temporary accounts</strong>, respectively. Hushd and Tredio used similar naming conventions for those accounts. Before the deadline, <a href="https://testnet.nearblocks.io/txns/13isHFUQdvJh6YCfgjRdsoPpxJiHtPHgRf3WvYGtJaVZ" rel="noopener nofollow ugc">Tredio’s last consolidation transaction</a> and <a href="https://testnet.nearblocks.io/txns/2DJAhAPq8USLMaXvxzBCyiAX74PNchNLrUvKBySqULUN" rel="noopener nofollow ugc">the start of Hushd’s next round of consolidation</a> were <strong>56 seconds</strong> apart.</p>
 <p>Every record cited here is public. With a little digging, the CKB organizers could have found the same records themselves. This is only part of what I’ve gathered.</p>
-            <p><small>1 post - 1 participant</small></p>
+            <p><small>3 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/a-fresh-example-of-repeatedly-seeking-funding-through-small-projects/11521">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/a-fresh-example-of-repeatedly-seeking-funding-through-small-projects/11521</link>
@@ -213,7 +594,7 @@
 <p>On CKB, who controls the code Cell? If a lock references its verifier through a <a href="https://docs.nervos.org/docs/script/script-upgrade-workflow">Type ID</a> and the code Cell is still upgradable, whoever controls the upgrade can change the spending rules for existing Cells without changing their address.</p>
 <p>I’d reserve “migration complete” for funds whose payout and spending rules remain protected even if classical signatures fail. For a channel, either party must also be able to exit in time without the other’s co-operation.</p>
 <p>Would you mark a balance as migrated if every payment required a PQ signature today, but a classical quorum could still replace the verifier tomorrow?</p>
-            <p><small>6 posts - 3 participants</small></p>
+            <p><small>5 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/should-ckb-s-post-quantum-migration-assume-that-all-public-keys-are-already-public/11514">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/should-ckb-s-post-quantum-migration-assume-that-all-public-keys-are-already-public/11514</link>
@@ -509,7 +890,7 @@ How it works, including what’s custodial: <a href="https://packetfi.indiasouth
 <p>南大英文系教授但汉松说安娜的档案倒下很大原因是因为他们收不到捐款（ <a href="https://weibo.com/1769741763/RwoiMcOrG" class="inline-onebox" rel="noopener nofollow ugc">Sina Visitor System</a> ），这正好是加密货币该发力的地方。</p>
 <p>京东最开始出圈正是靠着打折卖书，图书作为产业虽然很夕阳，但毕竟可以聚合最大量的精英中产，加密货币也可以在这个角度破圈，让知识分子了解 CKB。</p>
 <p>最近大家对大模型借用这些人类共同文化成果训练，这件事之后更是增强了垄断地位，普遍感到不平衡。之前我们老是提加密应该打破 AI 制造的垄断，或许 Nervos 可以考虑在这个方向上试试。</p>
-            <p><small>2 posts - 2 participants</small></p>
+            <p><small>3 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/nervos/11497">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/nervos/11497</link>
@@ -2489,201 +2870,6 @@ offckb qr-lock spend --amount 100 --to ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11454</guid>
           <source url="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454.rss">[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</source>
-        </item>
-        <item>
-          <title>Spark Program | CKB Quantum Exposure Index: how much CKB sits behind public keys that are already on-chain</title>
-          <dc:creator><![CDATA[ebubedev]]></dc:creator>
-          <category>Spark Program</category>
-          <description><![CDATA[
-            <h2><a name="p-28203-h-1-project-overview-1" class="anchor" href="https://talk.nervos.org#p-28203-h-1-project-overview-1" aria-label="Heading link"></a>1. Project Overview</h2>
-<ul>
-<li><strong>Name:</strong> CKB Quantum Exposure Index (phase 1)</li>
-<li><strong>One line:</strong> A reproducible measurement, with a public aggregate report, of how much CKB under the default lock and in Nervos DAO sits behind public keys that are already published on-chain, next to how much has moved to the post-quantum SPHINCS+ lock.</li>
-<li><strong>Type:</strong> Developer tool and open data (open-source scripts, methodology doc, aggregate report).</li>
-</ul>
-<h2><a name="p-28203-h-2-team-profile-2" class="anchor" href="https://talk.nervos.org#p-28203-h-2-team-profile-2" aria-label="Heading link"></a>2. Team Profile</h2>
-<p><strong>Applicant:</strong> Chukwuma Ebube (ebubedev)<br>
-I have been building on Nervos CKB for the past year. The Community Fund funded Fiber Studio under the Fiber Desktop v1 grant and the app is still maintained at <a href="https://getfiberstudio.com" rel="noopener nofollow ugc">getfiberstudio.com</a>. Currently building <a href="https://talk.nervos.org/t/twine-update-non-custodial-p2p-for-nervos-ckb-on-nostr-and-fiber/11416">Twine</a>, a non-custodial CKB market on Nostr and Fiber, and also <a href="https://talk.nervos.org/t/receive-ckb-on-fiber-without-a-channel-or-inbound-liquidity/11375">Studio LSP</a></p>
-<p><strong>Contact</strong></p>
-<ul>
-<li>Discord: ebubedev</li>
-<li>Email: <a href="mailto:chukwuma619@gmail.com">chukwuma619@gmail.com</a></li>
-<li>GitHub: <a href="https://github.com/chukwuma619" rel="noopener nofollow ugc">https://github.com/chukwuma619</a></li>
-<li>Telegram: ebubedev</li>
-</ul>
-<h2><a name="p-28203-h-3-project-background-3" class="anchor" href="https://talk.nervos.org#p-28203-h-3-project-background-3" aria-label="Heading link"></a>3. Project Background</h2>
-<p>Spending from a hash-based lock reveals the public key. On CKB’s default lock, the witness carries a 65-byte recoverable secp256k1 signature, so anyone can recover the public key from it (<a href="https://github.com/nervosnetwork/ckb-system-scripts/blob/master/c/secp256k1_blake160_sighash_all.c" rel="noopener nofollow ugc">secp256k1_blake160_sighash_all.c</a>). A large enough quantum computer could then derive the private key with Shor’s algorithm.</p>
-<p>On Bitcoin, this exposure is measured, published and argued over:</p>
-<ul>
-<li>Deloitte (Barmes, Bosch, Haalstra) found “over 4 million BTC (about 25% of all Bitcoins)” “potentially vulnerable to a quantum attack”, in P2PK and reused P2PKH addresses.</li>
-<li>Chaincode Labs (Milton and Shikhelman, May 2025) cites estimates of “20-50% … (4-10 million BTC)” and ~6.26M BTC from Project Eleven.</li>
-<li>Project Eleven’s Bitcoin Risq List showed 7,222,274.847 BTC (35.90% of supply) at risk when I checked on 6 Dec 2026 (the figure updates).</li>
-</ul>
-<p>CKB has no such number. Scryve’s September 2026 series says: “Nobody has published the equivalent for CKB. Not the foundation, not CKB Explorer, not any third party I could find.” QRI’s Nervos report (labelled an AI-generated draft on its page) lists among its critical blockers: “No public migration coverage data exists.”</p>
-<p>The question is current. In the <a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/12">Q-Day thread</a>, <a class="mention" href="https://talk.nervos.org/u/janx">@janx</a> argues for hybrid multisig as a migration path so that “PQ locks accumulate real-world use before they have to stand alone”. <a href="https://github.com/nervosnetwork/rfcs/pull/448" rel="noopener nofollow ugc">RFC 448</a> (Arbitrary multisig, by Xuejie Xiao; still an open, unmerged pull request, with Status: Proposal in its own header) gives a 2-of-2 secp256k1 + SPHINCS+ example. Any migration plan, hybrid or not, needs to know three things: how much value is exposed, where it is, and whether it is moving. Today nobody can answer that with data.</p>
-<h2><a name="p-28203-h-4-solution-phase-1-4" class="anchor" href="https://talk.nervos.org#p-28203-h-4-solution-phase-1-4" aria-label="Heading link"></a>4. Solution (phase 1)</h2>
-<p>One snapshot, fully reproducible, reporting:</p>
-<ol>
-<li><strong>Default lock (secp256k1_blake160):</strong> live CKB, number of locks, and the CKB and locks whose public key is published on-chain (Level-1, defined below). This is a full count of every lock, which replaces the v1 sample.</li>
-<li><strong>Nervos DAO:</strong> DAO CKB by lock family and by phase (deposited or withdrawing), and for the default-lock part, published-key vs not-published.</li>
-<li><strong>SPHINCS+ adoption:</strong> capacity, cells, distinct locks, and DAO share.</li>
-<li><strong>Method and validation:</strong> the methodology doc, scripts that rerun every number against a public RPC, and a validation report (section 5).</li>
-</ol>
-<p><strong>What “exposed” means, in every output:</strong> <em>the public key has been published on-chain.</em> It does not mean stolen, at risk today, or breakable with any computer that exists now. The report states observations first (which locks have spent, and so which keys can be recovered from chain data) and keeps any quantum interpretation in a separate, clearly conditional section (“if a cryptographically relevant quantum computer existed, these keys would be the ones it could target”). It makes no timeline claim.</p>
-<p><strong>Users:</strong> wallet teams (Neuron, JoyID, Quantum Purse) and RFC 448/hybrid-lock authors who need a baseline; the readiness indexes (Hardy, QRI) and analysts such as Scryve, which today discuss CKB’s exposure without a published measurement; holders who want to know whether their own lock has published its key (the scanner checks a single lock locally).</p>
-<p><strong>How this differs from existing work:</strong> I know of no CKB tool that publishes this (Scryve and QRI say the same). CKB Explorer publishes supply, address, DAO and similar chain stats, but I found no exposure metric on it. <strong>Aggregates only, never address lists.</strong></p>
-<h2><a name="p-28203-h-5-technical-approach-5" class="anchor" href="https://talk.nervos.org#p-28203-h-5-technical-approach-5" aria-label="Heading link"></a>5. Technical Approach</h2>
-<p><strong>Data source:</strong> the public mainnet RPC (<code>https://mainnet.ckb.dev/</code>, with its built-in indexer) and the CKB Explorer API. Phase 1 needs no node of my own: on 17 Dec 2026 the preview pack ran the census in about 1.5 minutes, and the Level-1 step (cell enumeration plus 18,649 lock checks) in about 18 minutes, with 4 parallel requests. A full count of all default locks (roughly 110,000 locks; my estimate from the sample, about 1,648 locks per 1,000 of 65,536 buckets plus 1,283 large-cell locks) should take a few hours at the same polite rate. A node is only needed for the key-level witness scan, which is deferred.</p>
-<p><strong>Implementation:</strong> phase 1 is delivered with the Python scripts in the repo, which already produce every figure in section 9. The v1 plan’s Rust CLI is deferred to phase 2.</p>
-<p><strong>Level-1 rule (default lock):</strong> a lock is exposed if any committed transaction has consumed a cell under that exact lock. The default lock’s args are blake160(compressed pubkey), and every spend carries a 65-byte recoverable signature in the first witness of the input group, so a spend publishes the key that hashes to the args (<a href="https://github.com/nervosnetwork/ckb-system-scripts/blob/master/c/secp256k1_blake160_sighash_all.c" rel="noopener nofollow ugc">secp256k1_blake160_sighash_all.c</a>). Level-1 is a lower bound: a key revealed through another lock, or off CKB, is not counted (methodology section 6).</p>
-<p><strong>Validation (classifications, not just totals):</strong></p>
-<ol>
-<li><strong>Raw-transaction check of “exposed”.</strong> For a random sample of exposed locks (seeded, at least 100 per class: large cells, small cells, DAO), fetch the spending transaction, rebuild the sighash-all message from the raw transaction, recover the public key from the witness signature, and confirm that blake160(key) equals the lock args. This does not use the indexer’s input flag, so it independently tests the rule.</li>
-<li><strong>Independent check of “not exposed”.</strong> For the same number of not-exposed locks, list every transaction of the address through the CKB Explorer API (a separate database) and confirm the address never appears among inputs. Truncated input lists are resolved from the raw transaction.</li>
-<li><strong>Independent cross-check by a separate data source.</strong> The signature-recovery check (1) and the CKB Explorer check (2) both verify the classification without using the RPC indexer’s input flag, so together they play the role of a second implementation. In addition, the explorer’s transaction count for each sampled address is compared with the RPC indexer’s, and any difference is resolved from raw transactions. Across runs, exposure can only go from “not exposed” to “exposed” over time, so any lock exposed in an earlier run and not exposed in a later one is a bug by definition. Every disagreement is resolved with the raw-transaction check and reported by category.</li>
-<li><strong>Uncertainty is reported, not hidden.</strong> With 0 errors in n checks, the 95% upper bound on the misclassification rate is about 3/n (rule of three); with errors, an exact binomial interval. The sample-based v1 estimate is kept as a check: the full count should fall inside its bootstrap interval. Undetermined locks (none so far) are reported separately, never folded in. Totals are cross-checked too: Nervos DAO deposit cells against the explorer’s <code>total_deposit</code>.</li>
-<li><strong>Hand checks.</strong> The seeded sample lists are generated by the scripts, so anyone can redo them. Because the lists contain addresses, they are not published; I can share them privately with the committee on request.</li>
-</ol>
-<p>The preview pack already runs checks 1, 2 and the DAO cross-check (results in section 9).</p>
-<h2><a name="p-28203-h-6-to-do-list-2-weeks-two-deliverables-6" class="anchor" href="https://talk.nervos.org#p-28203-h-6-to-do-list-2-weeks-two-deliverables-6" aria-label="Heading link"></a>6. To-Do List (2 weeks, two deliverables)</h2>
-<p>Why 2 weeks: the heavy parts of the v1 plan are out of phase 1, and the census, Level-1 and validation scripts already exist and are public. The runtime is not the constraint. Measured on 17 Dec 2026 against the public RPC with 4 parallel requests, the census took about 1.5 minutes, the Level-1 step (18,649 lock checks) about 18 minutes, and the validation about 12 minutes for 200 checks. A rerun at 13:02 WAT the same day took about 1.5 minutes for the census, 13.5 minutes for Level-1 and 4 minutes for validation. At that rate, a full count of all default locks (roughly 110,000 locks, my estimate from the sample) and of the default-lock DAO locks takes a few hours, and validation of at least 100 locks per class and label (6 × 100 = 600 checks) well under an hour. The development time goes into the full-count code, the per-class validation, cross-checks and the report.</p>
-<ul>
-<li><strong>Week 1, Deliverable 1: census + full Level-1 exposure count ($300)</strong>
-<ul>
-<li>Census: default-lock total, DAO by lock and phase, SPHINCS+ metrics, every figure with its block height; DAO deposits cross-checked against the explorer.</li>
-<li>Full Level-1 count (no sampling) for every default lock and every default-lock DAO lock, aggregates only.</li>
-<li>The full count compared with the sample-based estimate and its bootstrap interval.</li>
-</ul>
-</li>
-<li><strong>Week 2, Deliverable 2: validation + public aggregate report ($300)</strong>
-<ul>
-<li>Validation: at least 100 locks per class (large cells, small cells, DAO) and per label (exposed, not exposed), checked against raw transactions and the CKB Explorer; error intervals; undetermined locks reported separately.</li>
-<li>Methodology v1, third-party reproduction guide, public aggregate report (Markdown + JSON in the repo, plus a one-off static report page on GitHub Pages built from the same snapshot files: no server, no cost, no automatic refresh), and the Talk report post.</li>
-</ul>
-</li>
-</ul>
-<h2><a name="p-28203-h-7-required-funding-breakdown-7" class="anchor" href="https://talk.nervos.org#p-28203-h-7-required-funding-breakdown-7" aria-label="Heading link"></a>7. Required Funding &amp; Breakdown</h2>
-<p><strong>Total: $700</strong> (2 weeks, all development)</p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Cost</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Deliverable 1 (end of week 1): census + full Level-1 exposure count</td>
-<td>$300</td>
-</tr>
-<tr>
-<td>Deliverable 2 (end of week 2): validation + public aggregate report</td>
-<td>$300</td>
-</tr>
-<tr>
-<td>Infrastructure</td>
-<td>$0</td>
-</tr>
-</tbody>
-</table>
-</div><p><strong>Infrastructure:</strong> phase 1 runs entirely on the public RPC and the CKB Explorer API (timings in section 5), from my own machine. The report lives in the GitHub repo, with a static report page served free by GitHub Pages. No paid data sources. For reference, a node would only be needed for the deferred witness scan. Nervos docs list at least 150 GB of disk, 2 cores and 8 GB RAM for a mainnet full node (figures dated May 2025). On Hetzner Cloud today that is a CPX32 (4 vCPU, 8 GB, 160 GB NVMe) from €30.49/month, or, with room for chain growth and indexing, a CPX42 (8 vCPU, 16 GB, 320 GB NVMe) from €59.49/month, both excl. VAT; about $33 and $64 at the ECB rate of 16 Dec 2026. That cost belongs to phase 2, if there is one.</p>
-<h2><a name="p-28203-h-8-deliverables-how-to-verify-8" class="anchor" href="https://talk.nervos.org#p-28203-h-8-deliverables-how-to-verify-8" aria-label="Heading link"></a>8. Deliverables + How to Verify</h2>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Deliverable</th>
-<th>Done means</th>
-<th>How to verify (no code review needed)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Open-source scanner (MIT/Apache-2.0)</td>
-<td>The scripts write snapshot JSON with block heights, including the full count</td>
-<td><code>./reproduce.sh</code> against the public RPC. Figures drift a little with the chain; each file states its heights</td>
-</tr>
-<tr>
-<td>Methodology doc</td>
-<td>Exact definitions (Level-1, args-to-key mapping, what “exposed” does and does not mean), blind spots</td>
-<td>Read it</td>
-</tr>
-<tr>
-<td>Exposure snapshot</td>
-<td>Full count for the default lock and default-lock DAO locks, aggregates only</td>
-<td>Check any lock you control by calling <code>lock_has_spent</code> in <code>qei/common.py</code> for it. Recompute shares from the published aggregates</td>
-</tr>
-<tr>
-<td>Validation report</td>
-<td>Per-class sample results, agreement with the Explorer and raw-transaction checks, intervals</td>
-<td>Rerun <code>validate</code> with the published seed and compare counts</td>
-</tr>
-<tr>
-<td>Public aggregate report + Talk post</td>
-<td>Findings, method and limits, with the “published on-chain ≠ stolen or breakable today” wording</td>
-<td>Read it in the repo or on the static report page. Every figure links to a snapshot file</td>
-</tr>
-<tr>
-<td>Spot check</td>
-<td>DAO deposit total equals the explorer’s <code>total_deposit</code></td>
-<td>Compare the two numbers</td>
-</tr>
-</tbody>
-</table>
-</div><p><strong>Environment:</strong> any Linux or macOS machine with Python 3.10+ and internet access. No node needed.</p>
-<h2><a name="p-28203-h-9-current-state-vs-funded-work-9" class="anchor" href="https://talk.nervos.org#p-28203-h-9-current-state-vs-funded-work-9" aria-label="Heading link"></a>9. Current State vs. Funded Work</h2>
-<p><strong>Done (not funded): preview pack at <a href="https://github.com/chukwuma619/repro," rel="noopener nofollow ugc">https://github.com/chukwuma619/repro,</a></strong> rerun on 17 Dec 2026 against the public RPC (blocks 21,281,324–21,281,423):</p>
-<ul>
-<li>secp256k1_blake160 holds 46,998,140,059 CKB (93.8% of the 50.10B circulating supply reported by CKB Explorer). SPHINCS+ holds 265,885,080 CKB (0.53%), and 93.4% of that is in Nervos DAO.</li>
-<li>Nervos DAO: 22,327 cells, 9,402,471,604 CKB (8,516,324,440 deposited, equal to the explorer’s <code>total_deposit</code>; 886,147,163 withdrawing). Of the 8,762,800,856 DAO CKB under the default lock (16,697 locks, full count), 2,229,129,977 CKB (25.4%; 2,160 locks) sits under locks that have spent before.</li>
-<li>Default lock, cells ≥1M CKB, full count: 2,635 cells, 1,283 locks, 42,828,552,734 CKB; 74.5% of that CKB sits under locks that have spent before.</li>
-<li>Default lock, cells &lt;1M CKB, sample of 1,000 of 65,536 args-prefix buckets (seed 20261206): 1,648 locks, 54.4% of sampled CKB exposed.</li>
-<li><strong>Estimate:</strong> 34.16B CKB, <strong>72.7%</strong> of default-lock CKB (v1 said ~73% on 6 Dec). Bootstrap 95% interval over buckets: 70.4–74.4%. With no sampling assumption at all: 67.9–76.7%. The large-cell part is a full count; the rest is an estimate.</li>
-<li>Validation preview: A random sample of 100 “exposed” locks (drawn from all 18,649 locks checked, seed 20261217) all passed the signature-recovery check against raw transactions, and a random sample of 100 “not exposed” locks all passed the Explorer check. Zero errors in 100 puts the 95% upper bound on each misclassification rate at about 3% (rule of three); phase 1 will sample per class and more widely.</li>
-</ul>
-<p><strong>Funded (phase 1):</strong> the full count (no sampling), the validation report and the public aggregate report, built on the public Python tooling.</p>
-<p><strong>Deferred to a possible phase 2</strong> (separate proposal, only if phase 1 proves useful):</p>
-<ul>
-<li>Key-level (Level-2) exposure: recovering keys from all historical witnesses and applying them across locks. Needs a synced node.</li>
-<li>Other lock classes: legacy multisig and multisig v2, ACP, Omnilock per auth flag, JoyID, PW-lock, Nostr lock.</li>
-<li>Issuer (mint authority) exposure for xUDT and sUDT.</li>
-<li>Upgrade-authority table for type-id-deployed locks, including SPHINCS+.</li>
-<li>RGB++ classification by bound Bitcoin output type.</li>
-<li>A live report site with a weekly refresh, and maintaining it (phase 1 publishes only a one-off static page).</li>
-<li>A Rust CLI version of the scanner (in v1 this was the main implementation; phase 1 uses the Python scripts already published).</li>
-</ul>
-<p><strong>Out of scope:</strong> wallet features, migration tools, address-level publication, and exposure of keys on other chains.</p>
-<h2><a name="p-28203-h-10-ckb-alignment-10" class="anchor" href="https://talk.nervos.org#p-28203-h-10-ckb-alignment-10" aria-label="Heading link"></a>10. CKB Alignment</h2>
-<p>Locks are programs, so CKB can migrate to post-quantum signatures without a fork, but nobody can force that migration (<a href="https://hardyindex.com/chains/nervos-ckb" rel="noopener nofollow ugc">Hardy Index</a> scores CKB “Tier 2: Shipping”). A permissionless migration needs a public number: how much value has published keys, next to how much has moved to SPHINCS+. Phase 1 measures that for the lock that holds about 94% of supply and for Nervos DAO, using CKB specifics directly: the lock-hash commitment in the cell model (keys stay hidden until spend), the recoverable-signature witness format, and Nervos DAO cells.</p>
-<h2><a name="p-28203-h-11-risks-and-maintenance-11" class="anchor" href="https://talk.nervos.org#p-28203-h-11-risks-and-maintenance-11" aria-label="Heading link"></a>11. Risks and Maintenance</h2>
-<ul>
-<li><strong>Definitions get contested.</strong> Each rule is published with its source and limits, Level-1 is labelled a lower bound, and “published on-chain” is never presented as “at risk today”.</li>
-<li><strong>Misuse as a target list.</strong> Only aggregates are published. Per-lock results stay local.</li>
-<li><strong>The public RPC throttles or fails.</strong> The scan is resumable and polite (few parallel requests). If needed I can run it more slowly or against another public endpoint (<code>mainnet.ckbapp.dev</code> also answered indexer calls when I checked); no budget change.</li>
-<li><strong>Maintenance:</strong> the repo and method stay public so anyone can rerun them. Ongoing refreshes are not promised in phase 1; they are part of the deferred phase 2.</li>
-</ul>
-<p><strong>References:</strong></p>
-<ul>
-<li>Deloitte: <a href="https://www.deloitte.com/nl/en/services/consulting-risk/perspectives/quantum-computers-and-the-bitcoin-blockchain.html" class="inline-onebox" rel="noopener nofollow ugc">Quantum computers and the Bitcoin blockchain | Deloitte</a></li>
-<li>Chaincode Labs: <a href="https://chaincode.com/bitcoin-post-quantum.pdf" rel="noopener nofollow ugc">https://chaincode.com/bitcoin-post-quantum.pdf</a></li>
-<li>Project Eleven: <a href="https://bitcoin-risq-list.projecteleven.com/" rel="noopener nofollow ugc">https://bitcoin-risq-list.projecteleven.com/</a></li>
-<li>Scryve: <a href="https://scryvehq.com/article/ckb-and-quantum-threat-mtocs277" rel="noopener nofollow ugc">https://scryvehq.com/article/ckb-and-quantum-threat-mtocs277</a></li>
-<li>QRI: <a href="https://qrindex.org/projects/nervos-network/" class="inline-onebox" rel="noopener nofollow ugc">Nervos Network QRI: 53/100, Stage 3 | QRI</a></li>
-<li>Hardy: <a href="https://hardyindex.com/chains/nervos-ckb" class="inline-onebox" rel="noopener nofollow ugc">Is Nervos CKB quantum-safe? Hardy Score 76.0 | The Hardy Index</a></li>
-<li>RFC 448: <a href="https://github.com/nervosnetwork/rfcs/pull/448" class="inline-onebox" rel="noopener nofollow ugc">Arbitrary multisig, a multisig design for CKB which supports multiple digital signature algorithms by xxuejie · Pull Request #448 · nervosnetwork/rfcs · GitHub</a></li>
-<li>Q-Day thread: <a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384" class="inline-onebox">Q-Day: A Worst-Case Analysis of Crypto Agility</a></li>
-</ul>
-            <p><small>3 posts - 2 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453</link>
-          <pubDate>Tue, 08 Dec 2026 12:29:50 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11453</guid>
-          <source url="https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453.rss">Spark Program | CKB Quantum Exposure Index: how much CKB sits behind public keys that are already on-chain</source>
         </item>
   </channel>
 </rss>
