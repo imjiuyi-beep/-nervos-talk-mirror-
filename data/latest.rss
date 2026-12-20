@@ -5,8 +5,29 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Sun, 20 Dec 2026 12:43:53 +0000</lastBuildDate>
+      <lastBuildDate>Sun, 20 Dec 2026 15:52:59 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Accountability Goes Both Ways: Why CKB Projects Need Community Adoption After Builders Ship</title>
+          <dc:creator><![CDATA[ebubedev]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>There has been important discussion lately across DAO and Spark threads about grant accountability: whether treasury funds are creating real value, why payouts move to exchanges, and why funded projects end up quiet or unused. Raising those concerns is healthy. If someone takes funding without delivering or tries to game proposals, the community should call it out and tighten milestones.</p>
+<p>At the same time, no project gets funded in the dark. Spark proposals go through public review stages before the committee decides, and DAO proposals go through open discussion and a token-holder vote. In practice, very few people leave feedback during discussion or show up to vote, leaving those decisions to a small group of participants while the loudest pushback only appears after a proposal passes. Whether you support a project or think it should not be funded, discussion and voting are where everyone gets a say.</p>
+<p>Once a project does pass, the builder needs the community to rally around it when milestone reports and releases drop: testing it, pointing out what is broken, actually using it, and sharing it with others. Right now, look at this forum. Grant-review and governance threads regularly get hundreds of views and dozens of replies, while live testnet and mainnet projects get 20 to 50 views and almost no replies. Even when coordinators leave a 7 to 14 day window open after milestone reports specifically for community review, almost no one shows up. Outside of other developers and a handful of their friends, very few people try what gets shipped.</p>
+<p>As the DAO’s own data shows, most recent grants are in the few-thousand to $10,000 range. That barely covers development time, servers, and living costs (which is why builders convert payouts to fiat), leaving zero budget for marketing. Most builders here are engineers, not marketers. When someone ships a working product on a small grant and hears silence for months, calling it “abandoned” only tells half the story.</p>
+<p>We all care about CKB’s market cap and want real growth, but no ecosystem grows when its own holders ignore the products being built on it. How many already-funded DAO and Spark projects have you personally tried or shared outside CKB? Keep holding bad actors accountable, yes, but let’s also show up for the builders who actually deliver so the work we already funded has a real shot at succeeding.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/accountability-goes-both-ways-why-ckb-projects-need-community-adoption-after-builders-ship/11524">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/accountability-goes-both-ways-why-ckb-projects-need-community-adoption-after-builders-ship/11524</link>
+          <pubDate>Sun, 20 Dec 2026 15:52:59 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11524</guid>
+          <source url="https://talk.nervos.org/t/accountability-goes-both-ways-why-ckb-projects-need-community-adoption-after-builders-ship/11524.rss">Accountability Goes Both Ways: Why CKB Projects Need Community Adoption After Builders Ship</source>
+        </item>
         <item>
           <title>[DIS] Rypto — CKB Content &amp; Advocacy Campaign (Phase 2)</title>
           <dc:creator><![CDATA[Rypto]]></dc:creator>
@@ -416,7 +437,7 @@
 <p>At the previous NEAR hackathon, the corresponding projects were <a href="https://github.com/Aliyaan-Nasir/Parry" rel="noopener nofollow ugc">Parry</a>, <a href="https://github.com/ArhamKhan117/Hushd" rel="noopener nofollow ugc">Hushd</a>, and <a href="https://github.com/grinchchristmasinc/emadqureshikhi--tredio" rel="noopener nofollow ugc">Tredio</a>. All three repositories had <code>AGENTS.md</code>, <code>JUDGES.md</code>, <code>MAINNET.md</code>, and <code>SECURITY.md</code>, all used <code>pnpm verify</code>, and all <strong>566 commits</strong> carried a UTC+3 offset. The automatic wallet top-up modules in <a href="https://github.com/Aliyaan-Nasir/Parry/blob/main/services/src/topup.ts" rel="noopener nofollow ugc">Parry</a> and <a href="https://github.com/ArhamKhan117/Hushd/blob/main/services/src/topup.ts" rel="noopener nofollow ugc">Hushd</a> also share the same path and opening comment.</p>
 <p>The three NEAR projects consolidated testnet funds from <strong>128, 23, and 32 temporary accounts</strong>, respectively. Hushd and Tredio used similar naming conventions for those accounts. Before the deadline, <a href="https://testnet.nearblocks.io/txns/13isHFUQdvJh6YCfgjRdsoPpxJiHtPHgRf3WvYGtJaVZ" rel="noopener nofollow ugc">Tredio’s last consolidation transaction</a> and <a href="https://testnet.nearblocks.io/txns/2DJAhAPq8USLMaXvxzBCyiAX74PNchNLrUvKBySqULUN" rel="noopener nofollow ugc">the start of Hushd’s next round of consolidation</a> were <strong>56 seconds</strong> apart.</p>
 <p>Every record cited here is public. With a little digging, the CKB organizers could have found the same records themselves. This is only part of what I’ve gathered.</p>
-            <p><small>3 posts - 3 participants</small></p>
+            <p><small>4 posts - 4 participants</small></p>
             <p><a href="https://talk.nervos.org/t/a-fresh-example-of-repeatedly-seeking-funding-through-small-projects/11521">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/a-fresh-example-of-repeatedly-seeking-funding-through-small-projects/11521</link>
@@ -2563,313 +2584,6 @@ offckb qr-lock spend --amount 100 --to ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11455</guid>
           <source url="https://talk.nervos.org/t/post-quantum-survey-on-ckb/11455.rss">Post Quantum Survey on CKB</source>
-        </item>
-        <item>
-          <title>[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</title>
-          <dc:creator><![CDATA[Hallab]]></dc:creator>
-          <category>CKB Community Fund DAO</category>
-          <description><![CDATA[
-            <h1><a name="p-28232-h-1" class="anchor" href="https://talk.nervos.org#p-28232-h-1" aria-label="Heading link"></a></h1>
-<p>Context</p>
-<p>Nervos DAO depositors who want to collect their accrued compensation while keeping their original amount deposited must plan a withdrawal, wait for it to mature, and return to claim it and re-deposit. CKAutomata’s DAO Harvest automates that cycle on CKB testnet. It sends the compensation to an address the depositor chooses and puts the original amount back into Nervos DAO. Depositors approve the rules in their own wallet and retain an owner exit and recovery path.</p>
-<p>The same testnet application also supports one-time scheduled CKB payments and finite recurring CKB payments.</p>
-<p>The testnet application has established that these flows can be represented as funded Job Cells, executed by off-chain services, and constrained by CKB scripts. It has also exposed the work required to turn the current implementation into a dependable product: a consolidated protocol and transaction layer, reliable backend and executor services, a clearer user experience, a dedicated public website, versioned integration packages, sustained testnet operation, and reproducible release evidence.</p>
-<hr>
-<h2><a name="p-28232-summary-2" class="anchor" href="https://talk.nervos.org#p-28232-summary-2" aria-label="Heading link"></a>Summary</h2>
-<p><strong>One-Paragraph Overview</strong></p>
-<p>This proposal requests <strong>$6,000</strong> to rebuild CKAutomata into a usable CKB testnet application led by automated Nervos DAO compensation harvesting. Depositors will be able to set where compensation goes and how many cycles to run, while the original deposit amount returns to Nervos DAO after each harvest. The release also includes one-time scheduled CKB payments and finite recurring CKB payments. The grant will fund protocol and transaction review by the applicant, backend and executor reliability, a redesigned and improved CKAutomata website on its own domain, clearer wallet and recovery flows, versioned SDK packages, public end-to-end testnet evidence, and a documented CKAutomata 1.0 testnet release. DAO Harvest continues to use its separately versioned V3 protocol and immutable testnet deployment.</p>
-<p><strong>Deliverables:</strong></p>
-<ul>
-<li>reviewed and hardened release binaries and transaction boundaries for DAO Harvest, scheduled payments, recurring payments, and owner recovery, with the applicant’s findings and fixes published;</li>
-<li>a rebuilt CKAutomata web application with improved onboarding, creation, review, status, activity, and owner-recovery experiences;</li>
-<li>CKAutomata webpage improvements and acquisition and deployment of its own domain;</li>
-<li>a complete public DAO Harvest cycle on CKB testnet, including preparation, maturity, compensation payout, and re-deposit;</li>
-<li>rebuilt and documented API, indexer, executor, monitoring, and recovery services;</li>
-<li>a 30-day reliability record covering executor, indexer, API, monitoring, and recovery behavior;</li>
-<li>versioned TypeScript and CCC packages for creating, inspecting, cancelling, and recovering automations;</li>
-<li>public transaction evidence for every supported workflow;</li>
-<li>clear user, developer, and executor documentation; and</li>
-<li>a 30-day public testnet operations report with incidents and limitations included.</li>
-</ul>
-<p><strong>Grant Amount Requested:</strong> $6,000 USD equivalent, paid in CKB at the USD value at the time of each disbursement</p>
-<p><strong>ETA to Completion:</strong> 12 weeks from disbursement of initial funding</p>
-<p><strong>CKB Wallet or Funding Address:</strong> ckb1qyqvwn96jszwwng76pm90uncye5qmkefwswscej370</p>
-<hr>
-<h2><a name="p-28232-project-introduction-3" class="anchor" href="https://talk.nervos.org#p-28232-project-introduction-3" aria-label="Heading link"></a>Project Introduction</h2>
-<p><strong>What problem are we solving?</strong></p>
-<p>A Nervos DAO depositor who wants to spend the compensation and keep the original amount deposited has to manage two transactions across a maturity period. Missing the intended withdrawal window can mean waiting another DAO cycle. The same need to act when a transaction becomes eligible applies to scheduled payments and to each run of a recurring payment.</p>
-<p>CKB scripts can reject an invalid transaction, but the chain does not watch for the right moment, build the transaction, pay its network fee, submit it, or retry it after a failure. Users and applications therefore depend on reminders or application-specific bots. A failed bot can leave an eligible harvest or payment unfinished.</p>
-<p><strong>What this addresses.</strong></p>
-<p>CKAutomata separates payment authority from transaction submission. The user approves a narrow set of rules in advance. Those rules are committed on chain, including the permitted recipient, amount, timing, executor reward, repetition limit, and owner recovery address. An executor watches for an eligible automation and submits a transaction, but CKB scripts decide whether the transaction is allowed.</p>
-<p>The executor does not receive the user’s private key and cannot change the approved payment. For scheduled and recurring payments, a selected preferred operator receives the first execution window; after the committed takeover point, any compatible executor may attempt execution. Only one can consume the live Job Cell. DAO Harvest preparation uses an approved executor set because CKB’s <code>since</code> rule can prevent an early transaction but cannot, by itself, enforce the upper edge of the preferred preparation window. The owner keeps separate stop, exit, cancellation, and recovery paths.</p>
-<h3><a name="p-28232-why-now-4" class="anchor" href="https://talk.nervos.org#p-28232-why-now-4" aria-label="Heading link"></a>Why now</h3>
-<p>Three things make this the right time to prepare a CKAutomata 1.0 testnet release:</p>
-<ul>
-<li><strong>The main workflows already work on public testnet.</strong> Users can create and inspect DAO Harvest, scheduled, and recurring automations through a CCC-connected wallet. The contracts and deployment manifests are public.</li>
-<li><strong>DAO Harvest has a clear user problem.</strong> Nervos DAO withdrawal requires two transactions separated by a maturity period. Automating the timing, compensation payout, and re-deposit removes a repeated manual task without changing the DAO’s consensus rules.</li>
-<li><strong>The required rebuild is now well defined.</strong> The existing implementation provides working reference flows, while the grant can focus on rebuilding the protocol boundaries, application services, website, user journeys, operational tooling, packages, and release evidence as one coherent product.</li>
-</ul>
-<hr>
-<h2><a name="p-28232-team-roles-5" class="anchor" href="https://talk.nervos.org#p-28232-team-roles-5" aria-label="Heading link"></a>Team &amp; Roles</h2>
-<ul>
-<li><strong>Name / Handle:</strong> Ibrahim Habeeb Olawale (<code>Hallab</code>)</li>
-<li><strong>Role:</strong> Solo developer covering smart contracts, SDK, frontend, and design.</li>
-<li><strong>Relevant work:</strong> Built the current CKAutomata monorepo, its CKB testnet contracts, CCC wallet flows, API and indexer, executor services, recovery tools, automated tests, and public frontend.</li>
-<li><strong>Why CKB:</strong> CKB’s Cell model allows each automation to be a visible on-chain object with fixed rules and recoverable capacity. Scripts can validate the payment, executor reward, remaining funds, and successor automation together, while <code>since</code> provides a consensus-enforced not-before rule.</li>
-</ul>
-<p><strong>Links:</strong></p>
-<ul>
-<li>GitHub profile: <a href="https://github.com/Hallab7" rel="noopener nofollow ugc">github.com/Hallab7</a></li>
-<li>CKAutomata repository: <a href="https://github.com/Hallab7/ckb-automata" rel="noopener nofollow ugc">github.com/Hallab7/ckb-automata</a></li>
-<li>CKAutomata introduction on Nervos Talk: <a href="https://talk.nervos.org/t/introducing-ckautomata-payment-automation-and-nervos-dao-harvest-on-ckb/10813">Introducing CKAutomata: Payment Automation and Nervos DAO Harvest on CKB</a></li>
-<li>CKAutomata update on what changed after the introduction: <a href="https://talk.nervos.org/t/ckautomata-update-what-changed-after-the-dao-harvest-reviews/11420">CKAutomata update: What changed after the DAO Harvest reviews</a></li>
-<li>NervDAO review: <a href="https://github.com/ckb-devrel/NervDAO/issues/30" rel="noopener nofollow ugc">Proposal: Integrate CKAutomata DAO Harvest into NervDAO Testnet</a></li>
-<li>CKBuilder review: <a href="https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/43" rel="noopener nofollow ugc">CKAutomata: payment automation and Nervos DAO Harvest on CKB</a></li>
-<li>Live testnet application: <a href="https://ckb-automata.vercel.app/" rel="noopener nofollow ugc">ckb-automata.vercel.app</a> The applicant will implement, review, deploy, and maintain the funded project. Review findings, tests, release evidence, and known limitations will be published. A separate independent professional audit remains a future requirement before any mainnet release and is not included in this grant.</li>
-<li>How CKAutomata works: <a href="https://ckb-automata.vercel.app/how-it-works" rel="noopener nofollow ugc">ckb-automata.vercel.app/how-it-works</a></li>
-</ul>
-<hr>
-<h2><a name="p-28232-current-status-6" class="anchor" href="https://talk.nervos.org#p-28232-current-status-6" aria-label="Heading link"></a>Current Status</h2>
-<ul>
-<li><strong>Live on CKB testnet.</strong> The web application supports DAO Harvest, one-time scheduled payments, finite recurring payments, automation details, activity history, cancellation, exit, and recovery flows.</li>
-<li><strong>Wallet approval through CCC.</strong> The browser completes wallet inputs, change, network fee, signing, and submission. CKAutomata checks the completed transaction against the reviewed intent before requesting approval.</li>
-<li><strong>Versioned deployment manifests record the live contract identities.</strong> The public manifests cover the shared payment contracts and the separately deployed DAO Harvest V3 job, policy, vault, and compensation scripts, with source revisions, code hashes, dependencies, and binary digests.</li>
-<li><strong>Two project-operated executor services are deployed.</strong> They support the current testnet workflows, but they are not independent operators because both are controlled by the applicant.</li>
-<li><strong>Owner recovery is separate from normal execution.</strong> Recovery tooling reads public chain data and does not require the hosted API, database, Redis instance, or executor services to construct the owner’s unsigned transaction. The funded work will publish broadcast evidence for the supported owner paths.</li>
-<li><strong>Automated verification exists across the stack.</strong> The repository contains native CKB contract tests, generated-schema checks, transaction-builder tests, API and executor integration tests, recovery tests, browser tests, accessibility checks, reproducible contract-build checks, and secret scanning.</li>
-<li><strong>The current release remains testnet-only.</strong> It has not received an independent security audit, both hosted executors share one project owner, free hosting can introduce cold starts, and there is not yet a published 30-day operations report.</li>
-</ul>
-<p>Current deployment evidence:</p>
-<ul>
-<li>Base contract deployment: <a href="https://pudge.explorer.nervos.org/transaction/0xef471574d2f58c38d3e9d9380d98f853c9bcf5388730a767ac6f1ff35ab8cc64" rel="noopener nofollow ugc"><code>0xef471574d2f58c38d3e9d9380d98f853c9bcf5388730a767ac6f1ff35ab8cc64</code></a></li>
-<li>DAO Harvest V3 immutable contract deployment: <a href="https://pudge.explorer.nervos.org/transaction/0xb346d51ad64ec9464e2449a500c065dc6c266afee209f86e9c7e1efe5b3a5ad5" rel="noopener nofollow ugc"><code>0xb346d51ad64ec9464e2449a500c065dc6c266afee209f86e9c7e1efe5b3a5ad5</code></a></li>
-<li>DAO Harvest V3 release manifest: <a href="https://github.com/Hallab7/ckb-automata/blob/main/deploy/manifests/dao-harvest-v3-testnet-v0.3.0.json" rel="noopener nofollow ugc"><code>dao-harvest-v3-testnet-v0.3.0.json</code></a></li>
-<li>Versioned manifests: <a href="https://github.com/Hallab7/ckb-automata/tree/main/deploy/manifests" rel="noopener nofollow ugc"><code>deploy/manifests</code></a></li>
-</ul>
-<hr>
-<h2><a name="p-28232-application-design-7" class="anchor" href="https://talk.nervos.org#p-28232-application-design-7" aria-label="Heading link"></a>Application Design</h2>
-<p>This section explains how CKAutomata works and what the grant will strengthen.</p>
-<h3><a name="p-28232-h-61-functional-overview-8" class="anchor" href="https://talk.nervos.org#p-28232-h-61-functional-overview-8" aria-label="Heading link"></a>6.1 Functional Overview</h3>
-<h4><a name="p-28232-nervos-dao-harvest-9" class="anchor" href="https://talk.nervos.org#p-28232-nervos-dao-harvest-9" aria-label="Heading link"></a>Nervos DAO Harvest</h4>
-<ol>
-<li><strong>Choose the original amount.</strong> The user chooses the exact CKB amount that should remain in Nervos DAO.</li>
-<li><strong>Choose the compensation address and number of harvests.</strong> The user selects where earned compensation will go and approves a fixed number of cycles.</li>
-<li><strong>Review and approve once.</strong> The wallet displays the original amount, executor rewards, estimated network costs, recoverable reserve, and owner recovery rules before signing the setup transaction.</li>
-<li><strong>Prepare the withdrawal.</strong> Near the appropriate DAO boundary, an approved executor submits the first withdrawal transaction. It cannot change the principal or compensation address.</li>
-<li><strong>Wait for normal DAO maturity.</strong> CKAutomata cannot shorten or bypass the Nervos DAO waiting rule.</li>
-<li><strong>Claim, pay compensation, and re-deposit.</strong> A compatible executor submits the mature claim. The earned compensation goes to the chosen address and the exact original amount enters a new DAO deposit.</li>
-<li><strong>Repeat only as approved.</strong> Another cycle is created only when the user approved remaining harvests. The owner can stop future cycles, exit, or use the recovery path.</li>
-</ol>
-<h4><a name="p-28232-scheduled-payment-10" class="anchor" href="https://talk.nervos.org#p-28232-scheduled-payment-10" aria-label="Heading link"></a>Scheduled Payment</h4>
-<p>The user selects one CKB amount, one recipient, one refund address, one future date and time, and whether the amount should be paid to the recipient or returned to the refund address. The selected outcome cannot be accepted before the on-chain lower bound. When it becomes eligible, any compatible executor can submit that fixed outcome. The owner may cancel or recover the live automation through the approved wallet.</p>
-<h4><a name="p-28232-recurring-payment-11" class="anchor" href="https://talk.nervos.org#p-28232-recurring-payment-11" aria-label="Heading link"></a>Recurring Payment</h4>
-<p>The user selects one recipient, a fixed amount per payment, the first payment time, the interval, and a finite number of payments. Each successful transaction pays the recipient and creates exactly one successor with fewer remaining payments and a lower remaining budget. The executor cannot add runs, change the recipient, or increase the amount.</p>
-<h3><a name="p-28232-h-62-architecture-design-12" class="anchor" href="https://talk.nervos.org#p-28232-h-62-architecture-design-12" aria-label="Heading link"></a>6.2 Architecture &amp; Design</h3>
-<p><strong>On-chain components:</strong></p>
-<ul>
-<li><strong>Job Lock.</strong> Holds the common automation identity, timing, reward, remaining budget, sequence, and owner recovery commitment.</li>
-<li><strong>Deadline Policy.</strong> Restricts a one-time scheduled payment to its approved outcome.</li>
-<li><strong>Recurring Policy.</strong> Restricts each payment and the single permitted successor automation.</li>
-<li><strong>Harvest Vault Lock.</strong> Protects the exact DAO principal and binds it to the approved Harvest job.</li>
-<li><strong>DAO Harvest Policy.</strong> Verifies preparation, maturity, compensation destination, preserved principal, cycle count, rewards, and owner actions.</li>
-</ul>
-<p><strong>Off-chain components:</strong></p>
-<ul>
-<li><strong>Web application and CCC integration.</strong> Builds the user’s request, completes the transaction with the connected wallet, verifies the final transaction, and requests the signature.</li>
-<li><strong>API and indexer.</strong> Present chain-derived automation state, pagination, activity, and transaction evidence. They are a read layer, not an authorization source.</li>
-<li><strong>Executor.</strong> Discovers eligible jobs, constructs and simulates constrained transactions, supplies its own fee input, submits the transaction, and tracks confirmation, conflict, drop, and reorg outcomes.</li>
-<li><strong>PostgreSQL, Redis, and BullMQ.</strong> Support the read model and durable work queues. An outage may delay execution, but it cannot authorize a different payment.</li>
-<li><strong>Recovery CLI and owner UI.</strong> Build owner-authorized stop, exit, cancellation, and recovery transactions from public chain evidence.</li>
-</ul>
-<p>The grant will stabilize and version the existing TypeScript packages rather than rewrite the executor in another language. The intended public package surface is:</p>
-<pre><code class="lang-plaintext">@ckb-automata/core       schemas, job identity, states, receipts, and invariants
-@ckb-automata/ccc        CCC transaction and wallet helpers
-@ckb-automata/adapters   supported policy builders and inspectors
-@ckb-automata/testing    fixtures and adversarial integration helpers
-</code></pre>
-<p><strong>Key CKB features used:</strong> Cell model, Lock and Type Scripts, Molecule encoding, header dependencies, Nervos DAO rules, absolute epoch and timestamp <code>since</code> values, CKB-VM, and CCC transaction tooling.</p>
-<p><strong>Open-source commitment:</strong> the contracts, schemas, SDK packages, executor, API, web application, deployment manifests, tests, and documentation are published under the repository’s MIT License and will remain public.</p>
-<h3><a name="p-28232-h-63-design-rationale-13" class="anchor" href="https://talk.nervos.org#p-28232-h-63-design-rationale-13" aria-label="Heading link"></a>6.3 Design Rationale</h3>
-<p><strong>Policy-constrained execution instead of wallet custody.</strong> A normal payment bot holds a wallet key and can send anything that key controls. CKAutomata gives the executor permission to submit only a transaction that satisfies the user’s on-chain policy.</p>
-<p><strong>Funded Job Cells instead of future wallet debits.</strong> Scheduled and recurring payments are funded when they are created. An automation is not an unlimited permission to withdraw from the user’s wallet later.</p>
-<p><strong>Chain state instead of database state.</strong> The live Cell, its scripts, and canonical block headers are authoritative. Dashboard records and executor receipts help users understand events but cannot override the chain.</p>
-<p><strong>Open execution where timing is safe.</strong> Scheduled payments, recurring payments, and eligible Harvest fallback claims can be submitted by compatible executors after their committed takeover conditions. Harvest preparation is limited to a committed executor set because a malicious late preparation could make the user miss the intended DAO window.</p>
-<p><strong>Explicit owner escape paths.</strong> Service failure must not turn into permanent dependence on CKAutomata. The owner can cancel, stop, exit, or recover according to the current on-chain state.</p>
-<p><strong>Tradeoff.</strong> CKB’s <code>since</code> rule enforces a lower bound, not an exact execution time or general upper bound. CKAutomata can prevent early execution, but availability still depends on at least one willing executor. The interface and documentation will state this directly.</p>
-<h3><a name="p-28232-h-64-fee-model-and-sustainability-14" class="anchor" href="https://talk.nervos.org#p-28232-h-64-fee-model-and-sustainability-14" aria-label="Heading link"></a>6.4 Fee Model and Sustainability</h3>
-<p>CKAutomata does not take custody of the payment and does not receive the automation reward upfront.</p>
-<ol>
-<li><strong>Executor reward.</strong> The user funds a fixed reward inside the Job Cell when the automation is created. It is paid atomically to the executor whose valid transaction succeeds. A failed or conflicting transaction cannot claim the reward.</li>
-<li><strong>Network fees.</strong> The user’s wallet pays the setup transaction fee. For later automated actions, the executor supplies the fee input and decides whether the fixed reward covers its cost.</li>
-<li><strong>Recoverable value.</strong> Unused executor rewards and the recoverable automation reserve remain available through the approved owner return or recovery path. Spent network fees are not recoverable.</li>
-<li><strong>No protocol token.</strong> The funded release does not introduce staking, slashing, or a CKAutomata token.</li>
-<li><strong>Long-term sustainability.</strong> The open executor can earn posted rewards. Future managed hosting, monitoring, and integration support may be offered as optional services, while the core contracts, packages, and self-hosted executor remain open.</li>
-</ol>
-<hr>
-<h2><a name="p-28232-key-benefits-for-ckb-15" class="anchor" href="https://talk.nervos.org#p-28232-key-benefits-for-ckb-15" aria-label="Heading link"></a>Key Benefits for CKB</h2>
-<ul>
-<li><strong>Easier access to earned Nervos DAO compensation.</strong> Depositors can collect compensation at their chosen address and return the original amount to Nervos DAO in the same mature claim transaction, following the DAO’s existing rules.</li>
-<li><strong>Non-custodial payment automation.</strong> Users approve bounded payment rules without handing a service their wallet key.</li>
-<li><strong>Reusable infrastructure for CKB applications.</strong> Applications can reuse job discovery, execution, rewards, retries, receipts, and recovery instead of building a private bot for every workflow.</li>
-<li><strong>Open executor participation.</strong> Compatible operators can compete for supported jobs, reducing dependence on one hosted watcher where the policy permits open execution.</li>
-<li><strong>CKB-native design.</strong> Job Cells, scripts, <code>since</code>, header dependencies, and atomic state transitions are used directly rather than hiding the system behind a centralized scheduler.</li>
-<li><strong>Public reliability evidence.</strong> The funded work produces transaction links, review findings, incident history, performance measurements, and recovery drills that the community can verify.</li>
-<li><strong>A safer path toward mainnet.</strong> The proposal creates the review and operations evidence needed for a later mainnet decision without presenting testnet success as a mainnet audit.</li>
-</ul>
-<hr>
-<h2><a name="p-28232-detailed-deliverables-milestones-16" class="anchor" href="https://talk.nervos.org#p-28232-detailed-deliverables-milestones-16" aria-label="Heading link"></a>Detailed Deliverables &amp; Milestones</h2>
-<h3><a name="p-28232-initial-funding-17" class="anchor" href="https://talk.nervos.org#p-28232-initial-funding-17" aria-label="Heading link"></a>Initial Funding</h3>
-<ul>
-<li><strong>ETA:</strong> Week 0</li>
-<li><strong>Budget:</strong> $1,500 USD (25%)</li>
-<li><strong>Deliverables:</strong>
-<ul>
-<li>proposal accepted;</li>
-<li>public 12-week roadmap and issue board published;</li>
-<li>CKAutomata 1.0 product scope, architecture, threat model, supported protocol versions, and acceptance criteria frozen;</li>
-<li>website, domain, backend, executor, SDK, and deployment rebuild plan published;</li>
-<li>baseline deployment, test, limitation, and recovery evidence published; and</li>
-<li>the existing MIT License and contribution policy confirmed in the release documentation.</li>
-</ul>
-</li>
-</ul>
-<h3><a name="p-28232-milestone-1-protocol-transaction-and-recovery-rebuild-18" class="anchor" href="https://talk.nervos.org#p-28232-milestone-1-protocol-transaction-and-recovery-rebuild-18" aria-label="Heading link"></a>Milestone 1: Protocol, Transaction, and Recovery Rebuild</h3>
-<ul>
-<li><strong>ETA:</strong> Weeks 1-4</li>
-<li><strong>Budget:</strong> $1,500 USD (25%)</li>
-<li><strong>Deliverables:</strong>
-<ul>
-<li>Job Lock, DAO Harvest V3, scheduled-payment, recurring-payment, and owner-operation implementations reviewed against their specifications and rebuilt where required;</li>
-<li>versioned Molecule schemas and generated Rust and TypeScript bindings;</li>
-<li>updated threat model for executor authorization, late Harvest preparation, value conservation, recurring successors, cancellation, exit, and recovery;</li>
-<li>property, mutation, malformed-input, capacity, and CKB-VM cycle tests for the supported scripts;</li>
-<li>applicant-led review of consensus-critical contracts, transaction builders, wallet verification, and recovery paths;</li>
-<li>public review findings, implemented fixes, and regression tests; and</li>
-<li>reproducible release manifests with source revision, code hashes, cell deps, and binary hashes.</li>
-</ul>
-</li>
-</ul>
-<h3><a name="p-28232-milestone-2-application-website-and-service-rebuild-19" class="anchor" href="https://talk.nervos.org#p-28232-milestone-2-application-website-and-service-rebuild-19" aria-label="Heading link"></a>Milestone 2: Application, Website, and Service Rebuild</h3>
-<ul>
-<li><strong>ETA:</strong> Weeks 5-8</li>
-<li><strong>Budget:</strong> $1,500 USD (25%)</li>
-<li><strong>Deliverables:</strong>
-<ul>
-<li>rebuilt and hardened API, indexer, executor, queue, monitoring, and recovery services for all three automation workflows;</li>
-<li>improved CKAutomata website covering onboarding, creation, review, wallet approval, automation status, activity, cancellation, and recovery in clear language;</li>
-<li>responsive desktop and mobile experiences, accessibility checks, error states, loading states, and browser-based end-to-end tests;</li>
-<li>acquisition, configuration, and deployment of a dedicated CKAutomata domain;</li>
-<li>versioned executor tooling that can operate directly from CKB without treating the hosted CKAutomata read API as an authorization source;</li>
-<li>bounded retry, contention, dropped-transaction, confirmation, and reorg handling;</li>
-<li>public health, queue age, index lag, execution latency, and failure metrics;</li>
-<li>owner recovery drills for scheduled, recurring, deposited DAO, withdrawing DAO, and mature DAO states;</li>
-<li>deployment, key-rotation, pause, upgrade, rollback, and incident runbooks; and</li>
-<li>start of the uninterrupted 30-day public testnet observation period.</li>
-</ul>
-</li>
-</ul>
-<h3><a name="p-28232-milestone-3-public-ckautomata-10-testnet-release-and-evidence-20" class="anchor" href="https://talk.nervos.org#p-28232-milestone-3-public-ckautomata-10-testnet-release-and-evidence-20" aria-label="Heading link"></a>Milestone 3: Public CKAutomata 1.0 Testnet Release and Evidence</h3>
-<ul>
-<li><strong>ETA:</strong> Weeks 9-12</li>
-<li><strong>Budget:</strong> $1,500 USD (25%)</li>
-<li><strong>Deliverables:</strong>
-<ul>
-<li>one complete public DAO Harvest cycle covering setup, preparation, maturity, compensation payout, and re-deposit, with decoded value-conservation evidence;</li>
-<li>public successful and owner-cancelled or recovered examples for scheduled and recurring payments;</li>
-<li>versioned core, CCC, adapter, and testing packages with generated API documentation;</li>
-<li>integration example showing how another CKB application can create and inspect a constrained job;</li>
-<li>complete user, developer, executor, incident, and recovery documentation;</li>
-<li>30 consecutive days of public testnet operation, including downtime and failed attempts rather than resetting the measurement;</li>
-<li>final economics report covering occupied capacity, executor rewards, network fees, and hosting costs;</li>
-<li>closure and regression coverage for all critical and high-severity findings identified during the applicant’s review; and</li>
-<li>tagged CKAutomata 1.0 testnet release and final report mapping every promised deliverable to public evidence.</li>
-</ul>
-</li>
-</ul>
-<p><strong>Acceptance criteria for every milestone:</strong></p>
-<p>Each milestone closes only when (a) the named on-chain or application artifact is deployed at a published testnet address or public URL, (b) the corresponding GitHub PR is merged into the CKAutomata repository, and (c) a designated reviewer posts an approval comment on the proposal thread. Reviewer designations will be confirmed during the discussion phase.</p>
-<hr>
-<h2><a name="p-28232-budget-breakdown-21" class="anchor" href="https://talk.nervos.org#p-28232-budget-breakdown-21" aria-label="Heading link"></a>Budget Breakdown</h2>
-<p>The <strong>$6,000 USD equivalent</strong> funds 12 weeks of focused work to rebuild CKAutomata into a coherent, usable, and maintainable testnet product. DAO Harvest remains protocol V3; the 1.0 label refers to the complete application release and public package surface.</p>
-<p><strong>Product development and rebuild: $4,600</strong></p>
-<ul>
-<li>Protocol, transaction-builder, wallet-verification, and owner-recovery rebuild and review: <strong>$1,400</strong>.</li>
-<li>API, indexer, executor, queues, monitoring, deployment, and operational tooling: <strong>$1,400</strong>.</li>
-<li>Website and user-experience improvements, SDK packaging, browser testing, and release tooling: <strong>$1,800</strong>.</li>
-</ul>
-<p><strong>Infrastructure, domain, and testnet operations: $800</strong></p>
-<ul>
-<li>Dedicated domain acquisition and configuration, application hosting, API and database services, queues, monitoring, RPC and indexer access, executor operation, testnet transactions, and the 30-day public observation period.</li>
-</ul>
-<p><strong>Testing, documentation, and community reporting: $600</strong></p>
-<ul>
-<li>Test expansion, user guides, protocol specifications, SDK and operator documentation, milestone reports, public incident reporting, and the final evidence report.</li>
-</ul>
-<p><strong>Security audit: $0</strong></p>
-<p>No formal third-party audit is included in this proposal. The Type Scripts are small and single-purpose; the initial deployment uses internal testing plus public community review during the testnet phase.</p>
-<p><strong>Total: $6,000</strong></p>
-<p>Project management is absorbed into development. The request funds the rebuild and new deliverables described above, not reimbursement for work already completed. Material movement between budget categories will be disclosed before expenditure and will not increase the total request.</p>
-<hr>
-<h2><a name="p-28232-out-of-scope-future-funding-needs-22" class="anchor" href="https://talk.nervos.org#p-28232-out-of-scope-future-funding-needs-22" aria-label="Heading link"></a>Out-of-Scope / Future Funding Needs</h2>
-<p>The following are deliberately outside this grant:</p>
-<ul>
-<li>CKB mainnet deployment or promotion as a production financial service;</li>
-<li>a comprehensive formal mainnet security audit;</li>
-<li>custody of user or application private keys;</li>
-<li>guaranteed execution at an exact time;</li>
-<li>unlimited recurring permission to debit a wallet;</li>
-<li>arbitrary API, website, price, or oracle conditions;</li>
-<li>xUDT, stablecoin, Fiber, cross-chain, or bridge automation;</li>
-<li>lending liquidations, unrestricted vaults, or subjective dispute decisions;</li>
-<li>executor staking, slashing, governance, or a protocol token;</li>
-<li>mobile applications and paid marketing; and</li>
-<li>long-term hosted-service guarantees beyond the maintenance commitment below.</li>
-</ul>
-<hr>
-<h2><a name="p-28232-risk-mitigation-23" class="anchor" href="https://talk.nervos.org#p-28232-risk-mitigation-23" aria-label="Heading link"></a>Risk &amp; Mitigation</h2>
-<ul>
-<li><strong>Missing a DAO preparation window.</strong> CKB <code>since</code> prevents early execution but does not enforce the preferred upper boundary. DAO Harvest V3 limits preparation to a committed executor set, uses a cutoff and rollover scheduler, monitors the window, and keeps an owner exit path. A missed window delays the harvest; it must not redirect the principal.</li>
-<li><strong>Executor or hosted-service outage.</strong> After the committed takeover conditions, scheduled, recurring, and eligible Harvest fallback transactions can be submitted by another compatible executor. The rebuild improves watcher reliability, documents deployable executor tooling, and tests owner recovery without the hosted API, database, or queue.</li>
-<li><strong>Contract or transaction-builder defect.</strong> Versioned immutable deployments, reproducible builds, applicant-led review, adversarial tests, public findings, and no mainnet claim reduce the risk. A separate independent audit remains required before mainnet.</li>
-<li><strong>Executor reward is uneconomic.</strong> Operators may reject jobs that do not cover their fee and operating cost. The final report will publish measured costs and recommended reward ranges rather than promise execution at every price.</li>
-<li><strong>Reorg, conflicting spend, or stale index data.</strong> Executors re-read canonical live cells and headers, simulate before submission, and track confirmed state. API rows and signed receipts never override CKB.</li>
-<li><strong>Insufficient executor availability.</strong> Public operator tooling, direct chain discovery, takeover behavior, monitoring, and recovery paths reduce dependence on one hosted process, while the product clearly avoids promising exact-time execution.</li>
-<li><strong>Solo-developer continuity.</strong> Public specifications, issue tracking, versioned packages, reproducible deployment, tests, and operator documentation reduce dependence on undocumented knowledge.</li>
-<li><strong>Low user adoption.</strong> The funded acceptance criteria measure technical and operational delivery, not inflated dashboard counts. Usage and feedback will be reported separately and will guide any later mainnet request.</li>
-<li><strong>CKB price volatility.</strong> Each disbursement is denominated in USD equivalent and converted to CKB using the Community Fund’s accepted method at payment time.</li>
-</ul>
-<p><strong>Maintenance commitment:</strong> CKAutomata 1.0 will receive six months of best-effort testnet maintenance after Milestone 3, including critical bug triage, dependency compatibility updates, documentation corrections, and reasonable operator support.</p>
-<hr>
-<h2><a name="p-28232-closing-call-to-action-24" class="anchor" href="https://talk.nervos.org#p-28232-closing-call-to-action-24" aria-label="Heading link"></a>Closing / Call to Action</h2>
-<p>CKAutomata gives Nervos DAO depositors a way to collect earned compensation and keep their original amount deposited across harvest cycles. Depositors approve the plan in their wallet, and CKB scripts enforce the payout destination, original amount, timing, approved cycle count, and recovery rules when an executor submits a transaction.</p>
-<p>This grant funds the complete product rebuild required beyond the current implementation: strengthened protocol and transaction boundaries, dependable application services, an improved website on a dedicated domain, sustained operation, public DAO Harvest cycle evidence, stable integration packages, and reproducible release documentation.</p>
-<p>The immediate result is a usable CKAutomata 1.0 testnet product led by Nervos DAO Harvest V3 and supported by scheduled and recurring CKB payments. The longer-term result is an open foundation that CKB applications can reuse when they need a valid action to happen later without giving a bot custody of their funds.</p>
-<p>Feedback is especially welcome on the DAO Harvest security boundary, executor reward model, product experience, release scope, and the evidence the community would require before considering a future mainnet release.</p>
-<hr>
-<h2><a name="p-28232-supporting-links-25" class="anchor" href="https://talk.nervos.org#p-28232-supporting-links-25" aria-label="Heading link"></a>Supporting Links</h2>
-<ul>
-<li><strong>CKAutomata repository:</strong> <a href="https://github.com/Hallab7/ckb-automata" rel="noopener nofollow ugc">github.com/Hallab7/ckb-automata</a></li>
-<li><strong>Live CKB testnet application:</strong> <a href="https://ckb-automata.vercel.app/" rel="noopener nofollow ugc">ckb-automata.vercel.app</a></li>
-<li><strong>CKAutomata introduction on Nervos Talk:</strong> <a href="https://talk.nervos.org/t/introducing-ckautomata-payment-automation-and-nervos-dao-harvest-on-ckb/10813">Introducing CKAutomata: Payment Automation and Nervos DAO Harvest on CKB</a></li>
-<li><strong>CKAutomata update on what changed after the introduction:</strong> <a href="https://talk.nervos.org/t/ckautomata-update-what-changed-after-the-dao-harvest-reviews/11420">CKAutomata update: What changed after the DAO Harvest reviews</a></li>
-<li><strong>How CKAutomata works:</strong> <a href="https://ckb-automata.vercel.app/how-it-works" rel="noopener nofollow ugc">ckb-automata.vercel.app/how-it-works</a></li>
-<li><strong>Nervos DAO deposit and withdrawal specification:</strong> <a href="https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0023-dao-deposit-withdraw/0023-dao-deposit-withdraw.md" rel="noopener nofollow ugc">RFC 23</a></li>
-<li><strong>CKB transaction <code>since</code> specification:</strong> <a href="https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0017-tx-valid-since/0017-tx-valid-since.md" rel="noopener nofollow ugc">RFC 17</a></li>
-<li><strong>CCC wallet and transaction toolkit:</strong> <a href="https://github.com/ckb-devrel/ccc" rel="noopener nofollow ugc">github.com/ckb-devrel/ccc</a></li>
-<li><strong>CKB Community Fund DAO rules and process:</strong> <a href="https://talk.nervos.org/t/ckb-community-fund-dao-rules-and-process/6874">Nervos Talk</a></li>
-<li><strong>NervDAO review:</strong> <a href="https://github.com/ckb-devrel/NervDAO/issues/30" rel="noopener nofollow ugc">Proposal: Integrate CKAutomata DAO Harvest into NervDAO Testnet</a></li>
-<li><strong>CKBuilder review:</strong> <a href="https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/43" rel="noopener nofollow ugc">CKAutomata: payment automation and Nervos DAO Harvest on CKB</a></li>
-</ul>
-            <p><small>6 posts - 4 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454</link>
-          <pubDate>Thu, 10 Dec 2026 10:09:14 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11454</guid>
-          <source url="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454.rss">[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</source>
         </item>
   </channel>
 </rss>
