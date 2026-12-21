@@ -5,8 +5,439 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Mon, 21 Dec 2026 02:19:31 +0000</lastBuildDate>
+      <lastBuildDate>Mon, 21 Dec 2026 10:14:16 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Spark Program | HoldProof — Unlinkable Holder Attestation on CKB</title>
+          <dc:creator><![CDATA[Abraham_wisdom]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <h2><a name="p-28537-h-1-project-overview-and-positioning-1" class="anchor" href="https://talk.nervos.org#p-28537-h-1-project-overview-and-positioning-1" aria-label="Heading link"></a>1. Project overview and positioning / 项目概述与定位</h2>
+<p>HoldProof is a reusable zero-knowledge primitive for CKB that lets anyone prove <strong>“I control a holding of at least X”</strong> to a third party while revealing <strong>only a nullifier</strong> — not their address, not their exact balance, and not which cell backs the claim.</p>
+<p>Where <strong>zk-Lock</strong> conditions <em>spending</em> a cell on a Groth16 proof, HoldProof conditions the <em>creation</em> of an <strong>attestation</strong> cell on a Groth16 proof. Same on-chain rails (<code>groth16-ckb</code>), opposite direction: zk-Lock gates a spend; HoldProof proves a private fact to a verifier.</p>
+<p>The cryptographic core — circuit, on-chain verifier type script, and a live testnet deployment — is <strong>already shipped and funded by no one</strong> (see §9). The Spark-funded scope is the integration layer that turns the primitive into something developers can actually consume: a Rust indexer that publishes the Merkle snapshot of eligible holders, a TypeScript SDK for browser proof generation, and a reproducible end-to-end reference demo + tutorial. A production web app and the phase-2 hardening (global nullifier registry, snapshot anchoring) are <strong>out of scope</strong> for this grant (§12).</p>
+<h2><a name="p-28537-h-2-team-profile-2" class="anchor" href="https://talk.nervos.org#p-28537-h-2-team-profile-2" aria-label="Heading link"></a>2. Team profile / 团队简介</h2>
+<ul>
+<li><strong>Name:</strong> Abraham Anavheoba</li>
+<li><strong>GitHub:</strong> <a href="https://github.com/ANAVHEOBA" rel="noopener nofollow ugc">ANAVHEOBA</a> (org: <code>leap-ab</code>)</li>
+<li><strong>Contact:</strong> <a href="mailto:wisdomvolt@gmail.com">wisdomvolt@gmail.com</a></li>
+<li><strong>Role:</strong> Solo developer</li>
+</ul>
+<p><strong>Relevant prior work (already shipped for this project, not funded):</strong></p>
+<ul>
+<li><strong>HoldProof circuit</strong> — a Circom/Groth16 circuit (5,983 constraints, BN254), with 9 passing soundness tests (including forged-leaf, over-threshold, and tamper cases).</li>
+<li><strong>HoldProof type script</strong> — a CKB-VM (RISC-V, <code>no_std</code>) type script that reuses the <code>verifier-core</code> / <code>wire-decode</code> / <code>groth16-schema</code> crates from <code>groth16-ckb</code> (MIT) and adds the HoldProof policy layer. 5 passing end-to-end <code>ckb-testtool</code> tests.</li>
+<li><strong>Live on Pudge testnet</strong> — script cell, verifying-key cell, and a minted attestation, all confirmed on-chain (transaction hashes in §5 / §8). On-chain verification costs ~84.6M cycles.</li>
+<li><strong>Public repository:</strong> <a href="https://github.com/leap-ab/leapzk" rel="noopener nofollow ugc">https://github.com/leap-ab/leapzk</a> (MIT).</li>
+</ul>
+<h2><a name="p-28537-h-3-project-background-and-problem-statement-3" class="anchor" href="https://talk.nervos.org#p-28537-h-3-project-background-and-problem-statement-3" aria-label="Heading link"></a>3. Project background and problem statement / 项目背景与问题陈述</h2>
+<p>CKB now has the cryptographic building blocks for zero-knowledge: an on-chain Groth16/BN254 verifier (<code>groth16-ckb</code>), and <code>zk-Lock</code>, which uses it to gate spends. What is still missing is a way to prove a <strong>private fact about holdings</strong> to a third party.</p>
+<p>On a transparent chain, “prove you hold ≥ N” normally means revealing your address — which leaks your entire balance and history. There is no standard, privacy-preserving way for an app, a DAO, or an airdrop to learn <em>“this is a real holder past a threshold”</em> without learning <em>who</em>.</p>
+<p>Even with a circuit and the verifier in hand, a developer today must hand-assemble the commitment scheme, the Merkle snapshot of eligible holders, the witness encoding, and the transaction construction for every new use case. The attestation primitive — and the developer-facing integration layer around it — does not exist as ecosystem infrastructure.</p>
+<h2><a name="p-28537-h-4-solution-approach-4" class="anchor" href="https://talk.nervos.org#p-28537-h-4-solution-approach-4" aria-label="Heading link"></a>4. Solution approach / 解决方案</h2>
+<p>A single, narrow primitive: a CKB <strong>type script</strong> that permits the creation of an attestation cell <strong>iff</strong> a valid Groth16 proof satisfies the HoldProof circuit and policy. The circuit proves, in zero knowledge:</p>
+<ol>
+<li>knowledge of an <code>identitySecret</code> whose commitment’s leaf is in a published Merkle snapshot;</li>
+<li>that the committed <code>value</code> is <strong>≥ a threshold</strong> (64-bit range-checked);</li>
+<li>a <code>nullifier</code> derived from the secret and an <code>externalNullifier</code> (one anonymous ID per holder per context → sybil resistance);</li>
+<li>a <code>signalHash</code> bound to the recipient (so a proof cannot be stolen from the mempool).</li>
+</ol>
+<p>Design choices settled during the already-shipped core work:</p>
+<ul>
+<li><strong>Trust-minimized, no trusted signer.</strong> The Merkle snapshot is built deterministically from <em>public</em> CKB state, so a prover cannot forge <code>value</code> — a wrong value yields a leaf that is not in the tree and verification fails. This removes the trusted “Commitment Mapper” that comparable Ethereum systems (Sismo) depend on.</li>
+<li><strong>Verifying-key storage mirrors the secp256k1 system-script pattern</strong> — a 32-byte <code>vk_hash</code> in the type script <code>args</code>, with the full verifying key in a shared <code>cell_dep</code>.</li>
+<li><strong>Recipient binding.</strong> <code>signalHash</code> must equal the attestation cell’s lock-script hash; the on-chain script enforces it, so a proof is non-transferable to another recipient.</li>
+<li><strong>Minimal on-chain policy, compose for the rest.</strong> The script verifies the proof and records the public statement; global uniqueness and snapshot anchoring are composed in phase-2, keeping the audit surface tight.</li>
+</ul>
+<h2><a name="p-28537-h-5-technical-architecture-5" class="anchor" href="https://talk.nervos.org#p-28537-h-5-technical-architecture-5" aria-label="Heading link"></a>5. Technical architecture / 技术架构</h2>
+<pre><code class="lang-auto">```mermaid
+flowchart TD
+    A[Public CKB cells] --&gt;|scan| B[Rust indexer]
+    B --&gt;|build| C[Merkle snapshot]
+    C --&gt;|serve root and paths| D[HTTP API]
+    D --&gt;|fetch path| E[TypeScript SDK]
+    I[Circom circuit] --&gt;|snarkjs artifacts| E
+    E --&gt;|generate| F[Groth16 proof]
+    F --&gt;|mint tx via CCC| G[HoldProof type script on CKB]
+    K[groth16-ckb verifier-core] --&gt;|verifies| G
+    G --&gt;|attestation cell| H[On-chain record: nullifier, threshold, bound recipient]
+```
+</code></pre>
+<p><strong>Attestation cell (output):</strong></p>
+<pre><code class="lang-auto">type.code_hash: (holdproof-type script hash)
+type.args:      vk_hash (32B)       # matches VK cell_dep by data_hash
+lock:           (recipient)
+data:           merkleRoot(32) || threshold(32) || externalNullifier(32)
+                || signalHash(32) || nullifier(32) = 160 bytes (public record)
+</code></pre>
+<p><strong>Cell deps (referenced by the mint tx):</strong></p>
+<ul>
+<li><code>holdproof-type</code> script cell (the code)</li>
+<li><code>vkey</code> cell (data = serialized VK; matched by data_hash)</li>
+</ul>
+<p><strong>Witness (mint tx):</strong></p>
+<ul>
+<li><code>witness.output_type</code>: molecule <code>Groth16Witness</code> = proof (128B) || public_inputs (5 × 32B)</li>
+</ul>
+<p><strong>On-chain script logic</strong> (built on the <code>verifier-core</code> crate from <code>groth16-ckb</code>), run on each output in the script group at <strong>creation</strong>:</p>
+<ol>
+<li>Read <code>vk_hash</code> from <code>type.args</code>; locate the <code>cell_dep</code> whose <code>blake2b(data) == vk_hash</code>.</li>
+<li>Decode the <code>Groth16Witness</code> from <code>witness.output_type</code> (proof + public inputs).</li>
+<li>Call <code>verifier-core::verify(vk, proof, public_inputs)</code>.</li>
+<li>Enforce HoldProof policy: exactly 5 public inputs; the cell <code>data</code> equals the public inputs; <code>signalHash</code> equals the cell’s lock-script hash reduced into the scalar field.</li>
+<li>Succeed only if all checks pass.</li>
+</ol>
+<p><strong>Off-chain pipeline</strong> (the Spark-funded integration layer):</p>
+<pre><code class="lang-auto">public CKB cells -&gt; Rust indexer -&gt; Merkle snapshot root/paths (HTTP API)
+                                         |
+Circom circuit -&gt; snarkjs proof &lt;- TS SDK (fetch path) -&gt; CCC -&gt; CKB mint tx
+</code></pre>
+<p>The indexer and the circuit must agree on the hash function: the indexer builds the tree with a <strong>circomlib-compatible Poseidon</strong>, so the roots and paths it serves match the Poseidon the circuit recomputes in-circuit.</p>
+<p><strong>Live testnet artifacts (already deployed):</strong></p>
+<ul>
+<li>Script cell: <code>0xf863d91a640cdf20a9f05a7d5b3efb176a7e8600e74fcfdf58c5498b64f7927b</code></li>
+<li>VK cell: <code>0x6e5ff0d584d846c2131256b7e2d5f512157bdadb3e02583e6b2b41c68169aabd</code></li>
+<li>Minted attestation: <code>0xb4002aabebe71c10dc5c2f9592f61445534ddfa3b582f1c404d8225e07e90725</code></li>
+</ul>
+<h2><a name="p-28537-h-6-weekly-execution-plan-6" class="anchor" href="https://talk.nervos.org#p-28537-h-6-weekly-execution-plan-6" aria-label="Heading link"></a>6. Weekly execution plan / 执行计划</h2>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Focus</th>
+<th>Concrete output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Rust indexer: scan Pudge cells via <code>ckb-sdk</code>/RPC, define the eligible-holder set, build the Merkle tree with a circomlib-compatible Poseidon</td>
+<td>Indexer builds a snapshot root from live testnet cells; a parity test asserts the Rust root == the <code>circomlibjs</code> root on fixed vectors</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HTTP API (<code>/snapshot/latest</code>, <code>/path?commitment=…</code>) + TypeScript SDK (<code>generateProof</code>, input-builders) wrapping snarkjs and the circuit artifacts</td>
+<td>SDK fetches a path from the backend and produces a valid proof end-to-end, programmatically</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Reference demo (CLI + minimal web page): given an address, fetch the snapshot, prove “≥ threshold”, mint + verify an attestation on Pudge</td>
+<td>A reproducible end-to-end run from clean checkout → a testnet attestation tx hash</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Tutorial, architecture docs, reproducibility CI (pin Circom/snarkjs, verify vkey hash)</td>
+<td>A third party can follow the tutorial from clean checkout to a successful testnet attestation</td>
+</tr>
+</tbody>
+</table>
+</div><p>Four weeks solo. Conservative by design: it excludes scope I cannot defend within Spark’s timeline (production web app, wallet integration, phase-2 hardening, mainnet).</p>
+<h2><a name="p-28537-h-7-funding-requirements-7" class="anchor" href="https://talk.nervos.org#p-28537-h-7-funding-requirements-7" aria-label="Heading link"></a>7. Funding requirements / 所需资金与资金分配明细</h2>
+<p>Total request: <strong>$1,680</strong>.</p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Hours / cost</th>
+<th>Subtotal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rust indexer + circomlib-Poseidon parity (week 1)</td>
+<td>45h × $12/hr</td>
+<td>$540</td>
+</tr>
+<tr>
+<td>HTTP API + TypeScript SDK (week 2)</td>
+<td>45h × $12/hr</td>
+<td>$540</td>
+</tr>
+<tr>
+<td>Reference demo (CLI + minimal web) + end-to-end on Pudge (week 3)</td>
+<td>30h × $12/hr</td>
+<td>$360</td>
+</tr>
+<tr>
+<td>Tutorial + docs + reproducibility CI (week 4)</td>
+<td>20h × $12/hr</td>
+<td>$240</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>140h</strong></td>
+<td><strong>$1,680</strong></td>
+</tr>
+</tbody>
+</table>
+</div><p>Payment cadence per Spark norms: 20% upfront at project start, 80% drawn at weekly sync meetings based on demonstrated progress.</p>
+<h2><a name="p-28537-h-8-deliverables-and-verification-methods-8" class="anchor" href="https://talk.nervos.org#p-28537-h-8-deliverables-and-verification-methods-8" aria-label="Heading link"></a>8. Deliverables and verification methods / 交付物与验证方式</h2>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Deliverable</th>
+<th>How to verify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rust indexer + snapshot API</td>
+<td>Public GitHub repo; <code>cargo run</code> builds a root from live Pudge cells; <code>cargo test</code> passes</td>
+</tr>
+<tr>
+<td>Poseidon parity</td>
+<td>CI test asserts the Rust Merkle root equals the <code>circomlibjs</code> root on committed vectors</td>
+</tr>
+<tr>
+<td>TypeScript SDK</td>
+<td>npm-installable; <code>generateProof(...)</code> returns a proof that <code>snarkjs.verify</code> accepts</td>
+</tr>
+<tr>
+<td>End-to-end reference demo</td>
+<td>A documented command produces a Pudge attestation <strong>transaction hash</strong> from a clean checkout</td>
+</tr>
+<tr>
+<td>Tutorial</td>
+<td>Markdown in repo: “Prove you hold ≥ X on CKB, privately”; a third party reproduces it clean-checkout → testnet attestation</td>
+</tr>
+<tr>
+<td>Already-live testnet artifacts</td>
+<td>Explorer links for the script cell, VK cell, and minted attestation (§5)</td>
+</tr>
+</tbody>
+</table>
+</div><p>Documentation scope: repository markdown only (README, tutorial, architecture reference, SDK docs). No hosted docs site within this grant.</p>
+<h2><a name="p-28537-h-9-current-state-vs-funded-scope-vs-9" class="anchor" href="https://talk.nervos.org#p-28537-h-9-current-state-vs-funded-scope-vs-9" aria-label="Heading link"></a>9. Current state vs funded scope / 当前状态 vs. 资助范围</h2>
+<p><strong>Already shipped (not funded by this grant):</strong></p>
+<ul>
+<li>HoldProof circuit (Circom/Groth16, 5,983 constraints, 9 soundness tests).</li>
+<li>HoldProof on-chain type script (RISC-V, reuses <code>groth16-ckb</code>’s verifier core + HoldProof policy), 5 end-to-end CKB-VM tests.</li>
+<li>Live Pudge deployment: script cell, VK cell, and a <strong>minted attestation</strong> (verified on-chain).</li>
+</ul>
+<p><strong>Funded by this grant:</strong></p>
+<ul>
+<li>The Rust indexer that builds and publishes the public-cell Merkle snapshot (root + paths).</li>
+<li>The TypeScript SDK for browser proof generation.</li>
+<li>A reproducible end-to-end reference demo + tutorial.</li>
+</ul>
+<p><strong>Explicitly out of scope for this grant (§12):</strong></p>
+<ul>
+<li>Production web application and wallet integration.</li>
+<li>Phase-2 hardening: SMT global nullifier-uniqueness registry; on-chain <code>merkleRoot</code> anchoring cell.</li>
+<li>Mainnet deployment (audit-gated; requires a multi-party trusted-setup ceremony).</li>
+</ul>
+<h2><a name="p-28537-h-10-ckb-ecosystem-alignment-ckb-10" class="anchor" href="https://talk.nervos.org#p-28537-h-10-ckb-ecosystem-alignment-ckb-10" aria-label="Heading link"></a>10. CKB ecosystem alignment / CKB 生态契合度</h2>
+<ul>
+<li><strong>Complements existing zk work.</strong> zk-Lock gates spends; the SP1 verifier (XuJiandong’s team) is for heavy computation; HoldProof is the attestation primitive. All three are complementary uses of <code>groth16-ckb</code>.</li>
+<li><strong>Builds on what is already shipped.</strong> It turns <code>groth16-ckb</code> into the load-bearing piece of a second ecosystem primitive rather than an orphan demo.</li>
+<li><strong>Unlocks new application categories.</strong> Sybil-resistant airdrops, token-gated DAO/app access, private proof-of-funds for OTC/lending, and eligibility tiers all reduce to “prove ≥ X privately” once the primitive exists.</li>
+<li><strong>Idiomatic cell-model / Web5 design.</strong> A single-purpose attestation cell that composes with other scripts, rather than a monolithic stack — small composable primitives layered organically.</li>
+</ul>
+<h2><a name="p-28537-h-11-risks-and-mitigations-11" class="anchor" href="https://talk.nervos.org#p-28537-h-11-risks-and-mitigations-11" aria-label="Heading link"></a>11. Risks and mitigations / 风险与缓解措施</h2>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Poseidon mismatch: a Rust Poseidon with different constants than circomlib would make every proof fail</td>
+<td>Use a circomlib-compatible Poseidon (<code>poseidon-rs</code>); a CI parity test asserts the Rust root equals the <code>circomlibjs</code> root on fixed vectors before any other work proceeds</td>
+</tr>
+<tr>
+<td>Defining the “eligible-holder set” from public cells is convention-dependent</td>
+<td>v1 uses a documented registration convention (cells carrying an <code>identityCommitment</code>); canonical-snapshot anchoring is deferred to phase-2 and stated as such</td>
+</tr>
+<tr>
+<td>snarkjs / Circom version drift breaks reproducibility</td>
+<td>Pin exact versions; CI verifies the vkey hash is unchanged at each commit</td>
+</tr>
+<tr>
+<td>Indexer trust: the snapshot is reproducible from public state but not yet anchored on-chain</td>
+<td>Documented as trust-minimized (anyone can recompute the root); on-chain anchoring is phase-2</td>
+</tr>
+<tr>
+<td>Verifier cycle cost ~84.6M per verification</td>
+<td>Empirically measured (~2.4% of a block budget); acceptable for the attestation workloads this milestone targets</td>
+</tr>
+</tbody>
+</table>
+</div><h2><a name="p-28537-h-12-out-of-scope-explicit-12" class="anchor" href="https://talk.nervos.org#p-28537-h-12-out-of-scope-explicit-12" aria-label="Heading link"></a>12. Out of scope (explicit) / 明确不在范围内</h2>
+<p>To keep evaluation crisp, this grant does <strong>not</strong> cover: a production web application, wallet integration, the phase-2 SMT nullifier-uniqueness registry, on-chain snapshot anchoring, a multi-party trusted-setup ceremony, mainnet deployment, or a security audit. These are deliberately deferred so the Spark milestone stays focused on the developer-facing integration layer on testnet.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/spark-program-holdproof-unlinkable-holder-attestation-on-ckb/11530">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/spark-program-holdproof-unlinkable-holder-attestation-on-ckb/11530</link>
+          <pubDate>Mon, 21 Dec 2026 10:14:16 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11530</guid>
+          <source url="https://talk.nervos.org/t/spark-program-holdproof-unlinkable-holder-attestation-on-ckb/11530.rss">Spark Program | HoldProof — Unlinkable Holder Attestation on CKB</source>
+        </item>
+        <item>
+          <title>Proposal for decentralized marketing</title>
+          <dc:creator><![CDATA[Gerard]]></dc:creator>
+          <category>General</category>
+          <description><![CDATA[
+            <p>I’ve been following CKB’s social media activity quite closely lately, and something bothers me.</p>
+<p>On December 21, LunarCrush reported that SHIB had around 70 times more social media engagements than CKB, DOGE 34 times more, PEPE 22 times more and even FARTCOIN almost eight times more. Nine of the ten meme coins I compared were ahead of us.</p>
+<p>Here’s the comparison:</p>
+<p>Project| 24h engagements| vs. CKB| Updated (UTC)</p>
+<p>SHIB| 5,100,000| 69.8x| 05:12</p>
+<p>DOGE| 2,500,000| 34.2x| 07:41</p>
+<p>PEPE| 1,600,000| 21.9x| 04:46</p>
+<p>FARTCOIN| 569,100| 7.8x| 06:18</p>
+<p>TRUMP| 555,500| 7.6x| 06:18</p>
+<p>WIF| 338,900| 4.6x| 06:18</p>
+<p>PENGU| 206,900| 2.8x| 06:18</p>
+<p>BONK| 166,300| 2.3x| 06:18</p>
+<p>FLOKI| 84,300| 1.15x| 05:12</p>
+<p>CKB| 73,100| 1x| 05:45</p>
+<p>POPCAT| 33,300| 0.46x|</p>
+<p>These are approximate snapshots of the preceding 24 hours, taken at different times on December 21, 2026. They measure attention, not utility or adoption, and do not represent a global ranking.</p>
+<p>No disrespect to those communities. They’re clearly doing something right. But given what is being built on CKB, I find this difficult to accept. We’re not talking enough about the network, its technology or the things people can actually do with it.</p>
+<p>I’d like us to try something different for 90 days.</p>
+<p>My suggestion is to set aside up to $3,000 a day, paid in CKB, to reward community members who create useful content. That’s a maximum of $270,000 over three months. The funds could be released in three stages, with a review after each 30-day period.</p>
+<p>Anyone should be able to take part. It shouldn’t matter whether you have 50 followers or 50,000.</p>
+<p>There is one thing I would insist on: posts about buying, selling, price targets and speculation should not qualify. I’d rather see someone explain how Fiber works, share an idea for an application, write a tutorial, show what they’ve built or ask a good question about the network. Well-founded criticism should be welcome too.</p>
+<p>Reward contribution, not speculation.</p>
+<p>There’s another thing I believe is equally important. If someone in the community comes up with an idea and that idea is eventually put into practice, it should carry their name.</p>
+<p>The person who first proposed it should be credited by name or by their chosen public username in the application details, project documentation or the published rules, depending on what the idea becomes. The original proposal and its author should also be recorded so that this recognition doesn’t disappear over time. If several people contributed to the idea, they should all receive appropriate credit.</p>
+<p>Someone may have a great idea without being a developer or having a large following. That doesn’t make their contribution any less valuable. The people who build it deserve recognition, and so do the people who came up with it.</p>
+<p>Here’s how I see it working:</p>
+<p>1. Each creator registers a CKB wallet address.</p>
+<p>2. They publish original, useful content.</p>
+<p>3. An independent provider measures the genuine shares of eligible posts. I would like us to approach LunarCrush to see whether it can do this reliably.</p>
+<p>4. The daily reward pool is divided according to each eligible creator’s share of the total verified reposts.</p>
+<p>5. The corresponding rewards are sent in CKB from the program wallet to the creators’ registered wallets, with the amounts and transactions available for public review.</p>
+<p>The daily calculation would be straightforward:</p>
+<p>Creator’s reward = daily pool x creator’s verified eligible shares / total verified eligible shares.</p>
+<p>For example, if the daily pool is $3,000 and there are 6,000 verified shares:</p>
+<p>Creator| Verified shares| Reward in CKB (USD equivalent)</p>
+<p>A| 2| $1</p>
+<p>B| 60| $30</p>
+<p>C| 540| $270</p>
+<p>D| 1,400| $700</p>
+<p>E| 2,000| $1,000</p>
+<p>Other eligible creators| 1,998| $999</p>
+<p>Total| 6,000| $3,000</p>
+<p>This is just an example, not a fixed payment per share. The amount will vary with the total number of eligible shares that day.</p>
+<p>I want everyone who contributes and has a measurable impact to benefit, not just the biggest accounts. The same rules should apply to me.</p>
+<p>Of course, we would first need to make sure that the data can be verified, that fake or purchased engagement is excluded, and that compensation is allowed on the channels we use. No one would be paid to repost someone else’s content.</p>
+<p>I’d also like to see how much has been spent on CKB marketing in 2024, 2025 and 2026, and what results that spending has produced. Perhaps some of the existing budget could be put towards this experiment. Any separate running or measurement costs should be made public and approved in advance.</p>
+<p>After 30, 60 and 90 days, we would look at how much more visible CKB has become, how many new people are talking about it, and how the community’s activity compares with the starting point. If it doesn’t work, we stop. If it does, we have something worth building on.</p>
+<p>I’d genuinely like to hear what the team, developers and other community members think about this.</p>
+<p>If we believe in decentralization, why not give the community a greater role in promoting the network?</p>
+<p>CKB WATCH — Transparency, Performance &amp; Accountability</p>
+            <p><small>3 posts - 3 participants</small></p>
+            <p><a href="https://talk.nervos.org/t/proposal-for-decentralized-marketing/11528">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/proposal-for-decentralized-marketing/11528</link>
+          <pubDate>Mon, 21 Dec 2026 08:38:31 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11528</guid>
+          <source url="https://talk.nervos.org/t/proposal-for-decentralized-marketing/11528.rss">Proposal for decentralized marketing</source>
+        </item>
+        <item>
+          <title>One-off quantum-resistant wallet：做了个 CKB 抗量子一次性钱包 WOOV，聊聊原理、体验与防多开思考</title>
+          <dc:creator><![CDATA[RetricSu]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>最近折腾了一个 CKB 抗量子实验项目 <strong>WOOV（WOTS One-Off Vault）</strong>，用 Rust 实现了基于 WOTS+ / <code>WOTS+C</code> 的 CKB Lock Script，并配套做了一个跑在 Testnet 上的桌面端金库 App。</p>
+<p>开源仓库：<a href="https://github.com/RetricSu/ckb-wots-lock" class="inline-onebox" rel="noopener nofollow ugc">GitHub - RetricSu/ckb-wots-lock · GitHub</a><br>
+桌面端下载（macOS Apple Silicon / Linux x86_64，当前 <code>v0.2.2</code>）：<a href="https://github.com/RetricSu/ckb-wots-lock/releases/latest" class="inline-onebox" rel="noopener nofollow ugc">Release v0.2.2 · RetricSu/ckb-wots-lock · GitHub</a></p>
+<p>分享一下基本原理、现在用起来的真实体验，以及做这类“一次性抗量子钱包”时绕不开的<strong>备份与多开问题</strong>，欢迎大家一起讨论。</p>
+<hr>
+<h2><a name="p-28531-wots-1" class="anchor" href="https://talk.nervos.org#p-28531-wots-1" aria-label="Heading link"></a>一、WOTS 是什么？</h2>
+<p>大家可能知道 CKB 生态里已经有主网上线的 <code>SPHINCS+</code> 和 Testnet 上的 <code>SHRINCS</code>，它们底层最核心的抗量子基石都是 <strong>WOTS（Winternitz 一次性签名）</strong>。</p>
+<p>WOTS <strong>完全不依赖椭圆曲线，只靠最普通的 SHA-256 哈希函数</strong>，所以天然抗量子。肯定有人想问，为什么有了 SHRINCS 这些方案，还要去用它底下更基础的 WOTS？原因是 WOTS 更简单，尽管适用范围也更窄，但简单有简单的价值和好处。XMSS/SHRINCS 这些有更强的功能但也有更大的复杂度在，简单、但用途单一的方案，不见得就是更差的，也是值得探索的路径。而且，通过去做配套的产品，我发现围绕这种更简单的一次性钱包去做设计，其实有很多不一样的权衡，也是某种不错的实践。</p>
+<p>WOTS 有多简单呢？原理用下面一小段就能讲清楚，可以想象成 <strong>16 条长度 256 步的单向哈希链</strong>：</p>
+<ol>
+<li><strong>生成密钥</strong>：随机生成 16 个起点作为<strong>私钥</strong>；把每个起点连续做 255 次 SHA-256 走到终点，再把 16 个终点压缩成一个哈希，就是你的<strong>公钥（CKB 地址里的 <code>lock_args</code>）</strong>。</li>
+<li><strong>签名</strong>：把交易摘要切成 16 个数字 <span class="math">d_0</span> - <span class="math">d_{15}</span> （范围 <code>0~255</code>）。每条链从私钥起点往前哈希走 <span class="math">d_i</span> 步，这 16 个 <span class="math">d_i</span> 组合成的就是需要签名的交易信息，用户需要在 CKB 交易 witness 里提交的证据（签名），则是每条哈希链在  <span class="math">d_i</span>  步所对应的那个哈希值。</li>
+<li><strong>链上验签（CKB-VM）</strong>：合约拿到这 16 个  <span class="math">d_i</span>  步数，接着帮你走完剩下的 <span class="math">255 - d_i</span> 步，看最终算出来的终点能不能对上你的公钥。</li>
+</ol>
+<p>因为哈希是单向的，永远无法从一个哈希值往前推到上一步的哈希值，所以保证了签名的安全性。</p>
+<p><strong>为什么叫“一次性（One-Off）”？</strong></p>
+<p>因为哈希只能往前推，不能往回算。只签一次，别人只能从你暴露的中间节点往后走，算不出更早的节点；<strong>但如果对两笔不同交易签了两次</strong>，攻击者把两份签名里较早的节点拼起来，就能伪造第三笔任意交易盗币。</p>
+<p>而在 CKB 上，<strong>Cell 模型天生就是消费一次即销毁</strong>，跟 WOTS 简直是绝配。我们在仓库里做了两个版本的合约：</p>
+<ul>
+<li><strong>v1（标准 RFC 8391 WOTS+）</strong>：教学基线，签名 <code>2,144 B</code>，约 <code>15M~18M cycles</code>。</li>
+<li><strong>v2（One-Off <code>WOTS+C</code>，当前 Testnet 主力）</strong>：借鉴 <a href="https://github.com/XuJiandong/shrincs-lock" rel="noopener nofollow ugc"><code>shrincs-lock</code></a> 的思路做了区块链剪枝（Grinding 常量和去掉 Checksum 链 + Simple Tweakable Hash），<strong>签名压缩到只有 <code>292 B</code></strong>，合约体积 <code>47.37 KiB</code>，Testnet 实测单笔仅 <strong>~<code>9.8M cycles</code></strong>。</li>
+</ul>
+<hr>
+<h2><a name="p-28531-woov-2" class="anchor" href="https://talk.nervos.org#p-28531-woov-2" aria-label="Heading link"></a>二、WOOV 桌面钱包用起来是什么体验？</h2>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/6/69753d9d696f2e118c71667aad56bf35a920b869.png" data-download-href="https://talk.nervos.org/uploads/default/69753d9d696f2e118c71667aad56bf35a920b869" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/6/69753d9d696f2e118c71667aad56bf35a920b869_2_690x431.png" alt="image" data-base62-sha1="f2VjVtbnxVBpo4jy5g7dPMAshzb" width="690" height="431" srcset="https://talk.nervos.org/uploads/default/optimized/2X/6/69753d9d696f2e118c71667aad56bf35a920b869_2_690x431.png, https://talk.nervos.org/uploads/default/original/2X/6/69753d9d696f2e118c71667aad56bf35a920b869.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/6/69753d9d696f2e118c71667aad56bf35a920b869.png 2x" data-dominant-color="101012"></a></div><p></p>
+<p>做这个桌面端（Tauri v2 + Rust + CCC）不是为了做 Demo，而是想看看“一个严格一次性的抗量子金库”做成真能用的产品长什么样：</p>
+<ul>
+<li><strong>一库一密钥 + 真·物理擦除</strong><br>
+首次打开设置本地密码，所有私钥都在 Rust 后端独立随机生成（<code>OsRng</code>），用 <code>Argon2id + AES-256-GCM</code> 加密存在 <code>~/.woov/keystore.enc</code>（前端 WebView 永远拿不到私钥）。每个保险库走严格的 <strong><code>未使用 → 已注资 → 全额转出（Sweep）→ 永久归档</code></strong> 生命周期——<strong>签发那一刻，Rust 后端会直接把该私钥从内存和磁盘密文里彻底擦除（<code>Key Erased</code>）</strong>，想手滑签第二次也签不了。</li>
+<li><strong>支持免重签提费（Lock 级 Partial Sighash RBF）</strong><br>
+WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock Script 的灵活性（<strong>无需改 L1</strong>），我们实现了两种模式：
+<ul>
+<li><strong>保险库自付（All <code>0x00</code>，默认）</strong>：开箱即用，直接从当前保险库扣手续费扫空；</li>
+<li><strong>外部代付（Partial <code>0x01</code>）</strong>：WOTS 只锁死输入和收款目标，放开外部手续费 Cell。哪怕交易卡在 Mempool，钱包里点一下 <strong>Speed Up（加速）</strong>，直接复用第一次冻结的 <code>292 B</code> 签名替换手续费重发，<strong>全程不触碰 WOTS 私钥</strong>。</li>
+</ul>
+</li>
+<li><strong>内置“哈希链原理透视器”</strong><br>
+每一笔签发前后，都可以直接在 App 里点开三层可视化，看清 16 条哈希链各自走了多少步、CKB-VM 补跑了多少步，也可以直接同屏对比 v1（67 链 <code>2,144 B</code>）和 v2（16 链 <code>292 B</code>）。</li>
+<li><strong>开箱支持</strong>：默认英文 / 一键切中文、深浅色切换、Testnet / 本地 <code>offckb</code> Devnet 切换。</li>
+</ul>
+<h3><a name="p-28531-h-3" class="anchor" href="https://talk.nervos.org#p-28531-h-3" aria-label="Heading link"></a>适用场景</h3>
+<ul>
+<li><strong>适合</strong>：一次性抗量子冷储蓄、大额“定期存单”（存一笔长期不动的 CKB，未来整笔扫空销毁，不找零、不复用）；以及作为理解 CKB 上 <code>SPHINCS+</code> / <code>SHRINCS</code> 的直观交互工具。</li>
+<li><strong>不适合</strong>：每天高频转账、反复收款的日常热钱包场景。</li>
+</ul>
+<hr>
+<h2><a name="p-28531-h-4" class="anchor" href="https://talk.nervos.org#p-28531-h-4" aria-label="Heading link"></a>三、延伸踩坑：备份、换设备、防多开怎么解？</h2>
+<p>做到 <code>v0.2.2</code> 之后，我们发现一个比写密码学合约更现实的产品难题：</p>
+<p>因为 WOOV 为了支持<strong>单库真·物理擦除</strong>，没有采用传统 HD 钱包的“静态助记词推导一切”，而是<strong>每新建一个保险库就独立摇一把新私钥</strong>。这立刻引出两个痛点：</p>
+<ol>
+<li><strong>备份痛点</strong>：旧备份里没有之后新建的保险库。如果新建地址打了钱却忘了重新备份，电脑一坏钱就没了。</li>
+<li><strong>多开双签痛点</strong>：如果把同一份 <code>.woov</code> 备份同时导入两台电脑一起用，一旦出现断网或交易尚未确认的窗口期，两台电脑各自对同一保险库签名，就会直接触发致命的 WOTS 双签风险（且两边分别新建地址还会导致备份互相覆盖）。</li>
+</ol>
+<p>为了解决这些问题，一个自然的想法是通过某个中心化的服务器去做协调，记录当前活跃的设备，防止多开，同时上传实时备份。但这样又引入了中心化的服务器。我这里想聊的是，产品侧也许有一些可以尝试的解法：核心是通过手机去做单活裁判 + 加密影子备份。</p>
+<h3><a name="p-28531-woov-mobile-guard-5" class="anchor" href="https://talk.nervos.org#p-28531-woov-mobile-guard-5" aria-label="Heading link"></a>下一步演进方向：WOOV Mobile Guard（手机单活裁判 + 加密影子备份）</h3>
+<p>为了解决备份和多开这两个问题，靠用户保持自觉、保持警惕是不现实的。我们可以有一套零服务器的协同方案，核心思路是借助人人都有的手机做 <strong>「双端加密互备，单端授权签名」</strong>：</p>
+<ul>
+<li><strong>分工</strong>：电脑继续保存主密文并签名；人人随身带的<strong>手机不碰密码、不解密私钥</strong>，只存两样东西：一份<strong>实时同步的加密影子备份（<code>.woov</code> 密文）</strong> + <strong>全局唯一活跃设备 ID 与已批准地址清单</strong>。</li>
+<li><strong>通过单向静态 QR + 6 位确认码去做手机和电脑的通信</strong>：彻底放弃容易被 VPN / 公司 Wi-Fi 隔离搞挂的局域网通道，也绝不让电脑摄像头去扫手机——
+<ul>
+<li><strong>电脑 → 手机</strong>：电脑向手机展示单张低密度静态二维码（单个新 Vault 增量仅 ~180 B，0.2 秒扫完）；</li>
+<li><strong>手机 → 电脑</strong>：手机扫码完后，显示 6 位 HMAC 确认码，电脑键盘敲 6 个数字即可。</li>
+</ul>
+</li>
+<li><strong>体验闭环</strong>：
+<ul>
+<li><strong>新建保险库</strong>：手机扫一次落盘备份、电脑敲 6 位确认码后，才解锁展示收款地址（彻底杜绝“打钱忘备份”）；</li>
+<li><strong>签发销毁</strong>：签发前过手机确认唯一活跃设备 + 防双签，电脑严格按「签名 → 已签交易落盘 → 擦除私钥 → 广播」顺序执行，防止中途断网死锁；</li>
+<li><strong>电脑坏了</strong>：手机把最新加密 <code>.woov</code> 传给新电脑，输密码秒恢复；</li>
+<li><strong>手机坏了</strong>：私钥一直在电脑主库，<strong>完全不丢钱</strong>，核对完链上状态重绑新手机即可。</li>
+</ul>
+</li>
+</ul>
+<p>完整的设计细节和边缘场景处理已经写进了仓库的 <a href="https://github.com/RetricSu/ckb-wots-lock/blob/main/docs/mobile-guard.md" rel="noopener nofollow ugc"><code>docs/mobile-guard.md</code></a>。</p>
+<p>我觉得这个产品方案挺有意思的，用起来的体验大概会是，每次你要做点什么（充值/转出），都需要通过绑定的手机设备去扫码“授权”一下电脑，比一般的钱包麻烦，但是也可以接受？欢迎社区里的朋友下载体验（macOS 首次打开因无付费签名需执行一次 <code>xattr -cr "/Applications/WOOV.app"</code>），有任何关于 <strong>WOTS+C / Partial Sighash / 防多开与备份 UX</strong> 的想法，欢迎在评论区交流。如果对这种产品感兴趣，下一步我们可以做的是，收集使用这个产品的反馈，收集大家手上的 AI 对这个产品做的安全性测试的反馈，然后再一起建设它。</p>
+            <p><small>2 posts - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/one-off-quantum-resistant-wallet-ckb-woov/11527">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/one-off-quantum-resistant-wallet-ckb-woov/11527</link>
+          <pubDate>Mon, 21 Dec 2026 08:12:06 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11527</guid>
+          <source url="https://talk.nervos.org/t/one-off-quantum-resistant-wallet-ckb-woov/11527.rss">One-off quantum-resistant wallet：做了个 CKB 抗量子一次性钱包 WOOV，聊聊原理、体验与防多开思考</source>
+        </item>
         <item>
           <title>[Project Proposal] Data.cell — Open and Verifiable Data Services for CKB | Phase 1 Monitoring and independently verifying large CKB movements | Data.cell — CKB 开放式可验证数据服务平台 | 第一期 · CKB 链上大额资产变动监控与独立验证系统</title>
           <dc:creator><![CDATA[Data.cell]]></dc:creator>
@@ -15,7 +446,7 @@
             <p><em>English first · 中文版见下文</em></p>
 <h2><a name="p-28519-datacell-open-and-verifiable-data-services-for-ckb-1" class="anchor" href="https://talk.nervos.org#p-28519-datacell-open-and-verifiable-data-services-for-ckb-1" aria-label="Heading link"></a><code>Data.cell</code> — Open and Verifiable Data Services for CKB</h2>
 <p><strong>Phase 1 · Monitoring and independently verifying large CKB movements</strong></p>
-<p>This is a community discussion draft. In light of the Spark Committee’s announcement pausing new applications, I am sharing the idea for feedback only. I will follow the updated guidelines when applications reopen. I am not asking for a place in the queue, a review or funding at this time.</p>
+<p>This is a community discussion draft. In light of the <a href="https://talk.nervos.org/t/spark-program-mini-grant-initiative/8752/13">Spark Committee’s announcement</a> pausing new applications, I am sharing the idea for feedback only. I will follow the updated guidelines when applications reopen. I am not asking for a place in the queue, a review or funding at this time.</p>
 <p>When you see a large CKB movement, what do you check first? Which details would help you decide whether to trust an alert?</p>
 <h2><a name="p-28519-h-1-project-overview-2" class="anchor" href="https://talk.nervos.org#p-28519-h-1-project-overview-2" aria-label="Heading link"></a>1. Project overview</h2>
 <p><strong><code>Data.cell</code> is an open-source CKB data service for people and software agents. Its first release will let anyone check why a large movement triggered an alert and whether a report showing zero matches covered the entire requested interval.</strong></p>
@@ -30,13 +461,15 @@
 <p>An agent deciding whether to buy a report needs answers to basic questions. Which blocks did the provider inspect? Which rules did it apply? What could it have missed? How will it correct an error? Those answers give a buyer a way to compare providers on quality as well as price.</p>
 <p>We want anyone to be able to run <code>Data.cell</code>, supply a report or check it against another source. Independent operators could earn revenue by delivering faster updates, better historical coverage or more reliable checks. Users could retain their records and switch providers.</p>
 <p>Our first experiment is public and reproducible. <strong>Given the same CKB mainnet history and rule, can two independent implementations agree on the result? If the data is incomplete, can they identify what is missing?</strong></p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/3/3e360238d5d573c20d0d4b40209d987ae38009e8.png" data-download-href="https://talk.nervos.org/uploads/default/3e360238d5d573c20d0d4b40209d987ae38009e8" title="EN-01-Ecosystem"><img src="https://talk.nervos.org/uploads/default/optimized/2X/3/3e360238d5d573c20d0d4b40209d987ae38009e8_2_690x493.png" alt="EN-01-Ecosystem" data-base62-sha1="8SljBAAmui5TBqad1kySeI0HaJO" width="690" height="493" srcset="https://talk.nervos.org/uploads/default/optimized/2X/3/3e360238d5d573c20d0d4b40209d987ae38009e8_2_690x493.png, https://talk.nervos.org/uploads/default/optimized/2X/3/3e360238d5d573c20d0d4b40209d987ae38009e8_2_1035x739.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/3/3e360238d5d573c20d0d4b40209d987ae38009e8_2_1380x986.png 2x" data-dominant-color="D6E0E1"></a></div><p></p>
 <h2><a name="p-28519-h-2-team-profile-4" class="anchor" href="https://talk.nervos.org#p-28519-h-2-team-profile-4" aria-label="Heading link"></a>2. Team profile</h2>
 <p><strong><code>data.cell</code></strong> — Independent developer and project maintainer. A CKB holder since 2021 and a member of the Nervos community since 2022.</p>
 <h2><a name="p-28519-h-3-project-background-5" class="anchor" href="https://talk.nervos.org#p-28519-h-3-project-background-5" aria-label="Heading link"></a>3. Project background</h2>
 <p>Consider a transaction spending 100 million CKB under lock A. A receives 99 million CKB less the fee as change. Lock B, which has no inputs in this transaction, receives two outputs of 500,000 CKB each.</p>
 <p>Summing all outputs suggests that nearly 100 million CKB moved. A per-output threshold of one million flags the large change output and misses both credits to B. Grouping by complete lock script gives a more useful result. <strong>B gained exactly one million CKB and triggers one alert.</strong></p>
 <p>A quieter error may be harder to catch. A treasury operator opens a monitor and sees no alerts. The scanner could have stopped halfway through the interval. Users need to distinguish a complete scan with zero qualifying events from a scan that never finished.</p>
-<p>Existing projects such as CKB Whale Bot provide large-transaction notifications. <code>Data.cell</code> will add a report that a third party can recompute, with the rule, coverage, exclusions and subsequent corrections available together.</p>
+<p>Existing projects such as <a href="https://github.com/toastmanAu/ckb-whale-bot" rel="noopener nofollow ugc">CKB Whale Bot</a> provide large-transaction notifications. <code>Data.cell</code> will add a report that a third party can recompute, with the rule, coverage, exclusions and subsequent corrections available together.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/9/9b71c029fa252a02c32fef394c884ec625af2117.png" data-download-href="https://talk.nervos.org/uploads/default/9b71c029fa252a02c32fef394c884ec625af2117" title="EN-03-Alert"><img src="https://talk.nervos.org/uploads/default/optimized/2X/9/9b71c029fa252a02c32fef394c884ec625af2117_2_690x279.png" alt="EN-03-Alert" data-base62-sha1="mb7IuezAykCasOxxe7D4b9i9Kon" width="690" height="279" srcset="https://talk.nervos.org/uploads/default/optimized/2X/9/9b71c029fa252a02c32fef394c884ec625af2117_2_690x279.png, https://talk.nervos.org/uploads/default/optimized/2X/9/9b71c029fa252a02c32fef394c884ec625af2117_2_1035x418.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/9/9b71c029fa252a02c32fef394c884ec625af2117_2_1380x558.png 2x" data-dominant-color="E1EAE8"></a></div><p></p>
 <h2><a name="p-28519-h-4-solution-6" class="anchor" href="https://talk.nervos.org#p-28519-h-4-solution-6" aria-label="Heading link"></a>4. Solution</h2>
 <ul>
 <li><strong>Treasury operator</strong> — Open an English event page, check the chain tip, contiguous scanned height and freshness, then follow a transaction hash to inspect the inputs and outputs behind a gain.</li>
@@ -47,13 +480,14 @@
 <p>Reports will distinguish <strong>range coverage</strong> from <strong>independent verification</strong>. A complete interval can have an empty event list. An incomplete interval must identify its gaps. A complete single-node report will still show that a second source has yet to confirm it.</p>
 <h2><a name="p-28519-h-5-technical-approach-7" class="anchor" href="https://talk.nervos.org#p-28519-h-5-technical-approach-7" aria-label="Heading link"></a>5. Technical approach</h2>
 <ol>
-<li><strong>Read-only collection.</strong> A Python scanner will fetch blocks through CKB JSON-RPC and resolve consumed Cells by OutPoint. It will record the network, genesis hash, first parent and final block hash, bound retries and cache size, and retain diagnostics for missing inputs.</li>
+<li><strong>Read-only collection.</strong> A Python scanner will fetch blocks through <a href="https://github.com/nervosnetwork/ckb/blob/develop/rpc/README.md" rel="noopener nofollow ugc">CKB JSON-RPC</a> and resolve consumed Cells by OutPoint. It will record the network, genesis hash, first parent and final block hash, bound retries and cache size, and retain diagnostics for missing inputs.</li>
 <li><strong>Per-lock accounting.</strong> Within each transaction, group by the complete Lock Script (code_hash, hash_type and args). Subtract total input capacity from total output capacity for each lock. The configurable default is a net gain of at least one million CKB. Use integer shannons internally and decimal strings in JSON.</li>
 <li><strong>Explicit scope.</strong> Exclude cellbase and transactions with a Type Script on any input or output. Report counts and reasons. This misses native capacity changes in mixed transactions. One party can control several locks. A net gain does not establish a change of ownership, an exchange deposit or trading intent.</li>
 <li><strong>Recovery.</strong> Persist checkpoints, events and retractions in SQLite. On a replacement, roll back to the common ancestor, retract affected events and replay. If retained history is insufficient, suspend complete reports and request a rescan.</li>
 <li><strong>Open interface.</strong> Publish a versioned JSON format, field guide, examples and a local reader. Include the rule version, threshold, range anchors, coverage, exclusions and events. Each event identifies its block, transaction and lock. A retraction references the original event ID. The first integration path is a file download requiring no account or wallet.</li>
 <li><strong>Independent replay.</strong> A <code>Node.js</code> verifier will retrieve sample blocks and inputs from a second source selected by the user, recompute results and list discrepancies. Same-source replay will be labeled separately. Two sources can share an omission. The tool does not validate consensus.</li>
 </ol>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/7/74fa033b83a52d53fcc2d65385c805943ae4dc59.png" data-download-href="https://talk.nervos.org/uploads/default/74fa033b83a52d53fcc2d65385c805943ae4dc59" title="EN-04-Verification"><img src="https://talk.nervos.org/uploads/default/optimized/2X/7/74fa033b83a52d53fcc2d65385c805943ae4dc59_2_690x279.png" alt="EN-04-Verification" data-base62-sha1="gGP2eYGSdn2vk9jr57p0VAYqWfv" width="690" height="279" srcset="https://talk.nervos.org/uploads/default/optimized/2X/7/74fa033b83a52d53fcc2d65385c805943ae4dc59_2_690x279.png, https://talk.nervos.org/uploads/default/optimized/2X/7/74fa033b83a52d53fcc2d65385c805943ae4dc59_2_1035x418.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/7/74fa033b83a52d53fcc2d65385c805943ae4dc59_2_1380x558.png 2x" data-dominant-color="E1E8E3"></a></div><p></p>
 <h2><a name="p-28519-h-6-six-week-plan-8" class="anchor" href="https://talk.nervos.org#p-28519-h-6-six-week-plan-8" aria-label="Heading link"></a>6. Six-week plan</h2>
 <ul>
 <li><strong>Week 1</strong> — Publish the pre-grant baseline, rules and exclusions. Test historical input access, limits and usage terms for two sources. Pin 1,000 consecutive mainnet blocks.</li>
@@ -83,6 +517,7 @@
 <p>If only incremental project costs qualify, I will subtract the previous Plus baseline from the actual invoices and allocate the difference according to documented project usage. At the same illustrative tax rate, the two-month upgrade difference is USD 174.20 before allocation. I will cover any unsupported portion and avoid duplicate claims. Running the monitor and verifying reports require no AI subscription.</p>
 <p><strong>Reconciliation.</strong> I will publish the budget against actual spending, redacted receipts and the allocation method. Unapproved or unused expenses will reduce the request without changing the deliverables or shifting funds to other items.</p>
 <p>Budget estimates draw on Google Cloud pricing, standard domain registration rates, OpenAI subscription prices and the illustrative New York City sales tax rate.</p>
+<p>Budget references · <a href="https://cloud.google.com/products/compute/pricing/general-purpose" rel="noopener nofollow ugc">Compute</a> · <a href="https://cloud.google.com/products/block-storage" rel="noopener nofollow ugc">Storage</a> · <a href="https://cloud.google.com/vpc/network-pricing" rel="noopener nofollow ugc">Network</a> · <a href="https://porkbun.com/tld/org" rel="noopener nofollow ugc">Standard .org price</a> · <a href="https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers" rel="noopener nofollow ugc">Pro tiers</a> · <a href="https://portal.311.nyc.gov/article/?kanumber=KA-01675" rel="noopener nofollow ugc">Tax example</a></p>
 <h2><a name="p-28519-h-8-deliverables-and-how-to-verify-10" class="anchor" href="https://talk.nervos.org#p-28519-h-8-deliverables-and-how-to-verify-10" aria-label="Heading link"></a>8. Deliverables and how to verify</h2>
 <p><strong>The quick review should take less than ten minutes.</strong> Open the public page, inspect a report and run the offline examples. Full mainnet replay is timed separately. Offline checks target Python 3.12 and <code>Node.js</code> 24 and require no full node, wallet, keys or paid account.</p>
 <ul>
@@ -103,22 +538,16 @@
 <ul>
 <li><strong>Can wallets and treasury systems reuse one event record?</strong> Extend versioned reports with queries and subscriptions so that downstream ledgers can apply both events and retractions.</li>
 <li><strong>Can independent providers compete to answer the same request?</strong> Give research tools comparable measures of coverage, latency and correction history for identical intervals. Preserve the ability to self-host and change sources.</li>
-<li><strong>Can a data service sustain itself?</strong> Explore agents requesting quotes, checking a report for an agreed interval and settling small payments through Fiber. Measure real purchases, failed deliveries and repeat use against compute, storage, bandwidth and maintenance costs to see whether revenue can fund another cycle of service.</li>
+<li><strong>Can a data service sustain itself?</strong> Explore agents requesting quotes, checking a report for an agreed interval and settling small payments through <a href="https://github.com/nervosnetwork/fiber" rel="noopener nofollow ugc">Fiber</a>. Measure real purchases, failed deliveries and repeat use against compute, storage, bandwidth and maintenance costs to see whether revenue can fund another cycle of service.</li>
 </ul>
 <p>These are future research questions. The proposed budget covers Phase 1 alone. A single alert that anyone can recompute is a starting point for a CKB data economy where people and agents can provide information freely, check it independently and trade it on fair terms.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/9/9ddc5f2b1595e707a7b16918b0cb202cf81a7147.png" data-download-href="https://talk.nervos.org/uploads/default/9ddc5f2b1595e707a7b16918b0cb202cf81a7147" title="EN-05-Future"><img src="https://talk.nervos.org/uploads/default/optimized/2X/9/9ddc5f2b1595e707a7b16918b0cb202cf81a7147_2_690x279.png" alt="EN-05-Future" data-base62-sha1="mwv6DVcaKnwWZoMjiV73FMP84Ht" width="690" height="279" srcset="https://talk.nervos.org/uploads/default/optimized/2X/9/9ddc5f2b1595e707a7b16918b0cb202cf81a7147_2_690x279.png, https://talk.nervos.org/uploads/default/optimized/2X/9/9ddc5f2b1595e707a7b16918b0cb202cf81a7147_2_1035x418.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/9/9ddc5f2b1595e707a7b16918b0cb202cf81a7147_2_1380x558.png 2x" data-dominant-color="D1DFDC"></a></div><p></p>
 <hr>
-<h3><a name="p-28519-note-on-project-architecture-diagrams-and-reference-links-13" class="anchor" href="https://talk.nervos.org#p-28519-note-on-project-architecture-diagrams-and-reference-links-13" aria-label="Heading link"></a>Note on Project Architecture Diagrams and Reference Links</h3>
-<p>Due to the current account permission restrictions, I am unable to upload images or include external links in the original post.</p>
-<p>I have prepared several diagrams in both English and Chinese to illustrate the overall ecosystem architecture, Data.cell’s role within the ecosystem, data processing workflows and independent verification mechanisms. I have also collected relevant technical references, documentation and pricing information to support the proposal.</p>
-<p>I would appreciate it if the forum administrators could enable image uploads and link posting permissions for this account, or assist me in adding these materials.</p>
-<p>Once permitted, I will update the original post accordingly.</p>
-<p>Thank you for your assistance and support!</p>
-<hr>
-<h2><a name="p-28519-datacell-ckb-14" class="anchor" href="https://talk.nervos.org#p-28519-datacell-ckb-14" aria-label="Heading link"></a><code>Data.cell</code> — CKB 开放式可验证数据服务平台</h2>
+<h2><a name="p-28519-datacell-ckb-13" class="anchor" href="https://talk.nervos.org#p-28519-datacell-ckb-13" aria-label="Heading link"></a><code>Data.cell</code> — CKB 开放式可验证数据服务平台</h2>
 <p><strong>第一期 · CKB 链上大额资产变动监控与独立验证系统</strong></p>
-<p>这是一份社区讨论稿。考虑到 Spark 委员会已宣布暂停受理新申请，我想先听听社区的意见。等申请重新开放后，我会按届时的规则正式提交。现阶段无需安排排期、评审或拨款。</p>
+<p>这是一份社区讨论稿。考虑到 <a href="https://talk.nervos.org/t/spark-program-mini-grant-initiative/8752/13">Spark 委员会的暂停受理公告</a>，我想先听听社区的意见。等申请重新开放后，我会按届时的规则正式提交。现阶段无需安排排期、评审或拨款。</p>
 <p>看到一条大额 CKB 变动提醒时，你通常会先核对什么？哪些信息能帮助你判断这条提醒是否可信？</p>
-<h2><a name="p-28519-h-1-15" class="anchor" href="https://talk.nervos.org#p-28519-h-1-15" aria-label="Heading link"></a>1. 项目概述</h2>
+<h2><a name="p-28519-h-1-14" class="anchor" href="https://talk.nervos.org#p-28519-h-1-14" aria-label="Heading link"></a>1. 项目概述</h2>
 <p><strong><code>Data.cell</code> 是面向人和智能体的开源 CKB 链上数据服务。第一期从一件可以独立核查的事开始，让任何人都能看懂一条大额提醒为什么出现，也能判断一份“没有发现大额变动”的报告是否可信。</strong></p>
 <ul>
 <li><strong>预计预算</strong> — 994.76 美元，用于技术开发、测试环境、项目名称及研发工具</li>
@@ -127,18 +556,20 @@
 <li><strong>首批用户</strong> — 钱包开发者、社区资金管理者、链上研究者及读取结构化数据的智能体</li>
 <li><strong>公开成果</strong> — 主网大额变动监控页、可下载的 JSON 报告、独立复核工具、开源代码与自部署文档</li>
 </ul>
-<h3><a name="p-28519-h-16" class="anchor" href="https://talk.nervos.org#p-28519-h-16" aria-label="Heading link"></a>我们希望建立怎样的数据服务</h3>
+<h3><a name="p-28519-h-15" class="anchor" href="https://talk.nervos.org#p-28519-h-15" aria-label="Heading link"></a>我们希望建立怎样的数据服务</h3>
 <p>未来，一个智能体可能每天都要决定是否购买一份数据。它需要知道服务商查了哪些区块、采用了什么规则、哪里可能遗漏，以及出错后能否更正。只有这些问题有可核查的答案，买方才有依据比较不同服务商的价格和质量。</p>
 <p>我们希望任何人都能运行 <code>Data.cell</code>、提供数据，也能换一个来源重新计算。一个独立开发者可以通过更及时的交付、更完整的历史记录和更可靠的复核获得收入。用户可以保留自己的记录，在服务商之间自由选择。</p>
 <p>第一期将公开一项能重复验证的实验。<strong>给定同一段 CKB 主网历史和同一条规则，两个独立实现能否得出相同的结果？数据不全时，它们能否明确指出还缺什么？</strong></p>
-<h2><a name="p-28519-h-2-17" class="anchor" href="https://talk.nervos.org#p-28519-h-2-17" aria-label="Heading link"></a>2. 团队简介</h2>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/6/63acbadb06791e28a5f303b6271d4996275ecbe8.png" data-download-href="https://talk.nervos.org/uploads/default/63acbadb06791e28a5f303b6271d4996275ecbe8" title="zh-CN-01-Ecosystem"><img src="https://talk.nervos.org/uploads/default/optimized/2X/6/63acbadb06791e28a5f303b6271d4996275ecbe8_2_690x493.png" alt="zh-CN-01-Ecosystem" data-base62-sha1="edLlbrRZvgOZLGqXoM3IeFj0Ebe" width="690" height="493" srcset="https://talk.nervos.org/uploads/default/optimized/2X/6/63acbadb06791e28a5f303b6271d4996275ecbe8_2_690x493.png, https://talk.nervos.org/uploads/default/optimized/2X/6/63acbadb06791e28a5f303b6271d4996275ecbe8_2_1035x739.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/6/63acbadb06791e28a5f303b6271d4996275ecbe8_2_1380x986.png 2x" data-dominant-color="D5E0E0"></a></div><p></p>
+<h2><a name="p-28519-h-2-16" class="anchor" href="https://talk.nervos.org#p-28519-h-2-16" aria-label="Heading link"></a>2. 团队简介</h2>
 <p><strong><code>data.cell</code></strong>，独立开发者及项目维护者。2021 年开始持有 CKB，2022 年加入 Nervos 社区。</p>
-<h2><a name="p-28519-h-3-18" class="anchor" href="https://talk.nervos.org#p-28519-h-3-18" aria-label="Heading link"></a>3. 项目背景</h2>
+<h2><a name="p-28519-h-3-17" class="anchor" href="https://talk.nervos.org#p-28519-h-3-17" aria-label="Heading link"></a>3. 项目背景</h2>
 <p>假设一笔普通交易消耗了锁定脚本 A 下的 1 亿 CKB。A 收回 9,900 万 CKB 减去手续费，锁定脚本 B 收到两个各 50 万 CKB 的输出。B 在这笔交易中没有输入。</p>
 <p>如果把全部输出相加，提醒看起来接近 1 亿 CKB。如果逐个检查输出，A 的找零会引起关注，B 的两笔收款却都低于 100 万门槛。按完整锁定脚本计算净变化，<strong>B 合计净增加 100 万 CKB，恰好触发一次提醒。</strong></p>
 <p>还有一种更难发现的错误。社区资金管理者打开监控页，看到过去一段时间有零条提醒。如果扫描程序中途断线，界面也可能同样安静。用户需要分清“这段区块已完整检查，规则内零命中”和“这段区块还没查完”。</p>
-<p>社区已有 CKB Whale Bot 等大额通知工具。<code>Data.cell</code> 希望补充一份可以交给第三方复算的报告，让触发原因、扫描覆盖、排除规则和后续撤回一同可查。</p>
-<h2><a name="p-28519-h-4-19" class="anchor" href="https://talk.nervos.org#p-28519-h-4-19" aria-label="Heading link"></a>4. 解决方案</h2>
+<p>社区已有 <a href="https://github.com/toastmanAu/ckb-whale-bot" rel="noopener nofollow ugc">CKB Whale Bot</a> 等大额通知工具。<code>Data.cell</code> 希望补充一份可以交给第三方复算的报告，让触发原因、扫描覆盖、排除规则和后续撤回一同可查。</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/8/898e22c8a6f939f652d0993203a59ded4b393800.png" data-download-href="https://talk.nervos.org/uploads/default/898e22c8a6f939f652d0993203a59ded4b393800" title="zh-CN-03-Alert"><img src="https://talk.nervos.org/uploads/default/optimized/2X/8/898e22c8a6f939f652d0993203a59ded4b393800_2_690x279.png" alt="zh-CN-03-Alert" data-base62-sha1="jCRWahdmOWAbxxX1M7od6ZL2LNC" width="690" height="279" srcset="https://talk.nervos.org/uploads/default/optimized/2X/8/898e22c8a6f939f652d0993203a59ded4b393800_2_690x279.png, https://talk.nervos.org/uploads/default/optimized/2X/8/898e22c8a6f939f652d0993203a59ded4b393800_2_1035x418.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/8/898e22c8a6f939f652d0993203a59ded4b393800_2_1380x558.png 2x" data-dominant-color="E1EAE8"></a></div><p></p>
+<h2><a name="p-28519-h-4-18" class="anchor" href="https://talk.nervos.org#p-28519-h-4-18" aria-label="Heading link"></a>4. 解决方案</h2>
 <ul>
 <li><strong>社区资金管理者</strong> — 在公开英文页面查看大额事件、链尖高度、连续扫描高度和更新时间，点开交易哈希追溯输入与输出，看清净额如何计算。</li>
 <li><strong>研究者</strong> — 下载固定区间的 JSON 报告，查看阈值、区块范围、已排除交易和缺口。对同一段数据调整阈值后，在本地重新计算。</li>
@@ -146,16 +577,17 @@
 <li><strong>智能体开发者</strong> — 让程序读取报告状态和事件标识。遇到缺块或未解析输入时暂停下游操作，收到撤回记录时修正本地状态。</li>
 </ul>
 <p>报告把<strong>区间完整性</strong>和<strong>复核结果</strong>分开表达。区间完整且没有命中时，事件列表可以为空。区间不完整时，必须列出缺口。来自单一节点的完整报告仍会标明尚未经过第二来源复核。</p>
-<h2><a name="p-28519-h-5-20" class="anchor" href="https://talk.nervos.org#p-28519-h-5-20" aria-label="Heading link"></a>5. 技术方案</h2>
+<h2><a name="p-28519-h-5-19" class="anchor" href="https://talk.nervos.org#p-28519-h-5-19" aria-label="Heading link"></a>5. 技术方案</h2>
 <ol>
-<li><strong>只读采集。</strong> Python 扫描器通过 CKB JSON-RPC 获取区块，按 OutPoint 找回输入引用的历史 Cell。记录网络、创世区块哈希、区间首块的父哈希和末块哈希。限制重试次数和缓存大小。缺失输入时保留诊断信息。</li>
+<li><strong>只读采集。</strong> Python 扫描器通过 <a href="https://github.com/nervosnetwork/ckb/blob/develop/rpc/README.md" rel="noopener nofollow ugc">CKB JSON-RPC</a> 获取区块，按 OutPoint 找回输入引用的历史 Cell。记录网络、创世区块哈希、区间首块的父哈希和末块哈希。限制重试次数和缓存大小。缺失输入时保留诊断信息。</li>
 <li><strong>按锁计算。</strong> 对单笔交易中完全相同的 Lock Script（code_hash、hash_type、args）分别求输出容量之和减输入容量之和。默认门槛为净增加至少 100 万 CKB，运营者可配置。内部使用整数 shannon，JSON 金额用十进制字符串表示。</li>
 <li><strong>公开适用范围。</strong> 排除 cellbase 及任何输入或输出含 Type Script 的交易，列出数量和原因。这会漏掉混合交易中的普通 CKB 变动。同一主体可能控制多个锁，报告不能据此认定所有权变化、交易所流入或买卖意图。</li>
 <li><strong>可靠恢复。</strong> SQLite 持久化区块检查点、事件和撤回记录。发生区块替换时退回共同祖先，撤回受影响事件并重放。若超出保留历史，停止发布完整结果并提示重新扫描。</li>
 <li><strong>开放接口。</strong> 发布带版本号的 JSON 格式、字段说明、示例和本地读取脚本。报告包含规则版本、阈值、区间锚点、覆盖状态、排除项和事件。每条事件可追溯到区块、交易和锁，撤回记录引用原事件标识。首期通过文件下载接入，使用方无需账户或钱包。</li>
 <li><strong>独立复核。</strong> <code>Node.js</code> 工具从使用者指定的第二来源获取样本区块和输入，重算结果并列出差异。同源复算单独标注。两个来源一致仍可能存在共同遗漏，工具不承担共识验证。</li>
 </ol>
-<h2><a name="p-28519-h-6-21" class="anchor" href="https://talk.nervos.org#p-28519-h-6-21" aria-label="Heading link"></a>6. 六周执行计划</h2>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/a/abd9b7269180f126729a43fb5125c6a118c914a9.png" data-download-href="https://talk.nervos.org/uploads/default/abd9b7269180f126729a43fb5125c6a118c914a9" title="zh-CN-04-Verification"><img src="https://talk.nervos.org/uploads/default/optimized/2X/a/abd9b7269180f126729a43fb5125c6a118c914a9_2_690x279.png" alt="zh-CN-04-Verification" data-base62-sha1="owg6eJYrvtyDKXZM7uZNudzsqaB" width="690" height="279" srcset="https://talk.nervos.org/uploads/default/optimized/2X/a/abd9b7269180f126729a43fb5125c6a118c914a9_2_690x279.png, https://talk.nervos.org/uploads/default/optimized/2X/a/abd9b7269180f126729a43fb5125c6a118c914a9_2_1035x418.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/a/abd9b7269180f126729a43fb5125c6a118c914a9_2_1380x558.png 2x" data-dominant-color="E2E8E3"></a></div><p></p>
+<h2><a name="p-28519-h-6-20" class="anchor" href="https://talk.nervos.org#p-28519-h-6-20" aria-label="Heading link"></a>6. 六周执行计划</h2>
 <ul>
 <li><strong>第 1 周</strong> — 公开资助前代码基线、规则和排除项。测试两处数据源的历史输入可用性、限流与使用条件，固定连续 1,000 个主网区块。</li>
 <li><strong>第 2 周</strong> — 完成主网样本扫描。公布起止高度、哈希、净额事件、排除统计、RPC 调用量、耗时、内存峰值和磁盘增量。</li>
@@ -165,7 +597,7 @@
 <li><strong>第 6 周</strong> — 目标完成 3 份独立试用反馈，修复主要问题并演练备份恢复。发布 v0.1.0、英文指南、演示视频、测试报告和经费明细。</li>
 </ul>
 <p>每周公开进度、问题和支出。如果历史输入访问或第二来源受限，先尝试其他获准使用的节点。若仍无法完成，公开失败区间并与委员会协商范围调整，不将模拟数据或同源重算计为主网独立复核。</p>
-<h2><a name="p-28519-h-7-22" class="anchor" href="https://talk.nervos.org#p-28519-h-7-22" aria-label="Heading link"></a>7. 所需资金与分配</h2>
+<h2><a name="p-28519-h-7-21" class="anchor" href="https://talk.nervos.org#p-28519-h-7-21" aria-label="Heading link"></a>7. 所需资金与分配</h2>
 <p><strong>第一期拟申请的经费上限为 994.76 美元。</strong> 经费全部用于原型交付和测试。社区推广、付费招募费用为零。</p>
 <ul>
 <li><strong>第 1–2 周，主网采集与净额计算 · USD 195.00</strong> — 24 小时中资助 13 小时</li>
@@ -184,7 +616,8 @@
 <p>若委员会只认可项目相关的新增成本，将以实际账单扣除原 Plus 基线后，按有记录的项目使用比例分摊。按相同税率测算，两个月升级差额为 174.20 美元。本人承担未获认可的费用，不重复申请。运行和复核 <code>Data.cell</code> 无需 AI 订阅。</p>
 <p><strong>结算。</strong> 在结项报告中公开预算与实际支出对照、脱敏账单及分摊依据。未获批准或未发生的支出从申请额中扣减，不挪作其他开支，交付范围保持不变。</p>
 <p>预算测算参考了 Google Cloud 公开报价、普通域名注册价格、OpenAI 订阅价格和纽约市销售税率示例。</p>
-<h2><a name="p-28519-h-8-23" class="anchor" href="https://talk.nervos.org#p-28519-h-8-23" aria-label="Heading link"></a>8. 交付物与验收</h2>
+<p>预算参考 <a href="https://cloud.google.com/products/compute/pricing/general-purpose" rel="noopener nofollow ugc">主机</a> · <a href="https://cloud.google.com/products/block-storage" rel="noopener nofollow ugc">磁盘与快照</a> · <a href="https://cloud.google.com/vpc/network-pricing" rel="noopener nofollow ugc">网络</a> · <a href="https://porkbun.com/tld/org" rel="noopener nofollow ugc">.org 普通注册价</a> · <a href="https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers" rel="noopener nofollow ugc">Pro 档位</a> · <a href="https://portal.311.nyc.gov/article/?kanumber=KA-01675" rel="noopener nofollow ugc">税率示例</a></p>
+<h2><a name="p-28519-h-8-22" class="anchor" href="https://talk.nervos.org#p-28519-h-8-22" aria-label="Heading link"></a>8. 交付物与验收</h2>
 <p><strong>快速验收目标为 10 分钟以内。</strong> 用浏览器打开演示页，检查一份报告，再运行离线样本即可。完整主网扫描另行计时。离线环境为 Python 3.12 和 <code>Node.js</code> 24，无需全节点、钱包、密钥或付费账户。</p>
 <ul>
 <li><strong>主网区间报告</strong> — 核对起止高度和区块链接，确认连续 1,000 块、未解析输入为零、排除项可查。允许真实命中数为零。</li>
@@ -194,27 +627,21 @@
 <li><strong>GitHub 发布包</strong> — 提供版本标签、许可证、英文安装与复核指南、示例数据、校验和、演示地址及短视频。可在自有环境重复运行。</li>
 <li><strong>用户验证与结项报告</strong> — 让试用者分别用原有方法和 <code>Data.cell</code> 解释找零、识别缺块并复核样本。公布匿名完成率、耗时、错误、负面反馈、改进与预算执行情况，未达到招募目标也如实披露。</li>
 </ul>
-<h2><a name="p-28519-h-9-24" class="anchor" href="https://talk.nervos.org#p-28519-h-9-24" aria-label="Heading link"></a>9. 当前状态与资助边界</h2>
+<h2><a name="p-28519-h-9-23" class="anchor" href="https://talk.nervos.org#p-28519-h-9-23" aria-label="Heading link"></a>9. 当前状态与资助边界</h2>
 <p>申请前已注册 <code>Data.cell</code>，完成离线报告生成器、JavaScript 复核原型和支持 1–100 个区块的只读命令行扫描原型。28 项合成测试通过。现有演示覆盖找零与合并收款、有效空结果、事件被删除、区块缺失和区块锚点被替换。运行 <code>python3 -B demo.py</code> 应看到两项通过、三项暂停，五种行为均符合预期。</p>
 <p>这些测试使用合成数据，尚未验证主网兼容性、第二来源独立复核或持续运行。现有开发成果不申请追溯资助。唯一申请单独审议的前期支出为第 7 节所列链上名称费。提交时将标记代码基线，获批前新增的已完成工作将从申请范围中扣除或与委员会重新界定。</p>
 <p>第一期不包括全历史索引、交易所身份归属、资产价格预测、主动消息推送、通用查询 API、付费交易和永久托管承诺。</p>
-<h2><a name="p-28519-h-10-ckb-25" class="anchor" href="https://talk.nervos.org#p-28519-h-10-ckb-25" aria-label="Heading link"></a>10. CKB 生态价值与长期方向</h2>
+<h2><a name="p-28519-h-10-ckb-24" class="anchor" href="https://talk.nervos.org#p-28519-h-10-ckb-24" aria-label="Heading link"></a>10. CKB 生态价值与长期方向</h2>
 <p>CKB 的 Cell 模型允许一笔交易消耗和创建多个 Cell。要解释一条大额提醒，必须恢复输入、识别找零，并明确哪些脚本超出解释范围。<code>Data.cell</code> 将这些规则、样本和失败案例公开，钱包、浏览器与研究工具可以共同测试各自的实现。</p>
 <p>第一期之后，我们希望与独立开发者一起验证三件事。</p>
 <ul>
 <li><strong>钱包与资金管理系统能否复用同一份事件记录？</strong> 在版本化报告上增加查询与订阅接口，使下游收到事件和后续撤回时都能更新账本。</li>
 <li><strong>不同服务商能否竞争提供同一类数据？</strong> 让研究工具按相同区间、延迟、完整性和历史更正记录比较供应商，保留自行运行和随时更换来源的选择。</li>
-<li><strong>数据服务能否靠自身收入持续运行？</strong> 探索让智能体对一份指定区间的报告询价、验收，并通过 Fiber 小额结算。持续记录真实付费、失败交付、复购与计算、存储、带宽和维护成本，检验收入能否支撑下一轮服务。</li>
+<li><strong>数据服务能否靠自身收入持续运行？</strong> 探索让智能体对一份指定区间的报告询价、验收，并通过 <a href="https://github.com/nervosnetwork/fiber" rel="noopener nofollow ugc">Fiber</a>  小额结算。持续记录真实付费、失败交付、复购与计算、存储、带宽和维护成本，检验收入能否支撑下一轮服务。</li>
 </ul>
 <p>这些是后续研究问题，拟申请的经费只用于第一期。我们希望从一条任何人都能复算的提醒开始，让 CKB 上的数据有一天可以被人和智能体自由提供、独立核查、公平交易。</p>
-<hr>
-<h3><a name="p-28519-h-26" class="anchor" href="https://talk.nervos.org#p-28519-h-26" aria-label="Heading link"></a>关于项目架构图及参考链接的补充说明</h3>
-<p>由于当前账号权限限制，暂时无法上传图片或在原帖中添加外部链接。</p>
-<p>本项目已准备了中英文版本的整体生态架构图、Data.cell 在生态体系中的定位示意图、数据处理流程图及独立验证机制示意图等。同时，也整理了相关技术资料、参考文档及费用报价依据，以便社区成员更全面地了解和评估本项目。</p>
-<p>希望论坛管理员能够协助开放本账号的图片上传及链接发布权限，或协助添加上述材料。</p>
-<p>待权限允许后，我将尽快补充至原帖中。</p>
-<p>感谢管理员的帮助与支持！</p>
-            <p><small>5 posts - 3 participants</small></p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/e/e219fc18b70c64821b2b043a75e48ca2a847a05d.png" data-download-href="https://talk.nervos.org/uploads/default/e219fc18b70c64821b2b043a75e48ca2a847a05d" title="zh-CN-05-Future"><img src="https://talk.nervos.org/uploads/default/optimized/2X/e/e219fc18b70c64821b2b043a75e48ca2a847a05d_2_690x279.png" alt="zh-CN-05-Future" data-base62-sha1="wgbzZ2EvZ4J76UsVpDJJHKxRlO5" width="690" height="279" srcset="https://talk.nervos.org/uploads/default/optimized/2X/e/e219fc18b70c64821b2b043a75e48ca2a847a05d_2_690x279.png, https://talk.nervos.org/uploads/default/optimized/2X/e/e219fc18b70c64821b2b043a75e48ca2a847a05d_2_1035x418.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/e/e219fc18b70c64821b2b043a75e48ca2a847a05d_2_1380x558.png 2x" data-dominant-color="D1DFDC"></a></div><p></p>
+            <p><small>6 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/project-proposal-data-cell-open-and-verifiable-data-services-for-ckb-phase-1-monitoring-and-independently-verifying-large-ckb-movements-data-cell-ckb-ckb/11526">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/project-proposal-data-cell-open-and-verifiable-data-services-for-ckb-phase-1-monitoring-and-independently-verifying-large-ckb-movements-data-cell-ckb-ckb/11526</link>
@@ -1178,7 +1605,7 @@ How it works, including what’s custodial: <a href="https://packetfi.indiasouth
 <li><strong>Cheating while offline.</strong> With the app killed, the counterparty broadcast a revoked state. The watchtower published the penalty transaction four blocks later and swept the full channel (1,249.99 CKB, including the peer’s side) to the phone’s address before the app was reopened.</li>
 </ul>
 <p>If you have an arm64 Android phone, install it and tell me what breaks and what sync times you get. Reviews of <a href="https://github.com/nervosnetwork/fiber/pull/1766" rel="noopener nofollow ugc">#1766</a> and <a href="https://github.com/chukwuma619/fiber-ffi" rel="noopener nofollow ugc">fiber-ffi</a> are very welcome too.</p>
-            <p><small>2 posts - 1 participant</small></p>
+            <p><small>3 posts - 1 participant</small></p>
             <p><a href="https://talk.nervos.org/t/fiber-studio-mobile-a-non-custodial-fiber-wallet-on-android-testnet-poc/11496">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/fiber-studio-mobile-a-non-custodial-fiber-wallet-on-android-testnet-poc/11496</link>
@@ -2431,202 +2858,6 @@ T_p \geq \max\left(\frac{W}{p},D\right)
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11463</guid>
           <source url="https://talk.nervos.org/t/pocket-node-for-iphone-testers-wanted-for-the-testflight-beta/11463.rss">Pocket Node for iPhone: testers wanted for the TestFlight beta</source>
-        </item>
-        <item>
-          <title>RFC / Feedback: Non-custodial Fiber mobile wallet (on-device `fnn` + embedded CKB light client) &amp; Studio LSP</title>
-          <dc:creator><![CDATA[ebubedev]]></dc:creator>
-          <category>User Support</category>
-          <description><![CDATA[
-            <p>Hi everyone,</p>
-<p>I’m planning to build a non-custodial Fiber Network mobile wallet (iOS &amp; Android) paired with an LSP (<a href="https://github.com/chukwuma619/studio-lsp" rel="noopener nofollow ugc">Studio LSP</a>), and I’d love candid technical feedback from Fiber devs and the CKB community before locking down the architecture.</p>
-<h3><a name="p-28260-what-i-want-to-build-1" class="anchor" href="https://talk.nervos.org#p-28260-what-i-want-to-build-1" aria-label="Heading link"></a>What i want to build</h3>
-<ul>
-<li><strong>On-device Fiber node + embedded CKB light client:</strong> Run <code>fnn</code> directly on the phone via <code>fiber-ffi</code> (SQLite store) paired with an embedded <code>ckb-light-client</code> gateway (similar to the approach in <code>joii2020/fiber-ffi</code>’s <code>dev.ckb-light-cli</code> branch) for trust-minimized chain access—balances, tx broadcasts, and funding confirmations—without depending on a centralized CKB full-node RPC.</li>
-<li><strong>JIT channel onboarding &amp; trampoline routing:</strong> Pair the wallet with Studio LSP using JIT channels (<a href="https://github.com/nervosnetwork/fiber/pull/1766" rel="noopener nofollow ugc">nervosnetwork/fiber#1766</a>) for both CKB and UDT (<code>jit_udt_*</code>), plus wallet-funded opens and trampoline routing through the LSP with <code>sync_network_graph</code> disabled on mobile.</li>
-<li><strong>Mobile lifecycle &amp; recovery:</strong> Foreground send/receive, background payment wake-ups (Android FCM + short foreground service; iOS APNs + Notification Service Extension), and encrypted peer-storage-style channel backup aligned with <a href="https://github.com/nervosnetwork/fiber/issues/1086" rel="noopener nofollow ugc">nervosnetwork/fiber#1086</a>.</li>
-<li><strong>Liquidity management:</strong> Loop In/Out (<a href="https://github.com/nervosnetwork/fiber/pull/1643" rel="noopener nofollow ugc">nervosnetwork/fiber#1643</a>) for CKB and UDTs, and channel splicing (<a href="https://github.com/nervosnetwork/fiber/issues/1835" rel="noopener nofollow ugc">nervosnetwork/fiber#1835</a>) so mobile users can resize channels without closing them.</li>
-</ul>
-<h3><a name="p-28260-where-id-really-value-feedback-2" class="anchor" href="https://talk.nervos.org#p-28260-where-id-really-value-feedback-2" aria-label="Heading link"></a>Where I’d really value feedback</h3>
-<ol>
-<li><strong>On-device node vs. hosted LSP (<a href="https://github.com/nervosnetwork/fiber/pull/1623" rel="noopener nofollow ugc">#1623</a>):</strong> Upstream built the hosted multi-tenant LSP largely because phones go offline and can miss closures. Does an on-device <code>fnn</code> + embedded light client + JIT LSP model make sense alongside it, and what protocol or operational pitfalls would you warn against?</li>
-<li><strong>Watchtower &amp; offline safety:</strong> We’re not trying to rely on the phone as a 24/7 watchtower—phones sleep too much, and <code>ckb-light-client</code> doesn’t natively cover everything <code>fnn</code>’s watchtower needs (<code>get_live_cell</code>, <code>get_header_by_number</code>, and 36-byte commitment-cell prefix lookup). Right now JIT opens pass <code>commitment_delay_epoch: None</code> (1 epoch, ~4 h target). For mobile, is raising the JIT commitment delay (within the 1–84 epoch range and the ≥ 2/3 <code>tlc_expiry_delta</code> trade-off) plus periodic checks when the app opens viable, or should mobile wallets pair with an external <code>standalone_watchtower_rpc_url</code>?</li>
-<li><strong>0-CKB first receive (receiver reserve):</strong> From reading <code>network.rs</code>, accepting a CKB JIT open sets <code>funding_amount = reserved_capacity</code> (99 CKB cell space + 1 CKB shutdown fee ≈ 100 CKB) from the receiver’s own lock, which looks like it prevents a 0-CKB wallet from accepting its first CKB JIT channel (still need to confirm on testnet). Would maintainers and the community be open to letting the LSP fund the receiver’s reserve, or is requiring ~100 CKB on-chain first the expected model?</li>
-<li><strong>Backup &amp; recovery (<code>Stale</code> quarantine / <a href="https://github.com/nervosnetwork/fiber/issues/1086" rel="noopener nofollow ugc">#1086</a>):</strong> Restoring a local DB backup currently marks penalty-risk channels <code>Stale</code> (no closing or local force-close), leaving recovery dependent on the peer force-closing. What’s the cleanest direction for mobile backup/restore so users aren’t stuck with manual DB copies?</li>
-<li><strong>Roadmap alignment (<a href="https://github.com/nervosnetwork/fiber/pull/1643" rel="noopener nofollow ugc">#1643</a>, <a href="https://github.com/nervosnetwork/fiber/issues/1835" rel="noopener nofollow ugc">#1835</a>):</strong> Where do Loop In/Out and channel splicing sit on the Fiber roadmap, and how can we coordinate so this work stays aligned with upstream instead of diverging?</li>
-</ol>
-<p>Appreciate any blunt technical feedback—especially if you think any part of this design has a flaw or shouldn’t be built this way.</p>
-            <p><small>6 posts - 3 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460</link>
-          <pubDate>Fri, 11 Dec 2026 20:15:11 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11460</guid>
-          <source url="https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460.rss">RFC / Feedback: Non-custodial Fiber mobile wallet (on-device `fnn` + embedded CKB light client) &amp; Studio LSP</source>
-        </item>
-        <item>
-          <title>在 devnet 上体验抗量子 lock</title>
-          <dc:creator><![CDATA[RetricSu]]></dc:creator>
-          <category>Infrastructure</category>
-          <description><![CDATA[
-            <p>抗量子最近很热，大家都在关注。CKB 上已经有了比较多的实践，那么用起来到底是什么样子的，我自己也很好奇，因此我在最新的 offckb 0.5.1 上 bundle 了 CKB 主网上的抗量子lock <a href="https://github.com/nervosnetwork/quantum-resistant-lock-script" rel="noopener nofollow ugc">SPHINCS+</a>，配合 offckb 的一个插件，现在可以在本地 devnet 上实际体验一下：把 CKB 打进抗量子地址，再用 SPHINCS+ 签名花出去。</p>
-<h2><a name="p-28247-h-1" class="anchor" href="https://talk.nervos.org#p-28247-h-1" aria-label="Heading link"></a>准备</h2>
-<ul>
-<li>Linux x86_64，或 Apple 芯片的 Mac（macOS arm64）</li>
-<li>Node 22 或更高</li>
-</ul>
-<h2><a name="p-28247-h-1-offckb-051-2" class="anchor" href="https://talk.nervos.org#p-28247-h-1-offckb-051-2" aria-label="Heading link"></a>1. 安装 offckb 0.5.1</h2>
-<pre data-code-wrap="bash"><code class="lang-bash">npm install -g @offckb/cli@0.5.1
-offckb node --daemon
-</code></pre>
-<p>如果你以前起过本地链，先跑一次完整的 <code>offckb clean</code>，再启动节点。</p>
-<h2><a name="p-28247-h-2-3" class="anchor" href="https://talk.nervos.org#p-28247-h-2-3" aria-label="Heading link"></a>2. 安装插件</h2>
-<pre data-code-wrap="bash"><code class="lang-bash">offckb plugin install github:humble-little-bear/offckb-qr-devnet-plugin#9a4dedd --trust --allow devnet-read
-</code></pre>
-<h2><a name="p-28247-h-3-devnet-4" class="anchor" href="https://talk.nervos.org#p-28247-h-3-devnet-4" aria-label="Heading link"></a>3. 在 devnet 上试一下</h2>
-<pre data-code-wrap="bash"><code class="lang-bash">offckb qr-lock keygen
-offckb qr-lock show
-offckb qr-lock fund 200
-offckb qr-lock spend --amount 100 --to ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqvwg2cen8extgq8s5puft8vf40px3f599cytcyd8
-</code></pre>
-<p>这几步会生成一把测试密钥，看到本地抗量子地址，从水龙头转入 200 CKB，再签一笔花出去。</p>
-<p>只在本地 devnet 上试就好。这个插件不用于主网或测试网。</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/1/100cdc0ff5a2b5f29cc9ade04ff37c1d766d9ed6.png" data-download-href="https://talk.nervos.org/uploads/default/100cdc0ff5a2b5f29cc9ade04ff37c1d766d9ed6" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/1/100cdc0ff5a2b5f29cc9ade04ff37c1d766d9ed6_2_690x369.png" alt="image" data-base62-sha1="2hZbQIiwuvD6pU1J0wsC4JnKXr0" width="690" height="369" srcset="https://talk.nervos.org/uploads/default/optimized/2X/1/100cdc0ff5a2b5f29cc9ade04ff37c1d766d9ed6_2_690x369.png, https://talk.nervos.org/uploads/default/optimized/2X/1/100cdc0ff5a2b5f29cc9ade04ff37c1d766d9ed6_2_1035x553.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/1/100cdc0ff5a2b5f29cc9ade04ff37c1d766d9ed6_2_1380x738.png 2x" data-dominant-color="E4E5E5"></a></div><p></p>
-<p>对了，你还可以配合offckb 的<a href="https://github.com/wildanrhmn/ckb-devnet-explorer" rel="noopener nofollow ugc">本地浏览器插件</a>来查看这笔从抗量子lock花出去的交易。</p>
-<h2><a name="p-28247-h-5" class="anchor" href="https://talk.nervos.org#p-28247-h-5" aria-label="Heading link"></a>链接</h2>
-<ul>
-<li>offckb 0.5.1：<a href="https://github.com/ckb-devrel/offckb/releases/tag/v0.5.1" class="inline-onebox" rel="noopener nofollow ugc">Release v0.5.1 · ckb-devrel/offckb · GitHub</a></li>
-<li>插件：<a href="https://github.com/humble-little-bear/offckb-qr-devnet-plugin" class="inline-onebox" rel="noopener nofollow ugc">GitHub - humble-little-bear/offckb-qr-devnet-plugin: Devnet-only offckb plugin to try the SPHINCS+ quantum-resistant lock · GitHub</a></li>
-</ul>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/devnet-lock/11457">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/devnet-lock/11457</link>
-          <pubDate>Fri, 11 Dec 2026 06:43:40 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11457</guid>
-          <source url="https://talk.nervos.org/t/devnet-lock/11457.rss">在 devnet 上体验抗量子 lock</source>
-        </item>
-        <item>
-          <title>Revisiting Shared State</title>
-          <dc:creator><![CDATA[xxuejie]]></dc:creator>
-          <category>Infrastructure</category>
-          <description><![CDATA[
-            <p>This is a post I wrote and shared internally in 2025, huge thanks to <a class="mention" href="https://talk.nervos.org/u/matt_ckb">@matt_ckb</a> for digging it out.</p>
-<p>In 2026 now, I firmly believe this: there is nothing inherently wrong with UTXOs. But the way CKB implements UTXOs in the presence of a powerful enough VM, has enough quirks.</p>
-<p>I’m not sure if posting this will change anything, but at least I’ve done my part.</p>
-<hr>
-<h1><a name="p-28243-revisiting-shared-state-1" class="anchor" href="https://talk.nervos.org#p-28243-revisiting-shared-state-1" aria-label="Heading link"></a>Revisiting Shared State</h1>
-<p>There have been a lot of discussions in the past regarding shared state problem in CKB:</p>
-<ul>
-<li><a href="https://talk.nervos.org/t/a-programmable-execution-layer-with-shared-state-is-required/8613">https://talk.nervos.org/t/a-programmable-execution-layer-with-shared-state-is-required/8613</a></li>
-<li><a href="https://talk.nervos.org/t/is-it-possible-to-have-rebase-token-on-nervos-ckb-without-the-support-of-account-model-e-g-polyjuice/5106">https://talk.nervos.org/t/is-it-possible-to-have-rebase-token-on-nervos-ckb-without-the-support-of-account-model-e-g-polyjuice/5106</a></li>
-<li><a href="https://talk.nervos.org/t/a-ckb-programming-paradigm-proposal-simulate-account-model-on-cell-model/4009">https://talk.nervos.org/t/a-ckb-programming-paradigm-proposal-simulate-account-model-on-cell-model/4009</a></li>
-<li><a href="https://talk.nervos.org/t/random-idea-to-what-extent-can-open-transaction-resolve-state-contention-on-cell-model/6632">https://talk.nervos.org/t/random-idea-to-what-extent-can-open-transaction-resolve-state-contention-on-cell-model/6632</a></li>
-<li>In a way, Godwoken is also an attempt at the shared state problem</li>
-</ul>
-<p>But in practice, as of right now in 2025, CKB still lacks a proper abstraction / solution on shared state. The problem is left to each individual project to handle.This is yet another attempt to revisit the problem.</p>
-<h1><a name="p-28243-utxo-is-ap-account-model-is-cp-2" class="anchor" href="https://talk.nervos.org#p-28243-utxo-is-ap-account-model-is-cp-2" aria-label="Heading link"></a>UTXO is AP, Account Model is CP</h1>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/2/2a69aad727cc70b8a54030113dd4e2513d411eb8.png" data-download-href="https://talk.nervos.org/uploads/default/2a69aad727cc70b8a54030113dd4e2513d411eb8" title="image"><img src="https://talk.nervos.org/uploads/default/original/2X/2/2a69aad727cc70b8a54030113dd4e2513d411eb8.png" alt="image" data-base62-sha1="63crAAyFuB20WtpXWEi0CiqdQyQ" width="500" height="498"></a></div><p></p>
-<p>First, let’s take a slight detour: I remember back in the 2000-era, with the prominence of <a href="https://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf" rel="noopener nofollow ugc">Google’s Bigtable</a>(2006), and <a href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf" rel="noopener nofollow ugc">Amazon’s DynamoDB</a>(2007), <a href="https://en.wikipedia.org/wiki/NoSQL" rel="noopener nofollow ugc">NoSQL</a> quickly became a popular term. The <a href="https://en.wikipedia.org/wiki/CAP_theorem" rel="noopener nofollow ugc">CAP theorem</a> was roughly introduced in a similar era to describe databases of a different kind. While NoSQL itself is really a vague term used to capture a wide range of databases, one particular branch, typically modeled as AP databases following the CAP theorem, captures attention, since it prioritizes availability over consistency. Many believe that AP databases are really the future, since they have promising performance characteristics. Some of the well-known AP databases at the time include <a href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf" rel="noopener nofollow ugc">Amazon’s DynamoDB</a>, <a href="https://cassandra.apache.org/_/index.html" rel="noopener nofollow ugc">Apache Cassandra</a>(including the later C++ rewrite ScyllaDB) and <a href="https://riak.com/index.html" rel="noopener nofollow ugc">Riak</a>.</p>
-<p>There really were a lot of advocates back then, and a lot of trials to use AP databases to build scalable architecture. However, if we fast forward 10 - 20 years to now, the once famous AP databases, are not in wide adoption as some would wish:</p>
-<ul>
-<li>Many use cases are happy with a single database, ignoring partition tolerance at all(CA variant in the CAP theorem). With developments in modern hardware(in particular NVMe drives), one would be amazed at the load a single machine is capable of. Even for <a href="https://letsencrypt.org/2021/01/21/next-gen-database-servers" rel="noopener nofollow ugc">some</a> <a href="https://nickcraver.com/blog/2016/03/29/stack-overflow-the-hardware-2016-edition/" rel="noopener nofollow ugc">higher</a> <a href="https://world.hey.com/dhh/the-hardware-we-need-for-our-cloud-exit-has-arrived-99d66966" rel="noopener nofollow ugc">load</a> scenarios, one could still get away with a very powerful machine.</li>
-<li>For the few cases where partition tolerance is really important, we are witnessing a series of carefully designed CP databases in the 2010-era: Google Spanner, FoundationDB, CockroachDB, TiDB. They either rely on hardware help(Google Spanner) or new software-based consensus algorithms(others) to build CP databases with better performance guarentees compared to the last generation of CP databases.</li>
-</ul>
-<p>Personally, I can barely name any new AP database designed in the 2010-era with new designs. If you know one, I do appreciate it if you can share it and we can compare notes. There are of course niche areas where AP databases still shine(Amazon seems to still be happy using DynamoDB to implement Amazon’s shopping cart feature), but databases sacrifising the availability feature still seem to be the majority.</p>
-<p>There could of course be many reasons that a particular software project, or a branch of technology falls out of interest. It could be technical tradeoffs, and in many cases it could simply be a coincidence. Regardlessly, I do want to point out a potential quirk(which might contribute to the loss in interests) of AP databases.</p>
-<h2><a name="p-28243-it-might-be-about-resolving-write-conflicts-3" class="anchor" href="https://talk.nervos.org#p-28243-it-might-be-about-resolving-write-conflicts-3" aria-label="Heading link"></a>It might be about resolving write conflicts</h2>
-<p>AP databases prioritize availability, meaning that even in the case of network partitions(one set of database nodes cannot contract another set of nodes), writes to any of database nodes will still succeed. However, things might happen that while node A cannot write to node B, write to the same key happens both to node A and node B. The question is: when the network recovers, both node A and node B pick up new writes, how do they consolidate the different writes?</p>
-<p>Several options are used by AP databases:</p>
-<ul>
-<li>Naively, we can simply employ a last-write-wins strategy. This means in the case of conflicts, the writes that happen “last” will be the final result. However, it is worth mentioning that in busy data centers, clocks can be a relative term that are inaccurate at times. One has to employ globally accurate and synchronized clocks among all nodes, or simply accept the chance of data loss at worst case.</li>
-<li>In other cases, developers will have to handle the conflicts manually:
-<ul>
-<li>In case of conflicts, AP databases can simply return multiple possible values, the application must be coded so in case multiple values are returned, the application will merge the multiple values itself, then writes the updated value back to the database.</li>
-<li>In more sophisticated setup, Conflict-Free Replicated Data Types (CRDTs) might be leveraged to properly defined data structure. This way the data can be merged properly without problems.</li>
-</ul>
-</li>
-</ul>
-<p>AP databases work well when one has data following certain properties(multiple value from different historic time can be <em>merged</em>). Shopping carts for a ecommerce website fit perfectly to this model, which is why Amazon have been happily using DynamoDB, an AP database to implement its shopping cart for years. But a different use case might not share the same properties, and might not fit AP databases very well. This presents one lesson to us: maybe we are not the kind of species that are willing to trade convinience for performance.</p>
-<h2><a name="p-28243-reminisence-in-blockchains-4" class="anchor" href="https://talk.nervos.org#p-28243-reminisence-in-blockchains-4" aria-label="Heading link"></a>Reminisence in blockchains</h2>
-<p>I know some might disagree, but on a personal scale, I feel like the debate on UTXO vs. account model in the blockchain world resembles a lot like debate on AP vs CP databases per the CAP theorem. Blockchains are born to handle network partitions so P is always present for blockchains. UTXO is quite similar to an AP database, where account model shares many characteristics of a CP database. In theory UTXO provides nice performance potentials, but in practice when we were designing solutions for CKB(an UTXO-based design), we keep running into problems brought by the UTXO model.</p>
-<p>Even when we ignore CKB’s own economic model for a second, shared states still process a major challenge for CKB based applications, which is present because of the UTXO model. Shared state refer to a piece of data that is shared and accessed by multiple users. Typical examples include current trading pair information from an AMM, a counter in a voting application, timestamp data used by other projects, etc. In an account model, all transactions have a conceptual order determined by the underlying blockchain, so a later transction can naturally referenced shared state accessed by a previous transaction. In a UTXO model, however, a shared state will have to be stored inside a UTXO. Except for the mining pool(or block producer in case of PoS designs), a transaction A can only witness and reference shared state access by a previous transaction B, only after the transaction B is committed in a block. This brings significant problem for us: in the most naive case, a transaction accessing a shared state in the UTXO model will have be first committed on chain in a block, then a later transaction can then be constructed to access the data. This means we can have at most one transaction accessing shared state per block, which might not be an optimal result.</p>
-<p>If we think about it, this quirk in UTXO, is quite similar to resolving write conflicts in AP database: the counterparts(account model or CP database) handle the problem inheritently and transparently, while UTXO / AP database leave this to the developers hoping for better performance. But will developers ever embrace this tradeoff, or simply walk away? I surely hope UTXO will end up with a happier story, but history has surely give us enough hints.</p>
-<p>It’s worth noting that a proper infrastructure could certainly construct a chain of transactions(meaning transactions where one consumes one or more output cell created from a previous transaction), so shared state could be accessed by more than one transaction in a single block. To draw an analogy, research has shown that a considerable number blocks in Bitcoin, also contains chains of transactions. Still, there are questions that can be raised:</p>
-<ul>
-<li>Is it better to construct chains of transactions off-chain, or is it better if CKB provides help on it directly?</li>
-<li>For an off-chain solution, will the developer experience be good enough for wide adoption?</li>
-<li>Still, for an off-chain solution, can the solution be decentralized enough? Or will we benefit from embracing an on-chain solution in CKB?</li>
-<li>Is there potential to address MEV in such a design inside CKB?</li>
-</ul>
-<p>We will come back to this later in this post. Let’s talk first on a different topic that will contribute to the decision.</p>
-<h1><a name="p-28243-there-is-no-utxo-there-is-no-account-model-there-really-is-just-a-spectrum-5" class="anchor" href="https://talk.nervos.org#p-28243-there-is-no-utxo-there-is-no-account-model-there-really-is-just-a-spectrum-5" aria-label="Heading link"></a>There is no UTXO, there is no Account Model, there really is just a spectrum</h1>
-<p>There is one more observation I want to make: the reality world is hardly following a theorec classification. Even for the CAP theorem, people has been <a href="https://martin.kleppmann.com/2015/05/11/please-stop-calling-databases-cp-or-ap.html" rel="noopener nofollow ugc">arguing</a> that the distinction is hardly clear. I do believe that any database after enough years of improving and maintenance will not be a pure CA, CP or AP databases:</p>
-<ul>
-<li>Plain PostgreSQL, MySQL, Redis in the CA category are getting new sharding &amp; scaling solutions;</li>
-<li>CP databases (Google Spanner, FoundationDB, TiDB, etc.) are relying new hardware / algorithm improvements, so they continue to minimize unavailable time in case of partitions.</li>
-<li>AP databases are also introducing mechanisms to streamline conflict resolutions so as to provide a better developer experience.</li>
-</ul>
-<p>The lines amongst 3 types of databases following CAP theorems continue to blur. Personally I believe a similar trend will happend to all contracting solutions. Blockchains should really not be any different in my opinion. Account model based blockchains will introduce new designs to mimic UTXO-style workflows, and UTXO based blockchains might also want to bring abstractions to provide account model style usage stories.</p>
-<p>If we draw a line between 0 and 1, and assume UTXO(or CP databases) is 0, account model(or AP databases) is 1. The best design one can have will never be a 0 or 1, but more likely somewhere between 0.3 and 0.7, likely 0.4 and 0.6 are both good choices. It’s important you hold your belief(we don’t want to switch from 0 to 1 completely), but it’s worthwhile to walk towards the other end(e.g, from 0 to 0.3 or 0.4, or from 1 to 0.6 or 0.7). A solution at 0.4 will still give you enough benefits you care about at 0, but at the same time avoid enough pitfalls of 0, granting you a decent enough tradeoff between 2 sides for mass adoption.</p>
-<p>I’m speaking here for myself, not respesenting anyone else: <strong>I believe that a major problem with CKB, is that we are stopping at 0, it’s time we walk alone the line towards 0.3 or 0.4</strong>.</p>
-<h1><a name="p-28243-storage-via-cells-6" class="anchor" href="https://talk.nervos.org#p-28243-storage-via-cells-6" aria-label="Heading link"></a>Storage Via Cells</h1>
-<p>Flexibility is a blessing and a curse at the same time. CKB allows a variable length of raw binary data in <code>data</code> field from a cell(CKB’s expanded UTXO), based on the belief that raw binary data can be used to store any type of data. However in practice, it’s like handling a lot of work to developers utilizing Nervos CKB. There is no specs, tools or even suggestions as what format shall be used in the cell data part. For one application alone, it might be fine to use whatever format, but modern blockchains are typically architected so multiple users / applications would interact with each other for one job. The absence of a cell data format, here, actually processes more problems to us now, than brings benefits.</p>
-<p>This is really not directly related to shared state, but as we were talking about shared state, it does make sense to me to talk about the storage problem, as part of the whole issue we need to address. I could think of several different choices as the storage layer for shared state in CKB:</p>
-<ul>
-<li>A directionary order sorted, arbitrary lengthed key-value store. This is also what LevelDB / RocksDB exposes to its users. We might need skip list or data structures alike to organize key-value pairs in a raw binary data field, so as to support efficient accessing.</li>
-<li>Plain key-value store where keys and values are both 256 bit.</li>
-<li>Sparse Merkle Tree or Merkle Mountain Range structure, where the cell data part only stores a constant sized root hash.</li>
-</ul>
-<p>We could of course leave room for future expansion, but at this stage, I would personally recommend that we pick one of all the above choices, provide a full, complete solution, and advocate as our first choice. It matters more to provide ready-to-use solutions now, than to say we are flexible to support anything. I can think of PS2 days, where Sony won’t even provide a standard library for game developers, and similarly in PS3 days, where Cell architecture gives developers a whole lot of headaches. CKB effectively combined the difficulty of both PS2 and PS3: not only did we give developers a whole new model to work with(PS3’s problem), we don’t equip them with enough tools to start with(PS2’s problem). Eventually in PS4 Sony brings <a href="https://ctrl500.com/developers-corner/playstation-4s-architect-spills-the-beans-on-the-consoles-history/" rel="noopener nofollow ugc">Mark Cerny</a> onboard so PS4 is designed in a very developer-friently architecture, fixing all the mistakes. Sony lived through PS2 &amp; PS3 days(PS2 really had no competition at the time, with PS3 they have brilliant minds like Naughty Dogs to help them fight with PS3), the question is, can CKB live through the difficult days?</p>
-<h1><a name="p-28243-batch-of-transactions-7" class="anchor" href="https://talk.nervos.org#p-28243-batch-of-transactions-7" aria-label="Heading link"></a>Batch of Transactions</h1>
-<p>Now let’s talk possible solutions to the shared state problem. As discussed above, UTXO vs. account model is in fact a spectrum, we believe UTXOs, and we don’t see it make sense to go all the way over to account model, but that does not mean we cannot address the problems faced in the UTXO model. And the biggest problem I personally see today in CKB is: assuming transaction A consumes a cell created by transaction B, transaction A can only be submitted when any of the following is true:</p>
-<ul>
-<li>A mining pool is creating transaction A and transaction B, thus it can totally control the order.</li>
-<li>Transation B is first committed to CKB, so creator of transaction A can see it.</li>
-<li>Somehow transaction B is passed to the creator of transaction A.</li>
-</ul>
-<p>It’s worth mentioning that theoretically, this could all just work, and nothing prevents one from following any of the routes here and make things work. But in practice, I’d say developers could really use some help to streamline the whole process.</p>
-<p>To simplify and streamline the workflow, I would propose that a new concept being added to CKB: a <strong>batch</strong> of transactions refers to a series of CKB transactions, where each transaction consumes an output cell created by a previous transaction, and creates a new output cell that is consumed by the next transaction. The cell being consumed and re-created in the batch can represent the shared state amongst all the transactions.</p>
-<p>The same workflow works both as an on-chain construct and as an off-chain module, depending on preference, there would be a varying levels of ways to support this feature:</p>
-<h2><a name="p-28243-level-1-everything-off-chain-8" class="anchor" href="https://talk.nervos.org#p-28243-level-1-everything-off-chain-8" aria-label="Heading link"></a>Level 1: Everything off-chain</h2>
-<p>From a theoretical perspective, one can already have the full setup as off-chain modules: assuming we have picked a storage layout as described in previous section. A cell can thus be constructed containing shared state in an emulated key-value storage(or a tree).</p>
-<p>An off-chain module can thus be created collecting transactions accessing the shared state. APIs can be provided by the off-chain module to:</p>
-<ul>
-<li>Provide latest data from the shared state</li>
-<li>With an insert / push operation, new CKB transaction can be pushed to access the shared state</li>
-</ul>
-<p>Either the off-chain module, or the users can then send transactions in this access batch to CKB. One after another, CKB in a sense can already pick up depending transactions like this. We would be able to achieve what we want.</p>
-<p>This design is simple in that it requires no changes to CKB. Still, some problems do exist for this design:</p>
-<ul>
-<li>Consensus must be reached in the Nervos community about the design of the off-chain module, from past experience, this can be quite challenging.</li>
-<li>Some level of trust must be put to the off-chain module: what if the off-chain module decides to reorder the transactions for benefits? What if in a batch of 5 transactions, transaction 3 is ignored by the off-chain module? Transaction 4 and 5 will not be able to land on chain this way.</li>
-</ul>
-<h2><a name="p-28243-level-2-recognizing-batch-of-transactions-on-chain-9" class="anchor" href="https://talk.nervos.org#p-28243-level-2-recognizing-batch-of-transactions-on-chain-9" aria-label="Heading link"></a>Level 2: Recognizing Batch of Transactions on chain</h2>
-<p>With some modifications to CKB(possibly in the next hardfork), we can introduce <strong>batch of transactions</strong> as a CKB recognizable data structure. A batch of transactions can be submitted and kept in CKB’s tx pool directly. The batch of transactions can be cryptographically sealed, meaning the batch of transactions cannot be tampered with. All the transactions from a batch either be committed in defined order together, or none of transactions in the batch be committed. CKB’s tx pool can simply treat a batch of transactions as one giant transaction, while the consensus module of CKB can simply ignore the batch overlay, and treat a batch of transactions simply as a series of normal CKB transactions.</p>
-<p>Compared to level 1, this brings some benefits:</p>
-<ul>
-<li>Users, in a sense, don’t have to trust off-chain modules after a batch has been created. A batch of transactions simply embrace the same decentralized, permissionless guarentees as a normal CKB transaction. Anyone can relay the batch to CKB, waiting for a participants of PoW to commit it.</li>
-<li>I’m not an expert so I could be wrong: I personally believe that batches can help avoid certain types of MEV events which could happen to off-chain modules. It could still be the case that some MEVs are possible, and we cannot avoid every attack, but a batch solution should be able to help to some extend.</li>
-</ul>
-<h2><a name="p-28243-level-3-setting-aside-storage-in-ckb-instead-of-cells-10" class="anchor" href="https://talk.nervos.org#p-28243-level-3-setting-aside-storage-in-ckb-instead-of-cells-10" aria-label="Heading link"></a>Level 3: Setting aside Storage in CKB instead of cells</h2>
-<p>In the most aggressive sense, we can introduce a storage solution to CKB. For example, CKB already leverages RocksDB extensively, what if we just expose CKB’s RocksDB instance to CKB contracts. Via a syscall, a contract can then read / write from CKB’s exposed storage layer, this way an external cell can be avoided. We could still rely on CKB’s economic model to price data stored in this exposed storage layer(we can in fact charge more if people use this exposed layer, so one pays more for benefits), the growth in on-chain data can still be capped. But with this introduced design, CKB contracts can be greatly simplified. Depending on perspectives, some might like this, some might not.</p>
-<p>It depends on angles and experience to say which of the 3 levels one might like. But the key take-off is: I would recommend we at least think, and discuss about such a shared state solution in CKB. To me it is in a way an imperitive feature.</p>
-            <p><small>4 posts - 4 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/revisiting-shared-state/11456">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/revisiting-shared-state/11456</link>
-          <pubDate>Thu, 10 Dec 2026 23:42:17 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11456</guid>
-          <source url="https://talk.nervos.org/t/revisiting-shared-state/11456.rss">Revisiting Shared State</source>
         </item>
   </channel>
 </rss>
