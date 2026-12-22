@@ -5,8 +5,54 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Mon, 21 Dec 2026 17:55:34 +0000</lastBuildDate>
+      <lastBuildDate>Tue, 22 Dec 2026 09:28:28 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</title>
+          <dc:creator><![CDATA[ebubedev]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>I want to put a rough product idea out here and get honest feedback from the community before taking it any further.</p>
+<p>A lot of what gets built on CKB stays inside our existing bubble, either because it depends on market hype we do not currently have or because it is infrastructure that everyday users never touch. One problem that does not depend on chain hype is financial privacy. Plenty of freelancers, remote workers, teams, and long-term holders do not want their salaries, savings, or contractor payouts exposed to anyone who pastes their wallet address into a block explorer.</p>
+<p>The idea is a passkey-first, post-quantum private dollar and CKB account built on CKB. For an everyday user, it would work like this: you sign in with a passkey (similar to JoyID, with no seed phrase) and get a private pay link. Anyone can pay you in normal USDC or USDT from Base, Solana, or Tron, and the sender never has to bridge or even know they are interacting with CKB. Behind the scenes, cross-chain solvers route those funds into a shielded pool on CKB where your balance and transfers are hidden on public explorers and protected by CKB’s post-quantum cryptography.</p>
+<p>To avoid the regulatory and exchange-blacklisting issues that hit open mixers like Tornado Cash, the pool would use a Privacy Pools design (Proof of Innocence) along with optional view keys. That way your balance stays private from clients, employers, and the public, while still letting you prove your funds did not come from a hack or sanctioned source when you cash out to an exchange or bank.</p>
+<p>Why CKB specifically? CKB’s Cell model and RISC-V VM make post-quantum cryptography and custom verification possible without waiting on hard forks, which is something most other chains cannot easily match right now. If it got real traction, it could also move the needle for the ecosystem itself in three ways: pulling real USDC and USDT liquidity onto CKB without asking users to bridge manually, letting holders lock shielded CKB long-term (similar to how Zcash locks a large share of its supply in shielded pools), and using CKB as collateral or slashing bonds for the cross-chain solvers handling dollar inflows and outflows.</p>
+<p>I know this is a big scope and there are real technical and compliance challenges involved, especially around cross-chain stablecoin routing and post-quantum ZK performance on CKB.</p>
+<p>What do you all think? Would everyday stablecoin users and holders outside CKB actually use something like this, what are the biggest weak points or blockers you see, and do you think this is a direction worth exploring further?</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542</link>
+          <pubDate>Tue, 22 Dec 2026 09:28:28 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11542</guid>
+          <source url="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542.rss">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</source>
+        </item>
+        <item>
+          <title>Ckb的可用场景讨论</title>
+          <dc:creator><![CDATA[hao_zhang]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>回到起点去讨论:</p>
+<p>1.区块链到底是解决啥的，适用于什么场景</p>
+<p>2.ckb的特性适用于什么？</p>
+<p>3.目前现有的各种现实场景，到底缺少啥，ckb可以解决啥</p>
+<p>4.ckb一直认为是构建门槛太高了，所以现在门槛低了吗？，一直认为是在ckb上面开发不易于理解，所以现在易于开发了吗？</p>
+<p>发起头脑风暴吧，有奖征集！，把ckb的观点输送在里面，并且引起话题讨论</p>
+<p>ckb缺少开发者也缺少玩家，根本重要点的是如何推动良性循环的开始！一起想想！</p>
+            <p><small>3 posts - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/ckb/11540">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/ckb/11540</link>
+          <pubDate>Tue, 22 Dec 2026 06:43:33 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11540</guid>
+          <source url="https://talk.nervos.org/t/ckb/11540.rss">Ckb的可用场景讨论</source>
+        </item>
         <item>
           <title>ChainTagPay: A Programmable Payment Identity for Crypto</title>
           <dc:creator><![CDATA[Raja]]></dc:creator>
@@ -459,7 +505,7 @@ Circom circuit -&gt; snarkjs proof &lt;- TS SDK (fetch path) -&gt; CCC -&gt; CKB
           <source url="https://talk.nervos.org/t/spark-program-holdproof-unlinkable-holder-attestation-on-ckb/11530.rss">Spark Program | HoldProof — Unlinkable Holder Attestation on CKB</source>
         </item>
         <item>
-          <title>Proposal for decentralized marketing</title>
+          <title>Discussion for decentralized marketing</title>
           <dc:creator><![CDATA[Gerard]]></dc:creator>
           <category>General</category>
           <description><![CDATA[
@@ -513,16 +559,16 @@ Circom circuit -&gt; snarkjs proof &lt;- TS SDK (fetch path) -&gt; CCC -&gt; CKB
 <p>I’d genuinely like to hear what the team, developers and other community members think about this.</p>
 <p>If we believe in decentralization, why not give the community a greater role in promoting the network?</p>
 <p>CKB WATCH — Transparency, Performance &amp; Accountability</p>
-            <p><small>3 posts - 3 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/proposal-for-decentralized-marketing/11528">Read full topic</a></p>
+            <p><small>4 posts - 4 participants</small></p>
+            <p><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528">Read full topic</a></p>
           ]]></description>
-          <link>https://talk.nervos.org/t/proposal-for-decentralized-marketing/11528</link>
+          <link>https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528</link>
           <pubDate>Mon, 21 Dec 2026 08:38:31 +0000</pubDate>
           <discourse:topicPinned>No</discourse:topicPinned>
           <discourse:topicClosed>No</discourse:topicClosed>
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11528</guid>
-          <source url="https://talk.nervos.org/t/proposal-for-decentralized-marketing/11528.rss">Proposal for decentralized marketing</source>
+          <source url="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528.rss">Discussion for decentralized marketing</source>
         </item>
         <item>
           <title>One-off quantum-resistant wallet：做了个 CKB 抗量子一次性钱包 WOOV，聊聊原理、体验与防多开思考</title>
@@ -818,7 +864,7 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 </ul>
 <p>这些是后续研究问题，拟申请的经费只用于第一期。我们希望从一条任何人都能复算的提醒开始，让 CKB 上的数据有一天可以被人和智能体自由提供、独立核查、公平交易。</p>
 <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/e/e219fc18b70c64821b2b043a75e48ca2a847a05d.png" data-download-href="https://talk.nervos.org/uploads/default/e219fc18b70c64821b2b043a75e48ca2a847a05d" title="zh-CN-05-Future"><img src="https://talk.nervos.org/uploads/default/optimized/2X/e/e219fc18b70c64821b2b043a75e48ca2a847a05d_2_690x279.png" alt="zh-CN-05-Future" data-base62-sha1="wgbzZ2EvZ4J76UsVpDJJHKxRlO5" width="690" height="279" srcset="https://talk.nervos.org/uploads/default/optimized/2X/e/e219fc18b70c64821b2b043a75e48ca2a847a05d_2_690x279.png, https://talk.nervos.org/uploads/default/optimized/2X/e/e219fc18b70c64821b2b043a75e48ca2a847a05d_2_1035x418.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/e/e219fc18b70c64821b2b043a75e48ca2a847a05d_2_1380x558.png 2x" data-dominant-color="D1DFDC"></a></div><p></p>
-            <p><small>7 posts - 3 participants</small></p>
+            <p><small>6 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/project-proposal-data-cell-open-and-verifiable-data-services-for-ckb-phase-1-monitoring-and-independently-verifying-large-ckb-movements-data-cell-ckb-ckb/11526">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/project-proposal-data-cell-open-and-verifiable-data-services-for-ckb-phase-1-monitoring-and-independently-verifying-large-ckb-movements-data-cell-ckb-ckb/11526</link>
@@ -851,56 +897,62 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
           <source url="https://talk.nervos.org/t/accountability-goes-both-ways-why-ckb-projects-need-community-adoption-after-builders-ship/11524.rss">Accountability Goes Both Ways: Why CKB Projects Need Community Adoption After Builders Ship</source>
         </item>
         <item>
-          <title>[DIS] Rypto — CKB Content &amp; Advocacy Campaign (Phase 2)</title>
+          <title>[DIS] Rypto. CKB Content &amp; Advocacy Campaign (Phase 2)</title>
           <dc:creator><![CDATA[Rypto]]></dc:creator>
           <category>CKB Community Fund DAO</category>
           <description><![CDATA[
-            <h2><a name="p-28510-summary-1" class="anchor" href="https://talk.nervos.org#p-28510-summary-1" aria-label="Heading link"></a>Summary</h2>
-<p>This proposal requests a grant of <strong>$6,000 over 4 months ($1,500/month)</strong> to continue and expand the CKB content and advocacy campaign led by Rypto (<span class="mention">@RyptoCrypto</span>).</p>
-<p>Phase 1 of this campaign (July–November 2026) delivered 43 dedicated CKB posts and a CKCon presentation, generating over 113,000 impressions and 32,000 dedicated video views during one of the worst stretches of market sentiment in recent memory. The full campaign report is available in the <a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign/10364">original proposal thread</a>.</p>
-<p>Phase 2 will build on the audience and momentum established in Phase 1, with expanded deliverables including a monthly CKB AMA/X Space and continued short-form video production, at a time when CKB’s visibility and narrative relevance are higher than they have been in years.</p>
+            <p>&gt; **Updated 22 Dec 2026:** Proposal restructured based on community feedback. December is now a transition month at the Phase 1 rate. Phase 2 starts January with the full expanded scope. December content listed with full links and analytics. Cost-per-piece corrected.</p>
+<h2><a name="p-28510-summary-1" class="anchor" href="https://talk.nervos.org#p-28510-summary-1" aria-label="Heading link"></a>Summary</h2>
+<p>This proposal requests a grant of <strong>$7,125 over 5 months</strong> to continue and expand the CKB content and advocacy campaign led by Rypto (<span class="mention">@RyptoCrypto</span>).</p>
+<p>The grant is structured in two parts:</p>
 <ul>
-<li><strong>Grant Amount Requested:</strong> $6,000</li>
-<li><strong>Duration:</strong> 4 months (December 2026 – March 2027)</li>
-<li><strong>Monthly Payment:</strong> $1,500</li>
+<li><strong>December 2026 (transition month):</strong> $1,125 — continuing the same deliverables and rate as Phase 1 to ensure no gap in content coverage during the transition between phases.</li>
+<li><strong>January – April 2027 (Phase 2):</strong> $1,500/month ($6,000) — expanded scope including monthly AMAs, a permanently pinned CKB video, and CKBA Monthly Call attendance.</li>
+</ul>
+<p>Phase 1 of this campaign (July–November 2026) delivered 43 dedicated CKB posts and a CKCon presentation, generating over 113,000 impressions and 32,000 dedicated video views during one of the worst stretches of market sentiment in recent memory. The full campaign report is available in the <a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign/10364">original proposal thread</a>.</p>
+<ul>
+<li><strong>Grant Amount Requested:</strong> $7,125</li>
+<li><strong>Duration:</strong> 5 months (December 2026 – April 2027)</li>
+<li><strong>Monthly Payment:</strong> $1,125 (December) then $1,500 (January – April)</li>
 <li><strong>Funding Address:</strong> ckb1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsq287phmg5ucstsrn652w6trfp5f9qql4zs5saesn</li>
 </ul>
 <blockquote>
-<p><strong>Note on timing:</strong> This proposal is submitted with the request that it be approved retroactively to include December 2026 as Month 1. CKB content production has continued without interruption since Phase 1 ended, and multiple posts have already been published in December. Rather than leave a gap in coverage during one of the most important narrative windows for CKB, I continued the work at the same pace and am requesting that the grant period reflect this.</p>
+<p><strong>Note on December:</strong> Content production has continued without interruption since Phase 1 ended. Rather than leave a gap in coverage during one of the most important narrative windows for CKB, I continued the work at the same pace. The December transition month covers this work at the Phase 1 rate and deliverable scope. This allows Phase 2 to start clean in January with everything properly organised.</p>
+<p>In hindsight, I should have submitted this proposal earlier to bridge the gap more neatly, I’m still new to this type of process. The goal is simply to ensure continuity without missing a month.</p>
 </blockquote>
 <hr>
 <h2><a name="p-28510-why-now-a-once-in-a-decade-opportunity-2" class="anchor" href="https://talk.nervos.org#p-28510-why-now-a-once-in-a-decade-opportunity-2" aria-label="Heading link"></a>Why Now? A Once-in-a-Decade Opportunity</h2>
 <p>The quantum computing threat to blockchain security has become one of the dominant narratives in crypto. NSA, NIST and CISA have all issued statements urging accelerated transitions to post-quantum cryptography. Research estimates that roughly 35% of Bitcoin’s circulating supply sits in wallets with exposed public keys. The Ethereum Foundation is targeting 2029 for full quantum protection. The broader market has responded with fear. the Fear &amp; Greed index hit 3 in early December, and BTC dropped over 20% in a single week.</p>
 <p><strong>CKB is one of the very few established blockchains already designed with quantum resistance in mind.</strong> And the market has noticed, CKB surged over 40% in a single day in early December while most of the market was in freefall, with volume spiking nearly 400%.</p>
-<p>The price action over the full duration of Phase 1 tells the same story. Over the past 5 months (July to December 18, 2026), CKB is up roughly 55–68%, rising from a July 2026 trading range of 0.000820–0.000889 to $0.001376. Against Bitcoin, the outperformance is even more striking — CKB/BTC is up approximately 119% over the same period, climbing from 1.40 sats to 3.06 sats, with a peak of 4.19 sats on December 6.</p>
+<p>The price action over the full duration of Phase 1 tells the same story. Over the past 5 months (July to December 18, 2026), CKB is up roughly 55–68%, rising from a July 2026 trading range of 0.000820–0.000889 to $0.001376. Against Bitcoin, the outperformance is even more striking, CKB/BTC is up approximately 119% over the same period, climbing from 1.40 sats to 3.06 sats, with a peak of 4.19 sats on December 6.</p>
 <div class="md-table">
 <table>
 <thead>
 <tr>
-<th>Reference Point</th>
-<th>Date</th>
-<th>CKB Price (USD)</th>
-<th>Change to Dec 18</th>
+<th></th>
+<th>Phase 1 Start (Aug 2026)</th>
+<th>Current (Dec 18, 2026)</th>
+<th>Change</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>July 2026 Open</td>
-<td>Jul 1, 2026</td>
-<td>$0.000889</td>
-<td>+54.78%</td>
-</tr>
-<tr>
-<td>July 2026 Close</td>
-<td>Jul 31, 2026</td>
+<td>CKB/USD</td>
 <td>$0.000820</td>
-<td>+67.80%</td>
+<td>$0.001376</td>
+<td>+67.8%</td>
 </tr>
 <tr>
-<td>Current Price</td>
-<td>Dec 18, 2026</td>
-<td>$0.001376</td>
-<td>—</td>
+<td>CKB/BTC</td>
+<td>1.40 sats</td>
+<td>3.06 sats</td>
+<td>+118.6%</td>
+</tr>
+<tr>
+<td>BTC/USD</td>
+<td>$63,000</td>
+<td>$44,700</td>
+<td>−29.0%</td>
 </tr>
 </tbody>
 </table>
@@ -951,7 +1003,7 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 </table>
 </div><p><strong>Key outcomes:</strong></p>
 <ul>
-<li>Account-wide engagement rate climbed to <strong>3.8%</strong> (up 35% period-over-period), with CKB-specific content achieving a <strong>5.1% engagement rate</strong> — well above industry benchmarks</li>
+<li>Account-wide engagement rate climbed to <strong>3.8%</strong> (up 35% period-over-period), with CKB-specific content achieving a <strong>5.1% engagement rate</strong> - well above industry benchmarks</li>
 <li>Total account engagements reached <strong>54.9K</strong> (up 109%) with <strong>1.4M impressions</strong> (up 54%) over the 3-month reporting window</li>
 <li>CKB content engagement consistently matched or outperformed account-wide averages</li>
 <li>Covered all three content pillars consistently: simplification &amp; onboarding, narrative positioning (including quantum resistance), and ecosystem updates</li>
@@ -966,7 +1018,7 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 <p>Phase 1 proved that accessible, consistent content can close that gap. Phase 2 continues the work at a time when the audience is actively seeking this information. The quantum narrative has put CKB on some people’s radar for the first time, but awareness without understanding doesn’t stick. The job now is to convert that curiosity into real comprehension before the news cycle moves on.</p>
 <hr>
 <h2><a name="p-28510-team-roles-5" class="anchor" href="https://talk.nervos.org#p-28510-team-roles-5" aria-label="Heading link"></a>Team &amp; Roles</h2>
-<p><strong>Rypto (Lead — Content &amp; Advocacy)</strong></p>
+<p><strong>Rypto (Lead, Content &amp; Advocacy)</strong></p>
 <ul>
 <li>Crypto content creator running the Rypto channel (<span class="mention">@RyptoCrypto</span>) on X.</li>
 <li>33,600 followers with 3,600 verified followers.</li>
@@ -974,7 +1026,7 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 <li>Delivered Phase 1 of this grant on time, with full monthly reporting and 100% organic engagement, every milestone report submitted professionally with detailed analytics</li>
 <li>Continued producing CKB content through December beyond the grant period, showing genuine commitment to the ecosystem</li>
 </ul>
-<p><strong>Mark (Assistant — Editing &amp; Management)</strong></p>
+<p><strong>Mark (Assistant, Editing &amp; Management)</strong></p>
 <ul>
 <li>Video editor and business development support for Rypto content</li>
 <li>Assists with content management, administration, and campaign coordination</li>
@@ -987,6 +1039,7 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 <p><strong>3. Ecosystem Coverage</strong> Covering what’s being built, Fiber Network, RGB++, QuotaCell, hackathon projects, developer tooling, and any new ecosystem launches. This keeps the community informed and shows external audiences that CKB is an active, building ecosystem.</p>
 <hr>
 <h2><a name="p-28510-content-formats-cadence-7" class="anchor" href="https://talk.nervos.org#p-28510-content-formats-cadence-7" aria-label="Heading link"></a>Content Formats &amp; Cadence</h2>
+<p><strong>December 2026 (transition month) - same as Phase 1:</strong></p>
 <div class="md-table">
 <table>
 <thead>
@@ -1000,7 +1053,25 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 <tr>
 <td>Short-form video (X)</td>
 <td>~8–10 per month (minimum)</td>
-<td>Core deliverable — 60–90 second explainers and commentary. These are minimum targets — for context, 9 CKB videos were published by December 18 alone.</td>
+<td>Core deliverable - 60–90 second explainers and commentary. 11 CKB posts published by December 22, already exceeding the monthly minimum.</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>January – April 2027 (Phase 2) - expanded scope:</strong></p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Cadence</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Short-form video (X)</td>
+<td>~8–10 per month (minimum)</td>
+<td>Core deliverable, 60–90 second explainers and commentary</td>
 </tr>
 <tr>
 <td>Written X posts/threads</td>
@@ -1010,7 +1081,7 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 <tr>
 <td>Monthly AMA / X Space</td>
 <td>1 per month (NEW)</td>
-<td>Live Q&amp;A with the CKB community — open format, taking questions on CKB tech, ecosystem, and narrative</td>
+<td>Live Q&amp;A with the CKB community, open format, taking questions on CKB tech, ecosystem, and narrative</td>
 </tr>
 <tr>
 <td>Pinned CKB video (NEW)</td>
@@ -1029,7 +1100,8 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 </tr>
 </tbody>
 </table>
-</div><hr>
+</div><p>All deliverable targets are <strong>minimums</strong>. Output may exceed these figures in any given month depending on narrative developments and ecosystem news.</p>
+<hr>
 <h2><a name="p-28510-key-benefits-to-the-ckb-ecosystem-8" class="anchor" href="https://talk.nervos.org#p-28510-key-benefits-to-the-ckb-ecosystem-8" aria-label="Heading link"></a>Key Benefits to the CKB Ecosystem</h2>
 <ul>
 <li><strong>Capitalising on the quantum narrative</strong> — CKB is in the spotlight. Consistent content ensures the conversation doesn’t fade when the news cycle moves on.</li>
@@ -1037,7 +1109,7 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 <li><strong>Community engagement via AMAs</strong> — Monthly live sessions give the community a direct line to discuss CKB, ask questions, and stay engaged.</li>
 <li><strong>Always-visible CKB presence</strong> — A CKB video pinned to the profile means every new visitor lands on CKB content first.</li>
 <li><strong>Plugged into the ecosystem</strong> — Monthly attendance at the CKBA Ecosystem Monthly Call keeps content aligned with the latest developments and allows key updates to be reported back to the wider community.</li>
-<li><strong>Proven track record</strong> — Phase 1 delivered measurable results with full transparency. This isn’t a cold start — it’s a continuation of work that’s already producing.</li>
+<li><strong>Proven track record</strong> — Phase 1 delivered measurable results with full transparency. This isn’t a cold start, it’s a continuation of work that’s already producing.</li>
 </ul>
 <hr>
 <h2><a name="p-28510-deliverables-milestones-9" class="anchor" href="https://talk.nervos.org#p-28510-deliverables-milestones-9" aria-label="Heading link"></a>Deliverables &amp; Milestones</h2>
@@ -1047,6 +1119,7 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 <tr>
 <th>Month</th>
 <th>Period</th>
+<th>Scope</th>
 <th>Videos</th>
 <th>Written Posts</th>
 <th>AMA/Space</th>
@@ -1056,8 +1129,19 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 </thead>
 <tbody>
 <tr>
-<td>Month 1</td>
+<td>Transition</td>
 <td>Dec 2026</td>
+<td>Phase 1 scope</td>
+<td>~8–10</td>
+<td>—</td>
+<td>—</td>
+<td>Content links + analytics</td>
+<td>$1,125</td>
+</tr>
+<tr>
+<td>Month 1</td>
+<td>Jan 2027</td>
+<td>Phase 2 scope</td>
 <td>~8–10</td>
 <td>2</td>
 <td>1 AMA</td>
@@ -1066,7 +1150,8 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 </tr>
 <tr>
 <td>Month 2</td>
-<td>Jan 2027</td>
+<td>Feb 2027</td>
+<td>Phase 2 scope</td>
 <td>~8–10</td>
 <td>2</td>
 <td>1 AMA</td>
@@ -1075,7 +1160,8 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 </tr>
 <tr>
 <td>Month 3</td>
-<td>Feb 2027</td>
+<td>Mar 2027</td>
+<td>Phase 2 scope</td>
 <td>~8–10</td>
 <td>2</td>
 <td>1 AMA</td>
@@ -1084,7 +1170,8 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 </tr>
 <tr>
 <td>Month 4</td>
-<td>Mar 2027</td>
+<td>Apr 2027</td>
+<td>Phase 2 scope</td>
 <td>~8–10</td>
 <td>2</td>
 <td>1 AMA</td>
@@ -1093,8 +1180,7 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 </tr>
 </tbody>
 </table>
-</div><p>All deliverable targets listed above are <strong>minimums</strong>. Output may exceed these figures in any given month depending on narrative developments and ecosystem news.</p>
-<p>Month 1 (December 2026) is already underway — CKB content has been published continuously since Phase 1 ended, and the Month 1 report will be submitted as normal once the grant is approved. As December’s work will already be complete or near-complete by the time of approval, I would request that the Month 1 milestone payment be processed promptly upon approval.</p>
+</div><p>Payment will follow the same milestone reporting and two-week community review process used in Phase 1.</p>
 <p><strong>Monthly reports will include:</strong></p>
 <ul>
 <li>Table of all CKB content produced with links</li>
@@ -1106,15 +1192,20 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 </ul>
 <hr>
 <h2><a name="p-28510-budget-breakdown-10" class="anchor" href="https://talk.nervos.org#p-28510-budget-breakdown-10" aria-label="Heading link"></a>Budget Breakdown</h2>
-<p><strong>Monthly budget:</strong> $1,500<br>
-<strong>Total (4 months):</strong> $6,000</p>
-<p><strong>Cost breakdown:</strong></p>
+<p><strong>December (transition month):</strong> $1,125<br>
+<strong>Phase 2 monthly budget (Jan–Apr):</strong> $1,500<br>
+<strong>Total (5 months):</strong> $7,125</p>
+<p><strong>December cost breakdown:</strong></p>
+<ul>
+<li><strong>Content production</strong> (~8–10 videos): $1,125 (same rate and scope as Phase 1)</li>
+</ul>
+<p><strong>Phase 2 cost breakdown (per month):</strong></p>
 <ul>
 <li><strong>Content production</strong> (~8–10 videos + 2 written posts per month): $1,125/month</li>
 <li><strong>Monthly AMA / X Space</strong> (NEW): $225/month</li>
 <li><strong>CKBA Call attendance, pinned profile content &amp; community reporting</strong> (NEW): $150/month</li>
 </ul>
-<p>Estimated cost per content piece: ~$10–11 (based on ~10 videos + 2 posts + 1 AMA = ~13 pieces/month)</p>
+<p>Estimated cost per content piece (Phase 2): ~$115 (based on ~10 videos + 2 posts + 1 AMA = ~13 pieces/month)</p>
 <p>All engagement is 100% organic. No budget is allocated to paid promotion, boosted posts, or artificial engagement of any kind.</p>
 <hr>
 <h2><a name="p-28510-whats-changed-since-phase-1-11" class="anchor" href="https://talk.nervos.org#p-28510-whats-changed-since-phase-1-11" aria-label="Heading link"></a>What’s Changed Since Phase 1</h2>
@@ -1123,8 +1214,8 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 <thead>
 <tr>
 <th></th>
-<th>Phase 1</th>
-<th>Phase 2</th>
+<th>Phase 1 (Aug–Nov)</th>
+<th>Phase 2 (Jan–Apr)</th>
 </tr>
 </thead>
 <tbody>
@@ -1134,9 +1225,9 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 <td>$1,500 (+$375)</td>
 </tr>
 <tr>
-<td>New deliverable</td>
-<td>—</td>
-<td>Monthly AMA / X Space</td>
+<td>Deliverables</td>
+<td>Videos</td>
+<td>Videos + written posts + AMA + pinned video + CKBA Call</td>
 </tr>
 <tr>
 <td>Market conditions</td>
@@ -1150,12 +1241,12 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 </tr>
 <tr>
 <td>CKB content track record</td>
-<td>None</td>
+<td>Consistent but untracked</td>
 <td>43 posts, 113K impressions, proven engagement</td>
 </tr>
 </tbody>
 </table>
-</div><p>The $375/month increase reflects both expanded deliverables and the proven value of the campaign. Phase 2 adds a monthly AMA, regular attendance at the CKBA Ecosystem Monthly Call with community reporting, and a permanently pinned CKB video on a profile with 33,600 followers — none of which were part of Phase 1. At ~$10–11 per content piece with all deliverable targets treated as minimums, this remains strong value for a campaign that has already demonstrated its impact on CKB’s visibility. The additional budget allows me and my team to dedicate more time to CKB, focus on over-delivering rather than hitting the floor, and continue building on the momentum and commitment shown throughout Phase 1 and beyond.</p>
+</div><p>The $375/month increase in Phase 2 reflects expanded deliverables and the proven value of the campaign. Phase 2 adds a monthly AMA, regular attendance at the CKBA Ecosystem Monthly Call with community reporting, and a permanently pinned CKB video on a profile with 33,600 followers, none of which were part of Phase 1. At ~$115 per content piece with all deliverable targets treated as minimums, this remains strong value for a campaign that has already demonstrated its impact on CKB’s visibility. The additional budget allows me and my team to dedicate more time to CKB, focus on over-delivering rather than hitting the floor, and continue building on the momentum and commitment shown throughout Phase 1 and beyond.</p>
 <hr>
 <h2><a name="p-28510-risk-mitigation-12" class="anchor" href="https://talk.nervos.org#p-28510-risk-mitigation-12" aria-label="Heading link"></a>Risk &amp; Mitigation</h2>
 <div class="md-table">
@@ -1169,7 +1260,7 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 <tbody>
 <tr>
 <td>Quantum narrative fades from mainstream attention</td>
-<td>Content pillars are diversified — simplification and ecosystem coverage continue regardless of which narrative is trending</td>
+<td>Content pillars are diversified, simplification and ecosystem coverage continue regardless of which narrative is trending</td>
 </tr>
 <tr>
 <td>Content fatigue / repetition</td>
@@ -1177,7 +1268,7 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 </tr>
 <tr>
 <td>Low engagement on individual posts</td>
-<td>Consistent volume approach — not every post will perform, but the aggregate reach compounds over time</td>
+<td>Consistent volume approach, not every post will perform, but the aggregate reach compounds over time</td>
 </tr>
 <tr>
 <td>Algorithm suppression</td>
@@ -1185,37 +1276,151 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 </tr>
 <tr>
 <td>Overlap with other CKB creators</td>
-<td>Rypto’s audience is primarily outside the existing CKB community — the content is designed to bring new people in, not compete for existing attention</td>
+<td>Rypto’s audience is primarily outside the existing CKB community, the content is designed to bring new people in, not compete for existing attention</td>
 </tr>
 </tbody>
 </table>
 </div><hr>
-<h2><a name="p-28510-month-1-status-already-underway-13" class="anchor" href="https://talk.nervos.org#p-28510-month-1-status-already-underway-13" aria-label="Heading link"></a>Month 1 Status — Already Underway</h2>
-<p>This proposal requests retroactive approval from December 2026. Rather than pause content production while the proposal goes through the approval process, I chose to continue at the same pace — the quantum narrative window is too important to leave unfilled.</p>
-<p><strong>December CKB content already published includes:</strong></p>
-<ul>
-<li>9 CKB videos posted by December 18, already meeting the monthly minimum with nearly two weeks still remaining</li>
-<li>Topics covered: RGB++, RISC-V, CKB’s security model, quantum resistance, and more</li>
-<li>Real-time coverage of the quantum threat narrative as it develops</li>
-<li>Active participation in the CKBA Ecosystem Monthly Call</li>
-</ul>
-<p>The Month 1 milestone report will be submitted in the same format as Phase 1, with full links and analytics, once the grant is approved.</p>
+<h2><a name="p-28510-december-status-transition-month-13" class="anchor" href="https://talk.nervos.org#p-28510-december-status-transition-month-13" aria-label="Heading link"></a>December Status - Transition Month</h2>
+<p>CKB content has continued without interruption since Phase 1 ended, maintaining the same pace and quality:</p>
+<p><strong>December CKB content (11 original posts as of 22 Dec):</strong></p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Date</th>
+<th>Post</th>
+<th>Impressions</th>
+<th>Likes</th>
+<th>Reposts</th>
+<th>Video Views</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2 Dec</td>
+<td><a href="https://x.com/RyptoCrypto/status/2128143181795541364" rel="noopener nofollow ugc">Bitcoin mining farms can’t touch CKB</a></td>
+<td>3,436</td>
+<td>79</td>
+<td>19</td>
+<td>1,788</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2 Dec</td>
+<td><a href="https://x.com/RyptoCrypto/status/2128242970272870600" rel="noopener nofollow ugc">Code in almost anything on CKB</a></td>
+<td>2,722</td>
+<td>105</td>
+<td>22</td>
+<td>1,168</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3 Dec</td>
+<td><a href="https://x.com/RyptoCrypto/status/2128588971613515968" rel="noopener nofollow ugc">Put Bitcoin to work in DeFi without a bridge</a></td>
+<td>4,409</td>
+<td>113</td>
+<td>21</td>
+<td>1,983</td>
+</tr>
+<tr>
+<td>4</td>
+<td>5 Dec</td>
+<td><a href="https://x.com/RyptoCrypto/status/2129307884022337793" rel="noopener nofollow ugc">$CKB <img src="https://talk.nervos.org/images/emoji/apple/eyes.png?v=15" title=":eyes:" class="emoji" alt=":eyes:" loading="lazy" width="20" height="20"></a></td>
+<td>2,461</td>
+<td>94</td>
+<td>14</td>
+<td>—</td>
+</tr>
+<tr>
+<td>5</td>
+<td>10 Dec</td>
+<td><a href="https://x.com/RyptoCrypto/status/2131036982113447950" rel="noopener nofollow ugc">Who’s going to pay for quantum security?</a></td>
+<td>2,558</td>
+<td>78</td>
+<td>20</td>
+<td>955</td>
+</tr>
+<tr>
+<td>6</td>
+<td>11 Dec</td>
+<td><a href="https://x.com/RyptoCrypto/status/2131507117601243373" rel="noopener nofollow ugc">Wallet with no seed phrase on CKB (JoyID)</a></td>
+<td>1,749</td>
+<td>59</td>
+<td>12</td>
+<td>633</td>
+</tr>
+<tr>
+<td>7</td>
+<td>14 Dec</td>
+<td><a href="https://x.com/RyptoCrypto/status/2132451829011075243" rel="noopener nofollow ugc">Quantum-resistant locks live on $CKB mainnet</a></td>
+<td>2,233</td>
+<td>79</td>
+<td>10</td>
+<td>—</td>
+</tr>
+<tr>
+<td>8</td>
+<td>15 Dec</td>
+<td><a href="https://x.com/RyptoCrypto/status/2132845841740128647" rel="noopener nofollow ugc">Quantum-safe crypto names on CKB</a></td>
+<td>1,802</td>
+<td>82</td>
+<td>16</td>
+<td>624</td>
+</tr>
+<tr>
+<td>9</td>
+<td>16 Dec</td>
+<td><a href="https://x.com/RyptoCrypto/status/2133243538431226093" rel="noopener nofollow ugc">CKB Bet sports betting and poker platform</a></td>
+<td>2,628</td>
+<td>92</td>
+<td>17</td>
+<td>1,041</td>
+</tr>
+<tr>
+<td>10</td>
+<td>17 Dec</td>
+<td><a href="https://x.com/RyptoCrypto/status/2133589753165431046" rel="noopener nofollow ugc">Nervos asks CoinGecko and CoinMarketCap for quantum tag</a></td>
+<td>2,188</td>
+<td>74</td>
+<td>19</td>
+<td>790</td>
+</tr>
+<tr>
+<td>11</td>
+<td>21 Dec</td>
+<td><a href="https://x.com/RyptoCrypto/status/2135047181585285530" rel="noopener nofollow ugc">CKB’s own daily newspaper (Nervos Lens)</a></td>
+<td>1,348</td>
+<td>49</td>
+<td>13</td>
+<td>431</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td><strong>Totals</strong></td>
+<td><strong>27,534</strong></td>
+<td><strong>904</strong></td>
+<td><strong>183</strong></td>
+<td><strong>9,413</strong></td>
+</tr>
+</tbody>
+</table>
+</div><p>Topics covered: RGB++, RISC-V, CKB’s security model, quantum resistance, JoyID, CKB Bet, Nervos Lens, and more. Plus 2 ecosystem reposts and 3 CKB-related replies.</p>
+<p>The December milestone report will be submitted in the same format as Phase 1, with full links and analytics.</p>
 <hr>
 <h2><a name="p-28510-closing-14" class="anchor" href="https://talk.nervos.org#p-28510-closing-14" aria-label="Heading link"></a>Closing</h2>
-<p>Phase 1 proved the model: consistent, accessible CKB content can reach audiences outside the existing community, build durable engagement, and position CKB’s narrative in the broader crypto conversation — even during the worst market conditions.</p>
-<p>Phase 2 arrives at the best possible moment. The quantum computing threat has put blockchain security — and CKB’s quantum-resistant design — at the centre of the crypto conversation. New people are discovering CKB every day. The job now is to make sure they understand what they’ve found.</p>
-<p>I’m asking for the community’s support to continue this work, with an expanded scope (monthly AMAs) and a proven track record behind it.</p>
+<p>Phase 1 proved the model: consistent, accessible CKB content can reach audiences outside the existing community, build durable engagement, and position CKB’s narrative in the broader crypto conversation, even during the worst market conditions.</p>
+<p>Phase 2 arrives at the best possible moment. The quantum computing threat has put blockchain security, and CKB’s quantum-resistant design, at the centre of the crypto conversation. New people are discovering CKB every day. The job now is to make sure they understand what they’ve found.</p>
+<p>I’m asking for the community’s support to continue this work, with an expanded scope (monthly AMAs, pinned CKB content, CKBA Call attendance) and a proven track record behind it. The December transition month ensures there’s no gap in coverage, and Phase 2 starts clean in January.</p>
 <p>Happy to answer any questions from the community.</p>
 <p>— Rypto (<span class="mention">@RyptoCrypto</span>)</p>
 <hr>
 <h2><a name="p-28510-supporting-links-15" class="anchor" href="https://talk.nervos.org#p-28510-supporting-links-15" aria-label="Heading link"></a>Supporting Links</h2>
 <p><strong>Phase 1 Reports (full thread):</strong> <a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign/10364">Original proposal and monthly reports</a></p>
-<p><strong>Recent CKB Content (December 2026):</strong></p>
-<ul>
-<li><a href="https://x.com/RyptoCrypto/status/2128588971613515968" rel="noopener nofollow ugc">RGB++ on CKB</a></li>
-<li><a href="https://x.com/RyptoCrypto/status/2128242970272870600" rel="noopener nofollow ugc">RISC-V and CKB</a></li>
-<li><a href="https://x.com/RyptoCrypto/status/2128143181795541364" rel="noopener nofollow ugc">CKB’s security model vs Bitcoin mining centralisation</a></li>
-</ul>
+<p><strong>December 2026 CKB Content:</strong> See the full table with links and analytics in the December Status section above.</p>
 <p><strong>Channel:</strong></p>
 <ul>
 <li>X: <a href="https://x.com/RyptoCrypto" rel="noopener nofollow ugc">@RyptoCrypto</a></li>
@@ -1229,7 +1434,7 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
           <discourse:topicClosed>No</discourse:topicClosed>
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11523</guid>
-          <source url="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523.rss">[DIS] Rypto — CKB Content &amp; Advocacy Campaign (Phase 2)</source>
+          <source url="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523.rss">[DIS] Rypto. CKB Content &amp; Advocacy Campaign (Phase 2)</source>
         </item>
         <item>
           <title>A fresh example of repeatedly seeking funding through small projects</title>
@@ -1931,7 +2136,7 @@ How it works, including what’s custodial: <a href="https://packetfi.indiasouth
 <li>Specific meta-governance parameter values</li>
 </ul>
 <p>I look forward to hearing your views, including disagreements. <img src="https://talk.nervos.org/images/emoji/apple/ear.png?v=15" title=":ear:" class="emoji" alt=":ear:" loading="lazy" width="20" height="20"></p>
-            <p><small>21 posts - 7 participants</small></p>
+            <p><small>22 posts - 7 participants</small></p>
             <p><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489</link>
@@ -2792,209 +2997,6 @@ Testnet deployment <a href="https://talk.nervos.org/t/poker-with-no-dealer-and-n
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11467</guid>
           <source url="https://talk.nervos.org/t/poker-with-no-dealer-and-no-custody-on-ckb-a-case-study/11467.rss">Poker with no dealer and no custody on CKB: a case study</source>
-        </item>
-        <item>
-          <title>What Else Could a Cell Become? [2] : The Price of Expressiveness</title>
-          <dc:creator><![CDATA[ArthurZhang]]></dc:creator>
-          <category>Infrastructure</category>
-          <description><![CDATA[
-            <p><em>On covenants, composability, and knowing where to stop.</em></p>
-<h2><a name="p-28288-i-a-rather-sophisticated-brick-1" class="anchor" href="https://talk.nervos.org#p-28288-i-a-rather-sophisticated-brick-1" aria-label="Heading link"></a>I. A rather sophisticated brick</h2>
-<p>Towards the end of <a href="https://talk.nervos.org/t/what-else-could-a-cell-become-1-polytype-metatype/11370">my previous article</a>, I made a somewhat flippant observation about Polytype/Metatype: three perfectly respectable protocols, each behaving exactly as intended, could quite easily leave us with an asset that nobody could ever spend.</p>
-<p>I have since become rather interested in that brick.</p>
-<p>One of the appealing features of the original Cell model is its <strong>optional</strong> Type. An ordinary payment needs little more than Capacity and a Lock. An asset may acquire a Type, a spending policy or a further contractual obligation as the need arises. Each change consumes the old Cell and creates a successor, subject to its existing obligations.<br>
-</p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/a/a383d4aa37c034cfcbc82f63e59938d76e475c7f.png" data-download-href="https://talk.nervos.org/uploads/default/a383d4aa37c034cfcbc82f63e59938d76e475c7f" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/a/a383d4aa37c034cfcbc82f63e59938d76e475c7f_2_690x263.png" alt="image" data-base62-sha1="nkwgY77soMfjo6pJHXXms14Umbt" width="690" height="263" srcset="https://talk.nervos.org/uploads/default/optimized/2X/a/a383d4aa37c034cfcbc82f63e59938d76e475c7f_2_690x263.png, https://talk.nervos.org/uploads/default/optimized/2X/a/a383d4aa37c034cfcbc82f63e59938d76e475c7f_2_1035x394.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/a/a383d4aa37c034cfcbc82f63e59938d76e475c7f_2_1380x526.png 2x" data-dominant-color="F4F6F7"></a></div><p></p>
-<p>I think of this as <em>dimensionality on demand</em>. A Cell should be able to take on new rules as needed, with some way of removing them once the obligations they enforce have been fulfilled.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/8/8738eb7ac2ebb37fd2b6e233a19d9a8de5489c08.png" data-download-href="https://talk.nervos.org/uploads/default/8738eb7ac2ebb37fd2b6e233a19d9a8de5489c08" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/8/8738eb7ac2ebb37fd2b6e233a19d9a8de5489c08_2_690x338.png" alt="image" data-base62-sha1="jiepl4VEETQmNY3Zhk3zXVJKEZy" width="690" height="338" srcset="https://talk.nervos.org/uploads/default/optimized/2X/8/8738eb7ac2ebb37fd2b6e233a19d9a8de5489c08_2_690x338.png, https://talk.nervos.org/uploads/default/optimized/2X/8/8738eb7ac2ebb37fd2b6e233a19d9a8de5489c08_2_1035x507.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/8/8738eb7ac2ebb37fd2b6e233a19d9a8de5489c08_2_1380x676.png 2x" data-dominant-color="F3F6F8"></a></div><p></p>
-<p>Consider three independent protocols, A, B and C. A transaction involving their common Cell must satisfy the intersection of their requirements.</p>
-<p>Even if we can construct a transaction that satisfies all three sets of rules today, there may still be no way out. A required signer might disappear, or one protocol might forbid the very transaction needed to remove a restriction imposed by another.</p>
-<p>When I pledge an asset as collateral, I voluntarily give up some of my freedom to spend it. The creditor needs to be able to rely on that restriction. Once I’ve repaid the debt, however, I should be free to use the asset again. Much of finance works by imposing and subsequently lifting restrictions of this sort.</p>
-<h2><a name="p-28288-ii-the-same-problem-elsewhere-2" class="anchor" href="https://talk.nervos.org#p-28288-ii-the-same-problem-elsewhere-2" aria-label="Heading link"></a>II. The same problem, elsewhere</h2>
-<p>Bitcoin developers were already discussing similar questions in 2016. A covenant restricts the transaction that spends an output, potentially imposing conditions upon its successors. This makes vaults and other forms of commitment possible, whilst raising questions about the duration and inheritance of restrictions.</p>
-<p>In April 2016, responding to the Bitcoin Vaults proposal, Jérôme Legoupil wrote on the bitcoin-dev mailing list:</p>
-<blockquote>
-<p>Unfortunately, this proposal isn’t fungibility friendly and could lead Bitcoin to undesirable outcomes.</p>
-</blockquote>
-<p><a href="https://www.learnbitcoin.com/archive/t/2016/private-merkle-vaults-for-the-bitcoin-system">Private “Merkle” Vaults for the Bitcoin system, 24 April 2016</a>.</p>
-<p>At Scaling Bitcoin in Milan that October, Emin Gün Sirer acknowledged that covenants could impair fungibility, but argued that wallets and social conventions could constrain their adoption:</p>
-<blockquote>
-<p>It’s protected by social consensus that we must have fungibility.</p>
-</blockquote>
-<p><a href="https://scalingbitcoin.org/transcript/milan2016/covenants">Bitcoin Covenants: Opportunities and Challenges, October 2016</a>.</p>
-<p>Who decides which obligations a coin carries, and under what conditions can they be removed?</p>
-<p>The proposed mechanisms differ in expressive power. <a href="https://bips.dev/119/">BIP-119</a>, for example, constrains spending transactions through template commitments. Bitcoin’s existing Script does not generally provide the validation context of a CKB Type Group.</p>
-<p>Cardano has run into a similar problem with programmable tokens. Its native multi-asset UTxOs can contain several tokens. <a href="https://cips.cardano.org/cip/CIP-0113">CIP-113</a> adds programmable transfer obligations through an application-level validation architecture.</p>
-<p>The May 2026 audit, <a href="https://github.com/cardano-foundation/cip113-programmable-tokens/issues/63">Finding 11</a>, identified a problem when multiple programmable tokens share a UTxO. Their independent transfer validators may collectively impose incompatible transaction requirements, leaving the output effectively locked on the normal transfer path.</p>
-<p>The specification now includes an operation called <code>UnfrackingAct</code>. Subject to the relevant policy’s authorisation, an owner can separate one policy’s tokens from co-resident assets whilst preserving ownership and value. A restriction on one asset need no longer immobilise everything sharing its UTxO.</p>
-<h2><a name="p-28288-iii-retiring-a-pocket-3" class="anchor" href="https://talk.nervos.org#p-28288-iii-retiring-a-pocket-3" aria-label="Heading link"></a>III. Retiring a Pocket</h2>
-<p><a class="mention" href="https://talk.nervos.org/u/ticoworld">@Ticoworld</a>’s QuotaCell offers a good example. A Pocket allows delegates to make payments against a shared allowance. Its owner might later wish to introduce a lower payment ceiling, revoke a delegate or close the arrangement.</p>
-<p>In my Metatype v0.1.1 experiment, Profile E attached a new cap to a Pocket that had already completed its first delegated payment. A candidate payment of 62 CKB passed before attachment and failed afterwards. A matched payment of 61 CKB passed on both sides.</p>
-<p>The Quota ELF, physical Type, namespace, fund Lock and quota state remained unchanged. The policy Cell’s Manifest and OutPoint changed.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/f/f173edf94adfc312f7a3d915e7a0ff79f3522722.png" data-download-href="https://talk.nervos.org/uploads/default/f173edf94adfc312f7a3d915e7a0ff79f3522722" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/f/f173edf94adfc312f7a3d915e7a0ff79f3522722_2_690x341.png" alt="image" data-base62-sha1="yrZrNwRxslUqMXjTXHhvNVspv4m" width="690" height="341" srcset="https://talk.nervos.org/uploads/default/optimized/2X/f/f173edf94adfc312f7a3d915e7a0ff79f3522722_2_690x341.png, https://talk.nervos.org/uploads/default/optimized/2X/f/f173edf94adfc312f7a3d915e7a0ff79f3522722_2_1035x511.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/f/f173edf94adfc312f7a3d915e7a0ff79f3522722.png 2x" data-dominant-color="F7F7F8"></a></div><p></p>
-<p>Attempting to remove the cap whilst the policy survived was rejected. Authorised closure of the entire Pocket was permitted.</p>
-<p>There was, naturally, a price.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/8/868466fc0404ec8fd6590f3d8f92f05ca4bfe385.png" data-download-href="https://talk.nervos.org/uploads/default/868466fc0404ec8fd6590f3d8f92f05ca4bfe385" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/8/868466fc0404ec8fd6590f3d8f92f05ca4bfe385_2_690x432.png" alt="image" data-base62-sha1="jbZEoQ2hQD7866TlPjMy5gz50WN" width="690" height="432" srcset="https://talk.nervos.org/uploads/default/optimized/2X/8/868466fc0404ec8fd6590f3d8f92f05ca4bfe385_2_690x432.png, https://talk.nervos.org/uploads/default/optimized/2X/8/868466fc0404ec8fd6590f3d8f92f05ca4bfe385_2_1035x648.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/8/868466fc0404ec8fd6590f3d8f92f05ca4bfe385_2_1380x864.png 2x" data-dominant-color="F6F7F8"></a></div><p></p>
-<p>Adding the cap increased the size of the matched 61 CKB payment by 102 bytes and its measured execution cost by 260,996 cycles. The Capacity occupied by the inline policy rose from 517 to 582 CKB. Signature verification contributes to cycle variation, and shared deployment costs are excluded from those Capacity figures. These are unaudited devnet results for this implementation.</p>
-<p>The original QuotaCell profile retained 134 CKB of occupied policy Capacity after closure. Both the conventional alternative and the Metatype alternatives retained zero, using independent owner recovery authority. That authority also permits withdrawal whilst the policy remains active, changing the original security guarantees. Payments updating the same shared allowance still contend for the quota Cell.</p>
-<p>The current Metatype implementation uses an immutable adapter table, and the new cap was already admitted by the deployment. The dispatcher reconstructs logical Script Groups from the actual transaction within explicit resource limits. There is also the question of transaction layout. The cap was flexible about references to payment outputs, whilst Quota retained its existing positional requirements.</p>
-<p>Every applicable input and output Type must be included in validation. A Type being removed must still get to examine the transaction that removes it, just as a new Type can examine its creation. Metatype has to preserve this rule for logical Script Groups.</p>
-<p>The experiment and negative cases are documented in the <a href="https://github.com/a19q3/quotacell-metatype-experiment/blob/main/RESULTS-v0.1.1.md">v0.1.1 results</a>. See also the <a href="https://github.com/a19q3/ckb-metatype/blob/main/SPEC.md">Metatype specification</a> and <a href="https://github.com/a19q3/ckb-metatype/blob/main/SECURITY.md">security model</a>.</p>
-<h2><a name="p-28288-iv-ways-of-describing-a-cell-4" class="anchor" href="https://talk.nervos.org#p-28288-iv-ways-of-describing-a-cell-4" aria-label="Heading link"></a>IV. Ways of describing a Cell</h2>
-<p>Imagine a more elaborate Pocket holding two application resources: a payment balance and a fee reserve. The spending policy governs the payment balance, a reserve policy governs the fees, and a settlement policy may need to inspect both.</p>
-<p>How would we express this arrangement using different Cell structures?</p>
-<p><strong>Here are a few possible Cell structures, including the one we already use.</strong></p>
-<h3><a name="p-28288-monotype-5" class="anchor" href="https://talk.nervos.org#p-28288-monotype-5" aria-label="Heading link"></a>Monotype</h3>
-<pre><code class="lang-auto">struct MonotypeCell {
-    capacity: u64,
-    lock: Script,
-    type_: Option&lt;Script&gt;,
-    data: Bytes,
-}
-
-</code></pre>
-<p>The single Type can implement the spending, reserve and settlement rules in one program.</p>
-<h3><a name="p-28288-metatype-6" class="anchor" href="https://talk.nervos.org#p-28288-metatype-6" aria-label="Heading link"></a>Metatype</h3>
-<pre><code class="lang-auto">struct MetatypeCell {
-    capacity: u64,
-    lock: Script,
-    type_: Option&lt;Script&gt;,
-    data: Bytes,
-}
-
-// Logical representation, not the physical Cell layout.
-struct Manifest {
-    types: Vec&lt;Script&gt;,
-}
-
-</code></pre>
-<p>Where composition is needed, the physical Type invokes a dispatcher that resolves a Manifest stored inline or in a shared Cell referenced through CellDep. The Manifest describes the logical Types; the actual implementation also specifies their adapters, layout and bindings.</p>
-<h3><a name="p-28288-polytype-7" class="anchor" href="https://talk.nervos.org#p-28288-polytype-7" aria-label="Heading link"></a>Polytype</h3>
-<pre><code class="lang-auto">struct PolytypeCell {
-    capacity: u64,
-    lock: Script,
-    types: Vec&lt;Script&gt;,
-    data: Bytes,
-}
-
-</code></pre>
-<p>The spending, reserve and settlement Types acquire independent native identities. They still need an agreed interpretation of the resources encoded in Data.</p>
-<h3><a name="p-28288-nexotype-8" class="anchor" href="https://talk.nervos.org#p-28288-nexotype-8" aria-label="Heading link"></a>Nexotype</h3>
-<pre><code class="lang-auto">struct NexotypeCell {
-    capacity: u64,
-    lock: Script,
-    types: Vec&lt;TypeBinding&gt;,
-    data: Vec&lt;Resource&gt;,
-}
-
-struct Resource {
-    id: ResourceId,
-    data: Bytes,
-}
-
-struct TypeBinding {
-    script: Script,
-    scope: TypeScope,
-}
-
-enum TypeScope {
-    WholeCell,
-    Resources(Vec&lt;ResourceId&gt;),
-}
-
-</code></pre>
-<p>The spending Type is bound to the payment balance, the reserve Type to the fee reserve, and the settlement Type to both. Developers no longer need a separate application convention for naming these resources or discovering which Types govern them.</p>
-<h3><a name="p-28288-relations-between-cells-9" class="anchor" href="https://talk.nervos.org#p-28288-relations-between-cells-9" aria-label="Heading link"></a>Relations between Cells</h3>
-<p>Suppose the balance and fee reserve occupy separate Cells. A relation record identifies both as members and carries the settlement Type. Here, CellId denotes a persistent logical identity, distinct from the OutPoint of any particular version; the ledger would have to enforce its continuity.</p>
-<p>CKB can already express such a relationship using Type Scripts and CellDeps. With a native, authenticated membership index, the ledger could look up the applicable relation Types whenever either Cell is consumed. Updating the relation need not rewrite the participating Cells, provided existing obligations are respected and any new ones are authorised. This is a hypothetical extension and could equally be combined with multiple Types or resource bindings.<br>
-</p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/f/fabb85eb67b60dce77ee90038aa1b432e52c91df.png" data-download-href="https://talk.nervos.org/uploads/default/fabb85eb67b60dce77ee90038aa1b432e52c91df" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/f/fabb85eb67b60dce77ee90038aa1b432e52c91df_2_672x499.png" alt="image" data-base62-sha1="zM58ji52pklHUKBbncuIX2sHJ9l" width="672" height="499" srcset="https://talk.nervos.org/uploads/default/optimized/2X/f/fabb85eb67b60dce77ee90038aa1b432e52c91df_2_672x499.png, https://talk.nervos.org/uploads/default/optimized/2X/f/fabb85eb67b60dce77ee90038aa1b432e52c91df_2_1008x748.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/f/fabb85eb67b60dce77ee90038aa1b432e52c91df_2_1344x998.png 2x" data-dominant-color="F4F7F8"></a></div><p></p>
-<p>Nexotype’s bindings can be encoded in Polytype Data, and Polytype’s logical validators can be mediated through Metatype. A whole-Cell Type can also be represented in Nexotype using whole-Cell scope. Any such encoding must preserve the lifecycle rules discussed in Section III. Bitcoin is a useful boundary case because its present Script capabilities cannot reproduce arbitrary CKB state-transition semantics.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/5/51041d141dde288b32c9ce7cd492f3114fef177b.png" data-download-href="https://talk.nervos.org/uploads/default/51041d141dde288b32c9ce7cd492f3114fef177b" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/5/51041d141dde288b32c9ce7cd492f3114fef177b_2_690x302.png" alt="image" data-base62-sha1="byHuhwb0z89sBdYNexJIxDu6wZB" width="690" height="302" srcset="https://talk.nervos.org/uploads/default/optimized/2X/5/51041d141dde288b32c9ce7cd492f3114fef177b_2_690x302.png, https://talk.nervos.org/uploads/default/optimized/2X/5/51041d141dde288b32c9ce7cd492f3114fef177b_2_1035x453.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/5/51041d141dde288b32c9ce7cd492f3114fef177b_2_1380x604.png 2x" data-dominant-color="F1F3F4"></a></div><p></p>
-<p>If the rules allow it, putting the payment balance and fee reserve in separate Cells lets us spend either independently. We’ll need some extra metadata and may have to coordinate updates across the two Cells. If both resources live in the same Cell, we have to consume the Cell as a whole.</p>
-<h2><a name="p-28288-v-the-price-of-expressiveness-10" class="anchor" href="https://talk.nervos.org#p-28288-v-the-price-of-expressiveness-10" aria-label="Heading link"></a>V. The price of expressiveness</h2>
-<p>Suppose we have an asset governed by four independent business rules. In CKB today, we could put all four in a single Type Script, sharing intermediate results and paying the cost of invocation only once. With native Polytype, we could give each rule its own Type and let the execution engine schedule them independently.</p>
-<p>How far should we take this?</p>
-<p>We can borrow two quantities from parallel computing: work, <span class="math">W</span>, the total amount of computation, and span, <span class="math">D</span>, the length of the longest dependency path. Given <span class="math">p</span> identical processing units:</p>
-<div class="math">
-T_p \geq \max\left(\frac{W}{p},D\right)
-</div>
-<p>The ratio <span class="math">W/D</span> gives us the average parallelism available. I would be rather careful about optimising for this figure alone; an exceptionally wasteful computation may possess an impressive degree of parallelism.</p>
-<p>Let’s take a small example. We have four independent business checks and one spending-authorisation check. Each takes two units of computation, each invocation costs one unit, and settlement takes a further unit once validation is complete.</p>
-<p>For Monotype, I’ve assumed that the four business checks run sequentially within a single invocation. Metatype adds a dispatcher and invokes four adapters sequentially. Polytype allows the execution engine to schedule all five checks independently. For Nexotype, I’ve chosen to split each business check into two smaller tasks, each with its own invocation cost.</p>
-<h3><a name="p-28288-validation-work-and-ideal-four-core-scheduling-11" class="anchor" href="https://talk.nervos.org#p-28288-validation-work-and-ideal-four-core-scheduling-11" aria-label="Heading link"></a>Validation work and ideal four-core scheduling</h3>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/4/4e6f691189c8408ddbb43547748832efc62791ce.png" data-download-href="https://talk.nervos.org/uploads/default/4e6f691189c8408ddbb43547748832efc62791ce" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/4/4e6f691189c8408ddbb43547748832efc62791ce_2_608x500.png" alt="image" data-base62-sha1="bbRWbjv3uouuNf2hUH49BAf4fmK" width="608" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/4/4e6f691189c8408ddbb43547748832efc62791ce_2_608x500.png, https://talk.nervos.org/uploads/default/optimized/2X/4/4e6f691189c8408ddbb43547748832efc62791ce_2_912x750.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/4/4e6f691189c8408ddbb43547748832efc62791ce_2_1216x1000.png 2x" data-dominant-color="F5F6F8"></a></div><p></p>
-<p>On four cores, Polytype finishes in seven units compared with ten for Monotype, at the cost of roughly 23% more work. Splitting the checks further in the Nexotype example adds another 25% to the workload without reducing execution time. On a single core, Monotype would be the cheapest of the four. The results depend on how we partition and schedule the checks. Nexotype’s resource bindings needn’t dictate the granularity of execution, and a Metatype dispatcher could equally support parallel validation.</p>
-<h2><a name="p-28288-vi-where-to-stop-12" class="anchor" href="https://talk.nervos.org#p-28288-vi-where-to-stop-12" aria-label="Heading link"></a><strong>VI. Where to stop</strong></h2>
-<p>I have come to think of these pan-Cell models as different ways of representing obligations. Where to draw the boundary between Types depends partly on how the rules are validated and how they evolve. If two rules share much of their validation work and tend to change together, I’d be quite happy to put them in a single Type. If either needs to be amended or retired independently, there’s a good reason to keep them separate. Ideally, we could revisit these choices over the lifetime of an asset, wherever the ledger supports such transitions and the existing obligations permit them. I’d quite like to explore how much of this could eventually be left to the compiler.</p>
-            <p><small>3 posts - 2 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/what-else-could-a-cell-become-2-the-price-of-expressiveness/11465">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/what-else-could-a-cell-become-2-the-price-of-expressiveness/11465</link>
-          <pubDate>Mon, 14 Dec 2026 05:19:33 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11465</guid>
-          <source url="https://talk.nervos.org/t/what-else-could-a-cell-become-2-the-price-of-expressiveness/11465.rss">What Else Could a Cell Become? [2] : The Price of Expressiveness</source>
-        </item>
-        <item>
-          <title>CellScript Recipes: Declarative Composition for CKB</title>
-          <dc:creator><![CDATA[ArthurZhang]]></dc:creator>
-          <category>Infrastructure</category>
-          <description><![CDATA[
-            <p>Last week, <a class="mention" href="https://talk.nervos.org/u/matt_ckb">@matt_ckb</a> mentioned the idea of Recipes for organising combinations of CKB Type Scripts in our <a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/19">discussion on cryptographic agility</a>. I’ve spent the past few days building a version of this idea in CellScript, using much of what we already have in ProtocolBundle, ProofPlan and the effect system. I’ve also started migrating the DeFi contract suite to use Recipes.</p>
-<h2><a name="p-28287-why-recipes-1" class="anchor" href="https://talk.nervos.org#p-28287-why-recipes-1" aria-label="Heading link"></a>Why Recipes?</h2>
-<p>When writing a CKB application, much of the work involved in composing protocols ends up in the transaction builder. Developers need to know which Cells belong to which protocol, how to arrange them, which witnesses each Script expects, and how the assets move between them.</p>
-<p>A Recipe describes which actions a transaction needs to perform and how they depend on one another’s resources. We can use Recipes to combine individual contracts or describe the kinds of transactions a subsystem allows.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/0/009e338f95eaa7058a88a18593b0132c584e08a8.svg" data-download-href="https://talk.nervos.org/uploads/default/009e338f95eaa7058a88a18593b0132c584e08a8" title="01-structured-composition"><img src="https://talk.nervos.org/uploads/default/original/2X/0/009e338f95eaa7058a88a18593b0132c584e08a8.svg" alt="01-structured-composition" data-base62-sha1="5sWApJ9H2NQAmQpjZduVzLdckU" width="690" height="385"></a></div><p></p>
-<p><em>Figure 1. Protocol subsystems and possible interoperability paths.</em></p>
-<h2><a name="p-28287-composing-actions-2" class="anchor" href="https://talk.nervos.org#p-28287-composing-actions-2" aria-label="Heading link"></a>Composing actions</h2>
-<p>Suppose Alice has a Claim on 600 units of asset A in a vault. She wants to redeem 202 A and exchange them for 301 B through an AMM. The swap depends on the principal released by the redemption.</p>
-<p>Both actions can settle in one CKB transaction. With compatible validators, the intermediate principal can remain a logical value; the transaction creates the final vault and pool states, Alice’s residual Claim and her payout.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/d/d2a8167fa155a0308858aa5f5323512c13df9caa.svg" data-download-href="https://talk.nervos.org/uploads/default/d2a8167fa155a0308858aa5f5323512c13df9caa" title="02-claim-swap"><img src="https://talk.nervos.org/uploads/default/original/2X/d/d2a8167fa155a0308858aa5f5323512c13df9caa.svg" alt="02-claim-swap" data-base62-sha1="u3yow1k463o3EjqjkF1rTdzg1GG" width="690" height="431"></a></div><p></p>
-<p><em>Figure 2. Claim-funded swap. Funding Cells, fees and full reserve transitions are omitted.</em></p>
-<p>In pseudocode:</p>
-<pre><code class="lang-auto">recipe ClaimSwap {
-    release = Claim.redeem(amount: 202)
-
-    swap = Pool.swap(
-        funding: release.principal,
-        minimum_out: 301
-    )
-
-    require swap.payout
-}
-
-</code></pre>
-<p>The <a href="https://github.com/CellScript-Labs/CellScript/blob/532fbcebb86752be63f146925c7b45292c3c163e/examples/ckb-sdk-builder/examples/finance_node/claim_pool_recipe.rs">current SDK implementation</a> uses RecipeAction, RecipeRole and explicit result dependencies. The financial calculations and witness encoders remain in their respective protocol packages.</p>
-<p>I’ve also been looking at Daml and Canton’s exercise nodes. A similar idea works on CKB: parent actions require child actions and their results, while the dependencies between those results form a graph. The planner resolves this graph into physical Cell roles and Script groups. Each Lock and Type Script validates its own part of the transaction.</p>
-<h2><a name="p-28287-checking-composition-3" class="anchor" href="https://talk.nervos.org#p-28287-checking-composition-3" aria-label="Heading link"></a>Checking composition</h2>
-<p>Using typed roles, ProofPlan and inferred EffectFacts, the planner can check which Cells each action needs, how many it needs, whether they can be shared, where they must appear in the transaction and how much of each asset an action can claim.</p>
-<p>Two protocols can read the same oracle Cell. If they both claim exclusive payment from a supply of 100 units, however, their combined allocations cannot exceed 100.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/9/937bf4ebd29e42ba2de3c617d3e2fa1f9355cba3.svg" data-download-href="https://talk.nervos.org/uploads/default/937bf4ebd29e42ba2de3c617d3e2fa1f9355cba3" title="03-roles-and-allocation"><img src="https://talk.nervos.org/uploads/default/original/2X/9/937bf4ebd29e42ba2de3c617d3e2fa1f9355cba3.svg" alt="03-roles-and-allocation" data-base62-sha1="l2HLnCSAXQllbSTRgZMgp5yf1Xd" width="690" height="417"></a></div><p></p>
-<p><em>Figure 3. Examples of shared observation, compatible allocation and an unsatisfiable exclusive allocation.</em></p>
-<p>The planner reports compatible, conflicting or unknown. If it encounters a predicate it can’t inspect or a dynamic role it doesn’t support, it leaves that check unresolved. It can only approve the composition once all required checks have been resolved successfully.</p>
-<p>When one action relies on another validator’s result, we need to know exactly where that result came from: the Script, its deployment, the operation and the relevant bytes. Our Work Order example already has one producer and two readers across three Type groups.</p>
-<p>This relates to my earlier post on <a href="https://talk.nervos.org/t/compiling-for-the-post-quantum-era-semantic-cryptographic-optimisation-in-cellscript/11432">semantic cryptographic optimisation</a>. <strong>Explicit proof obligations and authorisation scopes may help us identify where cryptographic evidence can safely be reused.</strong> Each Script group’s execution and authorisation requirements still have to be satisfied.</p>
-<h2><a name="p-28287-on-chain-cost-4" class="anchor" href="https://talk.nervos.org#p-28287-on-chain-cost-4" aria-label="Heading link"></a>On-chain cost</h2>
-<p>The resolved Recipe produces a ProtocolBundle, which goes through the existing SDK transaction construction and signing paths.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/9/9c6fc0570e9de1f9e436c756d8cfd1a502469dc0.svg" data-download-href="https://talk.nervos.org/uploads/default/9c6fc0570e9de1f9e436c756d8cfd1a502469dc0" title="04-materialisation-and-cost"><img src="https://talk.nervos.org/uploads/default/original/2X/9/9c6fc0570e9de1f9e436c756d8cfd1a502469dc0.svg" alt="04-materialisation-and-cost" data-base62-sha1="mjTUvPCbsWA5QP6uUh1j4HAuSHe" width="690" height="478"></a></div><p></p>
-<p><em>Figure 4. Equivalent transaction construction paths and the archived regression corpus.</em></p>
-<p><strong>For equivalent transactions, the additional on-chain abstraction cost is zero.</strong> The planner does its work off-chain, where it has its own costs. I’ve tested this on a local node against pinned versions, with independent machine checks for some of the results.</p>
-<p>The details are in the <a href="https://github.com/CellScript-Labs/CellScript/blob/532fbcebb86752be63f146925c7b45292c3c163e/docs/CELLSCRIPT_RECIPE_DESIGN.md">Recipe design document</a> and <a href="https://github.com/CellScript-Labs/CellScript/blob/532fbcebb86752be63f146925c7b45292c3c163e/docs/reports/0.36/DEFI_ROADMAP_IMPLEMENTATION.md#defi-acceptance-after-the-recipe-migration">migration report</a>.</p>
-<h2><a name="p-28287-where-id-like-to-go-next-5" class="anchor" href="https://talk.nervos.org#p-28287-where-id-like-to-go-next-5" aria-label="Heading link"></a>Where I’d like to go next</h2>
-<p>I’d like to experiment with a Recipe Registry. Builders could publish versioned compositions, and wallets could resolve them against live Cells. An AMM, a lending protocol and a vault developed by separate teams could then be combined into a new financial product with explicit resource and authorisation requirements.</p>
-<p>Existing CKB protocols should also be able to participate through checked adapters or by passing raw bytes through. Witness compatibility, signing coverage and dynamic result binding still need work.</p>
-<p>In the <a href="https://github.com/CellScript-Labs/CellScript/issues/182">second phase of the financial roadmap</a>, I will try some more involved Recipes, such as collecting fees and migrating a liquidity position in one transaction, or combining Claims, AMM swaps and order fills. I’d be interested to hear which protocol combinations other CKB builders currently find difficult to implement.</p>
-            <p><small>2 posts - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/cellscript-recipes-declarative-composition-for-ckb/11464">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/cellscript-recipes-declarative-composition-for-ckb/11464</link>
-          <pubDate>Mon, 14 Dec 2026 04:21:20 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11464</guid>
-          <source url="https://talk.nervos.org/t/cellscript-recipes-declarative-composition-for-ckb/11464.rss">CellScript Recipes: Declarative Composition for CKB</source>
         </item>
   </channel>
 </rss>
