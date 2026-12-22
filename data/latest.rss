@@ -5,8 +5,185 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Mon, 21 Dec 2026 10:14:16 +0000</lastBuildDate>
+      <lastBuildDate>Mon, 21 Dec 2026 17:55:34 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>ChainTagPay: A Programmable Payment Identity for Crypto</title>
+          <dc:creator><![CDATA[Raja]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p><strong>Summary:</strong></p>
+<p>Crypto payments have become easier, but giving applications, merchants, or automated services permission to spend a limited amount of funds is still not a straightforward experience.</p>
+<p>Users often have two choices: approve every transaction manually or give an application more access than it actually needs.</p>
+<p>What if users could authorize payments with clearly defined limits, approved recipients, and expiry conditions, while keeping control over their funds?</p>
+<p>That is the idea behind <strong>ChainTagPay</strong>.</p>
+<p>ChainTagPay is an early-stage concept for a programmable payment identity that could let users manage payment permissions through one interface.</p>
+<p><strong>The concept explores</strong>:</p>
+<p>- Human-readable payment identities</p>
+<p>- Programmable spending limits</p>
+<p>- Merchant and application authorization</p>
+<p>- Recurring and automated payments</p>
+<p>- Permission expiry and revocation</p>
+<p>- A payment experience designed with multichain support in mind</p>
+<p>I am sharing this concept with the Nervos community to get feedback on its usefulness, technical feasibility, and potential fit with CKB.</p>
+<p>This is not a funding request or a commitment to a development timeline. I am looking for an honest review before making assumptions about the right direction.</p>
+<p><strong>1. The Problem</strong></p>
+<p>Most crypto wallets are built around individual transactions.</p>
+<p>A user connects a wallet, approves a transaction, and the transaction gets executed.</p>
+<p>That model works for direct transfers, but becomes less convenient when an application needs permission to make repeated or automated payments.</p>
+<p>Consider a few examples.</p>
+<p><strong>Subscriptions</strong></p>
+<p>A user subscribes to a service for $8 per month. They want to authorize the monthly payment without manually signing every charge.</p>
+<p><strong>Merchant payments</strong></p>
+<p>A customer wants to authorize a merchant to charge up to a certain amount, but does not want to give that merchant unrestricted access to their wallet.</p>
+<p><strong>AI agent payments</strong></p>
+<p>A user wants an AI agent to purchase services or complete tasks, but does not want to expose their entire wallet to the agent.</p>
+<p><strong>Automated services</strong></p>
+<p>An application needs to make payments under predefined conditions without asking the user for approval every time.</p>
+<p>The common problem is payment authorization.</p>
+<p>Users need a way to grant limited spending permissions without giving away control of their funds.</p>
+<p><strong>2. What Is ChainTagPay?</strong></p>
+<p>ChainTagPay explores the idea of a programmable payment identity.</p>
+<p>For example:</p>
+<p><strong>raja.tag</strong></p>
+<p>Instead of sharing a long wallet address every time, a user could have a recognizable payment identity connected to supported payment accounts.</p>
+<p>More importantly, the identity could be associated with payment permissions.</p>
+<p>A user might authorize a subscription service with the following conditions:</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/b/b761daaf8826063fce2f00cfe3787d207514bc99.png" data-download-href="https://talk.nervos.org/uploads/default/b761daaf8826063fce2f00cfe3787d207514bc99" title="c3302d61-9448-4afc-9273-5c9db32c412a"><img src="https://talk.nervos.org/uploads/default/optimized/2X/b/b761daaf8826063fce2f00cfe3787d207514bc99_2_690x488.png" alt="c3302d61-9448-4afc-9273-5c9db32c412a" data-base62-sha1="qah1MQwslWUFGsAqvheRoHRPeTT" width="690" height="488" srcset="https://talk.nervos.org/uploads/default/optimized/2X/b/b761daaf8826063fce2f00cfe3787d207514bc99_2_690x488.png, https://talk.nervos.org/uploads/default/optimized/2X/b/b761daaf8826063fce2f00cfe3787d207514bc99_2_1035x732.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/b/b761daaf8826063fce2f00cfe3787d207514bc99.png 2x" data-dominant-color="DDDEE0"></a></div><p></p>
+<p>When the merchant submits a payment request, the system checks whether the request follows the user’s rules.</p>
+<p>If the request exceeds the allowed amount, comes from an unauthorized recipient, or arrives after expiry, it should be rejected.</p>
+<p>The user should also be able to review and revoke the permission.</p>
+<p>The central idea is simple:</p>
+<p><strong>Give applications permission to make payments, not unrestricted access to user funds</strong>.</p>
+<p><strong>3. How It Could Work</strong></p>
+<p>The following describes the intended user experience, not a completed implementation.</p>
+<p><strong>1. Connect a wallet</strong></p>
+<p>The user connects a supported blockchain wallet.</p>
+<p><strong>2. Create a payment identity</strong></p>
+<p>The user registers a human-readable ChainTagPay identity.</p>
+<p><strong>3. Connect or create a payment account</strong></p>
+<p>The identity is associated with a programmable payment account, depending on the supported chain architecture.</p>
+<p><strong>4. Fund the account</strong></p>
+<p>The user deposits a supported asset, such as a stablecoin.</p>
+<p><strong>5. Set payment permissions</strong></p>
+<p>The user defines spending limits, approved merchants, supported tokens, and expiry conditions.</p>
+<p><strong>6. Authorize a merchant or application</strong></p>
+<p>The user approves the requested permissions.</p>
+<p>This initial authorization and any later changes or revocations require appropriate user authorization.</p>
+<p><strong>7. Submit a payment request</strong></p>
+<p>The merchant or application requests a payment through the payment interface.</p>
+<p><strong>8. Validate and execute</strong></p>
+<p>The system checks the request against the active permissions.</p>
+<p>If the request is valid, the payment can be executed. Otherwise, it should be rejected.</p>
+<p>The intended experience is to avoid repeated manual signatures for payments that already fall within the user’s approved permissions.</p>
+<p><strong>4. Potential Core Components</strong></p>
+<p>I currently see several components that could form the basis of this concept.</p>
+<p><strong>Payment Identity</strong></p>
+<p>A human-readable identity connected to supported payment accounts.</p>
+<p><strong>Permission Management</strong></p>
+<p>Rules for controlling who can request payments, how much they can request, how frequently they can charge, and when their authorization expires.</p>
+<p><strong>Payment Request Interface</strong></p>
+<p>A common interface through which merchants and applications can request payments.</p>
+<p><strong>Payment Execution</strong></p>
+<p>The mechanism that validates and executes approved payments through the relevant blockchain.</p>
+<p><strong>Fee Sponsorship</strong></p>
+<p>An option to explore whether transaction fees can be sponsored so users do not always need to hold the network’s native token.</p>
+<p><strong>Payment Dashboard</strong></p>
+<p>A place where users can view payment history, active permissions, spending limits, and revoke access.</p>
+<p>These are conceptual components. Their implementation and exact boundaries would need further technical review.</p>
+<p><strong>5. Why Nervos CKB?</strong></p>
+<p>I am particularly interested in understanding whether Nervos CKB could provide a suitable foundation for this idea.</p>
+<p>CKB’s Cell Model is different from the account-based architecture used by many popular blockchains.</p>
+<p>Its programmable transaction model, Lock Scripts, Type Scripts, and CKB-VM raise some interesting possibilities for payment authorization.</p>
+<p>Some questions worth exploring:</p>
+<p><strong>Cell Model</strong></p>
+<p>Could payment permissions and account state be represented and updated through Cells?</p>
+<p><strong>Lock Scripts</strong></p>
+<p>Could a CKB-native authorization design enforce who is allowed to spend funds and under which conditions?</p>
+<p><strong>Type Scripts</strong></p>
+<p>Could Type Scripts help enforce payment rules, spending limits, and state transitions?</p>
+<p><strong>Transaction fees</strong></p>
+<p>Could CKB’s flexible transaction structure support fee sponsorship, making payments easier for users who do not hold CKBytes?</p>
+<p>I do not assume that an EVM-style smart account can simply be copied onto CKB.</p>
+<p>A CKB-native approach would need to respect the Cell Model and its transaction validation principles.</p>
+<p>I would be interested in hearing from developers who have experience designing programmable authorization systems on CKB.</p>
+<p><strong>6. Potential Use Cases</strong></p>
+<p>There are several possible applications for this concept.</p>
+<p><strong>Recurring subscriptions</strong></p>
+<p>Authorize a service to charge a predefined amount at an agreed frequency.</p>
+<p><strong>Merchant payments</strong></p>
+<p>Allow merchants to request payments within user-defined limits.</p>
+<p><strong>AI agent payments</strong></p>
+<p>Give an AI agent a restricted spending allowance rather than unrestricted wallet access.</p>
+<p><strong>Business payments</strong></p>
+<p>Provide controlled spending permissions for team members, applications, or business services.</p>
+<p><strong>Automated Web3 services</strong></p>
+<p>Allow applications to execute approved payments under specific conditions.</p>
+<p>These are potential use cases, not confirmed product features.</p>
+<p><strong>7. Existing Solutions and the Open Question</strong></p>
+<p>I am aware that ChainTagPay would enter an area where several established projects already provide important infrastructure.</p>
+<p>Some examples worth studying:</p>
+<p>- <strong>Safe</strong>: Smart account infrastructure and spending-limit functionality.</p>
+<p>- <strong>ZeroDev</strong>: Smart accounts, session keys, and permission-based transaction execution.</p>
+<p>- <strong>Particle Network</strong>: Universal accounts and chain abstraction.</p>
+<p>These projects already address parts of the problem.</p>
+<p>I do not want to claim that spending limits, session keys, gas sponsorship, or multichain payments are new inventions.</p>
+<p>The question is whether there is room for a more focused payment product that brings identity, permission management, and payment requests together in a developer-friendly experience.</p>
+<p>One possible direction is a common interface through which applications can request limited, revocable payment authority without implementing their own complete payment-permission system.</p>
+<p>But this needs validation.</p>
+<p>I would genuinely like to know whether developers see this as a meaningful problem or whether existing infrastructure already solves it sufficiently.</p>
+<p><strong>8. Multichain Perspective</strong></p>
+<p>The broader concept is not intended to be limited to one blockchain.</p>
+<p>However, different networks have different account models, authorization mechanisms, and transaction execution requirements.</p>
+<p>CKB, EVM networks, and Solana cannot simply share the same underlying implementation.</p>
+<p>A consistent user experience would need chain-specific authorization and execution mechanisms.</p>
+<p>There are also separate challenges around liquidity, cross-chain settlement, and asset availability.</p>
+<p>I am interested in understanding how a payment identity and permission layer could work across different ecosystems without pretending that all blockchains operate in the same way.</p>
+<p><strong>9. Security and Trust</strong></p>
+<p>Any system that gives applications permission to spend user funds needs strong security guarantees.</p>
+<p>Some important considerations include:</p>
+<p>- Spending limits must be enforced by the underlying authorization mechanism, not just the frontend.</p>
+<p>- Unauthorized payment requests must be rejected.</p>
+<p>- Expired permissions must stop working.</p>
+<p>- Revoked permissions must not remain usable through old credentials.</p>
+<p>- Duplicate or replayed payment requests must be prevented.</p>
+<p>- Merchant identity should be verifiable.</p>
+<p>- Fee sponsors should not gain control over user funds.</p>
+<p>- Users need a reliable account recovery process.</p>
+<p>- The system should clearly communicate which permissions are active.</p>
+<p>Security is not something that can be added at the end of a payment product. It needs to be considered from the beginning.</p>
+<p><strong>10. Questions for the Nervos Community</strong></p>
+<p>I would especially appreciate feedback from CKB developers, infrastructure builders, and people working on payment applications.</p>
+<p>1. Does this payment-permission problem feel relevant to the CKB ecosystem?</p>
+<p>2. Could the Cell Model support programmable payment accounts with user-defined spending restrictions?</p>
+<p>3. What would be a suitable way to enforce merchant-specific permissions through Lock Scripts and Type Scripts?</p>
+<p>4. How could permission expiry and revocation be handled safely?</p>
+<p>5. Could CKB’s transaction structure provide a practical approach to fee-sponsored payments?</p>
+<p>6. Are there existing CKB libraries, projects, or architectural patterns that could be relevant to this concept?</p>
+<p>7. Would this be useful as a developer-facing payment interface, or does it overlap too much with existing smart account infrastructure?</p>
+<p>8. What important technical or product challenges am I overlooking?</p>
+<p>I welcome criticism, alternative approaches, and suggestions for existing projects that are already working on similar problems.</p>
+<p><strong>11. Final Thoughts</strong></p>
+<p>I do not want to build another wallet simply because the crypto ecosystem already has many of them.</p>
+<p>I am interested in a more specific problem: how users can give applications permission to make payments without giving up control over their funds.</p>
+<p>ChainTagPay is an exploration of that idea.</p>
+<p>I understand that several parts of this concept already exist in different products. The real question is whether bringing payment identity, controlled spending permissions, and a consistent payment request experience together could solve a problem that developers and users still face.</p>
+<p>Nervos CKB has an interesting architecture to explore for this purpose, and I would like to understand whether it offers a practical foundation.</p>
+<p><strong>I am not presenting this as a finished product or asking the community to support a predetermined</strong> <strong>implementation. I am sharing the idea to get an honest review, identify weaknesses, and learn from</strong> <strong>people who understand the technology better than I do.</strong></p>
+<p>If you are working on CKB infrastructure, wallets, smart accounts, or crypto payments, I would appreciate your thoughts.</p>
+<p><strong>What do you think? Is ChainTagPay solving a meaningful problem, or are existing solutions already doing enough?</strong></p>
+<p>— ChainTagPay from <a class="mention" href="https://talk.nervos.org/u/raja">@Raja</a></p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/chaintagpay-a-programmable-payment-identity-for-crypto/11536">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/chaintagpay-a-programmable-payment-identity-for-crypto/11536</link>
+          <pubDate>Mon, 21 Dec 2026 17:55:34 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11536</guid>
+          <source url="https://talk.nervos.org/t/chaintagpay-a-programmable-payment-identity-for-crypto/11536.rss">ChainTagPay: A Programmable Payment Identity for Crypto</source>
+        </item>
         <item>
           <title>Spark Program | HoldProof — Unlinkable Holder Attestation on CKB</title>
           <dc:creator><![CDATA[Abraham_wisdom]]></dc:creator>
@@ -641,7 +818,7 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 </ul>
 <p>这些是后续研究问题，拟申请的经费只用于第一期。我们希望从一条任何人都能复算的提醒开始，让 CKB 上的数据有一天可以被人和智能体自由提供、独立核查、公平交易。</p>
 <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/e/e219fc18b70c64821b2b043a75e48ca2a847a05d.png" data-download-href="https://talk.nervos.org/uploads/default/e219fc18b70c64821b2b043a75e48ca2a847a05d" title="zh-CN-05-Future"><img src="https://talk.nervos.org/uploads/default/optimized/2X/e/e219fc18b70c64821b2b043a75e48ca2a847a05d_2_690x279.png" alt="zh-CN-05-Future" data-base62-sha1="wgbzZ2EvZ4J76UsVpDJJHKxRlO5" width="690" height="279" srcset="https://talk.nervos.org/uploads/default/optimized/2X/e/e219fc18b70c64821b2b043a75e48ca2a847a05d_2_690x279.png, https://talk.nervos.org/uploads/default/optimized/2X/e/e219fc18b70c64821b2b043a75e48ca2a847a05d_2_1035x418.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/e/e219fc18b70c64821b2b043a75e48ca2a847a05d_2_1380x558.png 2x" data-dominant-color="D1DFDC"></a></div><p></p>
-            <p><small>6 posts - 3 participants</small></p>
+            <p><small>7 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/project-proposal-data-cell-open-and-verifiable-data-services-for-ckb-phase-1-monitoring-and-independently-verifying-large-ckb-movements-data-cell-ckb-ckb/11526">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/project-proposal-data-cell-open-and-verifiable-data-services-for-ckb-phase-1-monitoring-and-independently-verifying-large-ckb-movements-data-cell-ckb-ckb/11526</link>
@@ -1754,7 +1931,7 @@ How it works, including what’s custodial: <a href="https://packetfi.indiasouth
 <li>Specific meta-governance parameter values</li>
 </ul>
 <p>I look forward to hearing your views, including disagreements. <img src="https://talk.nervos.org/images/emoji/apple/ear.png?v=15" title=":ear:" class="emoji" alt=":ear:" loading="lazy" width="20" height="20"></p>
-            <p><small>20 posts - 6 participants</small></p>
+            <p><small>21 posts - 7 participants</small></p>
             <p><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489</link>
@@ -2818,46 +2995,6 @@ T_p \geq \max\left(\frac{W}{p},D\right)
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11464</guid>
           <source url="https://talk.nervos.org/t/cellscript-recipes-declarative-composition-for-ckb/11464.rss">CellScript Recipes: Declarative Composition for CKB</source>
-        </item>
-        <item>
-          <title>Pocket Node for iPhone: testers wanted for the TestFlight beta</title>
-          <dc:creator><![CDATA[Jnr6]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>Hi everyone,</p>
-<p>The iPhone version of Pocket Node is ready for community testing. This is the iOS build funded by the Community Fund DAO. It brings the same idea as the Android app to iPhone.</p>
-<p><strong>What this beta is</strong></p>
-<ul>
-<li>iPhone only, through Apple TestFlight.</li>
-<li><strong>Testnet only.</strong> No real CKB is involved, so you can’t lose anything. Get free testnet CKB from <a href="https://faucet.nervos.org/" rel="noopener nofollow ugc">https://faucet.nervos.org</a>.</li>
-<li>A bug hunt before the App Store release, not the release itself.</li>
-</ul>
-<p><strong>What we’d like you to try</strong></p>
-<ul>
-<li>Create a wallet, back up the recovery phrase, set a PIN.</li>
-<li>Import a wallet from a recovery phrase.</li>
-<li>Receive testnet CKB and send some back. Try small, large and “MAX” amounts.</li>
-<li>Watch the sync on Home and Node Status.</li>
-<li>Activity, Nervos DAO deposits, address book, Settings, Change PIN.</li>
-<li>Lock the app or close it in the middle of a send, then come back.</li>
-</ul>
-<p><strong>How to report</strong></p>
-<ul>
-<li>In TestFlight, take a screenshot and send it as feedback, or email <a href="mailto:admin@pocket-node.com">admin@pocket-node.com</a>.</li>
-<li>Tell us your iPhone model, your iOS version, and what you did just before the problem.</li>
-</ul>
-<p><strong>Join:</strong> <a href="https://testflight.apple.com/join/CF3FUrWT" class="inline-onebox" rel="noopener nofollow ugc">Join the Pocket Node (Nervos Network) beta - TestFlight - Apple</a></p>
-<p>Note: the ui is very basic now, that was intentional; i want to go a different direction for the ios ui, so testing the core wallet function now. Thank you.</p>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/pocket-node-for-iphone-testers-wanted-for-the-testflight-beta/11463">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/pocket-node-for-iphone-testers-wanted-for-the-testflight-beta/11463</link>
-          <pubDate>Sun, 13 Dec 2026 09:03:32 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11463</guid>
-          <source url="https://talk.nervos.org/t/pocket-node-for-iphone-testers-wanted-for-the-testflight-beta/11463.rss">Pocket Node for iPhone: testers wanted for the TestFlight beta</source>
         </item>
   </channel>
 </rss>
