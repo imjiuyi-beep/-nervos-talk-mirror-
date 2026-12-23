@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-22T07:24:08.843598Z",
- "funding_rate": 2.22554352427e-05,
- "funding_time": "1797926400000",
- "mvrv": 0.8741,
- "mvrv_date": "2026-12-15",
- "realized_price": 50724.34
+ "updated": "2026-12-23T06:57:19.929123Z",
+ "funding_rate": 9.30584591582e-05,
+ "funding_time": "1798012800000",
+ "mvrv": 0.8734,
+ "mvrv_date": "2026-12-16",
+ "realized_price": 50346.09
 }
