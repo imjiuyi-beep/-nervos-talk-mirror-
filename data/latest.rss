@@ -5,8 +5,156 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Tue, 22 Dec 2026 09:28:28 +0000</lastBuildDate>
+      <lastBuildDate>Wed, 23 Dec 2026 03:02:30 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Spark Program | PDS-Anchor: CKB-Anchored State Checkpoints for did:ckb ATProto Migration</title>
+          <dc:creator><![CDATA[nghiadang391]]></dc:creator>
+          <category>Spark Program</category>
+          <description><![CDATA[
+            <h2><a name="p-28592-summary-1" class="anchor" href="https://talk.nervos.org#p-28592-summary-1" aria-label="Heading link"></a>Summary</h2>
+<p>I want to build PDS-Anchor, a small MIT-licensed TypeScript CLI and library that anchors AT Protocol (<code>did:ckb</code>) repository checkpoints on Nervos CKB and checks repository continuity after moving between Personal Data Servers (PDS). Everything runs directly against CKB RPC, so verification keeps working even when a centralized DID indexer is down.</p>
+<h2><a name="p-28592-about-me-2" class="anchor" href="https://talk.nervos.org#p-28592-about-me-2" aria-label="Heading link"></a>About me</h2>
+<p>I’m Nghia Dang (GitHub: <a href="https://github.com/nghiadang391" rel="noopener nofollow ugc">nghiadang391</a>), working solo on this project. I build open-source verification tooling in Go and TypeScript for the CKB ecosystem, and I’m interested in making the <code>did:ckb</code> + AT Protocol stack easier to inspect and recover without relying on hosted services.</p>
+<ul>
+<li>Discord: <code>nghia.dang.391</code></li>
+<li>Email: <code>nghia.dang.391@gmail.com</code></li>
+<li>GitHub: <a href="https://github.com/nghiadang391" rel="noopener nofollow ugc">https://github.com/nghiadang391</a></li>
+<li>Spike repo: <a href="https://github.com/nghiadang391/pds-anchor-spike" rel="noopener nofollow ugc">https://github.com/nghiadang391/pds-anchor-spike</a> (MIT)</li>
+<li>Nervos Talk: this account</li>
+</ul>
+<p>I’ll post a short progress update in this thread every Saturday (UTC) with commits, testnet tx hashes, and reproduction commands.</p>
+<h2><a name="p-28592-why-i-am-building-this-3" class="anchor" href="https://talk.nervos.org#p-28592-why-i-am-building-this-3" aria-label="Heading link"></a>Why I am building this</h2>
+<p>Nervos’s Web5 stack (<code>web5fans</code> / <code>bbs.fans</code> / CKB Community Fund DAO v1.1) puts user identity in <code>did:ckb</code> cells on CKB and stores posts in off-chain AT Protocol PDS servers (<code>web5fans/rsky</code>). Right now <code>web5fans/modules</code> gives users manual browser <code>exportRepoCar</code> and <code>importRepoCar</code> helpers, which left a few practical gaps when I tested the live stack:</p>
+<p>When a user moves a CAR export from PDS <span class="hashtag-raw">#1</span> to PDS <span class="hashtag-raw">#2</span>, <code>did:ckb</code> only holds the signing key and PDS URL. There is no CKB checkpoint recording the repository’s <code>head_cid</code>, <code>mst_root_cid</code>, <code>rev</code>, or <code>car_sha256</code> before the move.</p>
+<p>When I tested against <code>did-indexer.bbsfans.dev</code>, it returned HTTP <code>503 Service Temporarily Unavailable</code>. Any app or script relying on that HTTP indexer stops resolving DIDs even though CKB RPC is fine.</p>
+<p>Live <code>web5fans</code> <code>did:ckb</code> cells on testnet and mainnet often use 32-byte <code>type.args</code> (20-byte <code>TYPE_ID</code> plus a 12-byte suffix). <code>@ckb-ccc/did-ckb</code>’s <code>resolveDidCkb()</code> searches for an exact 20-byte match and returns <code>undefined</code> for those cells; querying with <code>scriptSearchMode: "prefix"</code> fixes it.</p>
+<h2><a name="p-28592-what-i-will-build-and-what-i-will-not-4" class="anchor" href="https://talk.nervos.org#p-28592-what-i-will-build-and-what-i-will-not-4" aria-label="Heading link"></a>What I will build (and what I will not)</h2>
+<p>In 6 weeks I plan to deliver a small CLI (<code>pds-anchor</code>) and a reproducible testnet migration demo:</p>
+<ul>
+<li><code>pds-anchor inspect &lt;repo.car&gt;</code> parses the CAR blocks, resolves the <code>did:ckb</code> cell directly from CKB RPC using prefix search, verifies the commit signature against <code>verificationMethods.atproto</code>, recomputes the MST root, and checks record inclusion.</li>
+<li><code>pds-anchor checkpoint &lt;repo.car&gt; --did did:ckb:...</code> writes a compact JSON checkpoint (<code>head_cid</code>, <code>mst_root_cid</code>, <code>rev</code>, <code>car_sha256</code>, <code>did</code>, <code>did_type_id</code>) to a CKB cell owned by the <code>did:ckb</code> controller’s lock script.</li>
+<li><code>pds-anchor verify &lt;repo.car&gt; --tx &lt;checkpointTxHash&gt;</code> re-verifies the CAR and checkpoint directly against CKB RPC (<code>getTransaction</code>, <code>getHeaderByHash</code>, and prefix <code>findCells</code>) with no <code>did-indexer</code> dependency.</li>
+<li>A scripted two-PDS migration demo on CKB Testnet using two <code>web5fans/rsky</code> containers built from source: publish records on PDS <span class="hashtag-raw">#1</span>, export the CAR, anchor a checkpoint on testnet, stop and wipe PDS <span class="hashtag-raw">#1</span>, import the CAR into PDS <span class="hashtag-raw">#2</span>, update <code>atproto_pds</code> via <code>transferDidCkb</code>, and run <code>pds-anchor verify</code>.</li>
+</ul>
+<p>Out of scope for this 6-week grant: no new CKB-VM or Type Script contract, no new DID method, no public indexer or hosted service, no social UI, and no PDS hosting, CAR pinning/storage, <code>ckb-light-client-wasm</code> browser sync, CRDT editors, or Fiber integration. Future work could look at local-first sync or paid storage, but neither is part of this proposal.</p>
+<h2><a name="p-28592-how-it-works-and-limits-5" class="anchor" href="https://talk.nervos.org#p-28592-how-it-works-and-limits-5" aria-label="Heading link"></a>How it works and limits</h2>
+<p>To look up both 20-byte and 32-byte <code>did:ckb</code> cells without <code>did-indexer</code>, the tool calls <code>@ckb-ccc/ccc</code> against CKB RPC using <code>scriptSearchMode: "prefix"</code> on the 20-byte <code>didToArgs(did)</code>.</p>
+<p>Instead of writing and auditing a custom checkpoint Type Script, each checkpoint cell reuses the <code>did:ckb</code> controller’s lock script. The verifier checks that the checkpoint cell’s output lock matches the DID controller lock and that the checkpoint transaction spent at least one input under that same lock. That proves the DID controller authorized the anchoring transaction, not a protocol-enforced Type Script bond between the two cells.</p>
+<p>Concretely, passing verification means a specific AT repository state (signed commit <code>head_cid</code>, <code>rev</code>, matching MST root, CAR SHA-256 digest, and MST inclusion for a chosen record) was anchored under the <code>did:ckb</code> controller lock on CKB no later than block <code>#N</code> (<code>blockHash</code>), and stays consistent after updating <code>atproto_pds</code> with <code>TYPE_ID</code> preserved. It does not prove exact wall-clock creation time beyond CKB block inclusion, and it does not guarantee the off-chain CAR file stays available.</p>
+<p>I used AI coding tools while drafting the spike scripts; I reviewed the dependencies, fixed strict TypeScript issues, trimmed unused packages, and ran every command and testnet transaction myself.</p>
+<h2><a name="p-28592-what-already-works-spike-6" class="anchor" href="https://talk.nervos.org#p-28592-what-already-works-spike-6" aria-label="Heading link"></a>What already works (spike)</h2>
+<p>Before posting this, I built and ran a live spike in <a href="https://github.com/nghiadang391/pds-anchor-spike" rel="noopener nofollow ugc">https://github.com/nghiadang391/pds-anchor-spike</a>. Reviewers can run <code>npm install &amp;&amp; npm run typecheck &amp;&amp; npm run spike:car &amp;&amp; npm run spike:verify</code> directly with no wallet required.</p>
+<ol>
+<li><code>scripts/01_verify_live_car.ts</code> downloaded a real 26,929-byte CAR (78 MST records) from <code>https://web5.bbsfans.dev</code> for <code>did:ckb:52vmubyl4y3al5k246owb7nhkmwhwgx7</code> (<code>at://jler.web5.bbsfans.dev</code>), resolved the live 32-byte-args cell on CKB Pudge Testnet (<code>0xa786a63cf9745d6c6c05046c5a6b497dc8ae861432709636b350244152030186:0</code>) via prefix search, and verified both the commit signature and recomputed MST root.</li>
+<li><code>scripts/03_testnet_lifecycle.ts</code> ran three confirmed transactions on CKB Pudge Testnet for <code>did:ckb:n6ukhndopeft4mzysjte5mlybzejvkfy</code> (<code>TYPE_ID</code>: <code>0x6fa8a3b46e790b3e333892664eb1780e489aa8b8</code>):
+<ul>
+<li><code>createDidCkb</code>: <code>0x2e3c66e81aa7696d4d2efbec6f3422e0360e068aa58e3ba4b85fd179967ab92e</code> (block <code>#23442729</code>)</li>
+<li>Checkpoint cell (<code>449 CKB</code>, <code>387 B</code> JSON): <code>0x855a4e9b2cd4c48142b4fbab11039809a8a660a4d189ed112f21e180a2d8efa7</code> (block <code>#23442732</code>)</li>
+<li><code>transferDidCkb</code> (<code>atproto_pds</code> → <code>https://pds2.example.local</code>, <code>TYPE_ID</code> preserved): <code>0x0e1f2e63c2ba1f7e3f02c7bc6062bd40d35ea36c109d9cc323692a1e12725598</code> (block <code>#23442735</code>)</li>
+</ul>
+</li>
+<li><code>scripts/04_verify_migration.ts</code> cold-imported the CAR into a clean <code>@atproto/repo</code> blockstore (<code>artifacts/restored_pds2.car</code>) and passed all 7 checks directly against CKB Testnet RPC, including MST inclusion for <code>app.bbs.post/3n52ji4sunk2u</code>.</li>
+</ol>
+<h2><a name="p-28592-h-6-week-plan-7" class="anchor" href="https://talk.nervos.org#p-28592-h-6-week-plan-7" aria-label="Heading link"></a>6-week plan</h2>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Work</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 (done)</td>
+<td>Feasibility spike</td>
+<td>Live <code>web5.bbsfans.dev</code> check, 3 confirmed testnet txs, passing verifier</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Check <code>web5fans/did-ckb</code> 32-byte <code>type.args</code> updates and build <code>web5fans/rsky</code> locally</td>
+<td>Compatibility note and testnet <code>transferDidCkb</code> on a 32-byte <code>args</code> cell</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core TypeScript verification library (CAR, commit chain, MST inclusion, prefix resolver)</td>
+<td>Unit tests and redacted <code>web5fans</code> CAR fixtures</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Checkpoint encoder/decoder and <code>pds-anchor checkpoint</code> tx builder</td>
+<td>Confirmed testnet checkpoint txs, JSON schema, and tests</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Automated PDS <span class="hashtag-raw">#1</span> to PDS <span class="hashtag-raw">#2</span> migration script (<code>pds-anchor migrate</code>)</td>
+<td>Scripted 2-container <code>web5fans/rsky</code> demo and testnet <code>transferDidCkb</code> tx</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>pds-anchor verify</code> CLI with JSON/text output and negative tests</td>
+<td>Live testnet verification plus tampered CAR / wrong lock test cases</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Docs, threat-model notes, and reproducible walkthrough</td>
+<td>MIT repo, recorded CLI demo, and completion report</td>
+</tr>
+</tbody>
+</table>
+</div><p>If updating a live <code>web5fans</code> 32-byte-args <code>did:ckb</code> cell runs into an unexpected script rule in Week 1, I’ll narrow the scope to anchoring and verifying checkpoints against an existing <code>did:ckb</code> cell without modifying <code>atproto_pds</code>.</p>
+<h2><a name="p-28592-budget-550-usd-8" class="anchor" href="https://talk.nervos.org#p-28592-budget-550-usd-8" aria-label="Heading link"></a>Budget ($550 USD)</h2>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th style="text-align:right">Amount (USD)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core CLI and verification library (<code>inspect</code>, <code>checkpoint</code>, <code>verify</code>)</td>
+<td style="text-align:right">$150</td>
+<td>Weeks 2-3 and 5 implementation and unit tests</td>
+</tr>
+<tr>
+<td>Two-PDS migration harness (<code>web5fans/rsky</code>) and testnet integration</td>
+<td style="text-align:right">$200</td>
+<td>Weeks 1 and 4 container builds, migration script, and fixtures</td>
+</tr>
+<tr>
+<td>Docs, proof boundaries, and negative test suite</td>
+<td style="text-align:right">$125</td>
+<td>Weeks 5-6 edge cases and setup guide</td>
+</tr>
+<tr>
+<td>Test container / CI compute for running two <code>rsky-pds</code> instances</td>
+<td style="text-align:right">$75</td>
+<td>Running dual <code>rsky-pds</code> containers during Weeks 1 and 4-6</td>
+</tr>
+<tr>
+<td>Total</td>
+<td style="text-align:right">$550</td>
+<td>Requested in CKB (or CKB/USDI per Spark guidelines)</td>
+</tr>
+</tbody>
+</table>
+</div><p>I’ll follow Spark’s standard disbursement: 20% at kickoff and 80% released against open weekly updates and verifiable testnet evidence (50% after Weeks 1-3, 30% after Weeks 4-6).</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/spark-program-pds-anchor-ckb-anchored-state-checkpoints-for-did-ckb-atproto-migration/11552">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/spark-program-pds-anchor-ckb-anchored-state-checkpoints-for-did-ckb-atproto-migration/11552</link>
+          <pubDate>Wed, 23 Dec 2026 03:02:30 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11552</guid>
+          <source url="https://talk.nervos.org/t/spark-program-pds-anchor-ckb-anchored-state-checkpoints-for-did-ckb-atproto-migration/11552.rss">Spark Program | PDS-Anchor: CKB-Anchored State Checkpoints for did:ckb ATProto Migration</source>
+        </item>
         <item>
           <title>Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</title>
           <dc:creator><![CDATA[ebubedev]]></dc:creator>
@@ -19,7 +167,7 @@
 <p>Why CKB specifically? CKB’s Cell model and RISC-V VM make post-quantum cryptography and custom verification possible without waiting on hard forks, which is something most other chains cannot easily match right now. If it got real traction, it could also move the needle for the ecosystem itself in three ways: pulling real USDC and USDT liquidity onto CKB without asking users to bridge manually, letting holders lock shielded CKB long-term (similar to how Zcash locks a large share of its supply in shielded pools), and using CKB as collateral or slashing bonds for the cross-chain solvers handling dollar inflows and outflows.</p>
 <p>I know this is a big scope and there are real technical and compliance challenges involved, especially around cross-chain stablecoin routing and post-quantum ZK performance on CKB.</p>
 <p>What do you all think? Would everyday stablecoin users and holders outside CKB actually use something like this, what are the biggest weak points or blockers you see, and do you think this is a direction worth exploring further?</p>
-            <p><small>4 posts - 3 participants</small></p>
+            <p><small>6 posts - 4 participants</small></p>
             <p><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542</link>
@@ -559,7 +707,7 @@ Circom circuit -&gt; snarkjs proof &lt;- TS SDK (fetch path) -&gt; CCC -&gt; CKB
 <p>I’d genuinely like to hear what the team, developers and other community members think about this.</p>
 <p>If we believe in decentralization, why not give the community a greater role in promoting the network?</p>
 <p>CKB WATCH — Transparency, Performance &amp; Accountability</p>
-            <p><small>6 posts - 6 participants</small></p>
+            <p><small>12 posts - 7 participants</small></p>
             <p><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528</link>
@@ -2817,186 +2965,6 @@ Expected output: <code>PASS [402 challenge] -&gt; PASS [Fiber HTLC settle, preim
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11468</guid>
           <source url="https://talk.nervos.org/t/cant-include-link-in-post/11468.rss">Can&#39;t include link in post</source>
-        </item>
-        <item>
-          <title>Poker with no dealer and no custody on CKB: a case study</title>
-          <dc:creator><![CDATA[T_Silva]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>A case study, on testnet only. Nothing here is on mainnet, and nothing here is a product launch: the stakes tables play with faucet CKB.</p>
-<p><strong>In short</strong></p>
-<ul>
-<li>Holdem Bulls V1 (<a href="https://talk.nervos.org/t/bringing-poker-back-to-nervos-introducing-holdem-bulls-v1/10310">t/10310</a>, May 2026) held players’ CKB in a treasury and put only a commit and a reveal of each deck on chain. We rebuilt it so that <strong>no one holds the money</strong>: each table is a cell, and its type script is the only thing that can pay anyone.</li>
-<li>Nobody deals. The players’ browsers shuffle together (mental poker), and if a hand ends in a dispute, the <strong>showdown runs on chain</strong>: card shares checked with Chaum-Pedersen proofs inside CKB-VM, the hands ranked and the pot paid by the script, in under 50 M cycles a step.</li>
-<li>Around the table: rooms are Spore NFTs whose card is drawn by the cluster (DOB/1), the app itself is one CKBFS cell, <code>holdembulls.cell</code> points at it, and the watchtower and the game server can be run by anyone.</li>
-<li>It looks like a simple poker site. This post is about what is under it, with the numbers we measured, and what is still ours to trust.</li>
-</ul>
-<p><img src="https://talk.nervos.org/uploads/default/original/2X/4/40c6ff3cca8c09306b13b7352f273dde2be4f370.gif" alt="Two test wallets at one table on testnet, at phone width: sit down, two hands, close" data-base62-sha1="9f2UfvCEP5rrnc9Ch44qvM8Jwxq" width="230" height="500" class="animated"></p>
-<p><em>Two test wallets on testnet, recorded at phone width, sped up 1.6 times: a seat sits down with its own wallet, two hands are played between the two browsers, the table closes and pays both wallets.</em></p>
-<p><strong>Try it in two minutes</strong> (testnet, nothing to install, no real money):</p>
-<ol>
-<li>Open <a href="https://holdembulls.poker" rel="noopener nofollow ugc">https://holdembulls.poker</a> on a phone or a computer.</li>
-<li>Tap <em>Sit for stakes</em>, then <em>Get some here</em> for free test CKB from the faucet.</li>
-<li>Connect a wallet (JoyID, MetaMask, UTXO Global or the Cellula wallet) and open a table, or sit at one.</li>
-<li>Send the table’s link to a friend and play a hand. When you leave, your CKB comes back to your wallet from the table cell.</li>
-</ol>
-<p>The details a reviewer needs are folded under each section.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/7/76ba58d2aadfca784b591c2056e016f68acd4b12.png" data-download-href="https://talk.nervos.org/uploads/default/76ba58d2aadfca784b591c2056e016f68acd4b12" title="Who holds what: the cell and its script decide, the players' browsers deal and sign, the game server and the watchtower can be run by anyone"><img src="https://talk.nervos.org/uploads/default/optimized/2X/7/76ba58d2aadfca784b591c2056e016f68acd4b12_2_690x388.png" alt="Who holds what: the cell and its script decide, the players' browsers deal and sign, the game server and the watchtower can be run by anyone" data-base62-sha1="gWjAsr9KOBWP4DTY9iAsonE8QZs" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/7/76ba58d2aadfca784b591c2056e016f68acd4b12_2_690x388.png, https://talk.nervos.org/uploads/default/optimized/2X/7/76ba58d2aadfca784b591c2056e016f68acd4b12_2_1035x582.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/7/76ba58d2aadfca784b591c2056e016f68acd4b12_2_1380x776.png 2x" data-dominant-color="211D24"></a></div><p></p>
-<h2><a name="p-28299-what-of-ckb-this-uses-1" class="anchor" href="https://talk.nervos.org#p-28299-what-of-ckb-this-uses-1" aria-label="Heading link"></a>What of CKB this uses</h2>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>CKB piece</th>
-<th>What it does here</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>A cell with a type script</td>
-<td>Each table is one cell. Its Rust type script holds every rule: who sits, what a signed state may pay, disputes, the showdown</td>
-</tr>
-<tr>
-<td>A lock that defers to the type</td>
-<td><code>table-lock</code> opens only when the table’s own type is in the transaction, so no key can spend the money</td>
-</tr>
-<tr>
-<td>CKB-VM</td>
-<td>Runs ristretto255 Chaum-Pedersen checks, the betting rules and hand ranking, under 50 M cycles a step</td>
-</tr>
-<tr>
-<td>Witnesses</td>
-<td>Carry signed actions, card shares and the hand’s full state; the cell keeps only a hash</td>
-</tr>
-<tr>
-<td>Relative <code>since</code></td>
-<td>The 720 block dispute window and the 180 block move timeout</td>
-</tr>
-<tr>
-<td>Type id and <code>data2</code></td>
-<td>A table’s identity, and scripts pinned by their code</td>
-</tr>
-<tr>
-<td>Any lock as a payout</td>
-<td>A seat is paid to the lock that paid its buy-in, so JoyID, MetaMask through Omnilock, passkeys and plain keys all work with no wallet code in the script</td>
-</tr>
-<tr>
-<td>Spore and DOB/1</td>
-<td>Rooms are NFTs; the cluster draws each room’s card from 8 bytes of DNA</td>
-</tr>
-<tr>
-<td>CKBFS</td>
-<td>The whole app is one file on chain, 215 CKB once</td>
-</tr>
-<tr>
-<td><code>.cell</code> names</td>
-<td><code>holdembulls.cell</code> points at the app; seats show a player’s <code>.cell</code> name</td>
-</tr>
-<tr>
-<td>CCC</td>
-<td>Every transaction, in the browser and on the server</td>
-</tr>
-<tr>
-<td>Molecule</td>
-<td>One binary format for the script, the browser and the server, checked to write the same bytes</td>
-</tr>
-</tbody>
-</table>
-</div><p><strong>Not used, and why.</strong></p>
-<ul>
-<li><strong>Fiber</strong>: a channel joins two parties, and a table seats up to six. It could carry deposits and cash outs later; the table itself is already a channel of its own.</li>
-<li><strong>RGB++</strong>: playing with Bitcoin-held assets is possible later; not needed to show the table.</li>
-<li><strong>xUDT tokens</strong>: chips are CKB. A token would add a step and a price without adding anything a player needs.</li>
-<li><strong>Nervos DAO</strong>: does not fit. Money at a table is live and leaves when the player stands up; it cannot also sit in a deposit.</li>
-</ul>
-<h2><a name="p-28299-who-did-this-before-2" class="anchor" href="https://talk.nervos.org#p-28299-who-did-this-before-2" aria-label="Heading link"></a>Who did this before</h2>
-<p>Poker without a dealer is an old problem, and we built on other people’s work.</p>
-<ul>
-<li><strong>Mental poker</strong> starts with Shamir, Rivest and Adleman (MIT, 1979): two players can deal cards fairly with no third party, by cryptography alone. Barnett and Smart (2003) gave the multi-player form with verifiable masking that most later designs use, ours included.</li>
-<li><strong>Paying the winner</strong> is the second half. Kumaresan, Moran and Bentov, <em>How to Use Bitcoin to Play Decentralized Poker</em> (CCS 2015), showed that a player who drops out can be made to pay the others. Bentov, Kumaresan and Miller, <em>Instantaneous Decentralized Poker</em> (2017), moved the hands off chain and kept the chain for disputes. Our table follows that second shape.</li>
-<li><strong>On other chains</strong>: Virtue Poker (Ethereum, from 2015, ConsenSys backed), zkShuffle and zkHoldem (Ethereum, SNARK shuffles), Zypher’s ZK shuffle SDK, and recent Starknet tables that verify every step on chain. Most current work proves each shuffle with a SNARK; we use a classic cut-and-choose proof checked by the players, and keep the chain for disputes only.</li>
-<li><strong>On Nervos</strong>: Poker Pepes, which the V1 post remembers as one of the earliest attempts at poker here. Holdem Bulls V1 (May 2026) was custodial, with a FairnessLock commit and reveal per hand. CKB Arcade (<a href="https://talk.nervos.org/t/ckb-arcade-building-fair-gaming-on-nervos-game-suggestions-needed/9950">t/9950</a>) built commit-reveal games and asked for card games. Cellbet (<a href="https://talk.nervos.org/t/cellbet-web3-betting-on-nervos-ckb-launching-with-crash-built-for-more-games/10164">t/10164</a>) settles bets in escrow cells, starting with Crash. CKB Poker (<a href="https://talk.nervos.org/t/dis-ckb-poker-a-texas-hold-em-game-and-open-source-multiplayer-components-built-on-ckb/11025">t/11025</a>) proposes a 2 to 6 seat Hold’em with the dealing protocol as its first milestone; the questions it lists (private cards, a player who withholds, settlement by the rules) are the ones this post answers with code, and we would be glad to compare notes. As far as we know this is the first non-custodial poker table running on CKB. Corrections are welcome.</li>
-</ul>
-<h2><a name="p-28299-the-table-is-a-cell-3" class="anchor" href="https://talk.nervos.org#p-28299-the-table-is-a-cell-3" aria-label="Heading link"></a>The table is a cell</h2>
-<p>One cell per table. Its type script (<code>table-type</code>, Rust, about 180 KB) holds the rules; its lock (<code>table-lock</code>) opens only when the table’s own type is in the transaction. The cell holds every buy-in, every seat’s reserve, the opener’s base and the rake owed. Nothing else can move it.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/8/84aafe59a7df64e17959d6257a14713fc5433e19.png" data-download-href="https://talk.nervos.org/uploads/default/84aafe59a7df64e17959d6257a14713fc5433e19" title="A table from open to close, and the two ways a stalled table goes on chain"><img src="https://talk.nervos.org/uploads/default/optimized/2X/8/84aafe59a7df64e17959d6257a14713fc5433e19_2_690x388.png" alt="A table from open to close, and the two ways a stalled table goes on chain" data-base62-sha1="iVDnrqongb8HXiGv0d7jw24YN2V" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/8/84aafe59a7df64e17959d6257a14713fc5433e19_2_690x388.png, https://talk.nervos.org/uploads/default/optimized/2X/8/84aafe59a7df64e17959d6257a14713fc5433e19_2_1035x582.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/8/84aafe59a7df64e17959d6257a14713fc5433e19_2_1380x776.png 2x" data-dominant-color="201C21"></a></div><p></p>
-<ul>
-<li><strong>Sitting down</strong> is a transaction the player’s own wallet signs. It writes the seat’s session key and its payout lock into the cell, and the script requires the payout lock to be the lock that paid. So the script never verifies a JoyID, MetaMask or passkey signature itself: it only reads which lock paid. Any CKB wallet works, including EVM wallets through Omnilock.</li>
-<li><strong>Each hand</strong> is played off chain between the seats with their session keys. At the end every seat signs the next state: <code>{table id, nonce, stacks, rake, seats hash}</code>.</li>
-<li><strong>Cash out</strong> is one transaction with the newest state every seat signed. Each stack goes to the lock fixed at sit-down, the opener gets the base back, the rake goes to the platform (and to the room owner, 80/20, inside a room).</li>
-<li><strong>When someone stops answering</strong>, any seat can take the table on chain: a dispute with a signed state (720 blocks to answer with a newer one), or a forced move inside a hand (180 blocks to act, else that seat loses what it put in the pot).</li>
-</ul>
-
-State, transitions and the checks the script makes <a href="https://talk.nervos.org/t/poker-with-no-dealer-and-no-custody-on-ckb-a-case-study/11467/1">(click for more details)</a>
-<h2><a name="p-28299-the-showdown-on-chain-4" class="anchor" href="https://talk.nervos.org#p-28299-the-showdown-on-chain-4" aria-label="Heading link"></a>The showdown on chain</h2>
-<p>This is the part we were least sure CKB-VM could carry.</p>
-<p>Each seat makes a card key per hand. The seats mask and shuffle the deck in turn, each with a proof the others check. The hand starts only when every seat has signed the deck commitment. A card opens only when every seat dealt in gives its decryption share of it, with a Chaum-Pedersen proof on ristretto255.</p>
-<p>If a hand goes on chain, the script replays the signed actions under the betting rules, checks each share against the committed deck and the seat’s key, opens the cards, ranks the hands and pays the pot with side pots and rake. A seat that withholds a share loses what it put in the pot; a seat that folds and withholds pays a penalty.</p>
-<p>The cell stores only the hash of the hand’s state. The full state travels in the witness of the transaction that set it, so anyone can read it from the chain and continue, and no step replays the whole hand.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/1/1a7e1332c543d3e1e4f0a970771ec701bc0edd8b.png" data-download-href="https://talk.nervos.org/uploads/default/1a7e1332c543d3e1e4f0a970771ec701bc0edd8b" title="Cycles per transaction for each step, all under the 70 M limit"><img src="https://talk.nervos.org/uploads/default/optimized/2X/1/1a7e1332c543d3e1e4f0a970771ec701bc0edd8b_2_690x388.png" alt="Cycles per transaction for each step, all under the 70 M limit" data-base62-sha1="3MmwMakELKmuriivN8U3Fz3eIbh" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/1/1a7e1332c543d3e1e4f0a970771ec701bc0edd8b_2_690x388.png, https://talk.nervos.org/uploads/default/optimized/2X/1/1a7e1332c543d3e1e4f0a970771ec701bc0edd8b_2_1035x582.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/1/1a7e1332c543d3e1e4f0a970771ec701bc0edd8b_2_1380x776.png 2x" data-dominant-color="211D22"></a></div><p></p>
-
-Measured cycles (dev chain and testnet, committed by real nodes) <a href="https://talk.nervos.org/t/poker-with-no-dealer-and-no-custody-on-ckb-a-case-study/11467/1">(click for more details)</a>
-<h2><a name="p-28299-how-it-was-tested-5" class="anchor" href="https://talk.nervos.org#p-28299-how-it-was-tested-5" aria-label="Heading link"></a>How it was tested</h2>
-<ul>
-<li>58 contract tests with ckb-testtool, each refusal next to the honest transaction it differs from.</li>
-<li>Mutants of every check: each one breaks at least one test.</li>
-<li>A mutation pass over real transactions (about 9,900 mutated transactions from nine honest seeds) before the first testnet deploy. Nothing moved value.</li>
-<li>Every step run against a real node, on a local dev chain and on the public testnet, with controls that must fail: a forfeit one block early refused by the node, a stale dispute closed without a watchtower paying the old stacks.</li>
-<li>In a browser at phone width: two to six players sitting down with their own wallets, playing hands by clicking, cashing out, and the wallets paid exactly the last signed state.</li>
-</ul>
-<p>The design went through an adversarial review before any code was written, and its findings changed the design. None of this is an outside audit.</p>
-<h2><a name="p-28299-around-the-table-6" class="anchor" href="https://talk.nervos.org#p-28299-around-the-table-6" aria-label="Heading link"></a>Around the table</h2>
-<p><strong>Rooms are Spore NFTs.</strong> A room is a Spore in our cluster plus a settings cell (rake, open or invite only, name) that only the Spore’s holder can change. Tables in a room pay its owner 80% of the rake. The room moves like any NFT, in any wallet that shows Spores. The card is DOB/1: the SVG is written once in the cluster (3,229 CKB, paid once), and each room’s Spore holds 8 bytes of DNA, so a room costs 217 CKB of cells instead of about 2,250 with the picture inside. The official decoders draw it, and the testnet explorer shows it.</p>
-<p><strong>The app is one CKBFS cell.</strong> The whole web app (106 files, 2.29 MB packed) is published as one CKBFS v3 file: 215 CKB locked once, 10 transactions, appends that do not grow the cell. <code>holdembulls.cell</code> on testnet points at it through its <code>dweb.ckbfs</code> record. A small local loader reads the name, fetches the file, checks every file against a manifest and serves it.</p>
-<p><strong>No server of ours is needed to play.</strong> The app reads tables and rooms straight from the chain when our server does not answer. The game server that passes the hand messages is a standalone process anyone can run, and the app fails over between a list of them. A seat brings its newest signed state when it joins, so a new server resumes the game, and a seat refuses to play below the newest result it holds. The watchtower that answers a stale dispute is a script anyone can run with their own wallet. It trusts no server: a state counts only if every seat of the live table signed it. The browser also keeps the newest result itself and can post it during a dispute.</p>
-
-End to end with our server blocked (testnet) <a href="https://talk.nervos.org/t/poker-with-no-dealer-and-no-custody-on-ckb-a-case-study/11467/1">(click for more details)</a>
-<p><strong>Weekly prizes.</strong> 10% of the week’s rake goes back to the players who paid it, capped at 25% of the pool per account, or by raffle seeded by the hash of the first block an hour after the week ends. Playing against yourself to farm it loses money by construction.</p>
-<p><strong>Names.</strong> A seat shows its owner’s primary <code>.cell</code> name, and a room can be given to a <code>.cell</code> name.</p>
-<h2><a name="p-28299-speed-on-a-phone-7" class="anchor" href="https://talk.nervos.org#p-28299-speed-on-a-phone-7" aria-label="Heading link"></a>Speed, on a phone</h2>
-<p>Measured on 2026-12-14 on an Android phone over mobile data, Chrome:</p>
-<ul>
-<li>a seat’s own work per hand (its shuffle and checking the others’): 3.6 s at a table of 2, 8.6 s at a table of 6, done while the previous hand plays, so a new hand reaches its first button in 0.3 s;</li>
-<li>a button press to the screen answering: 0.1 to 0.2 s;</li>
-<li>first visit to the site: 1.6 to 2.2 s; the stakes lobby: 1.7 s.</li>
-</ul>
-<h2><a name="p-28299-what-is-still-ours-to-trust-8" class="anchor" href="https://talk.nervos.org#p-28299-what-is-still-ours-to-trust-8" aria-label="Heading link"></a>What is still ours to trust</h2>
-<ul>
-<li><strong>Testnet only.</strong> No mainnet deployment, no outside audit.</li>
-<li><strong>The app’s code comes from our site</strong>, and the repository is not public yet, so players trust that build. Whatever happens at a table, the money can only go to the payout lock fixed in the cell at sit-down.</li>
-<li><strong>The house signs room sales and pays the prizes</strong> from its wallet. Prizes in a contract are a possible next step.</li>
-<li><strong>Someone must run a game server.</strong> Today the list holds ours.</li>
-<li><strong>Phones pay for the shuffle proof.</strong> A 64-round cut-and-choose proof costs about 1.4 s per seat to check. A shorter proof (Bayer-Groth style) would help.</li>
-<li><strong>One transition per block per table.</strong> Fine for disputes, which are rare; it is why hands stay off chain.</li>
-</ul>
-<h2><a name="p-28299-questions-9" class="anchor" href="https://talk.nervos.org#p-28299-questions-9" aria-label="Heading link"></a>Questions</h2>
-<ol>
-<li>Has anyone measured a shorter shuffle argument (Bayer-Groth or similar) in CKB-VM, or in the browser on a phone?</li>
-<li>Would anyone run a game server or a watchtower, so the list is not only ours?</li>
-<li>Is there interest in reviewing <code>table-type</code>?</li>
-</ol>
-<p>Corrections are welcome, on any of the history above too.</p>
-<p><strong>References</strong></p>
-<ul>
-<li>A. Shamir, R. Rivest, L. Adleman, <em>Mental Poker</em>, MIT/LCS/TM-125, 1979.</li>
-<li>A. Barnett, N. Smart, <em>Mental Poker Revisited</em>, Cryptography and Coding, 2003.</li>
-<li>R. Kumaresan, T. Moran, I. Bentov, <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2017/03/poker.pdf" rel="noopener nofollow ugc"><em>How to Use Bitcoin to Play Decentralized Poker</em></a>, ACM CCS 2015.</li>
-<li>I. Bentov, R. Kumaresan, A. Miller, <a href="https://arxiv.org/abs/1701.06726" rel="noopener nofollow ugc"><em>Instantaneous Decentralized Poker</em></a>, 2017.</li>
-<li><a href="https://hackmd.io/@ZDZ-B3ktQlOiBE4iqOXVlg/BJA7Zoqns" rel="noopener nofollow ugc">zkShuffle: Mental Poker on SNARK for Ethereum</a>; <a href="https://virtue.poker/public/whitepaper.pdf" rel="noopener nofollow ugc">Virtue Poker whitepaper</a>.</li>
-<li><a href="https://talk.nervos.org/t/bringing-poker-back-to-nervos-introducing-holdem-bulls-v1/10310">Holdem Bulls V1, t/10310</a>; <a href="https://talk.nervos.org/t/ckb-arcade-building-fair-gaming-on-nervos-game-suggestions-needed/9950">CKB Arcade, t/9950</a>; <a href="https://talk.nervos.org/t/cellbet-web3-betting-on-nervos-ckb-launching-with-crash-built-for-more-games/10164">Cellbet, t/10164</a>; <a href="https://talk.nervos.org/t/dis-ckb-poker-a-texas-hold-em-game-and-open-source-multiplayer-components-built-on-ckb/11025">CKB Poker, t/11025</a>.</li>
-</ul>
-
-Testnet deployment <a href="https://talk.nervos.org/t/poker-with-no-dealer-and-no-custody-on-ckb-a-case-study/11467/1">(click for more details)</a>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/poker-with-no-dealer-and-no-custody-on-ckb-a-case-study/11467">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/poker-with-no-dealer-and-no-custody-on-ckb-a-case-study/11467</link>
-          <pubDate>Mon, 14 Dec 2026 15:18:46 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11467</guid>
-          <source url="https://talk.nervos.org/t/poker-with-no-dealer-and-no-custody-on-ckb-a-case-study/11467.rss">Poker with no dealer and no custody on CKB: a case study</source>
         </item>
   </channel>
 </rss>
