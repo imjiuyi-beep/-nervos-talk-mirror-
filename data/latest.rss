@@ -5,8 +5,139 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Wed, 23 Dec 2026 03:02:30 +0000</lastBuildDate>
+      <lastBuildDate>Wed, 23 Dec 2026 14:14:25 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Fiber_dart: a Dart/Flutter SDK for embedding a Fiber node in mobile apps</title>
+          <dc:creator><![CDATA[bolaji1729]]></dc:creator>
+          <category>Infrastructure</category>
+          <description><![CDATA[
+            <h1><a name="p-28617-introducing-fiber_dart-embed-a-fiber-node-in-your-flutter-app-1" class="anchor" href="https://talk.nervos.org#p-28617-introducing-fiber_dart-embed-a-fiber-node-in-your-flutter-app-1" aria-label="Heading link"></a>Introducing fiber_dart: embed a Fiber node in your Flutter app</h1>
+<p>I’m building an open-source Dart/Flutter SDK for Fiber, so mobile developers can run and control a node inside their app without writing JNI or C. A proof of concept now runs on Android, and I’d like your input before going further.</p>
+<p><strong>Repo:</strong>  <a href="https://github.com/Abdulrasheed1729/fiber_dart" class="inline-onebox" rel="noopener nofollow ugc">GitHub - Abdulrasheed1729/fiber_dart: Dart SDK for the Nervos CKB Fiber Network · GitHub</a></p>
+<p><strong>CKBuilder review issue</strong>:<a href="https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/60" class="inline-onebox" rel="noopener nofollow ugc">fiber_dart: a Dart/Flutter SDK for embedding a Fiber node in mobile apps · Issue #60 · Nervos-Community-Catalyst/CKBuilder-projects · GitHub</a></p>
+<p><strong>Demo: Included in the review link</strong></p>
+<h2><a name="p-28617-the-problem-2" class="anchor" href="https://talk.nervos.org#p-28617-the-problem-2" aria-label="Heading link"></a>The problem</h2>
+<p>Fiber has Rust and web tooling, but nothing for a Flutter team. The embeddable route today is the community <code>fiber-ffi</code> C ABI, and using it safely means handling string ownership, thread-local errors, callbacks on library-owned threads, 128-bit amounts, versioned option structs and the one-node-per-process rule. Every team would be solving that alone.</p>
+<h2><a name="p-28617-what-works-now-android-3" class="anchor" href="https://talk.nervos.org#p-28617-what-works-now-android-3" aria-label="Heading link"></a>What works now (Android)</h2>
+<ul>
+<li>Native library bundled by a Dart build hook: one dependency, no Gradle or <code>jniLibs</code> work</li>
+<li>From Dart: start a node, read node info, list peers, stop, start again</li>
+<li>Native failures become typed Dart exceptions with the library’s own message</li>
+<li>A Flutter example app that exercises all of it</li>
+</ul>
+<p>Tested on: x86_64 emulator.</p>
+<h2><a name="p-28617-one-thing-i-found-along-the-way-4" class="anchor" href="https://talk.nervos.org#p-28617-one-thing-i-found-along-the-way-4" aria-label="Heading link"></a>One thing I found along the way</h2>
+<p>Starting, stopping and starting a node again in the same process failed with <code>Context already initialized</code>. Fiber core keeps the contracts context in a process-wide <code>OnceCell</code> and <code>fiber-ffi</code> re-initialised it on every start. I have a small fix (skip the init when the context already exists on a same-chain restart) and reported it here: <a href="https://github.com/joii2020/fiber-ffi/issues/1" class="inline-onebox" rel="noopener nofollow ugc">Restarting a node in the same process fails: "failed to init contracts context: Context already initialised" · Issue #1 · joii2020/fiber-ffi · GitHub</a>. If anyone else is embedding <code>fiber-ffi</code>, you’ve probably seen this.</p>
+<h2><a name="p-28617-where-its-limited-5" class="anchor" href="https://talk.nervos.org#p-28617-where-its-limited-5" aria-label="Heading link"></a>Where it’s limited</h2>
+<ul>
+<li>Android only for now. iOS and desktop are planned, but I don’t have a Mac yet.</li>
+<li>Built on an exploratory community FFI layer pinned to <code>fnn</code> v0.9.0-rc2.</li>
+<li>No event stream yet, and channels, invoices and payments aren’t wrapped.</li>
+<li>Blocking calls still run on the calling isolate. A worker isolate is next.</li>
+</ul>
+<h2><a name="p-28617-next-6" class="anchor" href="https://talk.nervos.org#p-28617-next-6" aria-label="Heading link"></a>Next</h2>
+<ol>
+<li>Worker isolate and a typed async API</li>
+<li>Safe event bridge and event stream</li>
+<li>Channels, invoices and payments on testnet</li>
+<li>Docs, CI-built artifacts, pub.dev release</li>
+<li>iOS, desktop, CLI and server</li>
+</ol>
+<h2><a name="p-28617-what-id-like-to-know-7" class="anchor" href="https://talk.nervos.org#p-28617-what-id-like-to-know-7" aria-label="Heading link"></a>What I’d like to know</h2>
+<ol>
+<li>Are you building (or planning) a Flutter app on Fiber? What would you need from an SDK first?</li>
+<li>After Android, which platform matters most: iOS, desktop, or server/CLI?</li>
+<li>For events, would you rather have a callback-based stream or a poll-style API from the library?</li>
+<li>Is there existing Fiber work in Dart I should align with instead of duplicating?</li>
+</ol>
+<p>I’ll post progress in this thread at each milestone. Issues and PRs are welcome.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/fiber-dart-a-dart-flutter-sdk-for-embedding-a-fiber-node-in-mobile-apps/11556">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/fiber-dart-a-dart-flutter-sdk-for-embedding-a-fiber-node-in-mobile-apps/11556</link>
+          <pubDate>Wed, 23 Dec 2026 14:14:25 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11556</guid>
+          <source url="https://talk.nervos.org/t/fiber-dart-a-dart-flutter-sdk-for-embedding-a-fiber-node-in-mobile-apps/11556.rss">Fiber_dart: a Dart/Flutter SDK for embedding a Fiber node in mobile apps</source>
+        </item>
+        <item>
+          <title>Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</title>
+          <dc:creator><![CDATA[Birdmannn]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>Hello everyone. I’m building <strong>Pilot</strong>, a passkey wallet and signing session for CKB applications. Freight on Nervos (FON) is a substantial integration in this repository, so I would like feedback on both the user experience and the permission model.</p>
+<p>FON It is a SocialFi application built around posts called freights. A freight can be a task, gift, raffle, or ordinary post. Its on-chain flow includes publishing a freight, updating its status, buying raffle tickets, approving a campaign, depositing support, tipping a creator, claiming a gift, and distributing rewards.</p>
+<p>Without Pilot, each of these actions requires a separate wallet interaction. With Pilot, a user connects the hosted Pilot wallet, selects the actions they want to automate, reviews the spending budget, and approves one general signing account. Freight then prepares the exact transaction for each action. Pilot checks it against the selected transaction templates, adds the wallet-managed authority and account change, and has the paymaster contribute the eligible network fee.</p>
+<p>The user still controls the important boundaries:</p>
+<ul>
+<li>Pilot requires explicit selection of the app’s permissions.</li>
+<li>The approved account has a cumulative CKB spending allowance and a sequence.</li>
+<li>A template cannot be silently changed after approval.</li>
+<li>The owner can review receipts, stop the session, replace the grant, or recover the account.</li>
+<li>The freight contract still validates every transaction.</li>
+</ul>
+<p>The app uses <code>PilotWalletProvider.connect({ accountMode: "general" })</code> with a policy builder. The builder receives the selected public account, verifies the owner/session relationship, resolves supported recipient scripts, and returns templates for the Freight operations. The catalog currently covers campaign publication, status changes, raffle ticket purchases, approvals, gift claims, support deposits, creator tips, reward delivery, withdrawals, and recurring-raffle actions.</p>
+<p>The integration also uses Pilot for off-chain actions. Its backend issues a purpose-specific challenge; the Pilot wallet signs the selected scope; and the backend verifies the owner, Pilot account, app origin, policy state, nonce, and expiry before atomically consuming the challenge. This is used for profile and Google-link flows as well as application messages. These proofs do not authorize CKB transactions.</p>
+<p>Freight keeps the spending identity and the profile identity separate. The Pilot account signs the CKB transaction, while the passkey owner remains the stable profile identity. When it creates a freight, the backend checks the committed transaction, confirms that the Pilot owner matches the profile, and verifies that the campaign output belongs to the Pilot account.</p>
+<p>The integration is designed around durable submission. Before asking Pilot to sign or broadcast, the app stores the prepared transaction bytes, effect hash, and request ID. If the response is lost, it retries the same bytes and request ID instead of constructing a second payment. <code>FreightPilotSigner</code> also reconciles Pilot’s wallet receipts before starting another automatic action.</p>
+<h3><a name="p-28608-why-the-paymaster-1" class="anchor" href="https://talk.nervos.org#p-28608-why-the-paymaster-1" aria-label="Heading link"></a>Why the paymaster?</h3>
+<p>New CKB applications often need people to try them before they have an established user base. On mainnet, asking every tester to acquire CKB just to pay a small network fee adds friction to the first experience. A developer may also want to sponsor fees as a simple promotion: “try this feature, and the app covers the transaction cost”, or “for this period of promotion period, transaction fees are covered”, per app, so the developer’s funds doesn’t go into sponsoring an app’s users he or she never intended to.</p>
+<p>Pilot’s paymaster is designed for that use case. It lets an app or sponsor subsidize eligible CKB transaction fees from a controlled pool, so testers can focus on the application flow. The sponsor pays the network fee; the user still provides the app’s storage capacity, transferred assets, and any application payment. This turns a promotion budget into bounded, auditable fee assistance instead of asking the app to custody the user’s funds.</p>
+<p>Today, the paymaster can:</p>
+<ul>
+<li>
+<p>quote a specific transaction and add one pool input/change pair;</p>
+</li>
+<li>
+<p>verify that the user’s original effects and witnesses are unchanged;</p>
+</li>
+<li>
+<p>cap the fee per transaction and enforce global and per-owner daily subsidy limits;</p>
+</li>
+<li>
+<p>restrict requests by configured app origins and approved code hashes;</p>
+</li>
+<li>
+<p>lease pool cells, co-sign only after a successful dry-run, persist exact bytes, and retry an uncertain submission;</p>
+</li>
+<li>
+<p>reject expired or conflicting quotes without silently charging the user.</p>
+</li>
+</ul>
+<p>The sponsored contract variants are built, tested, and deployed on CKB public testnet. The service and demo still require operator configuration, and mainnet activation has not happened. Current sponsorship does not cover arbitrary transaction shapes, transferred assets, occupied capacity, automatic refunds, or pool management/consolidation. There is no silent user-paid fallback when the sponsor is unavailable.</p>
+<p>The next stage is app-specific sponsorship. Planned Pilot work would let a verified developer define a project and manifest, let a sponsor fund a campaign for that project, set action and fee limits, and see reserved, confirmed, and remaining subsidy. Quotes would bind the verified app, wallet/session authority, selected action, network, campaign, and exact transaction effects. Campaign funds would have to remain isolated from the shared pool, with atomic reservations, safe retries, pause/revocation, and recovery of unreserved funds. These are planned features, not current paymaster guarantees.</p>
+<p>Pilot and Freight are still testnet software. The general account lock enforces authority continuity, sequence, cumulative net CKB allowance, owner recovery, and pool-only network fees. The transaction templates are wallet-enforced; they do not make arbitrary contract methods safe, and they do not measure token or NFT value. Browser session keys are kept on the Pilot wallet origin, but this is not being presented as a production key vault.</p>
+<p>I would like feedback from CKB developers and app builders:</p>
+<ol>
+<li>
+<p>Is a general signing account with explicit whole-transaction templates a useful integration boundary for CKB apps?</p>
+</li>
+<li>
+<p>What should users see when an app asks to add or replace a template after the first approval?</p>
+</li>
+<li>
+<p>Which recovery and sponsorship guarantees would make this practical for a real CKB application?</p>
+</li>
+</ol>
+<p>Repository: <a href="https://github.com/Birdmannn/owl" rel="noopener nofollow ugc">Owl Pilot and Paymaster</a></p>
+<p>FreightOnNervos: <a href="https://github.com/Birdmannn/freightonnervos" rel="noopener nofollow ugc">FreightOnNervos Repository</a></p>
+<p>Hosted Pilot wallet: <a href="https://owl-pilot.vercel.app" rel="noopener nofollow ugc">Pilot</a> (Actually nothing spectacular to see here, as pilot is design to work inline with integrating apps)</p>
+<p>FreightOnNervos demo: <a href="https://freight43.vercel.app" rel="noopener nofollow ugc">Freight43 (FreightOnNervos Hosted Demo)</a></p>
+<p>The technical follow-up which would be done in the next post will describe the template matching and server-side verification in more detail.</p>
+            <p><small>2 posts - 2 participants</small></p>
+            <p><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554</link>
+          <pubDate>Wed, 23 Dec 2026 12:12:20 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11554</guid>
+          <source url="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554.rss">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</source>
+        </item>
         <item>
           <title>Spark Program | PDS-Anchor: CKB-Anchored State Checkpoints for did:ckb ATProto Migration</title>
           <dc:creator><![CDATA[nghiadang391]]></dc:creator>
@@ -167,7 +298,7 @@
 <p>Why CKB specifically? CKB’s Cell model and RISC-V VM make post-quantum cryptography and custom verification possible without waiting on hard forks, which is something most other chains cannot easily match right now. If it got real traction, it could also move the needle for the ecosystem itself in three ways: pulling real USDC and USDT liquidity onto CKB without asking users to bridge manually, letting holders lock shielded CKB long-term (similar to how Zcash locks a large share of its supply in shielded pools), and using CKB as collateral or slashing bonds for the cross-chain solvers handling dollar inflows and outflows.</p>
 <p>I know this is a big scope and there are real technical and compliance challenges involved, especially around cross-chain stablecoin routing and post-quantum ZK performance on CKB.</p>
 <p>What do you all think? Would everyday stablecoin users and holders outside CKB actually use something like this, what are the biggest weak points or blockers you see, and do you think this is a direction worth exploring further?</p>
-            <p><small>6 posts - 4 participants</small></p>
+            <p><small>7 posts - 4 participants</small></p>
             <p><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542</link>
@@ -190,7 +321,7 @@
 <p>4.ckb一直认为是构建门槛太高了，所以现在门槛低了吗？，一直认为是在ckb上面开发不易于理解，所以现在易于开发了吗？</p>
 <p>发起头脑风暴吧，有奖征集！，把ckb的观点输送在里面，并且引起话题讨论</p>
 <p>ckb缺少开发者也缺少玩家，根本重要点的是如何推动良性循环的开始！一起想想！</p>
-            <p><small>3 posts - 1 participant</small></p>
+            <p><small>4 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/ckb/11540">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/ckb/11540</link>
@@ -707,7 +838,7 @@ Circom circuit -&gt; snarkjs proof &lt;- TS SDK (fetch path) -&gt; CCC -&gt; CKB
 <p>I’d genuinely like to hear what the team, developers and other community members think about this.</p>
 <p>If we believe in decentralization, why not give the community a greater role in promoting the network?</p>
 <p>CKB WATCH — Transparency, Performance &amp; Accountability</p>
-            <p><small>12 posts - 7 participants</small></p>
+            <p><small>13 posts - 7 participants</small></p>
             <p><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528</link>
@@ -2866,105 +2997,6 @@ Expected output: <code>PASS [402 challenge] -&gt; PASS [Fiber HTLC settle, preim
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11470</guid>
           <source url="https://talk.nervos.org/t/try-oppalix-swap-ckb-and-cwbtc-on-fiber-testnet/11470.rss">Try Oppalix: swap CKB and cWBTC on Fiber (Testnet)</source>
-        </item>
-        <item>
-          <title>FiberCircle PoC — Five wallets, five rounds and 20 Fiber payments on CKB Testnet</title>
-          <dc:creator><![CDATA[Dat_Nguyen_Tu]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>Hi CKB community,</p>
-<p>What happens if someone receives the first payout in a savings circle and then stops contributing? And what if they actually paid, but the recipient went offline before confirming it?</p>
-<p>I’m building <strong>FiberCircle</strong> in CellRoute to explore both questions. The first is about collateral. The second is about what a CKB contract can safely conclude from a payment made over Fiber. I’d like the community’s help reviewing where to draw that line.</p>
-<p><strong><a href="https://cellroute.vercel.app/fibercircle/sample" rel="noopener nofollow ugc">Explore the sample circle</a> · <a href="https://github.com/ntudatit/cell-route/blob/main/README-FiberCircle-Technical.md" rel="noopener nofollow ugc">Read the technical overview</a></strong></p>
-<h2><a name="p-28301-how-a-savings-circle-works-1" class="anchor" href="https://talk.nervos.org#p-28301-how-a-savings-circle-works-1" aria-label="Heading link"></a>How a savings circle works</h2>
-<p>In Vietnam, we call this arrangement <em>hụi</em>. It’s a form of rotating savings and credit association (ROSCA). Imagine five people who agree to contribute 1 CKB each time someone else takes a turn.</p>
-<p>In the first round, four members send 1 CKB each to the first recipient. That person receives 4 CKB today and still owes four future contributions. In the next round, a different member receives the payout. After five successful rounds, everyone has sent 4 CKB and received 4 CKB before fees.</p>
-<p>The benefit is timing. An early recipient can cover an expense sooner, while later recipients rely on the group to keep contributing. That makes the rules for missed payments especially important.</p>
-<h2><a name="p-28301-what-the-poc-demonstrated-2" class="anchor" href="https://talk.nervos.org#p-28301-what-the-poc-demonstrated-2" aria-label="Heading link"></a>What the PoC demonstrated</h2>
-<p>We ran two separate experiments on CKB Pudge Testnet.</p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Experiment</th>
-<th>Result</th>
-<th>What remains unproven</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/ntudatit/cell-route/blob/main/portal/fibercircle/deployments/browser-cycle.json" rel="noopener nofollow ugc">Five-round browser trial</a></td>
-<td>Five Chrome profiles ran Fiber WASM nodes through Bracer. All 20 unique payments showed <code>Success</code> at the sender and <code>Paid</code> at the recipient.</td>
-<td>The trial used a local Coordinator, shortened rounds and no contract collateral.</td>
-</tr>
-<tr>
-<td><a href="https://github.com/ntudatit/cell-route/blob/main/portal/fibercircle/deployments/round-1.json" rel="noopener nofollow ugc">Collateral-backed first round</a></td>
-<td>The record contains 10 CKB L1 transactions and four Fiber contributions for one funded round.</td>
-<td>We still need to complete all five rounds and return collateral through the hosted Portal.</td>
-</tr>
-</tbody>
-</table>
-</div><p>The browser trial moved <strong>20 Testnet CKB</strong>. Routing cost 0.02 CKB, and distributing funds and opening channels cost another 0.0002032 CKB. All five balances reconcile in the receipt.</p>
-<p>The bigger usability issue was liquidity. <strong>We funded a 500 CKB channel for each wallet to make 1 CKB contributions.</strong> That was the configuration we tested. The 2,500 CKB allocated to channels was separate from fees and circle collateral. The channels remained open after the trial, so we still need to demonstrate recovery of that capital.</p>
-<h2><a name="p-28301-where-ckb-and-fiber-meet-3" class="anchor" href="https://talk.nervos.org#p-28301-where-ckb-and-fiber-meet-3" aria-label="Heading link"></a>Where CKB and Fiber meet</h2>
-<ul>
-<li><strong>Fiber</strong> carries contributions directly from members to the recipient. The recipient issues one hold invoice per contributor. Once all contributions are held, the recipient can settle them.</li>
-<li><strong>CKB L1</strong> records the collateral-backed circle’s state. The Rust script checks state transitions, deposits and the organiser’s bond. The intent is to cover future obligations when a member receives an early payout.</li>
-<li><strong>The Coordinator</strong> manages applications, signed requests for a payout, the draw, deadlines and payment reports. Its database tracks the group’s progress.</li>
-</ul>
-<p>The most important gap is payment evidence. The Coordinator can check that an invoice has the expected amount, recipient and payment hash. It currently relies on the recipient to report whether the payment was held or settled.</p>
-<p>Consider a recipient who settles three payments and loses connectivity before the fourth. Cancelling the remaining invoice would still leave three members who already paid. <strong>What evidence should be required before the group can retry, close the round or apply a penalty?</strong> This is the failure case I most want reviewers to challenge.</p>
-<h2><a name="p-28301-what-you-can-try-today-4" class="anchor" href="https://talk.nervos.org#p-28301-what-you-can-try-today-4" aria-label="Heading link"></a>What you can try today</h2>
-<p>Open the <a href="https://cellroute.vercel.app/fibercircle/circles" rel="noopener nofollow ugc">public Testnet directory</a> to compare the terms of 5-, 8- and 10-member circles. The sample linked above uses simulated data and lets you explore the UI without funding a channel.</p>
-<p><strong>Please use Testnet only.</strong> For this review, browsing the sample and the receipts is enough. The hosted signing flow is still limited to the first round and currently requires the organiser and recipient to be the same wallet when opening it. Larger groups also exceed the invoice verifier’s current concurrency limit.</p>
-<p>Developers can check the five-round receipt offline from the <a href="https://github.com/ntudatit/cell-route" rel="noopener nofollow ugc">repository</a> root with Node.js 24. No wallet or signing is required.</p>
-<pre data-code-wrap="sh"><code class="lang-sh">node portal/fibercircle/verify-browser-cycle.mjs
-</code></pre>
-<p>The verifier checks the recorded payment hashes, amounts, fees and balances. It cannot establish independent proof of a live payment from a static receipt.</p>
-<h2><a name="p-28301-proposed-milestones-5" class="anchor" href="https://talk.nervos.org#p-28301-proposed-milestones-5" aria-label="Heading link"></a>Proposed milestones</h2>
-<ol>
-<li><strong>Complete a hosted Fiber-only cycle.</strong> Five people should be able to finish five rounds through the Portal. Test retries after failures, duplicate prevention, JoyID on physical phones and invoice batches for groups of 5, 8, 10 and 20.</li>
-<li><strong>Complete a collateral-backed cycle.</strong> Use different wallets for the organiser and first recipient. Publish a redacted record of all 20 payments, the corresponding L1 transactions and each member’s final collateral balance. Include a partial-settlement drill.</li>
-<li><strong>Run a controlled Testnet pilot.</strong> Invite ten independent participants across two groups. Aim for at least eight to complete setup unaided. Report setup time, liquidity requirements, failed attempts and recovery after device loss, including missed targets.</li>
-</ol>
-<p>The <a href="https://github.com/ntudatit/cell-route/blob/main/README-FiberCircle.md" rel="noopener nofollow ugc">three-month development plan</a> estimates USD 500 per milestone, or USD 1,500 in total, excluding participant deposits and a professional audit. This post is for technical feedback on the PoC. Mainnet remains out of scope pending independent security review and demonstrated fund recovery.</p>
-<h2><a name="p-28301-where-id-value-your-feedback-6" class="anchor" href="https://talk.nervos.org#p-28301-where-id-value-your-feedback-6" aria-label="Heading link"></a>Where I’d value your feedback</h2>
-<ul>
-<li><strong>CKB script developers</strong> — If the sender reports success and the recipient disappears, what evidence could a member reasonably present during a challenge? What should remain subject to manual review?</li>
-<li><strong>Fiber node operators</strong> — How would you test whether existing channels have enough inbound liquidity for the full payout without asking every member to open a dedicated channel?</li>
-<li><strong>Savings-circle organisers and wallet users</strong> — Before accepting a place, which numbers would you want to see first? Would a full deposit against future contributions still make an early payout useful to you?</li>
-</ul>
-<p>If you have a failure scenario in mind, please share which round it happens in, what each wallet sees and what you think the circle should do next. That would give us a concrete test case for the next iteration.</p>
-<p>Thanks for taking a look and helping shape FiberCircle.</p>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/fibercircle-poc-five-wallets-five-rounds-and-20-fiber-payments-on-ckb-testnet/11469">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/fibercircle-poc-five-wallets-five-rounds-and-20-fiber-payments-on-ckb-testnet/11469</link>
-          <pubDate>Mon, 14 Dec 2026 16:47:10 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11469</guid>
-          <source url="https://talk.nervos.org/t/fibercircle-poc-five-wallets-five-rounds-and-20-fiber-payments-on-ckb-testnet/11469.rss">FiberCircle PoC — Five wallets, five rounds and 20 Fiber payments on CKB Testnet</source>
-        </item>
-        <item>
-          <title>Can&#39;t include link in post</title>
-          <dc:creator><![CDATA[vera]]></dc:creator>
-          <category>User Support</category>
-          <description><![CDATA[
-            <p>Hello <a class="mention" href="https://talk.nervos.org/u/zz_tovarishch">@zz_tovarishch</a></p>
-<p>I want to post but I’m unable to add links to my post.</p>
-<p>How can I fix this?</p>
-            <p><small>5 posts - 2 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/cant-include-link-in-post/11468">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/cant-include-link-in-post/11468</link>
-          <pubDate>Mon, 14 Dec 2026 16:08:32 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11468</guid>
-          <source url="https://talk.nervos.org/t/cant-include-link-in-post/11468.rss">Can&#39;t include link in post</source>
         </item>
   </channel>
 </rss>
