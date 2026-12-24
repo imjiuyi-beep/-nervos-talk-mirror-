@@ -1,0 +1,19 @@
+Documentation Index
+
+Fetch the complete documentation index at: /llms.txt
+
+Use this file to discover all available pages before exploring further.
+
+Skip to main content
+Utexo Protocol Docs home page
+Utexo Protocol Docs
+Search...
+Ctrl K
+Ask Assistant
+Ctrl+I
+404
+Page Not Found
+We couldn't find the page. Maybe you were looking for one of these pages below?
+Getting Started with RGB
+Utexo Overview
+Getting Started
