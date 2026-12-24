@@ -1,0 +1,75 @@
+<html><head><meta name="color-scheme" content="light dark"></head><body><pre style="word-wrap: break-word; white-space: pre-wrap;"># Utexo Protocol Docs
+
+- [Utexo Overview](https://docs.utexo.com/what-utexo-is.md)
+- [The Problem](https://docs.utexo.com/getting-started/the-problem.md): Why existing stablecoin payment infrastructure fails for business settlement, and what properties Bitcoin uniquely provides to solve it.
+- [Architecture](https://docs.utexo.com/getting-started/architecture.md): How Bitcoin, RGB, the Utexo execution layer, the Mint, and Swap fit together as a unified stablecoin settlement stack, and where the Lightning Network fits.
+- [Quickstart Overview](https://docs.utexo.com/getting-started/quickstart/overview.md): Choose an RGB engine for React Native or Web, use the shared facade, or integrate through WDK on Node.js.
+- [Node.js Quickstart](https://docs.utexo.com/getting-started/quickstart/node-js.md): Use @utexo/wdk-wallet-rgb to prepare an on-chain BFA transfer on public Bitcoin signet.
+- [React Native Quickstart](https://docs.utexo.com/getting-started/quickstart/react-native.md): Create an on-chain mobile wallet with the RGB SDK facade and the RgbLibRn engine.
+- [Web Quickstart](https://docs.utexo.com/getting-started/quickstart/web.md): Create a browser wallet with the RGB SDK facade and RgbLibWeb, then transfer an on-chain BFA asset.
+- [Getting Started with RGB](https://docs.utexo.com/getting-started/rgb-concepts.md): The RGB concepts a new integrator needs before moving USDT on Bitcoin: client-side validation, colored UTXOs, invoices, consignments, and transport.
+- [Glossary](https://docs.utexo.com/getting-started/glossary.md): Key terms used throughout the Utexo documentation.
+- [USDT on Bitcoin](https://docs.utexo.com/usdt-on-bitcoin/overview.md): The asset ID, contract file, and contract addresses of USDT on Bitcoin mainnet.
+- [RGB Reference](https://docs.utexo.com/usdt-on-bitcoin/rgb-reference.md): The RGB schema and genesis of USDT on Bitcoin, for teams that integrate the RGB protocol directly.
+- [Product Suite](https://docs.utexo.com/getting-started/product-suite.md): The Utexo product suite is a composable set of stablecoin-native primitives for execution, settlement, liquidity access, and asset movement on Bitcoin.
+- [Utexo SDK](https://docs.utexo.com/product-suite/sdk.md): A shared on-chain wallet facade for React Native and Web, plus WDK integration for Node.js and Bare.
+- [RGB SDK Facade](https://docs.utexo.com/sdk/rgb-sdk.md): Use UTEXOWallet from @utexo/rgb-sdk with the React Native or browser RGB engine.
+- [React Native SDK Reference](https://docs.utexo.com/sdk/react-native-sdk.md): Use the RgbLibRn engine with the shared RGB SDK facade for on-chain wallets on iOS and Android.
+- [Web SDK Reference](https://docs.utexo.com/sdk/web-sdk.md): Use the RgbLibWeb engine with the RGB SDK facade for on-chain Bitcoin and RGB wallets in the browser.
+- [WDK Overview](https://docs.utexo.com/sdk/wdk-overview.md): Use @utexo/wdk-wallet-rgb for on-chain RGB integrations with WDK. Lightning remains WIP and testing-only.
+- [wdk-wallet-rgb Reference](https://docs.utexo.com/sdk/wdk-wallet-rgb.md): Node.js on-chain RGB wallets, BFA assets, transfers, burns, and recovery.
+- [wdk-rgb-lightning Reference](https://docs.utexo.com/sdk/wdk-rgb-lightning.md): Experimental Lightning reference for @utexo/wdk-rgb-lightning. WIP and testing-only; use @utexo/wdk-wallet-rgb for on-chain Node.js integrations.
+- [Swap overview](https://docs.utexo.com/product-suite/swap.md): Quotes, intents, and settlement flows for swaps across EVM networks, Tron, Solana, and Bitcoin.
+- [Swap security model](https://docs.utexo.com/product-suite/swap/security-model.md): How escrow release and refund deadlines affect swap settlement.
+- [Execute a swap](https://docs.utexo.com/product-suite/swap/development/user-flow.md): Request a quote, create an intent, fund it, and track the result.
+- [Authorization](https://docs.utexo.com/product-suite/swap/development/authorization.md): Authenticate Utexo Swap API requests with your affiliate API key.
+- [Errors](https://docs.utexo.com/product-suite/swap/development/errors.md): Error response format and error codes returned by the Utexo Swap API.
+- [Resources](https://docs.utexo.com/product-suite/swap/development/resources.md): Base URLs and interactive API reference for Utexo Swap.
+- [Networks and tokens](https://docs.utexo.com/product-suite/swap/api/networks-and-tokens.md): List the networks and tokens supported by Utexo Swap.
+- [Quotes](https://docs.utexo.com/product-suite/swap/api/quotes.md): Quote request fields, pricing bounds, expiry, and affiliate fees.
+- [Intents](https://docs.utexo.com/product-suite/swap/api/intents.md): How a quote becomes an intent and how the user funds it.
+- [Intent creation](https://docs.utexo.com/product-suite/swap/api/intents/creation.md): Request fields and funding data returned when you create a swap intent.
+- [Approvals](https://docs.utexo.com/product-suite/swap/api/intents/approvals.md): Attach the user's signed approval to an intent so it can be executed.
+- [Sign an EVM intent](https://docs.utexo.com/product-suite/swap/api/intents/approvals/evm.md): Build and sign the Permit2 typed-data approval for an EVM source chain.
+- [Sign a Tron intent](https://docs.utexo.com/product-suite/swap/api/intents/approvals/tron.md): Build and sign the Permit2 typed-data approval for a Tron source chain with TronWeb.
+- [Sign a Solana intent](https://docs.utexo.com/product-suite/swap/api/intents/approvals/solana.md): Cosign the prebuilt Solana versioned transaction while preserving signature order.
+- [Sign a Bitcoin intent](https://docs.utexo.com/product-suite/swap/api/intents/approvals/bitcoin.md): Sign the user's inputs in the resolver's Bitcoin deposit PSBT and submit it to Utexo.
+- [Fund an RGB intent](https://docs.utexo.com/product-suite/swap/api/intents/approvals/rgb.md): Pay the witness invoice for an RGB USDT source and report the deposit transaction.
+- [Report a user deposit](https://docs.utexo.com/product-suite/swap/api/intents/deposits.md): Broadcast a user-funded transaction and report its hash for a broadcast intent.
+- [Intent status](https://docs.utexo.com/product-suite/swap/api/intents/status.md): Check the lifecycle state, transactions, and metadata of a swap intent.
+- [Swap history](https://docs.utexo.com/product-suite/swap/api/swap-history.md): List swaps for wallet addresses or a retail user, with status and metadata.
+- [System liveness](https://docs.utexo.com/product-suite/swap/api/system-health-check.md): Check whether the affiliate API process responds to requests.
+- [Wrap native tokens](https://docs.utexo.com/product-suite/swap/on-chain-helpers/wrap-native-tokens.md): Wrap native blockchain assets into token contracts before Utexo Swap execution.
+- [Approve for Permit2](https://docs.utexo.com/product-suite/swap/on-chain-helpers/approve-for-permit2.md): Grant the Permit2 contract sufficient ERC-20 allowance before submitting a signed intent approval.
+- [Resolver overview](https://docs.utexo.com/product-suite/swap/resolver-integration/overview.md): Understand resolver responsibilities, intent lifecycle, and how Utexo coordinates quoting, settlement, and refunds.
+- [Protocol API](https://docs.utexo.com/product-suite/swap/resolver-integration/protocol-api.md): Endpoints resolvers call on Utexo to discover networks, retrieve intents, and report deposit, fulfillment, and withdrawal transactions.
+- [Resolver callbacks](https://docs.utexo.com/product-suite/swap/resolver-integration/resolver-api.md): Request and response schemas for endpoints that Utexo calls on a resolver.
+- [Webhooks and lifecycle](https://docs.utexo.com/product-suite/swap/resolver-integration/webhooks-and-lifecycle.md): Signed resolver webhooks, response bodies, and lifecycle event schemas.
+- [EVM and Tron settlement](https://docs.utexo.com/product-suite/swap/resolver-integration/evm-tron-settlement.md): Deploy resolver executors and settle Utexo swaps on EVM chains and Tron, including single-chain, cross-chain, DEX, and fast refund paths.
+- [Solana Settlement](https://docs.utexo.com/product-suite/swap/resolver-integration/solana-settlement.md): Settle Utexo swaps on Solana using unified vault PDAs, packed DEX instructions, and co-signed deposit, fulfill, and withdraw transactions.
+- [Bitcoin settlement](https://docs.utexo.com/product-suite/swap/resolver-integration/bitcoin-settlement.md): Settle Utexo Bitcoin swaps with Taproot HTLC PSBTs, script-path withdrawals, and cooperative fast refunds.
+- [RGB USDT settlement](https://docs.utexo.com/product-suite/swap/resolver-integration/rgb-settlement.md): Build lock templates, fulfill swaps, and claim or refund RGB USDT allocations on Bitcoin.
+- [Node Overview](https://docs.utexo.com/overview.md): Understand how one RGB Lightning Node supports on-chain RGB and Lightning, and choose between self-hosted and Utexo Cloud deployments.
+- [RLN Quick Start](https://docs.utexo.com/rgb-lightning-node/quickstart.md): Launch two RGB Lightning Nodes on Bitcoin signet, fund them, issue an RGB asset, transfer it, and try RGB over Lightning.
+- [Self-Hosted RGB Lightning Node](https://docs.utexo.com/rgb-lightning-node/self-hosted-rgb-lightning-node.md): Run one self-hosted RGB Lightning Node for on-chain RGB operations and RGB-enabled Lightning payments.
+- [RGB Lightning Node API](https://docs.utexo.com/rgb-lightning-node/rgb-lightning-node-api.md): REST JSON API reference for interacting with running RGB Lightning Node instances.
+- [RLN Remote Signer](https://docs.utexo.com/security/rln-remote-signer.md): Keep RGB Lightning Node keys out of the node with a VLS-backed external signer, in-process or as a separate signer daemon.
+- [Node Management](https://docs.utexo.com/cloud/getting-started.md): Create, connect, upgrade, back up, and destroy RGB Lightning Nodes on Utexo Cloud.
+- [Create RLN Node](https://docs.utexo.com/cloud/rln-node/create-rln-node.md): Provision a new RGB Lightning Node on the Utexo Cloud dashboard.
+- [Node UI Actions](https://docs.utexo.com/cloud/rln-node/node-ui-actions.md): Interactive actions available on the RLN node page: init, lock, unlock, and nodeInfo.
+- [Upgrade RLN Node](https://docs.utexo.com/cloud/rln-node/upgrade-rln-node.md): Update your RGB Lightning Node to the latest RLN image version.
+- [Destroy your Node](https://docs.utexo.com/cloud/rln-node/destroy-rln-node.md): Permanently decommission an RLN node on Utexo Cloud.
+- [Connect to RLN Node](https://docs.utexo.com/cloud/rln-node/connect-rln-node.md): Connect securely to your RGB Lightning Node via mTLS or API token.
+- [Node Backup / Restore](https://docs.utexo.com/cloud/rln-node/node-backup-restore.md): Back up and restore your RLN node state on Utexo Cloud.
+- [Create API Token](https://docs.utexo.com/access-token-authorization/create-api-token.md): Generate an access token to authenticate requests to the Utexo Cloud API.
+- [Cloud API](https://docs.utexo.com/access-token-authorization/cloud-api.md): Manage Utexo Cloud RLN nodes programmatically over a REST JSON API.
+- [Utexo Cloud Overview](https://docs.utexo.com/product-suite/RLN-overview.md): Managed infrastructure for running RGB Lightning Nodes in production environments.
+- [Webhooks](https://docs.utexo.com/cloud/webhooks.md): Receive real-time event notifications from your Utexo Cloud RLN nodes.
+- [Mint](https://docs.utexo.com/product-suite/mint.md): Cross-chain stablecoin transfers between supported EVM networks, Tron and the Bitcoin RGB layer.
+- [Getting Started](https://docs.utexo.com/mint/getting-started.md): Transfer USDT between Ethereum and the Bitcoin RGB layer using the Utexo Mint.
+- [Mint and Burn Integration](https://docs.utexo.com/mint/mint-burn-integration.md): Integrate Utexo Mint from your backend: lock USDT or USDT0 to mint USDT on Bitcoin, and burn it to unlock USDT or USDT0.
+- [Mint API Reference](https://docs.utexo.com/product-suite/mint-api-reference.md): Network-agnostic REST API for discovering supported networks, estimating fees, minting and burning USDT, and tracking settlement across EVM and RGB networks.
+- [API Reference Overview](https://docs.utexo.com/api-reference/overview.md): Choose the API reference for the Utexo service you are integrating.
+
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.</pre></body></html>
