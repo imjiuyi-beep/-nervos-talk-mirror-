@@ -1,0 +1,117 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.utexo.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.utexo.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# USDT on Bitcoin
+
+> The asset ID, contract file, and contract addresses of USDT on Bitcoin mainnet.
+
+USDT on Bitcoin is an [RGB](https://docs.utexo.com/getting-started/rgb-concepts.md) asset on Bitcoin mainnet. The [Utexo Mint](https://docs.utexo.com/product-suite/mint.md) creates it when USDT0 is locked on Arbitrum, and burning it releases USDT0 again.
+
+```text Asset ID theme={null}
+rgb:k5Xrr3uw-jJ38RVZ-dDWbmiW-4qBqh9i-uUR4V7X-R_yHB58
+```
+
+> [!NOTE]
+>
+> The asset was issued on 23 December 2026 with no supply. Minting on Bitcoin mainnet is not open yet. Until then, the Mint runs in the [staging environment](https://docs.utexo.com/mint/getting-started.md), which uses a different asset on Bitcoin signet.
+
+## Asset details
+
+| Property | Value |
+| - | - |
+| Ticker and name | `USDTBitcoin` |
+| Decimals | 6, so `1000000` is 1 USDT |
+| Network | Bitcoin mainnet |
+| Mint API network ID | `827166`, also used in staging on signet. Check the asset ID the API returns to tell them apart |
+| RGB schema | BFA (`BridgedFungibleAsset`) |
+| Backing | USDT0 locked in the bridge on Arbitrum One |
+
+Always identify the asset by its asset ID. Anyone can issue another RGB asset with the same ticker.
+
+## Add it to your wallet
+
+A wallet on [rgb-lib](https://github.com/RGB-Tools/rgb-lib) 0.3.0-beta.9 needs only one file: the asset's contract. The BFA schema is built into rgb-lib.
+
+**1. Download the contract**
+
+```bash theme={null}
+curl -fLO https://raw.githubusercontent.com/UTEXO-Protocol/docs/main/files/usdt-on-bitcoin/k5Xrr3uw-jJ38RVZ-dDWbmiW-4qBqh9i-uUR4V7X-R_yHB58.rgb
+shasum -a 256 k5Xrr3uw-jJ38RVZ-dDWbmiW-4qBqh9i-uUR4V7X-R_yHB58.rgb
+```
+
+The SHA-256 must be `9f6c2d8c334dbb29a2c10482c883b55ab35edaf180076ba667839ea042de0654`.
+
+**2. Allow BFA in the wallet**
+
+In `WalletData`, add `AssetSchema::Bfa` to `supported_schemas` and set `allow_reckless_schemas` to `true`. rgb-lib requires that setting for BFA on mainnet.
+
+**3. Import the contract**
+
+```rust theme={null}
+wallet.import_contract(
+    "k5Xrr3uw-jJ38RVZ-dDWbmiW-4qBqh9i-uUR4V7X-R_yHB58.rgb".to_string(),
+    vec![],
+)?;
+```
+
+The wallet now knows the asset and can create invoices for it.
+
+**4. Set an Arbitrum RPC endpoint**
+
+When the wallet goes online, set an RPC endpoint for chain `42161` in `evm_chains`. The wallet checks mints and reads the reject list through it, so use one you trust. The endpoint must serve contract state at the latest finalized block, which some pruned nodes do not.
+
+If you use a [Utexo SDK](https://docs.utexo.com/product-suite/sdk.md), see [RGB wallet requirements](https://docs.utexo.com/mint/mint-burn-integration.md#rgb-wallet-requirements).
+
+## Mint, burn, and transfer
+
+> [card] [Mint and burn](https://docs.utexo.com/mint/mint-burn-integration.md)
+>
+> Mint USDT on Bitcoin from USDT or USDT0, and burn it to release them, from your backend.
+
+> [card] [Send and receive](https://docs.utexo.com/getting-started/quickstart/overview.md)
+>
+> Create invoices and transfer USDT on Bitcoin with the Utexo SDK.
+
+## Contract addresses
+
+The bridge contracts are on Arbitrum One (chain ID `42161`):
+
+| Contract | Address |
+| - | - |
+| Bridge | [`0xA3B7815311c92fC4E5B322b9A42103b0D88f6815`](https://arbiscan.io/address/0xA3B7815311c92fC4E5B322b9A42103b0D88f6815) |
+| USDT0 | [`0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9`](https://arbiscan.io/address/0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9) |
+| MultisigProxy | [`0xBfD55fff69111E18F6dE6C1c831f38bDD5548C73`](https://arbiscan.io/address/0xBfD55fff69111E18F6dE6C1c831f38bDD5548C73) |
+| Reject list | [`0xa5E6f491a4E7b97C30D191936cb453ba4AA8464A`](https://arbiscan.io/address/0xa5E6f491a4E7b97C30D191936cb453ba4AA8464A) |
+
+Deposits from other networks go through an entrypoint contract on that network:
+
+| Network | Entrypoint |
+| - | - |
+| Ethereum | [`0x41d9BA431A63Fa9Cf7f9Ba6B24bbdb7861ABaFd0`](https://etherscan.io/address/0x41d9BA431A63Fa9Cf7f9Ba6B24bbdb7861ABaFd0) |
+| Polygon PoS | [`0xeDc5C916c570FB74293F3eB84273cBe3eb69Cbbe`](https://polygonscan.com/address/0xeDc5C916c570FB74293F3eB84273cBe3eb69Cbbe) |
+| Plasma | [`0x78718070d404E56F3f155A5a272c0B7490668d3d`](https://plasmascan.to/address/0x78718070d404E56F3f155A5a272c0B7490668d3d) |
+| Tron | [`TDGSvHMzjkKTZSwNk2SXyLy2b25QQUx8cg`](https://tronscan.org/#/contract/TDGSvHMzjkKTZSwNk2SXyLy2b25QQUx8cg) |
+
+> [accordion] Other bridge contracts on Arbitrum One
+>
+> | Contract | Address |
+> | - | - |
+> | CommissionManager | [`0x4183B2444833CA724f2fA865c093A1483c2F8bD2`](https://arbiscan.io/address/0x4183B2444833CA724f2fA865c093A1483c2F8bD2) |
+> | RouteRegistry | [`0x58AAE858DeB6B934C3ef4c1C8E6C8D67d6c6A5A7`](https://arbiscan.io/address/0x58AAE858DeB6B934C3ef4c1C8E6C8D67d6c6A5A7) |
+> | RGBVerifier | [`0x481630456f5F49352d3C4EC2FC4A200e6F61a86F`](https://arbiscan.io/address/0x481630456f5F49352d3C4EC2FC4A200e6F61a86F) |
+> | RGB settlement module | [`0x9D375c17e4ED2B63AC8983d835F30B87Cb835605`](https://arbiscan.io/address/0x9D375c17e4ED2B63AC8983d835F30B87Cb835605) |
+> | LayerZero adapter | [`0x898C73Ad6c9B19018a513bd86D8744A1D6724399`](https://arbiscan.io/address/0x898C73Ad6c9B19018a513bd86D8744A1D6724399) |
+
+If you integrate through the [Mint API](https://docs.utexo.com/product-suite/mint-api-reference.md), take the addresses from its responses, so your integration follows the environment it runs in.
+
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.
