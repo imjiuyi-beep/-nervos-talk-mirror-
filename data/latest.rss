@@ -5,8 +5,554 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Thu, 24 Dec 2026 09:28:51 +0000</lastBuildDate>
+      <lastBuildDate>Thu, 24 Dec 2026 14:55:05 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>[DIS] Tranfr: Programmable Asset Recovery &amp; Inheritance for CKB – Mainnet Deployment</title>
+          <dc:creator><![CDATA[SalmanDev]]></dc:creator>
+          <category>CKB Community Fund DAO</category>
+          <description><![CDATA[
+            <p><strong>Tranfr: Programmable Asset Recovery &amp; Inheritance for CKB – Mainnet Deployment</strong></p>
+<p><strong>Applicant:</strong> SalmanDev | <strong>Category:</strong> CKB Infrastructure / Security / Developer Tooling | <strong>Funding requested:</strong> $6,500 USD | <strong>Timeline:</strong> 12 weeks</p>
+<p><strong>Previous funding (Spark proposal):</strong> <a href="https://talk.nervos.org/t/tranfr-programmable-recovery-for-ckb/10644" class="inline-onebox">Tranfr — Programmable Recovery for CKB</a></p>
+<p><strong>Repository:</strong> <a href="https://github.com/salmansarwarr/Tranfr" class="inline-onebox" rel="noopener nofollow ugc">GitHub - salmansarwarr/Tranfr: Tranfr - Programmable Asset Continuity for web3. Inactivity recovery for self-custody. · GitHub</a></p>
+<h2><a name="p-28692-h-1-summary-1" class="anchor" href="https://talk.nervos.org#p-28692-h-1-summary-1" aria-label="Heading link"></a><strong>1. Summary</strong></h2>
+<p>On CKB today, self-custody answers to exactly one key. Lose it and your assets are gone forever, share it and you’ve handed someone else total control. There is no native, on-chain way to recover lost wallet access or pass assets to an heir without falling into one of those two problems.</p>
+<p>Tranfr gives CKB self-custody users a backup recovery path and inheritance infrasture, without the complexity of multisig. Stay active and you retain full control. If you stop checking in for a defined period, your designated recipient can claim the funds. A CKB lock script enforces this entirely on-chain using since timelocks, with no oracle, centralized service, or protocol changes required.</p>
+<p><strong>How it works</strong></p>
+<p>The owner creates a Tranfr, designates a recipient, and sets an inactivity period (for example 90, 180, or 365 days, or a custom length). While active, the owner can:</p>
+<ul>
+<li>
+<p>Send a heartbeat to reset the timer, or</p>
+</li>
+<li>
+<p>Submit a policy update to change the recipient or the inactivity period, which also resets the timer.</p>
+</li>
+</ul>
+<p>Once the deadline passes, the recovery path opens: the recipient’s own wallet input, combined with the expired timelock, is sufficient to claim the assets. Even after expiry, the owner is never locked out, because their key remains valid until the recipient actually claims.</p>
+<p>Tranfr consists of three components:</p>
+<ul>
+<li>
+<p><strong>CKB Lock Script:</strong> implements the programmable, on-chain recovery rules.</p>
+</li>
+<li>
+<p><strong>TypeScript SDK:</strong> enables developers and wallets to integrate Tranfr natively.</p>
+</li>
+<li>
+<p><strong>Web App:</strong> demonstrates the full end-to-end recovery lifecycle.</p>
+</li>
+</ul>
+<p><strong>What the Spark phase delivered</strong></p>
+<p>The Spark phase delivered a committee-approved testnet implementation: a custom lock script, a TypeScript SDK with transaction builders, a user-facing testnet demo with owner and recipient wallet flows, automated Rust and SDK tests, a reproducible contract build, and technical documentation with testnet evidence.</p>
+<p><strong>What this proposal delivers</strong></p>
+<p>Phase 2 takes Tranfr from testnet to mainnet across four pillars, supported by ecosystem enablement and community testing:</p>
+<ul>
+<li>
+<p><strong>Hardening and independent peer review.</strong> Every finding is fixed and published.</p>
+</li>
+<li>
+<p><strong>Immutable mainnet deployment.</strong> The finalized lock script is deployed with a reproducible local build, and its code hash and deployment transaction are published.</p>
+</li>
+<li>
+<p><strong>Production SDK and live mainnet web app.</strong> Users can connect any CCC-supported wallet (such as JoyID, OKX, or UniSat) to manage their recovery setup, and a reference integration built solely on the SDK shows developers how to integrate it.</p>
+</li>
+<li>
+<p><strong>Non-custodial heartbeat reminders.</strong> Calendar and email reminders help owners avoid missing a renewal, which is the main practical risk of any inactivity-based design. Both are optional, hold no keys or funds, and are not required for the on-chain mechanism to function.</p>
+</li>
+</ul>
+<p>This grant delivers reusable recovery infrastructure for CKB, available through a web app and a developer SDK. Mainnet deployment is gated on independent peer review.</p>
+<h2><a name="p-28692-h-2-the-problem-self-custody-without-recovery-2" class="anchor" href="https://talk.nervos.org#p-28692-h-2-the-problem-self-custody-without-recovery-2" aria-label="Heading link"></a><strong>2. The Problem: Self-Custody Without Recovery</strong></h2>
+<p>Self-custody is a core strength of CKB, but a private key can be lost, destroyed, forgotten, or held by someone who becomes permanently incapacitated or unavailable. When that happens, the blockchain has no way of knowing the legitimate owner is gone. The Cell and its assets remain valid, yet nobody can satisfy the spending conditions.</p>
+<p>Existing approaches each involve trade-offs:</p>
+<ul>
+<li>
+<p><strong>Multisig</strong> requires multiple parties to coordinate during normal operation, and a plain multisig offers no inactivity-based fallback.</p>
+</li>
+<li>
+<p><strong>Custodians</strong> introduce a trusted intermediary.</p>
+</li>
+<li>
+<p><strong>Manual inheritance arrangements</strong> depend on off-chain coordination and personal arrangements.</p>
+</li>
+<li>
+<p><strong>A conventional single-key lock</strong> provides no fallback at all.</p>
+</li>
+</ul>
+<p>CKB’s architecture offers programmable ownership conditions and transaction-level timelocks through since, which makes an on-chain recovery path possible without protocol changes.</p>
+<p><strong>Example: Albert’s recovery</strong></p>
+<p>Albert locks 500,000 CKB in a Tranfr and names a recovery recipient: a trusted family member, or a second wallet of his own. He sets a 180-day inactivity period and sends a heartbeat every few months, which moves the deadline forward. While he is active he can spend his funds, send a heartbeat, or change the recipient at any time.</p>
+<p>Unfortunately a fire destroys his devices and the written copy of his seed phrase. He can no longer access his wallet. Normally that would mean the funds are lost forever, but because Albert set up recovery with Tranfr, the recipient can claim them. Once the deadline passes, the recipient submits the recovery transaction, and the funds move to them. Neither Albert’s original wallet nor his seed phrase is needed.</p>
+<p>If the recipient is Albert’s second wallet, he gets his funds back himself. If it is a family member, the funds pass to them as an inheritance.</p>
+<h2><a name="p-28692-h-3-how-tranfr-works-3" class="anchor" href="https://talk.nervos.org#p-28692-h-3-how-tranfr-works-3" aria-label="Heading link"></a><strong>3. How Tranfr Works</strong></h2>
+<p><strong>Terminology</strong></p>
+<ul>
+<li>
+<p><strong>Owner:</strong> the party that sets up and currently controls the Tranfr.</p>
+</li>
+<li>
+<p><strong>Recovery recipient:</strong> the address or user designated to receive the assets if the owner becomes inactive.</p>
+</li>
+<li>
+<p><strong>Heartbeat:</strong> an owner transaction that recreates the Cell with a later deadline and leaves the policy unchanged.</p>
+</li>
+<li>
+<p><strong>Policy update:</strong> an owner transaction that changes the recovery recipient (and, if explicitly requested, the inactivity period) and sets a later deadline.</p>
+</li>
+<li>
+<p><strong>Deadline:</strong> the point after which the recipient becomes eligible to claim.</p>
+</li>
+<li>
+<p><strong>Recovery transaction:</strong> the claim submitted by the recipient after the deadline.</p>
+</li>
+</ul>
+<h3><a name="p-28692-h-31-setup-4" class="anchor" href="https://talk.nervos.org#p-28692-h-31-setup-4" aria-label="Heading link"></a><strong>3.1 Setup</strong></h3>
+<p>The owner creates a Tranfr and specifies:</p>
+<ul>
+<li>
+<p>A recovery recipient. This can be another wallet the owner controls, or an heir who should receive the assets as a dead man’s switch.</p>
+</li>
+<li>
+<p>An inactivity period (90 days by default in the frontend; custom periods allowed).</p>
+</li>
+<li>
+<p>The assets to protect.</p>
+</li>
+</ul>
+<h3><a name="p-28692-h-32-active-state-5" class="anchor" href="https://talk.nervos.org#p-28692-h-32-active-state-5" aria-label="Heading link"></a><strong>3.2 Active State</strong></h3>
+<p>Before the deadline, the owner retains full control. The owner can spend the assets at any time, send a heartbeat, or perform a policy update. Both heartbeats and policy updates move the deadline forward.</p>
+<p>Ordinary CKB transactions, including Fiber and DeFi activity, do not count as activity. Only an explicit heartbeat or policy update moves the deadline. This avoids ambiguity about what counts as owner activity and keeps the contract logic easier to reason about and audit.</p>
+<h3><a name="p-28692-h-33-expiry-6" class="anchor" href="https://talk.nervos.org#p-28692-h-33-expiry-6" aria-label="Heading link"></a><strong>3.3 Expiry</strong></h3>
+<p>Once the deadline passes, the recipient becomes eligible to claim. Eligibility does not move assets automatically. The recipient must submit a recovery transaction whose Tranfr inputs all carry an absolute-epoch since at or after the deadline, and which includes an input from the recipient’s own lock. Before the deadline, the recipient cannot claim.</p>
+<p>The owner’s path stays open until the recipient’s claim is confirmed. A recovery therefore transfers assets only if the owner does not act first, so an active owner is never accidentally locked out of their own funds. Recovery is enforced by CKB transaction validation, with no off-chain service.</p>
+<h3><a name="p-28692-h-34-technical-enforcement-7" class="anchor" href="https://talk.nervos.org#p-28692-h-34-technical-enforcement-7" aria-label="Heading link"></a><strong>3.4 Technical Enforcement</strong></h3>
+<p>The lock is implemented in contracts/tranfr-lock/src/main.rs; the specification is docs/spec.md and the threat model is docs/security-model.md.</p>
+<p><strong>Lock args layout (48 bytes):</strong></p>
+<div class="math">
+20-byte owner lock-hash prefix | 20-byte recipient lock-hash prefix | 8-byte little-endian absolute epoch-fraction since
+</div>
+<ul>
+<li>
+<p><strong>Delegated authorization:</strong> the lock verifies no signatures itself. A role is exercised by including, in the same transaction, an input whose lock hash begins with that role’s stored prefix. That input’s own lock handles signing, so any signing wallet lock can act as owner or recipient. A role is only as safe as the lock chosen for it: the lock script cannot tell lock types apart, so an anyone-can-spend lock (for example always-success or anyone-can-pay) must never be used as owner or recipient. The SDK refuses recognized locks of this kind by default.</p>
+</li>
+<li>
+<p><strong>Owner path:</strong> if any transaction input matches the owner prefix, the spend is valid with no time condition.</p>
+</li>
+<li>
+<p><strong>Recipient path:</strong> requires an input matching the recipient prefix and an absolute epoch-fraction since at or after the deadline on every input of the script group. Because since is a lower bound only, the owner path is deliberately not time-gated.</p>
+</li>
+<li>
+<p><strong>Boundary and race behavior:</strong> a claim at exactly the deadline is accepted; one before it is rejected. After the deadline, whichever transaction confirms first, owner spend or recipient claim, wins.</p>
+</li>
+<li>
+<p><strong>Typed cells (e.g., UDTs):</strong> on a recipient claim, the capacity backing typed inputs must be refunded to the owner as a single plain output (no type script) at the same output index as the group’s first input. This prevents two script groups from double-counting one refund output. Plain CKB cells go to the recipient in full.</p>
+</li>
+</ul>
+<h2><a name="p-28692-h-4-what-the-spark-grant-delivered-8" class="anchor" href="https://talk.nervos.org#p-28692-h-4-what-the-spark-grant-delivered-8" aria-label="Heading link"></a><strong>4. What the Spark Grant Delivered</strong></h2>
+<p>The Spark phase established the core implementation of Tranfr. The following deliverables are available in the public repository and can be independently verified.</p>
+<h3><a name="p-28692-h-41-ckb-lock-script-9" class="anchor" href="https://talk.nervos.org#p-28692-h-41-ckb-lock-script-9" aria-label="Heading link"></a><strong>4.1 CKB Lock Script</strong></h3>
+<p>A custom 48-byte-args lock implementation with delegated authorization. The implementation supports:</p>
+<ul>
+<li>
+<p>Owner authorization.</p>
+</li>
+<li>
+<p>Recovery-recipient authorization.</p>
+</li>
+<li>
+<p>Wallet-compatible role identification through stored 20-byte lock-hash prefixes.</p>
+</li>
+<li>
+<p>Owner spending and reclaim at any time, before or after the deadline.</p>
+</li>
+<li>
+<p>Recipient claims after the required expiry conditions.</p>
+</li>
+<li>
+<p>Capacity refund handling for cells carrying type scripts, including UDTs.</p>
+</li>
+</ul>
+<p>The recipient can claim only when every input in the relevant script group satisfies the required absolute epoch since condition.</p>
+<h3><a name="p-28692-h-42-typescript-sdk-10" class="anchor" href="https://talk.nervos.org#p-28692-h-42-typescript-sdk-10" aria-label="Heading link"></a><strong>4.2 TypeScript SDK</strong></h3>
+<p>A standalone TypeScript package using a ccc.Signer. It includes transaction builders for:</p>
+<ul>
+<li>
+<p>Creating a Tranfr.</p>
+</li>
+<li>
+<p>Renewing a Tranfr.</p>
+</li>
+<li>
+<p>Owner reclaim.</p>
+</li>
+<li>
+<p>Recovery-recipient claim.</p>
+</li>
+</ul>
+<p>It also includes duration validation, capacity validation, deployment identity validation, and role-input selection across wallet addresses.</p>
+<h3><a name="p-28692-h-43-web-demonstration-11" class="anchor" href="https://talk.nervos.org#p-28692-h-43-web-demonstration-11" aria-label="Heading link"></a><strong>4.3 Web Demonstration</strong></h3>
+<p>The project includes a user-facing web demo. Both the owner and recovery recipient connect their own wallets through CCC. The current version generates and stores no private keys.</p>
+<h3><a name="p-28692-h-44-automated-testing-12" class="anchor" href="https://talk.nervos.org#p-28692-h-44-automated-testing-12" aria-label="Heading link"></a><strong>4.4 Automated Testing</strong></h3>
+<p>The implementation includes:</p>
+<ul>
+<li>
+<p>51 Rust tests.</p>
+</li>
+<li>
+<p>62 SDK tests.</p>
+</li>
+<li>
+<p>Lock-script unit tests and integration tests.</p>
+</li>
+<li>
+<p>Comparisons against Time Lock and Cheque lock implementations.</p>
+</li>
+<li>
+<p>CI execution of the test suites.</p>
+</li>
+</ul>
+<h3><a name="p-28692-h-45-reproducible-contract-build-13" class="anchor" href="https://talk.nervos.org#p-28692-h-45-reproducible-contract-build-13" aria-label="Heading link"></a><strong>4.5 Reproducible Contract Build</strong></h3>
+<p>The repository includes CI that rebuilds the contract from source and verifies that the resulting contract hash matches the deployed binary. A clean build in a separate environment also produces a matching result.</p>
+<h3><a name="p-28692-h-46-testnet-evidence-14" class="anchor" href="https://talk.nervos.org#p-28692-h-46-testnet-evidence-14" aria-label="Heading link"></a><strong>4.6 Testnet Evidence</strong></h3>
+<p>The implementation has demonstrated:</p>
+<ul>
+<li>
+<p>Complete plain CKB recovery lifecycles.</p>
+</li>
+<li>
+<p>UDT recovery lifecycles.</p>
+</li>
+<li>
+<p>Fresh owner and recovery-recipient addresses.</p>
+</li>
+<li>
+<p>Wallet interactions using two separate MetaMask accounts in two browser profiles.</p>
+</li>
+<li>
+<p>Recorded testnet transactions.</p>
+</li>
+</ul>
+<p>The transaction evidence is documented in the repository.</p>
+<h3><a name="p-28692-h-47-review-during-the-spark-grant-15" class="anchor" href="https://talk.nervos.org#p-28692-h-47-review-during-the-spark-grant-15" aria-label="Heading link"></a><strong>4.7 Review during the Spark Grant</strong></h3>
+<p>The Spark phase included several rounds of review. Two contract-level findings, a cross-group refund accounting error and a refund-output hardening gap, were fixed with tests in the repository, and the Spark committee approved the milestone. No independent security audit by outside CKB script developers has been done yet; that is the purpose of Workstream A in this proposal.</p>
+<h2><a name="p-28692-h-5-proposed-development-from-testnet-to-mainnet-deployment-16" class="anchor" href="https://talk.nervos.org#p-28692-h-5-proposed-development-from-testnet-to-mainnet-deployment-16" aria-label="Heading link"></a><strong>5. Proposed Development: From Testnet to Mainnet Deployment</strong></h2>
+<p>This proposal builds directly on the existing implementation. The requested funding will focus on closing remaining security, integration, and developer-adoption gaps and delivering a public CKB mainnet deployment.</p>
+<p>Phase 2 keeps the v1 model tight: one owner, one recovery recipient, and one inactivity period per Tranfr (changeable only through an explicit owner policy update).</p>
+<h3><a name="p-28692-workstream-a-hardening-and-peer-review-17" class="anchor" href="https://talk.nervos.org#p-28692-workstream-a-hardening-and-peer-review-17" aria-label="Heading link"></a><strong>Workstream A: Hardening and Peer Review</strong></h3>
+<ul>
+<li>
+<p><strong>Adversarial and boundary tests:</strong> inputs at, just before, and just after the deadline; mixed-maturity groups; interleaved script groups; malformed refund outputs; malformed transactions and unexpected input/output combinations; and the owner-versus-recipient race after expiry.</p>
+</li>
+<li>
+<p><strong>Refund and asset coverage:</strong> verify refund accounting and capacity preservation across supported CKB and UDT cell configurations, and document supported asset types and known limitations.</p>
+</li>
+<li>
+<p><strong>Fuzzing and property-based tests</strong> for authorization and refund rules.</p>
+</li>
+<li>
+<p><strong>Cycle and size measurement,</strong> with optimization where it lowers fees.</p>
+</li>
+<li>
+<p><strong>Independent peer review:</strong> at least two paid reviews of the lock and SDK assumptions by experienced CKB script developers from the community. Reviewer names, fees and reports are published together by the end of M1, and reviewer names by the start of week 2. Every finding is fixed with a test and the reviewer confirms the fix. In addition, a small bounty is paid from the M1 budget for valid findings reported by community testers.</p>
+</li>
+<li>
+<p><strong>Outputs:</strong> published review reports, a remediation report, and updated technical documentation.</p>
+</li>
+</ul>
+<h3><a name="p-28692-workstream-b-immutable-mainnet-deployment-18" class="anchor" href="https://talk.nervos.org#p-28692-workstream-b-immutable-mainnet-deployment-18" aria-label="Heading link"></a><strong>Workstream B: Immutable Mainnet Deployment</strong></h3>
+<p>The testnet code cell is currently upgradeable by the deployer key. That is not acceptable for mainnet.</p>
+<ul>
+<li>
+<p>Deploy immutably using hash_type = data1, with the code cell made unspendable so that no key can change or remove the code. With data1 the binary cannot be swapped for another, and locking the code cell makes sure nobody can consume it, which would otherwise freeze every Tranfr cell that depends on it. Deployment is executed only after reviewers confirm all fixes.</p>
+</li>
+<li>
+<p>Independent rebuild of the binary from source, matching the deployed bytes.</p>
+</li>
+<li>
+<p>Publish the code hash, deployment transactions, and reproducible-build instructions.</p>
+</li>
+<li>
+<p><strong>Migration policy:</strong> fixes after launch ship as a new deployment with a new code hash, side by side. Existing cells are never forced to migrate; an owner migrates by spending into the new lock when they choose. Policy, hashes, and build instructions are published before anyone is advised to use the script with real funds.</p>
+</li>
+</ul>
+<h3><a name="p-28692-workstream-c-sdk-v10-and-live-mainnet-demo-19" class="anchor" href="https://talk.nervos.org#p-28692-workstream-c-sdk-v10-and-live-mainnet-demo-19" aria-label="Heading link"></a><strong>Workstream C: SDK v1.0 and Live Mainnet Demo</strong></h3>
+<ul>
+<li>
+<p><strong>Production v1.0 SDK</strong> (upgraded from the Spark prototype): stable public API with semantic versioning, full typings, and a clear error taxonomy covering create, inspect policy/status, heartbeat, policy update, owner spend, and recipient claim.</p>
+</li>
+<li>
+<p><strong>Mainnet safety checks:</strong> mainnet configuration and deployment-identity checks so the SDK cannot accidentally interact with the wrong code hash.</p>
+</li>
+<li>
+<p><strong>Status helpers:</strong> list Tranfrs by owner or recipient, compute time remaining, and surface expiry status.</p>
+</li>
+<li>
+<p><strong>npm release</strong> with a changelog and tagged release, plus API documentation.</p>
+</li>
+<li>
+<p><strong>Live mainnet demo web app:</strong> anyone can connect a CCC-supported wallet, create a Tranfr, send a heartbeat, update a policy, and execute recovery. It is recommended for real funds only after M1 peer reviews and M2 immutable deployment are complete; until the lock is deployed, it runs on testnet.</p>
+</li>
+<li>
+<p><strong>Reference integration:</strong> a standalone integration built solely on the SDK using CCC, demonstrating third-party usability without depending on the demo app’s architecture.</p>
+</li>
+</ul>
+<h3><a name="p-28692-workstream-d-heartbeat-reminders-non-custodial-20" class="anchor" href="https://talk.nervos.org#p-28692-workstream-d-heartbeat-reminders-non-custodial-20" aria-label="Heading link"></a><strong>Workstream D: Heartbeat Reminders (Non-Custodial)</strong></h3>
+<p>Without an off-chain service, an owner can simply forget to renew. This workstream addresses that without expanding the trust surface.</p>
+<ul>
+<li>
+<p><strong>Calendar reminders:</strong> on create or renew, the app generates a client-side reminder (.ics download or calendar link) set a chosen number of days before the deadline, plus SDK helpers. No server is involved, and reminder data stays on the owner’s device.</p>
+</li>
+<li>
+<p><strong>Opt-in email notifier:</strong> a minimal-data service storing only an email address (aliases allowed), the deadline date, and an unsubscribe token, never wallet addresses or transaction hashes. It is open source and self-hostable. Hosting during the project period is paid from the M4 budget. Push notifications and other channels are deferred to a later phase.</p>
+</li>
+</ul>
+<p>Reminders never touch funds or the lock. Emails contain only the deadline and a link to the official site, never a signing request. A privacy note and documentation are published.</p>
+<h3><a name="p-28692-workstream-e-ecosystem-enablement-and-community-testing-21" class="anchor" href="https://talk.nervos.org#p-28692-workstream-e-ecosystem-enablement-and-community-testing-21" aria-label="Heading link"></a><strong>Workstream E: Ecosystem Enablement and Community Testing</strong></h3>
+<ul>
+<li>
+<p>Developer and dApp integration guide, with an example repository.</p>
+</li>
+<li>
+<p>Recorded wallet runs with JoyID and at least one other wallet.</p>
+</li>
+<li>
+<p>Video walkthrough.</p>
+</li>
+<li>
+<p>Community testing round on testnet before mainnet deployment, with results published.</p>
+</li>
+<li>
+<p>Final technical and security report, including a mainnet recovery lifecycle demonstration using controlled transactions.</p>
+</li>
+</ul>
+<h2><a name="p-28692-h-6-milestones-and-payments-22" class="anchor" href="https://talk.nervos.org#p-28692-h-6-milestones-and-payments-22" aria-label="Heading link"></a><strong>6. Milestones and Payments</strong></h2>
+<p>Total: $6,500 USD over 12 weeks. 30% paid at approval. The remaining funds are released per milestone after the evidence below is published and accepted. Payment currency and timing follow the Community Fund DAO’s process. Progress is posted on Nervos Talk at the end of each milestone.</p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th><strong>Milestone</strong></th>
+<th><strong>Timeline</strong></th>
+<th><strong>Payment</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1: Security architecture and contract hardening, tests and independent peer review</td>
+<td>Weeks 1–5</td>
+<td>$3,000 (includes reviewer fees)</td>
+</tr>
+<tr>
+<td>M2: Immutable Deployment</td>
+<td>Weeks 6–7</td>
+<td>$1,000</td>
+</tr>
+<tr>
+<td>M3: SDK v1.0 and Live Mainnet Demo</td>
+<td>Weeks 8–10</td>
+<td>$1,500</td>
+</tr>
+<tr>
+<td>M4: Heartbeat Reminders, Final Report and Public Release</td>
+<td>Weeks 9–12</td>
+<td>$1,000</td>
+</tr>
+</tbody>
+</table>
+</div><div class="md-table">
+<table>
+<thead>
+<tr>
+<th><strong>Milestone</strong></th>
+<th><strong>Acceptance Criteria</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>M1</strong></td>
+<td>Freeze the spec, the lock commit, and the SDK transaction-building logic under review. Adversarial, boundary, and race tests. Fuzz and property tests. Cycle and size measurement. Peer review by at least 2 experienced CKB script developers. Fix every finding with a test that fails first; reviewers confirm fixes. Run a community testing round on testnet (weeks 4–5) and publish the results.</td>
+</tr>
+<tr>
+<td><strong>M2</strong></td>
+<td>Begins only after reviewers confirm all fixes. Deploy immutably on mainnet with hash_type = data1 and an unspendable code cell. Independent rebuild matches deployed bytes. Publish migration policy.</td>
+</tr>
+<tr>
+<td><strong>M3</strong></td>
+<td>Upgrade the Spark prototype SDK to production v1.0 on npm with a tagged release and mainnet deployment-identity checks. Deploy the live mainnet demo web app. Controlled mainnet lifecycle demo. Reference integration built solely on the SDK using CCC, plus integration guide. Recorded runs with JoyID and one other wallet (to date only MetaMask has been tested, so these are new deliverables). Video walkthrough.</td>
+</tr>
+<tr>
+<td><strong>M4</strong></td>
+<td>Calendar reminders in the frontend and SDK helpers. Docs and privacy note. Final technical and security report. Opt-in, minimal-data email notifier (open source, self-hostable).</td>
+</tr>
+</tbody>
+</table>
+</div><div class="md-table">
+<table>
+<thead>
+<tr>
+<th><strong>Milestone</strong></th>
+<th><strong>How to Verify</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>M1</strong></td>
+<td>Published reviews (with reviewer names and fees), fix commits, test output, remediation report, known-limitations document, updated technical documentation, community testing results.</td>
+</tr>
+<tr>
+<td><strong>M2</strong></td>
+<td>Deployment transactions, code hash, matching hashes, rebuild record, reproducible-build instructions, migration policy.</td>
+</tr>
+<tr>
+<td><strong>M3</strong></td>
+<td>Mainnet code hash and transactions, live demo URL, release tag, npm package, API documentation, reference integration repo, wallet-run recordings, video.</td>
+</tr>
+<tr>
+<td><strong>M4</strong></td>
+<td>Working calendar and email reminders on the demo, docs, privacy note, final report, notifier repository.</td>
+</tr>
+</tbody>
+</table>
+</div><p>M3 and M4 overlap in weeks 9–10 by design.</p>
+<p><strong>Mainnet security gate:</strong> If reviewer sign-off is not complete by the end of M1, M2 and the mainnet portions of M3 move back, and their payments are held until the evidence is published.</p>
+<h2><a name="p-28692-h-7-budget-23" class="anchor" href="https://talk.nervos.org#p-28692-h-7-budget-23" aria-label="Heading link"></a><strong>7. Budget</strong></h2>
+<p>Total: $6,500 USD over 12 weeks. Milestone payments follow Section 6.</p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th><strong>Milestone</strong></th>
+<th><strong>Area</strong></th>
+<th><strong>Budget</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>Security architecture and contract hardening, tests, and independent peer review (at least 2 paid reviewers)</td>
+<td>$3,000</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>Immutable mainnet deployment and verification</td>
+<td>$1,000</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>SDK v1.0, mainnet demo app, reference integration, and wallet evidence</td>
+<td>$1,500</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>Calendar and email reminders, docs, privacy note, public release and final report</td>
+<td>$1,000</td>
+</tr>
+<tr>
+<td>Total</td>
+<td></td>
+<td>$6,500</td>
+</tr>
+</tbody>
+</table>
+</div><p>M1 breakdown (estimates; actual fees are published with the review reports):</p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th><strong>Item</strong></th>
+<th><strong>Estimate</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Independent peer review, at least 2 reviewers (about $500 each)</td>
+<td>$1,000</td>
+</tr>
+<tr>
+<td>Community bounty pool for valid findings from testers</td>
+<td>$150</td>
+</tr>
+<tr>
+<td>My development work: hardening, fuzz and property tests, cycle measurement, fixes and remediation, documentation</td>
+<td>$1,850</td>
+</tr>
+<tr>
+<td>M1 total</td>
+<td>$3,000</td>
+</tr>
+</tbody>
+</table>
+</div><h2><a name="p-28692-h-8-risks-and-mitigations-24" class="anchor" href="https://talk.nervos.org#p-28692-h-8-risks-and-mitigations-24" aria-label="Heading link"></a><strong>8. Risks and Mitigations</strong></h2>
+<ul>
+<li>
+<p><strong>Missed heartbeats:</strong> Because the lock requires no off-chain service, an owner can forget to renew. Calendar and email reminders reduce, but do not remove this risk. If the email notifier is down or the owner unsubscribes, funds are unaffected but no email reminder is sent. Subscribing shares an email address with whoever runs the notifier, though no wallet data is stored. Setting several reminders further mitigates this risk.</p>
+</li>
+<li>
+<p><strong>Recipient risk:</strong> If the recipient’s key is lost, recovery fails. If compromised, the recipient could claim after expiry. Owners can update the recipient while active; multi-recipient recovery is planned for a future phase to reduce this risk further.</p>
+</li>
+<li>
+<p><strong>Race after expiry:</strong> Because the owner can always spend, a recipient claim can lose to an owner transaction that confirms first. This is by design.</p>
+</li>
+<li>
+<p><strong>Cost:</strong> Heartbeats and policy updates are on-chain transactions requiring fees and capacity. Fee impact will be measured and published.</p>
+</li>
+<li>
+<p><strong>Supported assets:</strong> CKB and tested UDT configurations only. Other cell configurations are documented as unsupported for this phase. On a typed claim, the capacity that backed the token cell is refunded to the owner’s lock; if the owner has lost their key, that CKB (roughly the minimum capacity of a token cell) cannot be recovered. The tokens themselves go to the recipient. Token preservation on a typed claim is the transaction builder’s responsibility, not the lock’s.</p>
+</li>
+</ul>
+<h2><a name="p-28692-h-9-success-criteria-25" class="anchor" href="https://talk.nervos.org#p-28692-h-9-success-criteria-25" aria-label="Heading link"></a><strong>9. Success Criteria</strong></h2>
+<p>A user should be able to connect a CCC-supported wallet (JoyID and other wallets are new M3 deliverables; to date only MetaMask has been tested), create a Tranfr, set a recovery recipient and inactivity period, change the recipient while active and verify the deadline moves, send a heartbeat and verify it moves the deadline without altering policy, let the deadline pass, and execute recovery with the designated recipient. Recovery must be invalid before the deadline and valid after. A third-party wallet or dApp can also integrate Tranfr through the SDK without depending on the reference app’s architecture.</p>
+<p>Delivery is complete when the following are in place:</p>
+<ul>
+<li>
+<p>Published peer reviews, with every finding fixed.</p>
+</li>
+<li>
+<p>Adversarial, boundary and race tests merged, with CI passing.</p>
+</li>
+<li>
+<p>Immutable mainnet deployment with published hashes and a matching independent rebuild.</p>
+</li>
+<li>
+<p>Production v1.0 SDK tagged and released on npm, configured for mainnet.</p>
+</li>
+<li>
+<p>Live mainnet demo web app.</p>
+</li>
+<li>
+<p>Controlled mainnet lifecycle demo: create, policy update, heartbeat, expiry, owner renew/reclaim accepted before a claim confirms, claim before expiry rejected, and recipient claim after expiry.</p>
+</li>
+<li>
+<p>Recorded runs with JoyID and at least one other wallet.</p>
+</li>
+<li>
+<p>Calendar and email reminders working on the demo, with docs and a privacy note.</p>
+</li>
+<li>
+<p>All Nervos-specific code open source.</p>
+</li>
+</ul>
+<h2><a name="p-28692-h-10-why-me-and-delivery-26" class="anchor" href="https://talk.nervos.org#p-28692-h-10-why-me-and-delivery-26" aria-label="Heading link"></a><strong>10. Why Me, and Delivery</strong></h2>
+<p>I built Tranfr through the Spark Program: the lock script, SDK, and web demo, with hands-on work in the Cell Model, lock-script development, since timelocks, CCC wallet integration, and Rust and TypeScript testing. All work is public and verifiable. I will post an update on this thread at the end of each milestone with links to the repository, reports, and transactions.</p>
+<p>I am accountable for delivering every milestone. Any contributors or reviewers who work on a milestone will be named in that milestone’s update on this thread.</p>
+<h2><a name="p-28692-h-11-ecosystem-value-27" class="anchor" href="https://talk.nervos.org#p-28692-h-11-ecosystem-value-27" aria-label="Heading link"></a><strong>11. Ecosystem Value</strong></h2>
+<p>Tranfr is a reusable recovery primitive that any CKB wallet or dApp can integrate through the SDK. It also works as a standalone app: connect a wallet and set up recovery right away.</p>
+<p>As CKB’s ecosystem grows, users and applications need stronger ways to protect assets over long periods. Recovery and inheritance are part of making self-custody practical for individuals, businesses and organizations. The lack of a native, non-custodial option is a barrier for users coming from outside crypto, and Tranfr gives CKB a credible answer. Tranfr supports wallet recovery, inheritance, cold storage, business continuity and DAO treasury recovery.</p>
+<p>CKB’s Cell Model and since mechanism make this possible without protocol changes. Ownership conditions and time conditions are both expressible directly on-chain, so the recovery guarantee doesn’t depend on a third party to enforce it.</p>
+<h2><a name="p-28692-h-12-commitment-to-the-dao-28" class="anchor" href="https://talk.nervos.org#p-28692-h-12-commitment-to-the-dao-28" aria-label="Heading link"></a><strong>12. Commitment to the DAO</strong></h2>
+<p>I commit to delivering the milestones above, targeting mainnet within 12 weeks subject to the M1 security gate, and keeping the Nervos-specific code open source. I will post regular updates on Nervos Talk, respond to community feedback, report how DAO funding is used, and publicly explain any delay, limitation or security risk.</p>
+<p>Spark proved the core recovery mechanism on testnet. Phase 2 makes it secure, reusable and publicly available on CKB mainnet.</p>
+<p>Thank you for considering this proposal. Merry Christmas to all.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/dis-tranfr-programmable-asset-recovery-inheritance-for-ckb-mainnet-deployment/11585">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/dis-tranfr-programmable-asset-recovery-inheritance-for-ckb-mainnet-deployment/11585</link>
+          <pubDate>Thu, 24 Dec 2026 14:55:05 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11585</guid>
+          <source url="https://talk.nervos.org/t/dis-tranfr-programmable-asset-recovery-inheritance-for-ckb-mainnet-deployment/11585.rss">[DIS] Tranfr: Programmable Asset Recovery &amp; Inheritance for CKB – Mainnet Deployment</source>
+        </item>
         <item>
           <title>Introducing Reune: Community-First Event Ticketing Powered by CKB and Fiber Network</title>
           <dc:creator><![CDATA[Beebozy]]></dc:creator>
@@ -427,7 +973,7 @@
 <p>Hosted Pilot wallet: <a href="https://owl-pilot.vercel.app" rel="noopener nofollow ugc">Pilot</a> (Actually nothing spectacular to see here, as pilot is design to work inline with integrating apps)</p>
 <p>FreightOnNervos demo: <a href="https://freight43.vercel.app" rel="noopener nofollow ugc">Freight43 (FreightOnNervos Hosted Demo)</a></p>
 <p>The technical follow-up which would be done in the next post will describe the template matching and server-side verification in more detail.</p>
-            <p><small>3 posts - 3 participants</small></p>
+            <p><small>6 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554</link>
@@ -598,7 +1144,7 @@
 <p>Why CKB specifically? CKB’s Cell model and RISC-V VM make post-quantum cryptography and custom verification possible without waiting on hard forks, which is something most other chains cannot easily match right now. If it got real traction, it could also move the needle for the ecosystem itself in three ways: pulling real USDC and USDT liquidity onto CKB without asking users to bridge manually, letting holders lock shielded CKB long-term (similar to how Zcash locks a large share of its supply in shielded pools), and using CKB as collateral or slashing bonds for the cross-chain solvers handling dollar inflows and outflows.</p>
 <p>I know this is a big scope and there are real technical and compliance challenges involved, especially around cross-chain stablecoin routing and post-quantum ZK performance on CKB.</p>
 <p>What do you all think? Would everyday stablecoin users and holders outside CKB actually use something like this, what are the biggest weak points or blockers you see, and do you think this is a direction worth exploring further?</p>
-            <p><small>9 posts - 4 participants</small></p>
+            <p><small>10 posts - 4 participants</small></p>
             <p><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542</link>
@@ -2004,7 +2550,7 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 <ul>
 <li>X: <a href="https://x.com/RyptoCrypto" rel="noopener nofollow ugc">@RyptoCrypto</a></li>
 </ul>
-            <p><small>3 posts - 3 participants</small></p>
+            <p><small>4 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523</link>
@@ -2945,28 +3491,6 @@ function Wallet({ invoice }: { invoice: string }) {
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11484</guid>
           <source url="https://talk.nervos.org/t/ckb-mines-a-mines-game-on-testnet-where-the-operator-cant-rig-the-board-or-keep-your-winnings/11484.rss">CKB Mines: a mines game on testnet where the operator can&#39;t rig the board or keep your winnings</source>
-        </item>
-        <item>
-          <title>What would make a regression test worth paying for?</title>
-          <dc:creator><![CDATA[Ridwannurudeen]]></dc:creator>
-          <category>Infrastructure</category>
-          <description><![CDATA[
-            <p>Hi XuJiandong and other Molecule maintainers,</p>
-<p>I’m building Proofdesk for the Fiber hackathon and want to understand how you actually review reports. When was the last time you had to check someone else’s report, and what took the longest?</p>
-<p>Take a harmless example: a counter shows “1 reports” instead of “1 report.” If I gave you a test that failed on the old version and passed on the fix, what else would you need before accepting it?</p>
-<p>Would your team pay for a test like that? If so, roughly how much and who would approve it? If not, why?</p>
-<p>May I quote your reply in my submission, with your name or anonymously?</p>
-<p>Thanks, Ridwan</p>
-            <p><small>2 posts - 2 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/what-would-make-a-regression-test-worth-paying-for/11478">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/what-would-make-a-regression-test-worth-paying-for/11478</link>
-          <pubDate>Wed, 16 Dec 2026 05:36:07 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11478</guid>
-          <source url="https://talk.nervos.org/t/what-would-make-a-regression-test-worth-paying-for/11478.rss">What would make a regression test worth paying for?</source>
         </item>
   </channel>
 </rss>
