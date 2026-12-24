@@ -1,0 +1,388 @@
+1
+UTXO
+Connect
+Home
+Wallet
+Inscribe
+UniScan
+Ordinals
+brc-20
+Runes
+Alkanes
+API
+New
+AI Kit
+UniSat Wallet
+Home for your Bitcoin assets
+Open-source Bitcoin browser extension.
+Ordinals, Runes & Alkanes support.
+6,293,191
+Total Users
+4,892,459
+Total Transactions
+Download Now
+Android APK
+Explore UniSat's Ecosystem
+UniScan
+Search
+UniScan is an all-in-one explorer for Bitcoin and Fractal, offering real-time insights into addresses, transactions, blocks, assets, and activity.
+981,382
+Blocks
+964.05 EH/s
+Hashrate
+1 sats/vB
+Fee Rate
+Transactions & Active Addresses
+Transactions: 495,836
+Active Addresses: 630,213
+Time: Dec 22, 2026
+UniHexa
+Trade
+UniHexa is the go-to liquidity market for Bitcoin-native assets. One platform. Multiple protocols. Self-custody.
+Trading Assets
+ORDI/BTC
+brc-20
+MAGIC•INTERNET•MONEY/BTC
+Runes
+840000:45
+UNCOMMON•GOODS/BTC
+Runes
+1:0
+DOG•GO•TO•THE•MOON/BTC
+Runes
+840000:3
+Fractal Bitcoin
+Explore
+Fractal Bitcoin is a simple, flexible, fast, and robust extension of Bitcoin.
+4,311M
+brc-20, ordinals inscription
+26.0M
+Holders
+7,878M
+Transactions
+Farming
+Open
+Christmas Special
+🎅 Bonus Santa Gem (+5%)
+Whale Pool #2
+🎉 Address Cap 200k
+InSwap
+Open
+FB
+/
+ORDI
+$236.66
+(24h Volume)
+FB_ORDI_
+/
+FB
+$11,163.44
+(24h Volume)
+BTC
+/
+FB
+$3,389.26
+(24h Volume)
+FB
+/
+ORDI
+$236.66
+(24h Volume)
+FB_ORDI_
+/
+FB
+$11,163.44
+(24h Volume)
+BTC
+/
+FB
+$3,389.26
+(24h Volume)
+FB
+/
+ORDI
+$236.66
+(24h Volume)
+1
+2
+3
+Inscribe
+Open
+COMMONGOODS
+Runes
+97
+(24h mints)
+UNCOMMONGOODS
+Runes
+258,464
+(24h mints)
+DIESEL
+brc-20
+28,588
+(24h mints)
+COMMONGOODS
+Runes
+97
+(24h mints)
+UNCOMMONGOODS
+Runes
+258,464
+(24h mints)
+DIESEL
+brc-20
+28,588
+(24h mints)
+COMMONGOODS
+Runes
+97
+(24h mints)
+1
+2
+3
+UTXO Management
+Open
+BTC
+Ordinals
+Runes
+Alkanes
+Runes Markets
+View All
+#
+	Name	
+Volume (30d)
+	
+Price (sats)
+	
+Change (30d)
+	
+Market Cap
+	
+Holders
+	Etching Time
+
+ 
+	
+ 
+	
+ 
+	
+ 
+	
+ 
+	
+ 
+	
+ 
+	
+ 
+
+
+	
+DOG•GO•TO•THE•MOON
+840000:3
+	
+2
+.25011464
+$106.09K
+	
+1.28
+sats/🐕
+$0.0006
+	
++8.47%
+	
+1.28K
+$60.35M
+	
+85,516
+	
+978d ago
+4/19/2024
+
+
+	
+UNCOMMON•GOODS
+1:0
+	
+2
+.17198572
+$102.40K
+	
+26.45
+sats/⧉
+$0.0125
+	
++71.70%
+	
+49.25
+$2.32M
+	
+243,055
+	
+12/31/1969
+
+
+	
+DIGIBYTE•BITCOIN
+846326:1291
+	
+0
+.27534629
+$12.98K
+	
+0.05
+sats/D
+$0.000024
+	
+-16.67%
+	
+10.5
+$495.07K
+	
+17,429
+	
+933d ago
+6/3/2024
+
+
+4
+	
+MAGIC•INTERNET•MONEY
+840000:45
+	
+0
+.12872644
+$6.06K
+	
+0.555
+sats/🧙
+$0.0003
+	
++0.35%
+	
+116.55
+$5.49M
+	
+21,721
+	
+978d ago
+4/19/2024
+
+
+5
+	
+BILLION•DOLLAR•CAT
+845764:84
+	
+0
+.10466661
+$4.93K
+	
+2.0089
+sats/🐱
+$0.0009
+	
++0.45%
+	
+20.08
+$947.19K
+	
+12,939
+	
+937d ago
+5/30/2024
+Explore Assets
+UNCOMMON•GOODS
+Runes
+Price
+$0.0125
+(+1.60%)
+24h Volume
+$3,728.69
+DOG•GO•TO•THE•MOON
+Runes
+Price
+$0.0006
+(+10.08%)
+24h Volume
+$2,211.82
+DIGIBYTE•BITCOIN
+Runes
+Price
+$0.000024
+(0.00%)
+24h Volume
+$202.74
+4
+BTTY
+brc-20
+Price
+$0.0552
+(+12.90%)
+24h Volume
+$156.29
+5
+sats
+brc-20
+Price
+$<0.00000001
+(0.00%)
+24h Volume
+$44.79
+6
+LOBO•THE•WOLF•PUP
+Runes
+Price
+$0.000033
+(0.00%)
+24h Volume
+$20.18
+7
+pizza
+brc-20
+5-byte
+Price
+$0.0660
+(0.00%)
+24h Volume
+$0.00
+8
+wzrd
+brc-20
+Price
+$0.0530
+(0.00%)
+24h Volume
+$0.00
+brc-20 Trade
+Runes Trade
+Trusted by Millions, Powered by On-Chain Data
+Total Active Users
+25 million+
+Total Trading Volume
+$1.2 billion+
+Total Minted
+100 million+
+Total API Calls
+14.3 billion+
+Our Partners
+© 2026 UniPro Technology Limited. All rights reserved.
+Legal
+Terms of Use
+API Terms of Use
+Privacy Policy
+Developer Service Legal Disclaimer
+Email:
+legal@unisat.io
+Law Enforcement Assistance
+Resources
+API Documentation
+Media Kit
+Submit
+Submit Collection
+Submit Logo
+Submit Badge
+Open a ticket on Discord
+Submit an issue
+System Status
+Official Account Verification
