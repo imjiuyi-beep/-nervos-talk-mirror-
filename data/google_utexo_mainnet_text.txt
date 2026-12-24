@@ -1,0 +1,135 @@
+Skip to main content
+Accessibility help
+Sign in
+AI Mode
+All
+News
+Shopping
+Videos
+Images
+Forums
+More
+Tools
+Search Results
+AI Overview
+Tether-backed Utexo launched USDT on the Bitcoin mainnet on December 23, 2026, initializing the asset with zero circulating supply prior to active user minting. 
+X
+·scottmelker
+ 
++1
+Why It Launched With Zero Supply
+On-Demand Minting Architecture. Utexo issues USDT on Bitcoin using the RGB protocol under an inflatable asset schema (BFA), meaning tokens are not pre-minted at deployment. 
+Utexo
+1:1 Collateral Lock. New supply is minted on Bitcoin only when a user or institution locks an equivalent amount of USDT0 in Utexo's bridge contract on Arbitrum. 
+Burn-to-Redeem. When users redeem their Bitcoin-based USDT back to Arbitrum or other supported networks (such as Ethereum or Tron), the RGB tokens are burned, reducing the Bitcoin supply accordingly. 
+Utexo
+ 
++1
+Launch Status & Rollout Details
+Initial Access. Co-founder Viktor Ihnatiuk confirmed on December 23, 2026, that approved institutions can begin minting and using the mainnet asset immediately. 
+Bitcoin Magazine
+ 
++1
+Exchange Integration. Deposits and withdrawals on partner exchanges—including Gate—are expected to go live roughly two weeks after the initial mainnet issuance. 
+YouTube
+·Bitcoin Magazine
+Network Scope. Mainnet transfers currently operate via on-chain RGB transactions, with Lightning Network support scheduled to follow for broader retail payments. 
+If you're looking to integrate or use this, let me know if you want details on:
+How the Arbitrum-to-Bitcoin minting flow works
+Technical specifications (RGB asset schema, AWS Nitro Enclave security, or fees)
+Supported wallets and exchanges
+AI responses may include mistakes. For financial advice, consult a professional. Learn more
++5
+identosphere.net
+Web3 | Identosphere Blogcatcher
+Oct 23, 2026 — Tether-Backed Utexo Sets November 28 Launch for Bridged USDT on Bitcoin. Professional operators can now test the RGB-based token o...
+Utexo
+Getting Started with RGB - Utexo Protocol Docs
+# Getting Started with RGB The RGB concepts a new integrator needs before moving USDT on Bitcoin: client-side validation, colored ...
+Utexo
+Utexo Mint — USDT on Bitcoin
+- What is USDT on Bitcoin? USDT on Bitcoin is Utexo's bridged version of USDT, available on Bitcoin via RGB. It combines USDT's de...
+Show all
+Web results
+Utexo Mint — USDT on Bitcoin
+
+Utexo
+https://utexo.com › mint
+Mint and redeem USDT on Bitcoin. Utexo Mint provides verified partners with a dedicated platform to access and manage USDT liquidity on Bitcoin. Get Started ...Read more
+Missing: "zero ‎| Show results with: "zero
+Utexo — Bring USDT back home to Bitcoin
+
+Utexo
+https://utexo.com
+Utexo brings deep stablecoin liquidity to Bitcoin for the first time, expanding what businesses can do on the network.
+Missing: "zero ‎| Show results with: "zero
+Tether's USDT eyes Bitcoin return as Utexo plans October ...
+
+Crypto News
+https://crypto.news › News
+Oct 2, 2026 — Tether-backed Utexo plans an October USDT launch on Bitcoin, with private transfers, direct BTC swaps and loans backed by native Bitcoin.
+Missing: "zero ‎| Show results with: "zero
+People also ask
+Is tether USDT real money?
+What is Unspent Transaction Output (UTXO)?
+Is it possible for bitcoin to go to zero?
+Will bitcoin move to proof of stake?
+Web results
+Utexo Overview - Utexo Protocol Docs
+
+Utexo
+https://docs.utexo.com › what-utexo-is
+Utexo is a Bitcoin-native execution and settlement layer that allows payment operators to process stablecoin payments with predictable costs, ...Read more
+Missing: "zero ‎| Show results with: "zero
+Utexo Opens Utexo Mint Early Access For USDT On ...
+
+Bitcoin Magazine
+https://bitcoinmagazine.com › NEWS
+Oct 22, 2026 — Utexo has opened Utexo Mint, letting verified professional operators test minting, confidential transfers, and redemption of USDT on Bitcoin ...
+Missing: "zero ‎| Show results with: "zero
+Getting Started - Utexo Protocol Docs
+
+Utexo
+https://docs.utexo.com › Product Suite › Mint
+This guide is a UI walkthrough for using the Utexo Mint interface. If you want to initiate a mint programmatically, see the Mint API Reference instead. This ...Read more
+Missing: "zero ‎| Show results with: "zero
+Today, we finally have official figures on USDT returning to
+
+Binance
+https://www.binance.com › square › post
+Oct 25, 2026 — Today, we finally have official figures on USDT returning to Bitcoin. Utexo has opened early access to Utexo Mint, with a public launch on ...
+Missing: "zero ‎| Show results with: "zero
+USDT on Bitcoin: Can Utexo Compete With Ethereum and Tron?
+
+cointelegraph.com
+https://cointelegraph.com › Magazine › Features
+Oct 29, 2026 — Utexo is bringing USDT back to Bitcoin using RGB and Lightning, betting that transaction privacy and Bitcoin-based settlement can win over ...
+Missing: "zero ‎| Show results with: "zero
+Tether's USDT Returns to Bitcoin Network After 12 Years, With ...
+
+biggo.com
+https://finance.biggo.com › news
+Oct 2, 2026 — Utexo, an infrastructure project backed by Tether, has secured a commercial license and plans to begin issuing Bitcoin-based USDT as early as ...Read more
+Missing: "zero ‎| Show results with: "zero
+People also search for
+Utexo funding
+Utexo airdrop
+Levl crypto
+KaleidoSwap
+Utexo LinkedIn
+Page Navigation
+	
+1	
+2
+	
+3
+	
+Next
+Footer Links
+Washington DC (Hagerstown MD), Virginia - From your IP address
+ - Update location
+Help
+Send feedback
+About
+Privacy
+Terms
