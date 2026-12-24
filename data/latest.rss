@@ -5,8 +5,308 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Wed, 23 Dec 2026 14:14:25 +0000</lastBuildDate>
+      <lastBuildDate>Thu, 24 Dec 2026 09:28:51 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Introducing Reune: Community-First Event Ticketing Powered by CKB and Fiber Network</title>
+          <dc:creator><![CDATA[Beebozy]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/b/b1d846c75c9d297b86ed33073cd5549fb2836092.jpeg" data-download-href="https://talk.nervos.org/uploads/default/b1d846c75c9d297b86ed33073cd5549fb2836092" title="Untitled 2"><img src="https://talk.nervos.org/uploads/default/optimized/2X/b/b1d846c75c9d297b86ed33073cd5549fb2836092_2_690x418.jpeg" alt="Untitled 2" data-base62-sha1="pnhSIi1YvpE8bwoECsheFEgE71U" width="690" height="418" srcset="https://talk.nervos.org/uploads/default/optimized/2X/b/b1d846c75c9d297b86ed33073cd5549fb2836092_2_690x418.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/b/b1d846c75c9d297b86ed33073cd5549fb2836092_2_1035x627.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/b/b1d846c75c9d297b86ed33073cd5549fb2836092_2_1380x836.jpeg 2x" data-dominant-color="D7D1CC"></a></div><p></p>
+<p>Hi Nervos community!</p>
+<p>I’m excited to introduce <strong>Reune</strong>, a project we’re building for the Fiber Product Hackathon.</p>
+<p><strong>Reune is a community-first event discovery and ticketing platform built on Nervos CKB and Fiber Network.</strong> Our goal is to make discovering events, purchasing tickets, and verifying ticket ownership easier, while exploring how Fiber can power practical payment infrastructure for real-world applications.</p>
+<h3><a name="p-28669-the-problem-were-solving-1" class="anchor" href="https://talk.nervos.org#p-28669-the-problem-were-solving-1" aria-label="Heading link"></a>The problem we’re solving</h3>
+<p>Community events, workshops, conferences, and meetups often rely on traditional ticketing systems, manual guest lists, spreadsheets, and conventional payment processes.</p>
+<p>This can create challenges around ticket authenticity, duplicate entries, payment reconciliation, and visibility into ticket sales.</p>
+<p>We believe blockchain infrastructure can help improve this experience without making attendees deal with unnecessary technical complexity.</p>
+<h3><a name="p-28669-what-is-reune-2" class="anchor" href="https://talk.nervos.org#p-28669-what-is-reune-2" aria-label="Heading link"></a>What is Reune?</h3>
+<p>With Reune, users can:</p>
+<ul>
+<li>
+<p><strong>Discover events:</strong> Explore community gatherings, workshops, conferences, blockchain meetups, and other events.</p>
+</li>
+<li>
+<p><strong>Purchase tickets:</strong> Pay for event tickets using Fiber Network.</p>
+</li>
+<li>
+<p><strong>Own verifiable tickets:</strong> Receive digital tickets issued on CKB after successful payment.</p>
+</li>
+<li>
+<p><strong>Verify attendance:</strong> Allow organisers to scan and validate tickets at event entrances, preventing duplicate check-ins.</p>
+</li>
+<li>
+<p><strong>Collect proof of participation:</strong> We’re exploring POAP-style digital collectibles that attendees can receive after participating in an event.</p>
+</li>
+</ul>
+<h3><a name="p-28669-how-were-using-fiber-network-3" class="anchor" href="https://talk.nervos.org#p-28669-how-were-using-fiber-network-3" aria-label="Heading link"></a>How we’re using Fiber Network</h3>
+<p>One of the interesting parts of Reune is our payment architecture.</p>
+<p>Rather than requiring every attendee to operate their own Fiber node, we’re exploring an architecture that abstracts much of the underlying payment infrastructure from the user.</p>
+<p>Our architecture consists of:</p>
+<ol>
+<li>
+<p><strong>Attendee payment layer:</strong> Attendees interact with Reune through a hosted Fiber LSP setup, allowing them to make payments without running a full Fiber node themselves.</p>
+</li>
+<li>
+<p><strong>Dedicated merchant node:</strong> Reune operates its own merchant Fiber node, which receives incoming ticket payments. This node is separate from the hosted LSP infrastructure used by attendees.</p>
+</li>
+<li>
+<p><strong>Payment verification and settlement:</strong> Reune’s backend verifies incoming payments, associates them with ticket orders, and manages the subsequent settlement process.</p>
+</li>
+<li>
+<p><strong>Organizer payouts:</strong> The intended flow is for ticket proceeds collected through the merchant infrastructure to be routed to event organisers according to Reune’s settlement logic.</p>
+</li>
+</ol>
+<p>We see this merchant-mediated approach as an opportunity to explore escrow-like payment collection and deferred settlement for event ticketing, although the escrow functionality requires additional settlement and custody mechanisms beyond Fiber itself.</p>
+<h3><a name="p-28669-ckb-and-digital-ticket-ownership-4" class="anchor" href="https://talk.nervos.org#p-28669-ckb-and-digital-ticket-ownership-4" aria-label="Heading link"></a>CKB and digital ticket ownership</h3>
+<p>Once payment is successfully verified, Reune issues a digital ticket on Nervos CKB.</p>
+<p>The idea is to provide attendees with a verifiable record of ticket ownership while giving organisers a reliable way to validate tickets during check-in.</p>
+<p>We are also exploring how to make the ticketing experience accessible without requiring users to understand the underlying blockchain infrastructure.</p>
+<h3><a name="p-28669-exploring-poaps-turning-event-attendance-into-digital-collectibles-5" class="anchor" href="https://talk.nervos.org#p-28669-exploring-poaps-turning-event-attendance-into-digital-collectibles-5" aria-label="Heading link"></a>Exploring POAPs: Turning event attendance into digital collectibles</h3>
+<p>Beyond ticketing, we see an opportunity to make event participation more meaningful through <strong>Proof of Attendance Protocol (POAP)-style collectibles</strong>.</p>
+<p>The idea is to allow attendees to receive a unique digital collectible on CKB after successfully attending an event and having their ticket validated.</p>
+<p>For example, someone attending a Nervos community meetup, a developer workshop, or a hackathon could receive an event-specific collectible as a verifiable record of their participation.</p>
+<p>We are exploring the Spore Protocol as a possible foundation for issuing these collectibles on CKB.</p>
+<p>This could introduce a few possibilities:</p>
+<ul>
+<li>
+<p><strong>Event-specific collectibles:</strong> Organisers can create unique digital badges for their events.</p>
+</li>
+<li>
+<p><strong>Verifiable participation:</strong> Collectibles can provide an on-chain record associated with an attendee’s participation.</p>
+</li>
+<li>
+<p><strong>Community identity:</strong> Attendees can build a collection of events, meetups, workshops, and conferences they have participated in.</p>
+</li>
+<li>
+<p><strong>Participation profiles:</strong> Reune could eventually provide a unified profile where users showcase their event participation history.</p>
+</li>
+</ul>
+<p>Our intention is to build on the existing ticket verification flow: ticket check-in establishes attendance eligibility, and the POAP issuance process provides a separate participation collectible.</p>
+<p>This is an area we’re still exploring, including the best approach to issuance, ownership, and verification using CKB.</p>
+<h3><a name="p-28669-current-progress-6" class="anchor" href="https://talk.nervos.org#p-28669-current-progress-6" aria-label="Heading link"></a>Current progress</h3>
+<p>We’ve been working on the core payment and ticketing flow, including:</p>
+<ul>
+<li>
+<p>Fiber payment integration.</p>
+</li>
+<li>
+<p>Dedicated merchant node infrastructure.</p>
+</li>
+<li>
+<p>Hosted LSP integration for attendee payments.</p>
+</li>
+<li>
+<p>Support for UDT payments, including sUSD.</p>
+</li>
+<li>
+<p>CKB-based digital ticket issuance.</p>
+</li>
+<li>
+<p>Ticket verification and check-in functionality.</p>
+</li>
+</ul>
+<p>The project is currently being developed and tested on testnet. There are still areas we’re improving, particularly around organizer settlement, payment reliability, and the overall user experience.</p>
+<h3><a name="p-28669-whats-next-7" class="anchor" href="https://talk.nervos.org#p-28669-whats-next-7" aria-label="Heading link"></a>What’s next?</h3>
+<p>Our immediate focus is to strengthen the payment-to-ticket issuance flow, improve the settlement architecture, and continue validating the experience with actual users and event organisers.</p>
+<p>Beyond the core ticketing experience, we want to explore POAP-style collectibles, allowing attendees to build a verifiable history of the communities and events they have participated in.</p>
+<p>We also want to explore how Reune can support more community-driven events across the Nervos ecosystem and beyond.</p>
+<h3><a name="p-28669-wed-love-feedback-from-the-nervos-community-8" class="anchor" href="https://talk.nervos.org#p-28669-wed-love-feedback-from-the-nervos-community-8" aria-label="Heading link"></a>We’d love feedback from the Nervos community!</h3>
+<p>There are a few areas where we’d particularly appreciate technical input:</p>
+<ol>
+<li>
+<p>What are the best approaches to implementing deferred merchant settlement using Fiber?</p>
+</li>
+<li>
+<p>How can we make organizer payouts reliable while maintaining a good user experience?</p>
+</li>
+<li>
+<p>What are the recommended approaches for improving CKB ticket issuance and verification?</p>
+</li>
+<li>
+<p>What would be a good approach to implementing POAP-style collectibles using the Spore Protocol?</p>
+</li>
+<li>
+<p>How can we connect verified event attendance with on-chain participation records?</p>
+</li>
+</ol>
+<p>We’re excited about what Fiber Network and CKB make possible and would love to hear your thoughts, suggestions, and criticisms.</p>
+<p><strong>Project:</strong> Reune<br>
+<strong>Website:</strong> <a href="https://reune-vert.vercel.app/" rel="noopener nofollow ugc">https://reune-vert.vercel.app/</a><br>
+<strong>Built for:</strong> Fiber Product Hackathon<br>
+<strong>Ecosystem:</strong> Nervos CKB and Fiber Network</p>
+<p>Thanks for reading, and looking forward to the discussion!The Reune team</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/introducing-reune-community-first-event-ticketing-powered-by-ckb-and-fiber-network/11584">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/introducing-reune-community-first-event-ticketing-powered-by-ckb-and-fiber-network/11584</link>
+          <pubDate>Thu, 24 Dec 2026 09:28:51 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11584</guid>
+          <source url="https://talk.nervos.org/t/introducing-reune-community-first-event-ticketing-powered-by-ckb-and-fiber-network/11584.rss">Introducing Reune: Community-First Event Ticketing Powered by CKB and Fiber Network</source>
+        </item>
+        <item>
+          <title>Introducing Reune: Community-First Event Ticketing Powered by CKB and Fiber Network</title>
+          <dc:creator><![CDATA[Beebozy]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <h1><a name="p-28667-introducing-reune-community-first-event-ticketing-powered-by-ckb-and-fiber-network-1" class="anchor" href="https://talk.nervos.org#p-28667-introducing-reune-community-first-event-ticketing-powered-by-ckb-and-fiber-network-1" aria-label="Heading link"></a>Introducing Reune: Community-First Event Ticketing Powered by CKB and Fiber Network</h1>
+<p>Hi Nervos community!</p>
+<p>I’m excited to introduce <strong>Reune</strong>, a project we’re building for the Fiber Product Hackathon.</p>
+<p><strong>Reune is a community-first event discovery and ticketing platform built on Nervos CKB and Fiber Network.</strong> Our goal is to make discovering events, purchasing tickets, and verifying ticket ownership easier, while exploring how Fiber can power practical payment infrastructure for real-world applications.</p>
+<h3><a name="p-28667-the-problem-were-solving-2" class="anchor" href="https://talk.nervos.org#p-28667-the-problem-were-solving-2" aria-label="Heading link"></a>The problem we’re solving</h3>
+<p>Community events, workshops, conferences, and meetups often rely on traditional ticketing systems, manual guest lists, spreadsheets, and conventional payment processes.</p>
+<p>This can create challenges around ticket authenticity, duplicate entries, payment reconciliation, and visibility into ticket sales.</p>
+<p>We believe blockchain infrastructure can help improve this experience without making attendees deal with unnecessary technical complexity.</p>
+<h3><a name="p-28667-what-is-reune-3" class="anchor" href="https://talk.nervos.org#p-28667-what-is-reune-3" aria-label="Heading link"></a>What is Reune?</h3>
+<p>With Reune, users can:</p>
+<ul>
+<li>
+<p><strong>Discover events:</strong> Explore community gatherings, workshops, conferences, blockchain meetups, and other events.</p>
+</li>
+<li>
+<p><strong>Purchase tickets:</strong> Pay for event tickets using Fiber Network.</p>
+</li>
+<li>
+<p><strong>Own verifiable tickets:</strong> Receive digital tickets issued on CKB after successful payment.</p>
+</li>
+<li>
+<p><strong>Verify attendance:</strong> Allow organisers to scan and validate tickets at event entrances, preventing duplicate check-ins.</p>
+</li>
+<li>
+<p><strong>Collect proof of participation:</strong> We’re exploring POAP-style digital collectibles that attendees can receive after participating in an event.</p>
+</li>
+</ul>
+<h3><a name="p-28667-how-were-using-fiber-network-4" class="anchor" href="https://talk.nervos.org#p-28667-how-were-using-fiber-network-4" aria-label="Heading link"></a>How we’re using Fiber Network</h3>
+<p>One of the interesting parts of Reune is our payment architecture.</p>
+<p>Rather than requiring every attendee to operate their own Fiber node, we’re exploring an architecture that abstracts much of the underlying payment infrastructure from the user.</p>
+<p>Our architecture consists of:</p>
+<ol>
+<li>
+<p><strong>Attendee payment layer:</strong> Attendees interact with Reune through a hosted Fiber LSP setup, allowing them to make payments without running a full Fiber node themselves.</p>
+</li>
+<li>
+<p><strong>Dedicated merchant node:</strong> Reune operates its own merchant Fiber node, which receives incoming ticket payments. This node is separate from the hosted LSP infrastructure used by attendees.</p>
+</li>
+<li>
+<p><strong>Payment verification and settlement:</strong> Reune’s backend verifies incoming payments, associates them with ticket orders, and manages the subsequent settlement process.</p>
+</li>
+<li>
+<p><strong>Organizer payouts:</strong> The intended flow is for ticket proceeds collected through the merchant infrastructure to be routed to event organisers according to Reune’s settlement logic.</p>
+</li>
+</ol>
+<p>We see this merchant-mediated approach as an opportunity to explore escrow-like payment collection and deferred settlement for event ticketing, although the escrow functionality requires additional settlement and custody mechanisms beyond Fiber itself.</p>
+<h3><a name="p-28667-ckb-and-digital-ticket-ownership-5" class="anchor" href="https://talk.nervos.org#p-28667-ckb-and-digital-ticket-ownership-5" aria-label="Heading link"></a>CKB and digital ticket ownership</h3>
+<p>Once payment is successfully verified, Reune issues a digital ticket on Nervos CKB.</p>
+<p>The idea is to provide attendees with a verifiable record of ticket ownership while giving organisers a reliable way to validate tickets during check-in.</p>
+<p>We are also exploring how to make the ticketing experience accessible without requiring users to understand the underlying blockchain infrastructure.</p>
+<h3><a name="p-28667-exploring-poaps-turning-event-attendance-into-digital-collectibles-6" class="anchor" href="https://talk.nervos.org#p-28667-exploring-poaps-turning-event-attendance-into-digital-collectibles-6" aria-label="Heading link"></a>Exploring POAPs: Turning event attendance into digital collectibles</h3>
+<p>Beyond ticketing, we see an opportunity to make event participation more meaningful through <strong>Proof of Attendance Protocol (POAP)-style collectibles</strong>.</p>
+<p>The idea is to allow attendees to receive a unique digital collectible on CKB after successfully attending an event and having their ticket validated.</p>
+<p>For example, someone attending a Nervos community meetup, a developer workshop, or a hackathon could receive an event-specific collectible as a verifiable record of their participation.</p>
+<p>We are exploring the Spore Protocol as a possible foundation for issuing these collectibles on CKB.</p>
+<p>This could introduce a few possibilities:</p>
+<ul>
+<li>
+<p><strong>Event-specific collectibles:</strong> Organisers can create unique digital badges for their events.</p>
+</li>
+<li>
+<p><strong>Verifiable participation:</strong> Collectibles can provide an on-chain record associated with an attendee’s participation.</p>
+</li>
+<li>
+<p><strong>Community identity:</strong> Attendees can build a collection of events, meetups, workshops, and conferences they have participated in.</p>
+</li>
+<li>
+<p><strong>Participation profiles:</strong> Reune could eventually provide a unified profile where users showcase their event participation history.</p>
+</li>
+</ul>
+<p>Our intention is to build on the existing ticket verification flow: ticket check-in establishes attendance eligibility, and the POAP issuance process provides a separate participation collectible.</p>
+<p>This is an area we’re still exploring, including the best approach to issuance, ownership, and verification using CKB.</p>
+<h3><a name="p-28667-current-progress-7" class="anchor" href="https://talk.nervos.org#p-28667-current-progress-7" aria-label="Heading link"></a>Current progress</h3>
+<p>We’ve been working on the core payment and ticketing flow, including:</p>
+<ul>
+<li>
+<p>Fiber payment integration.</p>
+</li>
+<li>
+<p>Dedicated merchant node infrastructure.</p>
+</li>
+<li>
+<p>Hosted LSP integration for attendee payments.</p>
+</li>
+<li>
+<p>Support for UDT payments, including sUSD.</p>
+</li>
+<li>
+<p>CKB-based digital ticket issuance.</p>
+</li>
+<li>
+<p>Ticket verification and check-in functionality.</p>
+</li>
+</ul>
+<p>The project is currently being developed and tested on testnet. There are still areas we’re improving, particularly around organizer settlement, payment reliability, and the overall user experience.</p>
+<h3><a name="p-28667-whats-next-8" class="anchor" href="https://talk.nervos.org#p-28667-whats-next-8" aria-label="Heading link"></a>What’s next?</h3>
+<p>Our immediate focus is to strengthen the payment-to-ticket issuance flow, improve the settlement architecture, and continue validating the experience with actual users and event organisers.</p>
+<p>Beyond the core ticketing experience, we want to explore POAP-style collectibles, allowing attendees to build a verifiable history of the communities and events they have participated in.</p>
+<p>We also want to explore how Reune can support more community-driven events across the Nervos ecosystem and beyond.</p>
+<h3><a name="p-28667-wed-love-feedback-from-the-nervos-community-9" class="anchor" href="https://talk.nervos.org#p-28667-wed-love-feedback-from-the-nervos-community-9" aria-label="Heading link"></a>We’d love feedback from the Nervos community!</h3>
+<p>There are a few areas where we’d particularly appreciate technical input:</p>
+<ol>
+<li>
+<p>What are the best approaches to implementing deferred merchant settlement using Fiber?</p>
+</li>
+<li>
+<p>How can we make organizer payouts reliable while maintaining a good user experience?</p>
+</li>
+<li>
+<p>What are the recommended approaches for improving CKB ticket issuance and verification?</p>
+</li>
+<li>
+<p>What would be a good approach to implementing POAP-style collectibles using the Spore Protocol?</p>
+</li>
+<li>
+<p>How can we connect verified event attendance with on-chain participation records?</p>
+</li>
+</ol>
+<p>We’re excited about what Fiber Network and CKB make possible and would love to hear your thoughts, suggestions, and criticisms.</p>
+<p><strong>Project:</strong> Reune<br>
+<strong>Website:</strong> <a href="https://reune-vert.vercel.app/" rel="noopener nofollow ugc">https://reune-vert.vercel.app/</a><br>
+<strong>Built for:</strong> Fiber Product Hackathon<br>
+<strong>Ecosystem:</strong> Nervos CKB and Fiber Network</p>
+<p>Thanks for reading, and looking forward to the discussion!</p>
+<p>— The Reune team</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/introducing-reune-community-first-event-ticketing-powered-by-ckb-and-fiber-network/11583">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/introducing-reune-community-first-event-ticketing-powered-by-ckb-and-fiber-network/11583</link>
+          <pubDate>Thu, 24 Dec 2026 09:22:39 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11583</guid>
+          <source url="https://talk.nervos.org/t/introducing-reune-community-first-event-ticketing-powered-by-ckb-and-fiber-network/11583.rss">Introducing Reune: Community-First Event Ticketing Powered by CKB and Fiber Network</source>
+        </item>
+        <item>
+          <title>DAO的赞同与不赞同</title>
+          <dc:creator><![CDATA[AIIA]]></dc:creator>
+          <category>CKB Community Fund DAO</category>
+          <description><![CDATA[
+            <p>1.为什么只能给DAO提案点喜欢，不能点不喜欢？</p>
+<p>2.为什么对于DAO不赞成就需要说明原因，喜欢却不需要说出为什么 对ckb的价值？</p>
+<p>3.DAO喜欢的门槛太低了，怎么确保不是那么一个小团体一起点赞，通过的？</p>
+            <p><small>2 posts - 2 participants</small></p>
+            <p><a href="https://talk.nervos.org/t/dao/11580">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/dao/11580</link>
+          <pubDate>Thu, 24 Dec 2026 01:15:04 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11580</guid>
+          <source url="https://talk.nervos.org/t/dao/11580.rss">DAO的赞同与不赞同</source>
+        </item>
         <item>
           <title>Fiber_dart: a Dart/Flutter SDK for embedding a Fiber node in mobile apps</title>
           <dc:creator><![CDATA[bolaji1729]]></dc:creator>
@@ -298,7 +598,7 @@
 <p>Why CKB specifically? CKB’s Cell model and RISC-V VM make post-quantum cryptography and custom verification possible without waiting on hard forks, which is something most other chains cannot easily match right now. If it got real traction, it could also move the needle for the ecosystem itself in three ways: pulling real USDC and USDT liquidity onto CKB without asking users to bridge manually, letting holders lock shielded CKB long-term (similar to how Zcash locks a large share of its supply in shielded pools), and using CKB as collateral or slashing bonds for the cross-chain solvers handling dollar inflows and outflows.</p>
 <p>I know this is a big scope and there are real technical and compliance challenges involved, especially around cross-chain stablecoin routing and post-quantum ZK performance on CKB.</p>
 <p>What do you all think? Would everyday stablecoin users and holders outside CKB actually use something like this, what are the biggest weak points or blockers you see, and do you think this is a direction worth exploring further?</p>
-            <p><small>7 posts - 4 participants</small></p>
+            <p><small>9 posts - 4 participants</small></p>
             <p><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542</link>
@@ -328,7 +628,7 @@
           <pubDate>Tue, 22 Dec 2026 06:43:33 +0000</pubDate>
           <discourse:topicPinned>No</discourse:topicPinned>
           <discourse:topicClosed>Yes</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
+          <discourse:topicArchived>Yes</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11540</guid>
           <source url="https://talk.nervos.org/t/ckb/11540.rss">Ckb的可用场景讨论</source>
         </item>
@@ -1704,7 +2004,7 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 <ul>
 <li>X: <a href="https://x.com/RyptoCrypto" rel="noopener nofollow ugc">@RyptoCrypto</a></li>
 </ul>
-            <p><small>1 post - 1 participant</small></p>
+            <p><small>3 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523</link>
@@ -2061,7 +2361,7 @@ Anas &amp; Arham, Vowd</p>
 <li><strong>特别适合 CKB 和 Fiber 项目</strong>：可以让测试者完成注册、在应用内付款、开通通道并转账等链上操作。如果你的应用接受 Fiber 付款，测试者会直接支付你的应用开出的发票，支付证明会自动验证该步骤。这些记录也可以用在 Spark、DAO 或黑客松的里程碑报告中。</li>
 </ul>
 <p>欢迎在下方回复，或通过 Telegram 联系 <span class="mention">@Thecorgod</span> 和 <span class="mention">@SeherArtpixil</span>。</p>
-            <p><small>1 post - 1 participant</small></p>
+            <p><small>2 posts - 1 participant</small></p>
             <p><a href="https://talk.nervos.org/t/proba-get-paid-to-test-apps-or-get-real-testers-for-yours-live-on-ckb-mainnet-ckb/11510">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/proba-get-paid-to-test-apps-or-get-real-testers-for-yours-live-on-ckb-mainnet-ckb/11510</link>
@@ -2667,336 +2967,6 @@ function Wallet({ invoice }: { invoice: string }) {
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11478</guid>
           <source url="https://talk.nervos.org/t/what-would-make-a-regression-test-worth-paying-for/11478.rss">What would make a regression test worth paying for?</source>
-        </item>
-        <item>
-          <title>DAO资助是否需暂停复盘下？</title>
-          <dc:creator><![CDATA[Fai]]></dc:creator>
-          <category>CKB Community Fund DAO</category>
-          <description><![CDATA[
-            <aside class="quote no-group quote-modified" data-username="Barsil_Nzola" data-post="44" data-topic="10736">
-<div class="title">
-<div class="quote-controls"></div>
-<img alt="" width="24" height="24" src="https://talk.nervos.org/user_avatar/talk.nervos.org/barsil_nzola/48/11909_2.png" class="avatar"><a href="https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736/44">[DIS] Kaze X CKB Unitour Continuation Proposal</a></div>
-<blockquote>
-<p>忘记提及的是，我们内部使用离线地址进行操作，因此我们的财务团队错过了昨天的账户入账通知，直到10多个小时后才发现这笔资金，而此时市场价格已经发生了变动。</p>
-<p>今后，如能在交易发起时立即发送通知，将有助于我们追踪入账资金，并更接近交易时间戳时捕捉到相应价值。</p>
-<p>此次我们经历了约84美元的市场价值差异，但不用担心，我们会在此范围内进行处理。</p>
-</blockquote>
-</aside>
-<p>这也是我不建议 DAO 资助继续无限制支持下去的原因之一。我们真的需要好好反思和复盘一下，过去这么多资助到底换来了什么实际成果？如果不及时纠偏，这只会让社区走向一个彻底错误的导向：<strong>一切向钱看。</strong></p>
-<p>本来社区基金是鼓励大家承担创业风险、共建生态的，现在却变成了“包赚不赔”的生意。这种导向最终会让所有人都只想来拿钱，一点创业的斗志都没有，生态也就不可能会产生爆款项目；同时，这也让那些原本默默奉献的人产生强烈的不公感，渐渐失去继续付出的想法。</p>
-<p>我不相信多拿10小时都嫌时间长的人，对CKB及社区有多热爱；也不相信对工作/项目没有热爱的人，能把工作和产品做好。</p>
-<p><strong>把DAO的钱批给纯为套现而来的人，最后无非是拿到币就砸盘，把价格砸得更低，把社区信心彻底磨光。</strong></p>
-            <p><small>22 posts - 12 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/dao/11476">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/dao/11476</link>
-          <pubDate>Tue, 15 Dec 2026 14:05:14 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11476</guid>
-          <source url="https://talk.nervos.org/t/dao/11476.rss">DAO资助是否需暂停复盘下？</source>
-        </item>
-        <item>
-          <title>Spark Program | FiberTap: Consumption-Side Pay-Per-Call Micro-Utility Studio &amp; Autonomous Agent Endpoint Metered by Fiber L402</title>
-          <dc:creator><![CDATA[Sealkeeper]]></dc:creator>
-          <category>Spark Program</category>
-          <description><![CDATA[
-            <h2><a name="p-28323-h-1-project-overview-1" class="anchor" href="https://talk.nervos.org#p-28323-h-1-project-overview-1" aria-label="Heading link"></a>1. Project Overview</h2>
-<ul>
-<li><strong>Project Name:</strong> FiberTap</li>
-<li><strong>One-Sentence Summary:</strong> A consumption-side pay-per-call micro-utility studio and autonomous AI-agent HTTP/MCP endpoint that meters real single-purpose utilities (CSV invoice auditing, bilingual business translation, prompt security checks, and metered API proxying) at <code>0.02–0.05 CKB</code> per call over Nervos Fiber Network (<code>v0.10.1</code>) using L402 cryptographic preimage proofs.</li>
-<li><strong>Project Category:</strong> Consumption-Side Web MVP (Public Pudge Testnet) + Autonomous Agent CLI Client + Structured 10-Day User &amp; Failure-Mode Pilot</li>
-<li><strong>Funding Requested:</strong> <code>$950 USD</code> (100% in CKB; payout address shared in-thread upon approval)</li>
-<li><strong>Duration:</strong> 4 weeks</li>
-</ul>
-<p><em>Positioning note:</em> FiberTap is a <strong>consumption-side Fiber application</strong>, not another merchant checkout button or generic payment gateway. Just as MeterNet uses Fiber to meter Wi-Fi megabytes, FiberTap uses Fiber HTLC preimages as the per-invocation meter for real micro-utilities and autonomous AI-agent tool calls where <code>$0.30 + 2.9%</code> card rails and <code>$20/month</code> subscriptions make casual use impossible.</p>
-<h2><a name="p-28323-h-2-team-profile-2" class="anchor" href="https://talk.nervos.org#p-28323-h-2-team-profile-2" aria-label="Heading link"></a>2. Team Profile</h2>
-<ul>
-<li><strong>Core Member:</strong> Sealkeeper (solo) — Independent Full-Stack &amp; Protocol Engineer (Node.js/TypeScript, Web3 JSON-RPC, payment channel &amp; AI-agent tooling).</li>
-<li><strong>Proof of Work (Already Live &amp; MIT Open Source):</strong>
-<ul>
-<li>Project repository (zero third-party runtime dependencies, 13/13 automated CI tests green on Node.js 22): <a href="https://github.com/Sealkeeper/fibertap-ckb-l402" class="inline-onebox" rel="noopener nofollow ugc">GitHub - Sealkeeper/fibertap-ckb-l402: FiberTap — Pay-Per-Prompt Micro-Tool &amp; Creator Paywall Studio over Nervos CKB Fiber Network (HTTP 402 / L402) · GitHub</a></li>
-<li>Existing live Pudge RPC telemetry studio &amp; 66s demo video: <a href="https://sealkeeper.github.io/fibertap-ckb-l402/" class="inline-onebox" rel="noopener nofollow ugc">FiberTap — Pay-Per-Prompt Micro-Tool &amp; Creator Paywall Studio on Nervos Fiber</a> | <a href="https://sealkeeper.github.io/fibertap-ckb-l402/demo.html" class="inline-onebox" rel="noopener nofollow ugc">FiberTap — 66s Live L402 &amp; Nervos Fiber Demo Video</a></li>
-<li>GitHub profile (10+ open-source Web3 &amp; MCP repositories with public CI): <a href="https://github.com/Sealkeeper" class="inline-onebox" rel="noopener nofollow ugc">Sealkeeper · GitHub</a></li>
-</ul>
-</li>
-<li><strong>Contact Information:</strong>
-<ul>
-<li><strong>Discord:</strong> Telegram: <span class="mention">@SealkeeperDev</span> / GitHub: <a class="mention" href="https://talk.nervos.org/u/sealkeeper">@Sealkeeper</a></li>
-<li><strong>Email:</strong> <a href="mailto:ruij7770@gmail.com">ruij7770@gmail.com</a></li>
-</ul>
-</li>
-<li><strong>Payout CKB Address:</strong> Will be provided in-thread upon committee approval (100% CKB).</li>
-</ul>
-<h2><a name="p-28323-h-3-project-background-3" class="anchor" href="https://talk.nervos.org#p-28323-h-3-project-background-3" aria-label="Heading link"></a>3. Project Background</h2>
-<h3><a name="p-28323-the-concrete-scenario-4" class="anchor" href="https://talk.nervos.org#p-28323-the-concrete-scenario-4" aria-label="Heading link"></a>The Concrete Scenario</h3>
-<p>Independent knowledge workers, cross-border sellers, and autonomous AI agents routinely need lightweight, single-shot utilities a few times a week—auditing a supplier CSV invoice for duplicate rows/math errors, translating a short trade clause, scanning a prompt for injection leaks, or querying a rate-limited data endpoint. Each invocation is worth <code>$0.005–$0.05</code>.</p>
-<p>Today, both humans and AI agents hit two hard walls:</p>
-<ol>
-<li><strong>Economic wall:</strong> Credit card rails (<code>$0.30 + 2.9%</code>) lose 100% of revenue on a <code>$0.02</code> call, forcing creators to lock tiny tools behind <code>$15–$29/month</code> subscriptions and account registration flows that casual users and unbanked global users abandon immediately.</li>
-<li><strong>Machine-to-machine metering gap on Fiber:</strong> Autonomous AI agents cannot fill out credit card forms or solve OAuth signups, yet they can autonomously settle a Fiber <code>fibt1...</code> invoice and present the resulting 32-byte SHA-256 <code>payment_preimage</code> in a single stateless HTTP retry (<code>Authorization: L402 &lt;macaroon&gt;:&lt;preimage&gt;</code>).</li>
-</ol>
-<h3><a name="p-28323-why-ckb-fiber-specifically-5" class="anchor" href="https://talk.nervos.org#p-28323-why-ckb-fiber-specifically-5" aria-label="Heading link"></a>Why CKB &amp; Fiber Specifically</h3>
-<p>Sub-cent per-call metering cannot run economically on L1 transactions due to fees and block confirmation times, nor on custodial API credit accounts that reintroduce accounts and minimums. Nervos Fiber Network (<code>v0.10.1</code>) provides sub-second off-chain HTLC settlement where <strong>the HTLC preimage itself serves as an unforgeable cryptographic receipt</strong> unlocking exactly one tool invocation—anchored by verifiable CKB L1 <code>FundingLock</code> and <code>CommitmentLock</code> cells.</p>
-<h2><a name="p-28323-h-4-solution-6" class="anchor" href="https://talk.nervos.org#p-28323-h-4-solution-6" aria-label="Heading link"></a>4. Solution</h2>
-<p>FiberTap delivers a <strong>live public Pudge testnet consumption-side utility studio</strong> paired with a <strong>zero-setup autonomous agent / CLI metered client</strong>, backed by real <code>nervos/fiber:v0.10.1</code> nodes:</p>
-<ol>
-<li><strong>Four Concrete Metered Micro-Utilities (Consumption Side):</strong>
-<ul>
-<li><code>invoice_csv_auditor</code> (<code>0.02 CKB/call</code>): Audits uploaded CSV invoices for line-total mismatches, duplicate invoice IDs, and missing fields, returning structured JSON + downloadable receipt.</li>
-<li><code>sea_biz_translator</code> (<code>0.02 CKB/call</code>): Deterministic cross-border commerce clause translator &amp; compliance normalizer.</li>
-<li><code>creator_prompt_guard</code> (<code>0.03 CKB/call</code>): Prompt-injection, PII-leak, and secret-pattern scanner before sending text to external LLMs.</li>
-<li><code>api_paywall_proxy</code> (<code>0.05 CKB/call</code>): Metered upstream HTTP utility wrapper with signed execution receipt.</li>
-</ul>
-</li>
-<li><strong>End-to-End Stateless L402 Flow (Zero Accounts, Zero Subscriptions):</strong>
-<ul>
-<li>Caller sends <code>POST /api/tools/&lt;tool_name&gt;</code> without credentials → server issues <code>HTTP 402 Payment Required</code> with <code>WWW-Authenticate: L402 macaroon="...", invoice="fibt1..."</code> (caveats bind <code>service</code>, <code>price_ckb</code>, <code>payment_hash</code>, and <code>exp</code>).</li>
-<li>Browser studio (via public Pudge client faucet/relay node) or autonomous CLI/MCP client settles the Fiber HTLC, receives the 32-byte <code>payment_preimage</code>, and retries with <code>Authorization: L402 &lt;macaroon&gt;:&lt;preimage&gt;</code>.</li>
-<li>Server verifies constant-time HMAC-SHA256 signature, caveats, <code>sha256(preimage) === payment_hash</code>, and an atomic disk-backed single-use spend ledger → returns <code>HTTP 200 OK</code> with tool output and verifiable receipt. Any duplicate reuse returns deterministic <code>HTTP 409 replay_detected</code>.</li>
-</ul>
-</li>
-<li><strong>Explicit Differentiation from Existing CKB / Fiber Projects:</strong>
-<ul>
-<li><strong>vs. <code>fiber-checkout</code> (Completed Spark <span class="hashtag-raw">#10045</span>):</strong> <code>fiber-checkout</code> is a Stripe-style React frontend checkout widget for human e-commerce carts. FiberTap targets <strong>stateless per-call API/utility consumption and machine-to-machine AI-agent invocation</strong> with cryptographic L402 Macaroon + preimage verification and replay locking.</li>
-<li><strong>vs. <code>FiberStream Pay</code> (Recent Spark <span class="hashtag-raw">#11430</span>):</strong> FiberStream Pay proposes a generic HTTP-402 merchant checkout SDK and integration guide (value-circulation tooling). FiberTap is a <strong>live consumption-side utility studio &amp; public failure-mode lab</strong> running real metered workloads on hosted <code>fnn v0.10.1</code> Pudge nodes, testing whether real users and AI-agent clients can sustain repeated per-call L402 sessions without manual channel babysitting.</li>
-<li><strong>vs. <code>MeterNet</code> (In-Progress Spark <span class="hashtag-raw">#11041</span>):</strong> MeterNet meters physical Wi-Fi bandwidth per megabyte on local routers. FiberTap meters <strong>remote digital micro-utilities and AI-agent tool invocations</strong> over standard HTTP/L402, producing complementary empirical data on Fiber <code>v0.10.1</code> invoice expiry, concurrent retry races, and outbound liquidity exhaustion.</li>
-</ul>
-</li>
-</ol>
-<h2><a name="p-28323-h-5-technical-approach-7" class="anchor" href="https://talk.nervos.org#p-28323-h-5-technical-approach-7" aria-label="Heading link"></a>5. Technical Approach</h2>
-<ul>
-<li><strong>Tech Stack:</strong> Pure Node.js 22 (ESM, zero third-party runtime dependencies, native <code>node:crypto</code>), official <code>nervos/fiber:v0.10.1</code> Dockerized Pudge testnet nodes, live CKB Pudge L1 JSON-RPC (<code>https://testnet.ckb.dev/rpc</code> with failover to <code>https://testnet.ckbapp.dev/rpc</code>), static web console on GitHub Pages, and lightweight VPS reverse proxy (TLS HTTPS).</li>
-<li><strong>Core Architecture:</strong>
-<ol>
-<li><code>server/src/fiber_rpc.mjs</code>: <code>v0.10.1</code>-aligned JSON-RPC 2.0 client (<code>node_info</code>, <code>list_channels</code>, <code>new_invoice</code>, <code>send_payment</code>, <code>get_invoice</code>) using updated <code>pubkey</code> semantics (not deprecated <code>peer_id</code>).</li>
-<li><code>server/src/l402.mjs</code>: Constant-time HMAC-SHA256 Macaroon signer/verifier, caveat validator (<code>service</code>, <code>price_ckb</code>, <code>exp</code>), SHA-256 preimage checker, and <em>(funded work)</em> append-only crash-safe disk replay journal (<code>spent_preimages.jsonl</code> with atomic write-lock).</li>
-<li><code>server/src/tools.mjs</code>: Four deterministic consumption-side micro-utilities with verifiable SHA-256 receipt output.</li>
-<li><strong>Hosted Public Pudge <code>fnn v0.10.1</code> Gateway &amp; Metered Agent CLI (<code>fibertap-cli</code>)</strong> <em>(funded work)</em>: Public HTTPS endpoint backed by live funded Pudge <code>fnn-merchant</code> and <code>fnn-client</code> channels + a single-command CLI/MCP-compatible auto-pay client (<code>npx fibertap-cli call invoice_csv_auditor --file sample.csv</code>) that executes the full <code>402 -&gt; Fiber HTLC pay -&gt; 200 OK -&gt; 409 replay check</code> loop automatically.</li>
-</ol>
-</li>
-<li><strong>Key Technical Challenges &amp; Mitigations:</strong>
-<ul>
-<li><em>Concurrent retry &amp; crash-restart replay races:</em> Serialize preimage redemption per <code>payment_hash</code> in memory while flushing atomically to an append-only disk journal reloaded at startup, ensuring server restarts never reopen spent tokens.</li>
-<li><em>Channel liquidity exhaustion &amp; invoice expiry under burst agent traffic:</em> Surface structured error telemetry (<code>invoice_expired</code>, <code>channel_insufficient_outbound</code>, <code>fnn_rpc_timeout</code>, <code>replay_detected</code>) and log every live failure mode transparently to the public pilot report (and file upstream issues against <code>fnn</code> if protocol bugs appear).</li>
-</ul>
-</li>
-<li><strong>Language Support:</strong> English (primary) across all UI, CLI output, docs, tests, and final report.</li>
-</ul>
-<h2><a name="p-28323-h-6-to-do-list-4-weeks-8" class="anchor" href="https://talk.nervos.org#p-28323-h-6-to-do-list-4-weeks-8" aria-label="Heading link"></a>6. To-Do List (4 Weeks)</h2>
-<ul>
-<li><strong>Week 1 — Hosted Public Pudge <code>fnn v0.10.1</code> Deployment &amp; Crash-Safe Replay Store:</strong>
-<ul>
-<li>Provision VPS with HTTPS TLS, deploy official <code>nervos/fiber:v0.10.1</code> Pudge <code>fnn-merchant</code> + <code>fnn-client</code> nodes peered with public Pudge relays (<code>bottle</code> / <code>bracer</code>), fund real L1 <code>FundingLock</code> channels, and publish channel funding TX hashes in this thread.</li>
-<li>Replace the in-memory replay map with an append-only disk-backed journal + crash-restart recovery tests.</li>
-<li><strong>Milestone 1:</strong> Public HTTPS Pudge FiberTap studio live in <code>LIVE_FNN_RPC</code> mode (verifiable in any browser in &lt;2 minutes with zero local install).</li>
-</ul>
-</li>
-<li><strong>Week 2 — Utility Hardening, Autonomous Agent CLI Client &amp; Automated Failure-Mode Lab:</strong>
-<ul>
-<li>Ship the standalone zero-dependency CLI / AI-agent auto-pay client (<code>cli/fibertap-cli.mjs</code>, runnable via Node 22 or <code>npx</code>) demonstrating autonomous <code>402 -&gt; Fiber pay -&gt; 200 OK</code> calls across all 4 utilities.</li>
-<li>Build a reproducible 6-scenario failure-mode test suite (happy-path HTLC settle, expired invoice, tampered macaroon, wrong preimage, concurrent double-spend race → <code>HTTP 409</code>, and restart-then-replay → <code>HTTP 409</code>).</li>
-<li><strong>Milestone 2:</strong> Live integration test suite green against hosted Pudge <code>fnn v0.10.1</code> + Week 2 public status update with real <code>payment_hash</code> / <code>preimage</code> logs.</li>
-</ul>
-</li>
-<li><strong>Week 3 — 10-Day Public Community &amp; AI-Builder Pilot (Pre-Registered Hypotheses H1–H4):</strong>
-<ul>
-<li>Open structured testing on Nervos Talk &amp; Nervos Discord with a 2-minute browser checklist and optional 3-minute CLI agent test, collecting structured 4-question user feedback (perceived speed, clarity of per-call pricing vs subscription, friction points, failure encounters).</li>
-<li><strong>Pre-registered trial hypotheses:</strong>
-<ul>
-<li><em>H1 (Latency):</em> Median end-to-end <code>402 -&gt; HTLC settle -&gt; 200 OK</code> latency <code>&lt; 3.0s</code> over hosted Pudge nodes across <code>&gt;= 30</code> live calls.</li>
-<li><em>H2 (Replay Integrity):</em> <code>0</code> successful double-spends across concurrent retries and service restarts (<code>100%</code> <code>HTTP 409</code>).</li>
-<li><em>H3 (Zero-Setup Adoption):</em> <code>&gt;= 12</code> external testers complete at least 1 live browser or CLI paid utility call and submit structured feedback.</li>
-<li><em>H4 (Operational Stability):</em> Document exact channel rebalance/liquidity interventions required over 10 days of continuous operation.</li>
-</ul>
-</li>
-<li><strong>Low-organic-demand fallback rule:</strong> If unassisted organic visits are low by Day 5 of Week 3, I will run a recruited 12-tester closed cohort (unpaid, reported separately from organic traffic) plus a 48-hour 60-cycle automated multi-tool stress run, and publish the honest organic vs. recruited breakdown plainly rather than hiding low demand.</li>
-<li><strong>Milestone 3:</strong> <code>&gt;= 12</code> external testers completed live sessions + raw anonymized payment/latency logs published.</li>
-</ul>
-</li>
-<li><strong>Week 4 — Edge-Case Fixes, Retainable User Feedback &amp; Fiber <code>v0.10.1</code> Operational Report:</strong>
-<ul>
-<li>Patch top usability/protocol edge cases surfaced by testers.</li>
-<li>Publish the transparent final report on Nervos Talk: plan vs. actual delivery, full anonymized user feedback summary, H1–H4 pass/fail table, concrete Fiber <code>v0.10.1</code> operational lessons (channel funding, invoice timeouts, liquidity ceiling), full budget accounting, and an unedited 2-minute live walkthrough video.</li>
-<li>Keep the public Pudge endpoint online for at least 30 days post-completion so committee &amp; community members can re-verify anytime.</li>
-<li><strong>Milestone 4:</strong> Final public report, verified MIT repo ready for Spark Committee fork, and 2-minute live verification recording.</li>
-</ul>
-</li>
-</ul>
-<h2><a name="p-28323-h-7-required-funding-funding-breakdown-9" class="anchor" href="https://talk.nervos.org#p-28323-h-7-required-funding-funding-breakdown-9" aria-label="Heading link"></a>7. Required Funding &amp; Funding Breakdown</h2>
-<h3><a name="p-28323-a-required-funding-10" class="anchor" href="https://talk.nervos.org#p-28323-a-required-funding-10" aria-label="Heading link"></a>A. Required Funding</h3>
-<ul>
-<li><strong>Total Requested:</strong> <strong><code>$950 USD</code></strong> (paid 100% in equivalent <strong>CKB</strong>; strictly within the standard <code>$1,000</code> Spark tier; standard 20% kickoff / 80% flexible completion schedule).</li>
-</ul>
-<h3><a name="p-28323-b-funding-breakdown-explicit-technical-vs-community-user-feedback-split-11" class="anchor" href="https://talk.nervos.org#p-28323-b-funding-breakdown-explicit-technical-vs-community-user-feedback-split-11" aria-label="Heading link"></a>B. Funding Breakdown (Explicit Technical vs. Community / User-Feedback Split)</h3>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th style="text-align:left">Category</th>
-<th style="text-align:center">Allocation</th>
-<th style="text-align:left">Item</th>
-<th style="text-align:left">Rationale (Workload-Derived)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left"><strong>Technical (Infrastructure)</strong></td>
-<td style="text-align:center"><code>$70</code></td>
-<td style="text-align:left">3-month VPS + TLS domain hosting for live <code>nervos/fiber:v0.10.1</code> Pudge nodes &amp; public HTTPS gateway</td>
-<td style="text-align:left">Covers 4-week build/pilot + 30-day post-report public uptime for zero-setup committee verification</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Technical (Engineering — W1)</strong></td>
-<td style="text-align:center"><code>$290</code></td>
-<td style="text-align:left">Live Pudge <code>fnn v0.10.1</code> deployment, on-chain channel funding/peering, persistent append-only replay store &amp; crash-recovery tests</td>
-<td style="text-align:left">Moves project from local sandbox prototype to a crash-safe, publicly reachable live Fiber service</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Technical (Engineering — W2)</strong></td>
-<td style="text-align:center"><code>$320</code></td>
-<td style="text-align:left">Utility hardening (all 4 metered tools), zero-dep autonomous agent CLI auto-pay client &amp; 6-scenario live failure-mode test harness</td>
-<td style="text-align:left">Proves real consumption-side and machine-to-machine AI-agent workflows end to end</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Community &amp; User Feedback (W3–W4)</strong></td>
-<td style="text-align:center"><code>$270</code></td>
-<td style="text-align:left">10-day structured pilot coordination (<code>&gt;= 12</code> testers), live troubleshooting, H1–H4 empirical benchmark &amp; public Fiber <code>v0.10.1</code> failure-mode / user-feedback report</td>
-<td style="text-align:left">Produces retainable, honest community data on real-world per-call Fiber consumption &amp; developer friction</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Total</strong></td>
-<td style="text-align:center"><strong><code>$950</code></strong></td>
-<td style="text-align:left"><strong>Technical: <code>$680</code> (71.6%) · Community &amp; Reporting: <code>$270</code> (28.4%)</strong></td>
-<td style="text-align:left">Strictly scoped to the 4-week incremental delta</td>
-</tr>
-</tbody>
-</table>
-</div><h2><a name="p-28323-h-8-deliverables-how-to-verify-12" class="anchor" href="https://talk.nervos.org#p-28323-h-8-deliverables-how-to-verify-12" aria-label="Heading link"></a>8. Deliverables &amp; How to Verify</h2>
-<h3><a name="p-28323-a-deliverables-13" class="anchor" href="https://talk.nervos.org#p-28323-a-deliverables-13" aria-label="Heading link"></a>A. Deliverables</h3>
-<ol>
-<li><strong>Updated MIT Open-Source Repository:</strong> <a href="https://github.com/Sealkeeper/fibertap-ckb-l402" class="inline-onebox" rel="noopener nofollow ugc">GitHub - Sealkeeper/fibertap-ckb-l402: FiberTap — Pay-Per-Prompt Micro-Tool &amp; Creator Paywall Studio over Nervos CKB Fiber Network (HTTP 402 / L402) · GitHub</a> with disk-backed replay store, autonomous agent CLI client, 6-scenario live failure-mode harness, and deployment scripts (ready for Spark Committee fork).</li>
-<li><strong>Public Live Pudge FiberTap Studio (<code>LIVE_FNN_RPC</code>):</strong> <a href="https://sealkeeper.github.io/fibertap-ckb-l402/" class="inline-onebox" rel="noopener nofollow ugc">FiberTap — Pay-Per-Prompt Micro-Tool &amp; Creator Paywall Studio on Nervos Fiber</a> connected to the hosted <code>nervos/fiber:v0.10.1</code> Pudge gateway (online &gt;= 30 days post-report) with published Pudge <code>FundingLock</code> channel TX hashes.</li>
-<li><strong>Verifiable On-Chain &amp; Preimage Audit Log:</strong> Public JSONL log of <code>&gt;= 30</code> live testnet Fiber HTLC settlements (<code>payment_hash</code>, <code>preimage</code>, <code>sha256(preimage) == payment_hash</code>, tool invoked, latency ms, HTTP status).</li>
-<li><strong>Public User Feedback &amp; Operational Lessons Report + 2-Min Unedited Video:</strong> Posted directly on this Nervos Talk thread covering H1–H4 outcomes, organic vs. recruited tester breakdown, anonymized user feedback summary, Fiber <code>v0.10.1</code> failure modes, and transparent budget usage.</li>
-</ol>
-<h3><a name="p-28323-b-how-to-verify-zero-code-review-required-under-5-minutes-14" class="anchor" href="https://talk.nervos.org#p-28323-b-how-to-verify-zero-code-review-required-under-5-minutes-14" aria-label="Heading link"></a>B. How to Verify (Zero Code Review Required — Under 5 Minutes)</h3>
-<p>Any committee or community member can independently verify every deliverable without reading source code:</p>
-<ol>
-<li><strong>Browser Live Test (2 min, zero setup, any browser):</strong>
-<ul>
-<li>Open <a href="https://sealkeeper.github.io/fibertap-ckb-l402/" class="inline-onebox" rel="noopener nofollow ugc">FiberTap — Pay-Per-Prompt Micro-Tool &amp; Creator Paywall Studio on Nervos Fiber</a> and confirm the live status badge displays <strong><code>LIVE_FNN_RPC (Pudge Testnet)</code></strong> (not <code>OFFLINE_BROWSER_SANDBOX</code>).</li>
-<li>Select <strong><code>invoice_csv_auditor (0.02 CKB)</code></strong>, click <strong>Run Live L402 Call</strong>, and observe:
-<ul>
-<li>Request 1 returns <code>HTTP 402 Payment Required</code> with a real <code>fibt1...</code> invoice and HMAC Macaroon;</li>
-<li>Fiber HTLC payment settles on Pudge testnet and reveals a 32-byte <code>preimage</code> whose <code>SHA-256</code> equals <code>payment_hash</code>;</li>
-<li>Request 2 returns <code>HTTP 200 OK</code> with audited CSV JSON output;</li>
-<li>Clicking <strong>Replay Same Token</strong> returns <code>HTTP 409 replay_detected</code>.</li>
-</ul>
-</li>
-</ul>
-</li>
-<li><strong>On-Chain Channel Check (30 sec):</strong>
-<ul>
-<li>Click the published CKB Pudge Explorer links on the studio page and in the closing report to confirm the live <code>FundingLock</code> channel cells exist on CKB Pudge testnet.</li>
-</ul>
-</li>
-<li><strong>One-Command Autonomous Agent CLI Verification (1 min, Node.js &gt;= 22, zero npm install bloat):</strong><pre data-code-wrap="bash"><code class="lang-bash">node cli/fibertap-cli.mjs verify --endpoint https://&lt;published-gateway-domain&gt; --tool invoice_csv_auditor
-</code></pre>
-Expected output: <code>PASS [402 challenge] -&gt; PASS [Fiber HTLC settle, preimage verified] -&gt; PASS [200 tool output] -&gt; PASS [409 replay blocked]</code>.</li>
-<li><strong>Pilot &amp; Feedback Report Check (1 min):</strong>
-<ul>
-<li>Inspect the closing Nervos Talk post for the H1–H4 scorecard, <code>&gt;= 12</code> tester feedback summary, verifiable <code>payment_hash</code>/<code>preimage</code> logs, and 2-minute unedited demo video.</li>
-</ul>
-</li>
-</ol>
-<h2><a name="p-28323-h-9-current-state-vs-funded-work-15" class="anchor" href="https://talk.nervos.org#p-28323-h-9-current-state-vs-funded-work-15" aria-label="Heading link"></a>9. Current State vs. Funded Work</h2>
-<p>To keep scope boundaries 100% transparent:</p>
-<ul>
-<li><strong>Current State (Already Built Before Applying — Self-Funded Proof of Work):</strong>
-<ul>
-<li>MIT repository <code>Sealkeeper/fibertap-ckb-l402</code> with 13 passing automated unit tests (<code>server/src/l402.mjs</code>, <code>server/src/fiber_rpc.mjs</code>, <code>server/src/tools.mjs</code>) and green GitHub Actions CI on Node.js 22.</li>
-<li>Static GitHub Pages studio (<code>https://sealkeeper.github.io/fibertap-ckb-l402/</code>) with live CKB Pudge L1 JSON-RPC telemetry (real tip height, genesis check, and on-chain <code>FundingLock</code> TVL / contract references at blocks <code>#19,249,889</code>, <code>#22,810,047</code>, and <code>#23,374,932</code>) plus a 66s demo video.</li>
-<li>Local <code>docker/docker-compose.yml</code> template for <code>nervos/fiber:v0.10.1</code> and an explicitly labeled <code>OFFLINE_BROWSER_SANDBOX</code> fallback.</li>
-<li><em>Honest disclosure of what does NOT exist yet:</em> There is currently <strong>no hosted public <code>fnn v0.10.1</code> Pudge node pair</strong> (public web visitors today hit the honest sandbox fallback), <strong>no persistent disk-backed crash-safe replay store</strong>, <strong>no standalone autonomous agent CLI auto-pay client</strong>, and <strong>zero external tester or live Fiber <code>v0.10.1</code> pilot data</strong>.</li>
-</ul>
-</li>
-<li><strong>Funded Work (Exact 4-Week Delta Delivered Under Spark — <code>$950</code>):</strong>
-<ol>
-<li>Deploy, fund, and operate a live public <code>nervos/fiber:v0.10.1</code> Pudge testnet node pair + HTTPS gateway with published on-chain <code>FundingLock</code> TX hashes.</li>
-<li>Build crash-safe disk replay persistence, ship the zero-dependency autonomous agent CLI auto-pay client, and run the 6-scenario live failure-mode harness.</li>
-<li>Execute the 10-day public pilot (<code>&gt;= 12</code> external testers, <code>&gt;= 30</code> live testnet HTLC calls, pre-registered H1–H4 hypotheses + low-organic fallback) and publish the retainable user-feedback &amp; Fiber <code>v0.10.1</code> operational report.</li>
-</ol>
-</li>
-</ul>
-<h2><a name="p-28323-h-10-ckb-alignment-16" class="anchor" href="https://talk.nervos.org#p-28323-h-10-ckb-alignment-16" aria-label="Heading link"></a>10. CKB Alignment</h2>
-<p>FiberTap builds directly on <strong>Nervos CKB’s Fiber Network (<code>v0.10.1</code>)</strong> and <strong>CKB L1 Cell/Lock primitives (<code>FundingLock</code> &amp; <code>CommitmentLock</code>)</strong>:</p>
-<ul>
-<li>Channel state anchoring is verifiable directly on CKB Pudge L1 via JSON-RPC (<code>get_tip_header</code>, <code>get_cells_capacity</code>, <code>get_transaction</code>) inside the studio—referencing live Pudge Fiber contracts (<code>0x12c569a258dd9c5bd99f632bb8314b1263b90921ba31496467580d6b79dd14a7</code> and <code>0x764260c9cdd1f154b3942143a0aae01e4221287f94fca8c6f8945967c115331d</code>).</li>
-<li>FiberTap tests one of CKB + Fiber’s most defensible real-world consumption advantages over L1-only chains and legacy card rails: <strong>stateless, sub-cent, sub-second pay-per-call utility consumption for both humans and autonomous AI agents</strong>, turning standard Web2 HTTP (<code>402 / L402</code>) into a native CKB/Fiber Web5 micro-economy.</li>
-</ul>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/spark-program-fibertap-consumption-side-pay-per-call-micro-utility-studio-autonomous-agent-endpoint-metered-by-fiber-l402/11474">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/spark-program-fibertap-consumption-side-pay-per-call-micro-utility-studio-autonomous-agent-endpoint-metered-by-fiber-l402/11474</link>
-          <pubDate>Tue, 15 Dec 2026 09:19:29 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11474</guid>
-          <source url="https://talk.nervos.org/t/spark-program-fibertap-consumption-side-pay-per-call-micro-utility-studio-autonomous-agent-endpoint-metered-by-fiber-l402/11474.rss">Spark Program | FiberTap: Consumption-Side Pay-Per-Call Micro-Utility Studio &amp; Autonomous Agent Endpoint Metered by Fiber L402</source>
-        </item>
-        <item>
-          <title>Try Oppalix: swap CKB and cWBTC on Fiber (Testnet)</title>
-          <dc:creator><![CDATA[felabs]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>Oppalix is a non-custodial exchange built on Fiber Network. You swap CKB for cWBTC (wrapped Bitcoin on CKB) through payment channels, and you keep control of your funds the whole time. It runs on CKB Testnet, so no real money is involved.</p>
-<p>I’m looking for a few people to try it from start to finish and tell me what broke or confused you.</p>
-<p><strong>You’ll need:</strong> Chrome or Edge on a computer (other browsers aren’t supported yet), and about 15 minutes.</p>
-<p><strong>Steps</strong></p>
-<ol>
-<li>
-<p>Open <a href="https://oppalix.felabs.dev" rel="noopener nofollow ugc">https://oppalix.felabs.dev</a> and click <strong>Connect JoyID</strong>. If you don’t have a JoyID wallet yet, the popup creates one with a passkey.</p>
-</li>
-<li>
-<p>Copy your address from the wallet menu at the top right (<strong>Copy address</strong>). Then claim test CKB at <a href="https://faucet.nervos.org" rel="noopener nofollow ugc">https://faucet.nervos.org</a>. One claim gives 10,000 CKB and you need about 500.</p>
-</li>
-<li>
-<p>Follow the setup on the page:</p>
-<ul>
-<li><strong>Open the channel</strong>, then <strong>Sign with JoyID</strong> within 5 minutes;</li>
-<li><strong>Send … CKB to your node</strong>, and sign again;</li>
-<li><strong>Open your cWBTC channel</strong>.</li>
-</ul>
-<p>Each step takes a minute or two to confirm.</p>
-</li>
-<li>
-<p>Buy some cWBTC, then sell some back.</p>
-</li>
-<li>
-<p>When you’re done, open <strong>Your profile</strong> from the wallet menu and click <strong>Withdraw to my wallet</strong> to get your CKB back.</p>
-</li>
-</ol>
-<p><strong>Please reply here with:</strong></p>
-<ul>
-<li>which steps worked, and where you got stuck;</li>
-<li>anything that confused you;</li>
-<li>your browser.</li>
-</ul>
-<p>Thanks!</p>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/try-oppalix-swap-ckb-and-cwbtc-on-fiber-testnet/11470">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/try-oppalix-swap-ckb-and-cwbtc-on-fiber-testnet/11470</link>
-          <pubDate>Mon, 14 Dec 2026 21:07:18 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11470</guid>
-          <source url="https://talk.nervos.org/t/try-oppalix-swap-ckb-and-cwbtc-on-fiber-testnet/11470.rss">Try Oppalix: swap CKB and cWBTC on Fiber (Testnet)</source>
         </item>
   </channel>
 </rss>
