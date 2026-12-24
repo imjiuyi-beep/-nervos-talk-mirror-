@@ -1,0 +1,253 @@
+Skip to where you left off (last reply, post 9)
+Skip to top
+Skip to main content
+Idea for Feedback: A Post-Quantum Private Dollar and CKB Account
+Applications & Ecosystem
+Log In
+​
+Topics
+More
+CATEGORIES
+Announcements & Meta
+Infrastructure
+Applications & Ecosystem
+Cryptoeconomics & Mechanism Design
+Miners Pub
+DAOs & Funding
+All categories
+TAGS
+lang-zh
+lang-en
+CKB
+dapp
+lang-es
+All tags
+​
+​
+
+The forum now supports rendering Mermaid diagrams directly in posts, and the Babel Reunited translation plugin has completed an important fix to the underlying rendering layer.
+
+This feature came from community suggestions and analysis: @ArthurZhang raised the need in Forum tooling suggestion: Mermaid diagram support for technical posts, identified the official component, and pinpointed its compatibility issue with the translation plugin; @phroi’s ongoing testing feedback helped us dig out the root cause of the rendering problem. Thanks to both of you.
+
+You can now draw diagrams like this:
+
+Just write a ```mermaid code block in your post and it will automatically render as a diagram after publishing. For example, a flowchart:
+
+​
+
+Write a mermaid block
+
+Post it
+
+Rendered as SVG
+
+Fullscreen on hover
+
+Other diagram types such as sequence diagrams are also supported:
+
+​
+Translator
+Forum
+Author
+Translator
+Forum
+Author
+Diagram source is protected
+Post with a diagram
+Translate the prose
+Translated text
+Same diagram, translated prose
+
+For syntax reference, see the Mermaid official documentation. You can see the rendered result in real time in the editor preview.
+
+A few notes:
+
+Hovering over a diagram shows a fullscreen button; syntax errors won’t break the page — they’ll just display an error message box.
+Also shipping with this release is a fix to the underlying rendering layer: post body content now goes through Discourse’s core rendering pipeline in full. Features that had stopped working in translation-enabled categories are restored — the copy/fullscreen buttons in the top-right corner of code blocks, click-to-enlarge for images, and so on — and they work in translated views as well. You can verify this by switching the language tab at the top of this post: diagrams render correctly in the translated version too.
+Text inside diagrams is intentionally left untranslated. This is a deliberate trade-off: diagram source code is structure-sensitive, and having a model translate labels can easily corrupt the diagram. Better to leave it untranslated than to translate it badly.
+
+Feel free to give it a try.
+
+Idea for Feedback: A Post-Quantum Private Dollar and CKB Account
+Applications & Ecosystem
+75
+views
+14
+likes
+read
+4 min
+Dec 22
+9 / 9
+Dec 24
+8m ago
+post by ebubedev 2 days ago
+post by Thinker 1 day ago
+post by ebubedev 1 day ago
+post by imjiuyi 1 day ago
+post by Gerard 22 hours ago
+post by ebubedev 20 hours ago
+post by Gerard 12 hours ago
+Gerard
+12h
+Original · English
+简体中文
+Español
+
+A typical use case in our business is paying subcontracted road transport companies for international shipments within the EU.
+
+Ideally, payment could be triggered after proof of delivery and invoice validation.
+
+Commercial rates, payment amounts and business relationships should remain private, while transaction records must remain accessible to authorised accountants, auditors and tax authorities.
+
+The main challenges are EUR settlement, VAT compliance, accounting reconciliation and integration with existing transport management systems.
+
+I would be interested in exploring a small-scale Fiber pilot using simulated transactions to evaluate its practical potential before involving real commercial payments.
+
+
+
+2
+​
+​
+post by ebubedev 6 hours ago
+ebubedev
+Jr Member
+6h
+Original · English
+简体中文
+Español
+
+Thanks, Gerard, that helps a lot.
+
+Before I put a simulated Fiber test together, I want to make sure we are testing a real pain point. For shipments inside the EU, normal bank transfers already settle in euros and keep your rates and business relationships private from the public.
+
+What is the main problem with how you pay subcontractors today? Is it the delay between proof of delivery and payout, fees when paying carriers outside the eurozone, or the manual work of matching invoices and delivery proofs?
+
+Also, what transport management or accounting software does your company use? Knowing that will help me see what a small test would actually need to produce to be useful for you or others in your field.
+
+
+
+​
+​
+post by Gerard 8 mins ago
+Gerard
+8m
+Original · English
+简体中文
+Español
+
+Thanks for taking the time to explore a real-world use case for Fiber Network.
+
+In the European transport and logistics industry, the main challenges are:
+
+- Payment terms of 60–90 days, creating significant cash flow pressure for subcontractors.
+
+- Manual verification and reconciliation of invoices, transport orders and proof of delivery (CMR/POD).
+
+- International payments to carriers outside the EU, particularly in Turkey and Serbia.
+
+- High transaction fees and payment delays when paying suppliers in Asia, including intermediary bank charges, currency conversion costs and limited visibility into payment status.
+
+- Potential operational delays when Asian suppliers require payment confirmation before releasing goods.
+
+- Automation of full or partial payments following delivery validation.
+
+- Confidentiality of commercial rates and business relationships.
+
+Regarding accounting software, some examples of solutions used in the Romanian market are:
+
+- SAGA
+
+- WinMENTOR
+
+- NextUp (CIEL)
+
+- SmartBill Conta
+
+- ContApp
+
+An important consideration would be interoperability with these accounting platforms, existing Transport Management Systems (TMS), ERP systems and electronic invoicing platforms.
+
+For a simulated Fiber test, I would suggest exploring two scenarios:
+
+1. European road transport
+
+- Transport order registration.
+
+- Delivery confirmation and CMR/POD validation.
+
+- Invoice matching and approval.
+
+- Automated payment according to agreed contractual terms, provided funding is available.
+
+- Automatic accounting reconciliation.
+
+2. International payments to Asian suppliers
+
+- Invoice registration and payment approval.
+
+- Cross-border payment execution.
+
+- Comparison of transaction costs and settlement times against traditional banking.
+
+- Payment confirmation and traceability.
+
+- Automatic accounting reconciliation.
+
+Ideally, businesses should be able to operate in euros or other relevant fiat currencies without unnecessary exposure to cryptocurrency volatility.
+
+I understand that faster transactions alone cannot solve liquidity problems. However, combining payment infrastructure with document validation, automation, accounting integration and more efficient international settlements could create genuine commercial value.
+
+My objective is to identify a practical solution that could eventually be adopted by European transport, logistics, freight forwarding and international trading companies, not simply demonstrate another blockchain transaction.
+
+I would be happy to contribute my industry experience to developing and testing such a use case.
+
+
+
+​
+​
+Reply
+
+
+New & Unread Topics
+Topic list, column headers with buttons are sortable.
+Topic	Replies	Views	Activity
+
+Ckb’s ecological development
+Applications & Ecosystem
+lang-en
+	8	160	Mar 4
+
+一站式查看 CKB Community Fund DAO 提案、投票与执行进展
+Applications & Ecosystem
+	5	186	Sep 29
+
+AI ，数字人生，电子宠物，ckb
+Applications & Ecosystem
+lang-zh
+	4	214	Dec 2025
+
+ScryveHQ Tipping Roadmap Discussion: Cell‑Model vs. Fiber Micropayments
+Applications & Ecosystem
+CKB
+dapp
+lang-en
+partnership
+	1	131	Feb 27
+
+I built a two-player ZK word game on CKB. Come play it
+Applications & Ecosystem
+CKB
+testnet
+	3	164	Aug 28
+
+Ckb-connect-wallet-kit is on npm: compound React wallet UI for CCC, now with did:ckb
+Applications & Ecosystem
+CKB
+dapp
+lang-en
+wallet
+	0	63	Oct 19
+Want to read more? Browse other topics in 
+Applications & Ecosystem
+ or view latest topics.
+Powered by Discourse
