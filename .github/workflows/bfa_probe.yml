@@ -1,0 +1,14 @@
+name: bfa_probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: install
+        run: npm i @utexo/wdk-wallet-rgb@3.0.0-rc.4 --no-audit --no-fund
+      - name: probe
+        run: node scripts/bfa_probe.mjs
