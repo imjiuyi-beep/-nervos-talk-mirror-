@@ -1,0 +1,100 @@
+Main navigation
+Mint
+Docs
+(opens in a new tab)
+Contact
+Blog
+Login
+Bring USDT back home
+to Bitcoin
+
+Move USDT from any major network,
+directly onto Bitcoin.
+
+Mint
+Explore
+(opens in a new tab)
+
+Backed by
+
+Core Features
+Privacy
+
+Transactions remain confidential, protecting
+sensitive commercial data while allowing selective
+disclosure to support regulatory compliance.
+
+1:1 Backing
+
+Every USDT minted on Bitcoin by Utexo is backed 1:1
+by USDT/USDT0 locked on supported networks.
+
+Security
+
+Settlement is anchored directly to Bitcoin,
+inheriting its finality and censorship resistance.
+
+A full product suite for USDT on Bitcoin
+Mint
+
+The official gateway for minting and redeeming USDT on Bitcoin.
+
+Explore Mint
+SDK
+
+Ready-to-use RGB and Lightning libraries for your app.
+
+Explore SDK
+(opens in a new tab)
+Cloud
+
+Fully managed RGB-Lightning infrastructure for operators who don't want to run nodes.
+
+Explore Cloud
+(opens in a new tab)
+Use Cases
+
+Utexo brings deep stablecoin liquidity to Bitcoin for the first time, expanding what businesses can do on the network.
+
+Exchanges
+Enable deposits and withdrawals for USDT on Bitcoin.
+Wallets
+Offer confidential transfers and monetize USDT volume on Bitcoin.
+Market Makers
+Supply dollar liquidity on Bitcoin across exchanges and trading venues.
+OTC Desks
+Settle OTC deals on Bitcoin without exposing sensitive data onchain.
+Lenders
+Offer USDT loans backed by native BTC collateral.
+Testimonial
+“
+
+Utexo enables Bitcoin-native USDT settlement via Bitcoin and the Lightning Network, strengthening Bitcoin as a global rail for dollar transactions.
+
+Paolo Ardoino
+CEO and Founder of Tether
+Talk with Sales
+
+Learn more about how Utexo can help your business.
+
+Contact Us
+Footer
+Products
+Mint
+Resources
+FAQ
+Docs
+(opens in a new tab)
+Blog
+Legal
+Terms & Conditions
+Privacy Policy
+Join our newsletter
+
+Stay up to date with the latest news from Utexo.
+
+Email
+
+Sign up
+
+© Utexo 2026. All rights reserved.
