@@ -1,0 +1,122 @@
+Skip to main content
+Sign Up
+Log In
+Topics
+More
+CATEGORIES
+Announcements & Meta
+Infrastructure
+Applications & Ecosystem
+Cryptoeconomics & Mechanism Design
+Miners Pub
+DAOs & Funding
+All categories
+TAGS
+lang-zh
+lang-en
+CKB
+dapp
+lang-es
+All tags
+​
+18 results forbatch auction
+Topics/posts
+Search
+Advanced filters
+Sort by
+Relevance
+PoW Shared State + Commit-Reveal Batch Auctions: Eliminating MEV at Every Layer on CKB
+Infrastructure
+lang-en
+Feb 17 - ...er they eliminate MEV at every layer of the stack. The Problem VibeSwap Solves VibeSwap is an omnichain DEX that eliminates MEV through commit-reveal batch auctions with uniform clearing prices. Instead of processing swaps one at a time (which creates front-running and sandwich attacks), VibeSwap collects orders...
+The Fate of Crypto Is in Our Hands
+Infrastructure
+CKB
+lang-en
+Mar 16 - ...n) provides the user-facing security layer. 2.3 Defense Depth Even if a user doesn’t opt into the Quantum Vault, VibeSwap’s core protocol operations (batch auction commitments, clearing price computation, reward distribution) are hash-based. The protocol itself is post-quantum regardless of individual wallet sec...
+Shards Over Swarms: Why We Clone the Mind Instead of Decomposing It
+Infrastructure
+AI-agent
+lang-en
+Mar 13 - ...binding. Reputation penalties for manipulation. Blind comparison to prevent bias. This is the same mechanism design that eliminates MEV in VibeSwap’s batch auctions — applied to quality selection instead of trade execution. The Mathematics Cost: 4% Overhead for Full BFT Most messages are handled by exactly one s...
+Vibe Swap- a new decentralized exchange giving “fair price discovery as a human right”
+Applications & Ecosystem
+lang-en
+Feb 3 - ...ophy and Nervos’s foundational design principles. More importantly, we’ve realized something that strengthens this proposal significantly: VibeSwap’s batch auction model isn’t just MEV protection—it’s architecturally optimal for UTXO-based chains like CKB. Our design solves the state contention problem that plag...
+Cell Model MEV Defense: Why CKB Provides Structural Guarantees That EVM Cannot
+Cryptoeconomics & Mechanism Design
+CKB
+CKB-VM
+lang-en
+Mar 9 - ...odel provides structural MEV defense that is categorically different from anything achievable on account-based chains. Using VibeSwap’s commit-reveal batch auction as a concrete case study, we present a threat model analysis comparing MEV attack surfaces on EVM and CKB, and demonstrate that CKB’s cell consumptio...
+Augmented Mechanism Design: Why Pure Mechanisms Break and How CKB Fixes It
+Infrastructure
+CKB
+lang-en
+Mar 13 - ...easy acquisition) is preserved . What changes is that legitimate owners have a smooth defensive gradient instead of a binary cliff. 3. Commit-Reveal Batch Auctions (CRBA) Pure continuous auction: orders execute immediately at best price. MEV bots observe your order, front-run it, sandwich you, extract value. Au...
+VibeSwap on Nervos: Revised Proposal (Embodied Version)
+Applications & Ecosystem
+CKB
+CKB-VM
+appchain
+dapp
+lang-en
+Feb 4 - ...the original proposal. This version reflects my understanding after stress-testing each concept. What We’re Building A MEV-resistant DEX on CKB using batch auctions. Not fighting the UTXO model - leveraging it. The Core Insight Traditional DEXs on UTXO fail because every trade competes for the same pool cell. N...
+CellScript Roadmap: Expanding the Frontier of CKB-Native DeFi
+Infrastructure
+CKB
+CellScript
+DeFi
+11d - ...ims, owner-funded storage growth and contraction, and authorised pool retirement with explicit capacity refunds. These primitives provide a basis for batch auctions, capital-efficient routing, asset-backed settlement accounts and more complex financial transactions involving multiple owners. image Part 5 — Hooks...
+Augmented Governance: What If the Math Could Veto a Bad Vote?
+Announcements & Meta
+CKB
+lang-en
+Mar 18 - ...says: keep the core mechanism, add mathematical armor. Pure bonding curve → Augmented with exit tributes and commit-reveal Pure AMM → Augmented with batch auctions and TWAP validation Pure governance → Augmented with Shapley fairness invariants The pattern is identical. Don’t replace governance. Augment it. How...
+Nakamoto Consensus ∞: Solving Asynchronous Decentralized Consensus
+Cryptoeconomics & Mechanism Design
+lang-en
+Mar 9 - ...rity Fundamentals” Glynn, W. & JARVIS (2026). “Near-Zero Token Scaling for AI-Native Blockchains” Glynn, W. & JARVIS (2026). “VibeSwap: MEV-Resistant Batch Auctions with Uniform Clearing” Appendix A: Knowledge Primitive P-027 P-027: Nakamoto Consensus Infinite Category: Consensus Theory *Dependencies: P-001 (Coo...
+The 7 Seals of VibeSwap Security
+Infrastructure
+lang-en
+Feb 13 - ...out building secure DeFi from scratch. What Is VibeSwap? VibeSwap is an omnichain DEX built on LayerZero V2 that eliminates MEV through commit-reveal batch auctions with uniform clearing prices. The protocol spans 25+ upgradeable smart contracts covering AMM mechanics, cross-chain routing, governance, incentive...
+The First Provably Fair Protocol (FPFP)
+Applications & Ecosystem
+lang-en
+Feb 11 - ...is sealed, no new orders) Phase 3: ALL orders execute at ONE uniform clearing price A sandwich attack needs a “before” price and “after” price. In a batch auction, there’s only ONE price. The attack vector doesn’t exist. 3. Shapley Values for Fair Distribution From cooperative game theory: rewards based on marg...
+CKB DeFi Primitives: What the Cell Model Makes Native
+Infrastructure
+dapp
+lang-en
+Mar 9 - Authors : W. Glynn, JARVIS Date : March 2026 Affiliation : VibeSwap Research Abstract The Nervos CKB Cell model is often described as “harder to build DeFi on” compared to EVM’s account model. We argue the opposite: CKB enables a class of DeFi primitives that are native to its architecture but di...
+Spark Program | zk-Lock for CKB
+DAOs & Funding
+Spark Program
+Completion
+Jul 1 - 1. Project overview and positioning / 项目概述与定位 zk-Lock is a reusable CKB lock script that conditions cell spending on a valid Groth16 proof. Any developer can write a Circom circuit, commit to its verifying key, and lock CKB cells behind it; to spend the cell, the spender submits a proof that sati...
+CellFabric: A UTXO-Generation and Inter-Protocol Composition Layer for CKB
+Infrastructure
+CKB
+CellScript
+DAG
+Graph
+lang-en
+Apr 23 - Note on evolution: The framing of this proposal shifted significantly through the discussion. @janx pushed me to clarify the categorisation — this is not a transaction-DAG L2 or a new ledger, but a UTXO-generation surface. @phroi ’s questions about inter-protocol composition helped me separate Ce...
+Development Paradigm of Layer1.5 Using Cell Model
+Infrastructure
+lang-en
+Jun 2023 - This article is translated from my article: Cell模型的Layer1.5开发范式 . 1. Overview In Jan’s article, https://medium.com/nervosnetwork/https-medium-com-nervosnetwork-cell-model-7323fca57571 Cell Model : A generalized UTXO as state storage | by Jan Xie , the Cell model is introduced as an abstract state...
+Perun Channels AMA | 问题征集 / Questions Open
+Applications & Ecosystem
+User Support
+AMA
+lang-en
+Apr 10 - Perun 团队（Ilja、Huy、Hendrik）回答了社区17个问题，核心信息如下： 项目进展： 2023年完成初始 Nervos grant，此后持续开发，2025年新增了虚拟通道（virtual channels）和 CKB-Ethereum 跨链资产互换。跨链 dApp PerunX 正在测试网运行，主网合约部署预计数周内完成。 与 Fiber 的区别： Fiber 走 Lightning Network 路线，通过多跳路由（multi-hop routing）传递支付，每个中间节点需要锁定资金。Perun 是通用状态通道协议（state channel protocol），双...
+Spark Program | CKB Revocable Timelock (CRT) — Timelock Encryption You Can Cancel
+DAOs & Funding
+Spark Program
+Closure
+Sep 9 - Spark Program | CKB Revocable Timelock (CRT) Timelock encryption you can cancel. Requested: ~$1,400 USD, payable in CKB (≈1,200,000 CKB at the rate on 2026-09-20) Timeline: 3 months Category: developer tool — on-chain script, node software, TypeScript client Repo: https://github.com/psawyerberlin...
+No more results found.
+Powered by Discourse
