@@ -187,7 +187,7 @@ await sorus.give(anaSigner, made.collection, 1, joao).send()
 <li>What would you make with this?</li>
 <li>What is missing for you to make it?</li>
 </ol>
-            <p><small>1 post - 1 participant</small></p>
+            <p><small>2 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587</link>
@@ -2900,7 +2900,7 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 <ul>
 <li>X: <a href="https://x.com/RyptoCrypto" rel="noopener nofollow ugc">@RyptoCrypto</a></li>
 </ul>
-            <p><small>6 posts - 4 participants</small></p>
+            <p><small>7 posts - 5 participants</small></p>
             <p><a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523</link>
