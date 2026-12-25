@@ -5,8 +5,125 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Thu, 24 Dec 2026 19:50:57 +0000</lastBuildDate>
+      <lastBuildDate>Fri, 25 Dec 2026 03:20:58 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>DAO提案申请暂停</title>
+          <dc:creator><![CDATA[AIIA]]></dc:creator>
+          <category>CKB Community Fund DAO</category>
+          <description><![CDATA[
+            <p>前面有讨论的dao提案赞助暂停，有下文吗？，没有，该通过提案的继续通过，该没有人用的继续没有人用，审批者只管发钱，不管是不是来套dao的，因为他要负责的只是流程是通的，不是提案是不是来套取dao资金的，所有ckb的投资者，你们的真金白银在被各种dao提案盗取而引起贬值！</p>
+            <p><small>2 posts - 2 participants</small></p>
+            <p><a href="https://talk.nervos.org/t/dao/11588">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/dao/11588</link>
+          <pubDate>Fri, 25 Dec 2026 03:20:58 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>Yes</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11588</guid>
+          <source url="https://talk.nervos.org/t/dao/11588.rss">DAO提案申请暂停</source>
+        </item>
+        <item>
+          <title>Sorus: an open protocol for badges and tickets on CKB, with no CKB locked to hold them</title>
+          <dc:creator><![CDATA[LusoCryptoLabs]]></dc:creator>
+          <category>Infrastructure</category>
+          <description><![CDATA[
+            <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/1/128e55458949510bbc196ac363c95e77b28bd125.png" data-download-href="https://talk.nervos.org/uploads/default/128e55458949510bbc196ac363c95e77b28bd125" title="Eight badges, each with its owner, joined in a tree to one shared cell"><img src="https://talk.nervos.org/uploads/default/optimized/2X/1/128e55458949510bbc196ac363c95e77b28bd125_2_690x388.png" alt="Eight badges, each with its owner, joined in a tree to one shared cell" data-base62-sha1="2E9xAl7dq5v2h9IP56VTCtQm4BL" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/1/128e55458949510bbc196ac363c95e77b28bd125_2_690x388.png, https://talk.nervos.org/uploads/default/optimized/2X/1/128e55458949510bbc196ac363c95e77b28bd125_2_1035x582.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/1/128e55458949510bbc196ac363c95e77b28bd125_2_1380x776.png 2x" data-dominant-color="343331"></a></div><p></p>
+<p>Give a badge to a thousand people on CKB, and nobody has to lock any CKB to hold it. Each person really owns theirs: they can keep it, give it away, sell it, swap it or burn it. That is Sorus, an open protocol. It works on testnet today, and from today the code is open, under the MIT licence.</p>
+<ul>
+<li>Try it: <a href="https://sorus.lusocryptolabs.com" rel="noopener nofollow ugc">https://sorus.lusocryptolabs.com</a></li>
+<li>Code: <a href="https://github.com/LusoCryptoLabs/sorus" class="inline-onebox" rel="noopener nofollow ugc">GitHub - LusoCryptoLabs/sorus: Badges, tickets and collectibles on Nervos CKB that nobody locks CKB to hold · GitHub</a></li>
+<li>Guide: <a href="https://github.com/LusoCryptoLabs/sorus/blob/main/docs/GUIDE.md" class="inline-onebox" rel="noopener nofollow ugc">sorus/docs/GUIDE.md at main · LusoCryptoLabs/sorus · GitHub</a></li>
+<li>Specification: <a href="https://github.com/LusoCryptoLabs/sorus/blob/main/SPEC.md" class="inline-onebox" rel="noopener nofollow ugc">sorus/SPEC.md at main · LusoCryptoLabs/sorus · GitHub</a></li>
+</ul>
+<h2><a name="p-28712-try-it-in-a-few-minutes-1" class="anchor" href="https://talk.nervos.org#p-28712-try-it-in-a-few-minutes-1" aria-label="Heading link"></a>Try it in a few minutes</h2>
+<p>You need a phone or a computer and a CKB wallet. It is all testnet, so nothing costs real money.</p>
+<ol>
+<li>Open <a href="https://sorus.lusocryptolabs.com/mine" class="inline-onebox" rel="noopener nofollow ugc">Mine · Sorus</a> and connect your wallet.</li>
+<li>Press “Ask for a sticker”. It is free, and you need no CKB to receive it.</li>
+<li>Sell it at your price, take it off sale, give it to another address or to our bot, or burn it. Our demo bot buys up to 100 CKB, so you can see a sale from start to end. If your wallet asks for a network fee, <a href="https://faucet.nervos.org" rel="noopener nofollow ugc">the faucet</a> gives test CKB.</li>
+<li>Touch the sticker to open its proof. Your browser does the sums itself and compares the result with the chain.</li>
+</ol>
+<p>And one challenge: try to move a sticker that is not yours. If you find a way, please send this account a private message first.</p>
+<h2><a name="p-28712-how-it-works-2" class="anchor" href="https://talk.nervos.org#p-28712-how-it-works-2" aria-label="Heading link"></a>How it works</h2>
+<p>An object on CKB usually lives in its own cell, and each cell locks CKB. In Sorus, all the objects share one cell, which stores the root of a tree. Each one still has its own owner and its own rules. To change a badge, a transaction shows what it was, what it becomes, and a proof that joins both to the root. Two separate scripts check every rule, and both must accept.</p>
+<p>This is how a badge goes from one person to another, when a passkey or a key owns it:</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/c/c41a6ea498fcf26627b3228fb08510c20879e410.png" data-download-href="https://talk.nervos.org/uploads/default/c41a6ea498fcf26627b3228fb08510c20879e410" title="Five steps: you own the badge, you sign a short text, anyone takes it to the chain, two scripts check it, Ana owns the badge"><img src="https://talk.nervos.org/uploads/default/optimized/2X/c/c41a6ea498fcf26627b3228fb08510c20879e410_2_405x500.png" alt="Five steps: you own the badge, you sign a short text, anyone takes it to the chain, two scripts check it, Ana owns the badge" data-base62-sha1="rYOdkcCZF2uAezLAJwNXaq4fyFi" width="405" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/c/c41a6ea498fcf26627b3228fb08510c20879e410_2_405x500.png, https://talk.nervos.org/uploads/default/optimized/2X/c/c41a6ea498fcf26627b3228fb08510c20879e410_2_607x750.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/c/c41a6ea498fcf26627b3228fb08510c20879e410_2_810x1000.png 2x" data-dominant-color="2A2828"></a></div><p></p>
+<p>You can see it on testnet: <a href="https://testnet.explorer.nervos.org/transaction/0xc3e54f8b9896132d04d4a9f79fb3611dbf8f18f36603d955175243c0da72fc27" rel="noopener nofollow ugc">a gift signed with a passkey on a phone</a>, whose owner put in no CKB, and <a href="https://testnet.explorer.nervos.org/transaction/0x9ee765c73284b2437368c672a7032075e6fff67bd24b47c704a494303de03a5e" rel="noopener nofollow ugc">a sale</a>, where the seller is paid in the same transaction.</p>
+<h2><a name="p-28712-make-your-own-collection-3" class="anchor" href="https://talk.nervos.org#p-28712-make-your-own-collection-3" aria-label="Heading link"></a>Make your own collection</h2>
+<p>Anyone can, without asking us:</p>
+<pre><code class="lang-auto">npm install ckb-sorus @ckb-ccc/core
+</code></pre>
+<pre data-code-wrap="js"><code class="lang-js">import { Sorus } from 'ckb-sorus'
+
+const sorus = Sorus.testnet()
+const made = await sorus.create(signer, { name: 'My meetup', max: 40, issue: [ana, joao] }).send()
+
+await sorus.badgesOf(ana)
+await sorus.give(anaSigner, made.collection, 1, joao).send()
+</code></pre>
+<p><code>signer</code> is any CCC signer. The guide goes on from here: a picture on chain, a sale with a royalty, an owner with only a passkey, and a proof for somebody who does not trust you. A collection can also have badges that cannot be given away, or an organizer who can revoke, recover or update them. Those powers are written in every badge, so anyone can read them before accepting one.</p>
+<p>It fits what is made in large numbers: a badge for everyone who came to an event, a ticket with a cap and resale, the achievements of a game.</p>
+<p>For an event, the repository has <a href="https://github.com/LusoCryptoLabs/sorus/blob/main/devnet/examples/event.mjs" rel="noopener nofollow ugc">a small server ready to use</a>: people open a QR code, touch the fingerprint reader of their phone, and the badge is theirs. They need no wallet and no CKB.</p>
+<p>For a crowd, the package has a gatherer: your server hands it who gets a badge, or what people signed, and it sends all of it in as few transactions as it can. On a local node, a thousand badges went out in 32 transactions. A collection that needs more room can be spread over several shared cells and still be one collection.</p>
+<p>The first game to use it is ours: <a href="https://cais7.com" rel="noopener nofollow ugc">Cais 7</a> has three collections on testnet, for who played in the open beta, for the weekly top 10, and for eight kills in one life. Those badges stay with the player who earned them.</p>
+<h2><a name="p-28712-the-numbers-4" class="anchor" href="https://talk.nervos.org#p-28712-the-numbers-4" aria-label="Heading link"></a>The numbers</h2>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>One cell each, as a Spore</th>
+<th>Sorus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CKB locked for 1,000 badges</td>
+<td>about 232,000 (232 for each, the smallest in our tests)</td>
+<td>172, once, for the shared cell</td>
+</tr>
+<tr>
+<td>CKB the owner must have to receive one</td>
+<td>none, if somebody else locks it for them</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Fee of a transaction</td>
+<td>small</td>
+<td>small; ours on testnet were all below 0.006 CKB</td>
+</tr>
+</tbody>
+</table>
+</div><p>The CKB in a Spore comes back when it is melted, and the 172 of a shared cell stay there. The two go well together: a Spore stands in its owner’s own cell and works with other scripts, which is right for one valuable piece.</p>
+<h2><a name="p-28712-good-to-know-5" class="anchor" href="https://talk.nervos.org#p-28712-good-to-know-5" aria-label="Heading link"></a>Good to know</h2>
+<ul>
+<li><strong>This is testnet.</strong> We can still update the scripts here, and we will use what you tell us. In the final form nobody can change them, us included.</li>
+<li><strong>People share a cell, so they take turns.</strong> Up to 32 actions go in one transaction, and there can be several shared cells. A toll grows when a cell is very busy, which makes crowding the others out slower and dearer, but not impossible.</li>
+<li><strong>A payment in CKB is at least about 61 CKB</strong>, for the seller and for a royalty, because each one is a cell. The buyer pays the difference.</li>
+<li><strong>A royalty is paid on sales made through Sorus.</strong> Gifts and swaps owe none, and it cannot reach a deal made outside.</li>
+<li><strong>Badges are found with a reader</strong> that follows the chain and answers with a proof. Anyone can run one. It cannot invent a badge, but it can leave one out, so an app can ask more than one.</li>
+<li><strong>Wallets do not show them yet</strong>, except the <a href="https://app.testnet.cellula.id" rel="noopener nofollow ugc">Cellula Wallet</a> on testnet.</li>
+</ul>
+<p>A sorus is the small cluster under a fern leaf where many spores grow together. Keeping many objects in one tree has good company: CoTA did it on CKB, and compressed NFTs do it on Solana.</p>
+<h2><a name="p-28712-tell-us-6" class="anchor" href="https://talk.nervos.org#p-28712-tell-us-6" aria-label="Heading link"></a>Tell us</h2>
+<ol>
+<li>How was it, and with which wallet?</li>
+<li>What would you make with this?</li>
+<li>What is missing for you to make it?</li>
+</ol>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587</link>
+          <pubDate>Fri, 25 Dec 2026 03:18:17 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11587</guid>
+          <source url="https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587.rss">Sorus: an open protocol for badges and tickets on CKB, with no CKB locked to hold them</source>
+        </item>
         <item>
           <title>Payung: rain cover for Jakarta delivery riders, locked in a Fiber hold invoice before they pay</title>
           <dc:creator><![CDATA[devmo]]></dc:creator>
@@ -155,7 +272,7 @@
 </ol>
 <p>If you try it and something breaks or reads badly, please tell me here.</p>
 <p>Thank you <a class="mention" href="https://talk.nervos.org/u/neon.bit">@neon.bit</a> and <a class="mention" href="https://talk.nervos.org/u/lotus_lu">@Lotus_Lu</a> for running the hackathon and helping its builders.</p>
-            <p><small>1 post - 1 participant</small></p>
+            <p><small>3 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/payung-rain-cover-for-jakarta-delivery-riders-locked-in-a-fiber-hold-invoice-before-they-pay/11586">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/payung-rain-cover-for-jakarta-delivery-riders-locked-in-a-fiber-hold-invoice-before-they-pay/11586</link>
@@ -239,7 +356,7 @@
 </ul>
 <p>CKB’s architecture offers programmable ownership conditions and transaction-level timelocks through since, which makes an on-chain recovery path possible without protocol changes.</p>
 <p><strong>Example: Albert’s recovery</strong></p>
-<p>Albert locks 500,000 CKB in a Tranfr and names a recovery recipient: a trusted family member, or a second wallet of his own. He sets a 180-day inactivity period and sends a heartbeat every few months, which moves the deadline forward. While he is active he can spend his funds, send a heartbeat, or change the recipient at any time.</p>
+<p>Albert sets up a Tranfr to protect 500,000 CKB and names a recovery recipient: a trusted family member, or a second wallet of his own. He sets a 180-day inactivity period and sends a heartbeat every few months, which moves the deadline forward. While he is active he can spend his funds, send a heartbeat, or change the recipient at any time.</p>
 <p>Unfortunately a fire destroys his devices and the written copy of his seed phrase. He can no longer access his wallet. Normally that would mean the funds are lost forever, but because Albert set up recovery with Tranfr, the recipient can claim them. Once the deadline passes, the recipient submits the recovery transaction, and the funds move to them. Neither Albert’s original wallet nor his seed phrase is needed.</p>
 <p>If the recipient is Albert’s second wallet, he gets his funds back himself. If it is a family member, the funds pass to them as an inheritance.</p>
 <h2><a name="p-28692-h-3-how-tranfr-works-3" class="anchor" href="https://talk.nervos.org#p-28692-h-3-how-tranfr-works-3" aria-label="Heading link"></a><strong>3. How Tranfr Works</strong></h2>
@@ -2148,7 +2265,7 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 </ul>
 <p>这些是后续研究问题，拟申请的经费只用于第一期。我们希望从一条任何人都能复算的提醒开始，让 CKB 上的数据有一天可以被人和智能体自由提供、独立核查、公平交易。</p>
 <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/e/e219fc18b70c64821b2b043a75e48ca2a847a05d.png" data-download-href="https://talk.nervos.org/uploads/default/e219fc18b70c64821b2b043a75e48ca2a847a05d" title="zh-CN-05-Future"><img src="https://talk.nervos.org/uploads/default/optimized/2X/e/e219fc18b70c64821b2b043a75e48ca2a847a05d_2_690x279.png" alt="zh-CN-05-Future" data-base62-sha1="wgbzZ2EvZ4J76UsVpDJJHKxRlO5" width="690" height="279" srcset="https://talk.nervos.org/uploads/default/optimized/2X/e/e219fc18b70c64821b2b043a75e48ca2a847a05d_2_690x279.png, https://talk.nervos.org/uploads/default/optimized/2X/e/e219fc18b70c64821b2b043a75e48ca2a847a05d_2_1035x418.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/e/e219fc18b70c64821b2b043a75e48ca2a847a05d_2_1380x558.png 2x" data-dominant-color="D1DFDC"></a></div><p></p>
-            <p><small>6 posts - 3 participants</small></p>
+            <p><small>7 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/project-proposal-data-cell-open-and-verifiable-data-services-for-ckb-phase-1-monitoring-and-independently-verifying-large-ckb-movements-data-cell-ckb-ckb/11526">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/project-proposal-data-cell-open-and-verifiable-data-services-for-ckb-phase-1-monitoring-and-independently-verifying-large-ckb-movements-data-cell-ckb-ckb/11526</link>
@@ -2709,7 +2826,7 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 <ul>
 <li>X: <a href="https://x.com/RyptoCrypto" rel="noopener nofollow ugc">@RyptoCrypto</a></li>
 </ul>
-            <p><small>4 posts - 3 participants</small></p>
+            <p><small>5 posts - 4 participants</small></p>
             <p><a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523</link>
@@ -3281,279 +3398,6 @@ How it works, including what’s custodial: <a href="https://packetfi.indiasouth
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11496</guid>
           <source url="https://talk.nervos.org/t/fiber-studio-mobile-a-non-custodial-fiber-wallet-on-android-testnet-poc/11496.rss">Fiber Studio Mobile: a non-custodial Fiber wallet on Android (testnet PoC)</source>
-        </item>
-        <item>
-          <title>On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</title>
-          <dc:creator><![CDATA[mitch]]></dc:creator>
-          <category>Cryptoeconomics &amp; Mechanism Design</category>
-          <description><![CDATA[
-            <p><strong>Discussion TL;DR: Should the on-chain Treasury fund one-off proposals or fixed-term recurring programs?</strong></p>
-<p>Hi everyone,</p>
-<p>I’m Mitch, Senior Technical Governance Coordinator at CKBA on the Ecosystem team. This is my first topic (of many <img src="https://talk.nervos.org/images/emoji/apple/grinning_face.png?v=15" title=":grinning_face:" class="emoji" alt=":grinning_face:" loading="lazy" width="20" height="20"> ), so here’s a quick introduction of myself.</p>
-<p>I’ve been in crypto since 2014 and working actively in blockchain for over 6 years. Before joining CKBA I led DAO Operations and Product at <a href="https://www.giveth.io/" rel="noopener nofollow ugc">Giveth</a>. I was reward systems lead at the <a href="https://github.com/CommonsBuild" rel="noopener nofollow ugc">Token Engineering Commons</a> (RIP), and in 2023 to 2024 I was a grants reviewer in several rounds of <a href="https://paragraph.com/@the-optimism-collective/introducing-the-citizens-house-10m-op-to-public-goods" rel="noopener nofollow ugc">Optimism’s retroactive public goods funding experiments</a>.</p>
-<p>A large part of my role at CKBA is working with the community to launch the on-chain CKB Treasury, I’d like you all involved early in shaping it.</p>
-<p>My intention is to facilitate an open discussion and hear what the community thinks before anything is decided.</p>
-<h2><a name="p-28395-where-the-treasury-stands-1" class="anchor" href="https://talk.nervos.org#p-28395-where-the-treasury-stands-1" aria-label="Heading link"></a>Where the Treasury stands</h2>
-<p>The engineering work is in progress and public in the <a href="https://github.com/nervosnetwork/ckb-treasury-lab" rel="noopener nofollow ugc">ckb-treasury-lab repository</a>. Its <a href="https://github.com/nervosnetwork/ckb-treasury-lab/tree/main/solution1" rel="noopener nofollow ugc"><code>solution1</code></a> folder holds a draft on-chain voting system, where proposals, votes and vote counting are all handled by on-chain scripts.</p>
-<p>There is a <a href="https://github.com/chenyukang/ckb-treasury-lab/tree/treasury-local-demo/solution1/demo" rel="noopener nofollow ugc">local demo</a> that adds native Treasury issuance and connects approved proposals to payouts from Treasury cells. In it you can create a proposal, vote, count votes, challenge a result, pay out a grant, and burn expired Treasury cells.</p>
-<p>It could be <em><strong>up to 1 year</strong></em> until we see the implementation ready** and see a proposal to hard-fork the chain, turning on the distribution of a designated portion of secondary issuance to the Treasury.</p>
-<p>This post doesn’t go into the technical design. It focuses on one governance question: how the Treasury should fund the programs and teams that may come to rely on it.</p>
-<h1><a name="p-28395-the-question-2" class="anchor" href="https://talk.nervos.org#p-28395-the-question-2" aria-label="Heading link"></a>The question <img src="https://talk.nervos.org/images/emoji/apple/red_question_mark.png?v=15" title=":red_question_mark:" class="emoji" alt=":red_question_mark:" loading="lazy" width="20" height="20"></h1>
-<p><strong>Should the Treasury fund one-off proposals, the way our current programs do, or provide fixed-term recurring funding to larger programs?</strong></p>
-<h2><a name="p-28395-how-funding-works-today-3" class="anchor" href="https://talk.nervos.org#p-28395-how-funding-works-today-3" aria-label="Heading link"></a>How funding works today</h2>
-<p>The Community Fund DAO, Spark and other programs have all used one-off proposals. A proposal asks for a set amount, sometimes in USD and sometimes in CKB, for a specific entity and a defined scope, deliverables or outcome. That works well for projects and initiatives with a defined “end state”.</p>
-<p>What I can see within CKBA is that there are many different programs and initiatives, and they have different standards. They differ in how discussions are managed, how accountability is enforced and how they think voting should be handled. Within each there are many perspectives on how those programs should evolve.</p>
-<p>I believe in the long-term the Treasury should be a distinct mechanism, separate from a funding program, a DAO or foundation.</p>
-<p>From the <a href="https://nervosnetwork.github.io/rfcs/rfcs/0001-positioning/0001-positioning.html#46-treasury" rel="noopener nofollow ugc">Nervos Network positioning paper</a> the scope of the Treasury is defined in section 4.6 as:</p>
-<blockquote>
-<p>”The treasury fund will be used to fund ongoing research and development of the protocol, as well as building the ecosystem of the Nervos Network. The use of the treasury funds will be open, transparent and on-chain for everyone to see.”</p>
-</blockquote>
-<h2><a name="p-28395-a-distributor-to-distributors-4" class="anchor" href="https://talk.nervos.org#p-28395-a-distributor-to-distributors-4" aria-label="Heading link"></a>A distributor to distributors</h2>
-<p>It’s worth considering a model where the Treasury is a “distributor to distributors”. It would fund the programs that then fund teams and individuals.</p>
-<p>That means:</p>
-<ul>
-<li>Low admin overhead and minimal governance requirements at the Treasury level.</li>
-<li>Continuous funding for larger initiatives that need long-term, sustainable funding.</li>
-<li>Programs downstream that pass funding on to teams and individuals, through their own mechanisms.</li>
-</ul>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/d/dfd4ae165879c07b03bb46ecfe5efe87f2bab689.png" data-download-href="https://talk.nervos.org/uploads/default/dfd4ae165879c07b03bb46ecfe5efe87f2bab689" title="Example of how received secondary issuance would be distributed via fixed-term recurring funding"><img src="https://talk.nervos.org/uploads/default/optimized/2X/d/dfd4ae165879c07b03bb46ecfe5efe87f2bab689_2_690x264.png" alt="Example of how received secondary issuance would be distributed via fixed-term recurring funding" data-base62-sha1="vW68J7lhyp03j4ysTAmuSjgVuvT" width="690" height="264" srcset="https://talk.nervos.org/uploads/default/optimized/2X/d/dfd4ae165879c07b03bb46ecfe5efe87f2bab689_2_690x264.png, https://talk.nervos.org/uploads/default/optimized/2X/d/dfd4ae165879c07b03bb46ecfe5efe87f2bab689_2_1035x396.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/d/dfd4ae165879c07b03bb46ecfe5efe87f2bab689_2_1380x528.png 2x" data-dominant-color="EEF1F2"></a></div><p></p>
-<h2><a name="p-28395-why-keep-the-treasury-lean-5" class="anchor" href="https://talk.nervos.org#p-28395-why-keep-the-treasury-lean-5" aria-label="Heading link"></a>Why keep the Treasury lean</h2>
-<p>This reduces the technical roadmap, since the Treasury mechanism can stay lean. Programs downstream can build the features they think are best, such as milestone reporting, a different way of counting votes, or experimental versions of liquid democracy.</p>
-<p>They can trial these things, and if something seems reasonable we can always add it to the Treasury later.</p>
-<p>It also lets programs, teams and ecosystem initiatives compete, evolve, spin up new ones and deprecate old ones in a much more fluid way, without the Treasury having to do anything different.</p>
-<p>Some history from this forum is a big part of why I think this.</p>
-<h2><a name="p-28395-what-past-experiments-tell-us-6" class="anchor" href="https://talk.nervos.org#p-28395-what-past-experiments-tell-us-6" aria-label="Heading link"></a>What past experiments tell us <img src="https://talk.nervos.org/images/emoji/apple/test_tube.png?v=15" title=":test_tube:" class="emoji" alt=":test_tube:" loading="lazy" width="20" height="20"></h2>
-<p>The Community Fund DAO has already received proposals to change its own structure at least twice recently.</p>
-<p>In April 2025 we saw the <a href="https://talk.nervos.org/t/proposal-for-community-fund-dao-v2/8737">Proposal for Community Fund DAO v2</a>. It kept direct voting, added the option to delegate voting power to community representatives, and set out community-funded roles and treasury mechanisms. The discussion ran for several months, including three public community calls in June and July 2025. Development is still in progress.</p>
-<p>In September 2025 the <a href="https://talk.nervos.org/t/dis-community-fund-dao-v1-1-web5-community-fund-dao-v1-1-web5-optimization-proposal/8973">Community Fund DAO v1.1 Web5 Optimization Proposal</a> asked for about $100,000 to replace the forum and Metaforo process with a new governance platform, a steward team and new payment rules. The March 2026 mainnet launch was <a href="https://talk.nervos.org/t/statement-on-dao-v1-1-platform-launch/10096">postponed</a> after a community code review raised issues. In April 2026 the team <a href="https://talk.nervos.org/t/discontinuation-of-the-dao-v1-1-project/10204">stopped development</a>, citing a “significant divergence between community expectations and the proposal team’s objectives.”</p>
-<p>What I take from this is that both attempts try to change the rules for the whole fund at once. With a single program, that is the only way to try a new structure. If the Treasury can fund diverse programs this allows for different “experiments” to run concurrently. For example:</p>
-<ul>
-<li>A DAO that wants to use a system of delegation or stewards.</li>
-<li>A program that wants to weight votes differently or pilot a new voting platform</li>
-<li>A Community Fund that wants to support more wallets to be able to vote</li>
-<li>A technical team working on frontier blockchain research</li>
-</ul>
-<p>There’s no reason (barring the technical) any successful experiment or feature can’t be added to the Treasury, this allows experiments to run at less risk to the parent Treasury mechanism that’s baked into the chain’s code.</p>
-<h2><a name="p-28395-where-governance-debates-have-stalled-7" class="anchor" href="https://talk.nervos.org#p-28395-where-governance-debates-have-stalled-7" aria-label="Heading link"></a>Where governance debates have stalled</h2>
-<p>A few questions keep coming back on this forum:</p>
-<ul>
-<li><strong>How long a deposit has been held.</strong> In 2023 the Community Fund DAO <a href="https://talk.nervos.org/t/dis-changing-how-votes-are-calculated/7120">changed how votes are calculated</a> to use current Nervos DAO deposits. That proposal said weighting by deposit duration would be fairer, but “factoring in deposit duration would complicate the calculation,” so it was left for later. In November 2026 the <a href="https://talk.nervos.org/t/discussion-improving-the-fairness-and-resilience-of-ckb-community-fund-dao-governance-ckb-community-fund-dao/11376">fairness and resilience discussion</a> raised it again.</li>
-<li><strong>Who can vote.</strong> In 2023 there were proposals to let <a href="https://talk.nervos.org/t/dis-meta-rule-change-exchanges-can-vote-with-1-of-ckb-they-hold/7241">exchanges</a> or <a href="https://talk.nervos.org/t/dis-meta-rule-change-ckb-in-circulation-can-vote-with-a-weight-of-1-ckb-1/7253">CKB outside the Nervos DAO</a> vote at 1% weight. Edge cases like double voting came up.</li>
-<li><strong>Paying in CKB or USD.</strong> In 2024 there were proposals to <a href="https://talk.nervos.org/t/dis-10-ckb-if-the-price-fluctuates-by-more-than-10-a-recalculation-of-the-ckb-quantity-is-required-at-the-time-of-payment/7849">recalculate payouts if the price moves more than 10%</a> and to <a href="https://dao.ckb.community/thread/vot-use-usd-amounts-for-dao-payouts-calculated-on-the-date-of-ckb-payment-53431" rel="noopener nofollow ugc">price grants in USD</a>. The two 2024 pricing polls did not pass: neither reached the 185 million CKB participation threshold for rule changes. In November 2025 volatility was still described as <a href="https://talk.nervos.org/t/community-dao-v0-milestone-payments-addressing-price-volatility-prior-to-v1-1-release/9702">a “well known issue”</a>. v1.1 was meant to fix it, and while it was being built the <a href="https://talk.nervos.org/t/transitional-policy-statement-community-fund-dao-v1-1/9736">transitional policy</a> said the issue “cannot be resolved within the existing rules,” so it was handled with a personal subsidy outside the rules.</li>
-</ul>
-<p>These are just a few examples of my investigation. Each one is a meta-rule change for the whole DAO. Under the current Community Fund rules that needs 67% approval and at least 185 million CKB of voting weight.</p>
-<h2><a name="p-28395-following-up-on-outcomes-8" class="anchor" href="https://talk.nervos.org#p-28395-following-up-on-outcomes-8" aria-label="Heading link"></a>Following up on outcomes</h2>
-<p>Accountability is the other area where I think programs are better placed than the Treasury.</p>
-<p>The Community Fund DAO added <a href="https://talk.nervos.org/t/dis-meta-rule-change-implement-staged-payments-for-proposals-with-a-budget-exceeding-10-000-10000/7251">staged payments</a> in 2023. The first payment is capped at 20% of the budget, or $10,000, and proposers submit a progress report at the end of each stage. Follow-up after that has mostly depended on individuals raising it.</p>
-<p>In the recent thread on <a href="https://talk.nervos.org/t/dao/11261">proposal fairness</a>, a community member asked about funded projects: “Is the project still being used? Is anyone maintaining it?” The answer was that the next step would be a meta-rule proposal. Only a few days ago a <a href="https://talk.nervos.org/t/dao/11476">similar topic has emerged which debates whether to pause funding through the Community Fund DAO</a>.</p>
-<p>Spark shows another way to do this. It is a separate program with committee review, grants usually around $1,000, and its own expectations at close-out. Its <a href="https://talk.nervos.org/t/spark-community-fund-dao/11372">November 2026 summary</a> reports close to 100 applications and 24 funded projects, with links to what completed projects shared. Spark set those standards for itself without changing the Community Fund DAO’s meta-rules.</p>
-<p>If each funded program owns its own reporting and follow-up, the Treasury only needs to ask one question at each reset: <em>Should this program keep its share?</em></p>
-<p>Participants can look at the outcomes to weigh their decision. <strong>Recipients are incentivized to be efficient and results driven or risk losing their funding.</strong></p>
-<h2><a name="p-28395-burn-by-default-9" class="anchor" href="https://talk.nervos.org#p-28395-burn-by-default-9" aria-label="Heading link"></a>Burn by default <img src="https://talk.nervos.org/images/emoji/apple/fire.png?v=15" title=":fire:" class="emoji" alt=":fire:" loading="lazy" width="20" height="20"></h2>
-<p>The recurring funding Treasury mechanism burns by default. We know more or less how much it will get per month from secondary issuance (~91M CKB), and under this model that amount is divided by percentages among recipients such as development teams, ecosystem funding programs or even DAOs that want to spin up within the network.</p>
-<p>If no recipients are defined, or the allocations add up to less than 100%, the remainder is burned.</p>
-<h2><a name="p-28395-fixed-terms-and-programmed-resets-10" class="anchor" href="https://talk.nervos.org#p-28395-fixed-terms-and-programmed-resets-10" aria-label="Heading link"></a>Fixed terms and programmed resets</h2>
-<p>By “fixed term” I mean time based resets, expressed in blocks, for example at 6 months, 1 year, 3 years or whatever is decided by the community. At each reset everything goes back to 100% burn, and a new distribution would need to be voted on and passed.</p>
-<p>This prevents funding from going on in perpetuity if the community is incapable of or apathetic to changing the distribution, so entrenched programs don’t just continue to accumulate CKB.</p>
-<p>Here are some FICTIONAL visualizations on how this could work in practice.</p>
-<h4><a name="p-28395-h-1-every-6-months-defined-at-some-future-block-height-a-hard-reset-occurs-11" class="anchor" href="https://talk.nervos.org#p-28395-h-1-every-6-months-defined-at-some-future-block-height-a-hard-reset-occurs-11" aria-label="Heading link"></a>1. Every 6 months (defined at some future block height) a hard reset occurs</h4>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/0/0c6147c3687b344bbcf9be1bb822afc1a3c7b5ae.png" data-download-href="https://talk.nervos.org/uploads/default/0c6147c3687b344bbcf9be1bb822afc1a3c7b5ae" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/0/0c6147c3687b344bbcf9be1bb822afc1a3c7b5ae_2_690x283.png" alt="image" data-base62-sha1="1Lw9prLaXw21KfN16B8eAnCxX9s" width="690" height="283" srcset="https://talk.nervos.org/uploads/default/optimized/2X/0/0c6147c3687b344bbcf9be1bb822afc1a3c7b5ae_2_690x283.png, https://talk.nervos.org/uploads/default/original/2X/0/0c6147c3687b344bbcf9be1bb822afc1a3c7b5ae.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/0/0c6147c3687b344bbcf9be1bb822afc1a3c7b5ae.png 2x" data-dominant-color="F0E9E9"></a></div><p></p>
-<h4><a name="p-28395-h-2-a-new-distribution-would-need-to-be-proposed-to-the-on-chain-treasury-to-be-voted-on-12" class="anchor" href="https://talk.nervos.org#p-28395-h-2-a-new-distribution-would-need-to-be-proposed-to-the-on-chain-treasury-to-be-voted-on-12" aria-label="Heading link"></a>2. A new distribution would need to be proposed to the on-chain treasury to be voted on.</h4>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/1/1d14d31610a99fc720f5788cb3c6a11994307b10.png" data-download-href="https://talk.nervos.org/uploads/default/1d14d31610a99fc720f5788cb3c6a11994307b10" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/1/1d14d31610a99fc720f5788cb3c6a11994307b10_2_690x223.png" alt="image" data-base62-sha1="49gsHX88TWR00qnsyvZAiyOyMkE" width="690" height="223" srcset="https://talk.nervos.org/uploads/default/optimized/2X/1/1d14d31610a99fc720f5788cb3c6a11994307b10_2_690x223.png, https://talk.nervos.org/uploads/default/optimized/2X/1/1d14d31610a99fc720f5788cb3c6a11994307b10_2_1035x334.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/1/1d14d31610a99fc720f5788cb3c6a11994307b10.png 2x" data-dominant-color="F3EDED"></a></div><p></p>
-<h2><a name="p-28395-how-voting-would-work-13" class="anchor" href="https://talk.nervos.org#p-28395-how-voting-would-work-13" aria-label="Heading link"></a>How voting would work</h2>
-<p>Voting would take the form of proposing a change to the current distribution. A proposal could:</p>
-<ul>
-<li>Add a new recipient and define a percentage, reducing the percentage from one or several existing recipients to make room.</li>
-<li>Reduce or change the existing recipients.</li>
-<li>Eliminate a recipient entirely.</li>
-</ul>
-<h4><a name="p-28395-example-adding-a-new-recipient-to-the-distribution-adjust-existing-distributions-14" class="anchor" href="https://talk.nervos.org#p-28395-example-adding-a-new-recipient-to-the-distribution-adjust-existing-distributions-14" aria-label="Heading link"></a>EXAMPLE: Adding a new recipient to the distribution, adjust existing distributions</h4>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/4/496dc435c9ec5c52a05625ba2757e8a7259e5caa.png" data-download-href="https://talk.nervos.org/uploads/default/496dc435c9ec5c52a05625ba2757e8a7259e5caa" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/4/496dc435c9ec5c52a05625ba2757e8a7259e5caa_2_690x218.png" alt="image" data-base62-sha1="atA1MY68OXPOY1mWYgbnDpWRWI2" width="690" height="218" srcset="https://talk.nervos.org/uploads/default/optimized/2X/4/496dc435c9ec5c52a05625ba2757e8a7259e5caa_2_690x218.png, https://talk.nervos.org/uploads/default/optimized/2X/4/496dc435c9ec5c52a05625ba2757e8a7259e5caa_2_1035x327.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/4/496dc435c9ec5c52a05625ba2757e8a7259e5caa_2_1380x436.png 2x" data-dominant-color="EDF0F0"></a></div><p></p>
-<h4><a name="p-28395-example-eliminating-a-recipient-from-the-distribution-15" class="anchor" href="https://talk.nervos.org#p-28395-example-eliminating-a-recipient-from-the-distribution-15" aria-label="Heading link"></a>EXAMPLE: Eliminating a recipient from the distribution</h4>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/1/19a8a86e57972fb89ef0aac8f0d29e7fdc536f8e.png" data-download-href="https://talk.nervos.org/uploads/default/19a8a86e57972fb89ef0aac8f0d29e7fdc536f8e" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/1/19a8a86e57972fb89ef0aac8f0d29e7fdc536f8e_2_690x250.png" alt="image" data-base62-sha1="3EZhEsbpy1IWrj47jQubz0Hw3LM" width="690" height="250" srcset="https://talk.nervos.org/uploads/default/optimized/2X/1/19a8a86e57972fb89ef0aac8f0d29e7fdc536f8e_2_690x250.png, https://talk.nervos.org/uploads/default/optimized/2X/1/19a8a86e57972fb89ef0aac8f0d29e7fdc536f8e_2_1035x375.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/1/19a8a86e57972fb89ef0aac8f0d29e7fdc536f8e.png 2x" data-dominant-color="ECEFF0"></a></div><p></p>
-<h1><a name="p-28395-one-off-proposals-vs-recurring-funding-magnifying_glass_tilted_left-16" class="anchor" href="https://talk.nervos.org#p-28395-one-off-proposals-vs-recurring-funding-magnifying_glass_tilted_left-16" aria-label="Heading link"></a>One-off proposals vs. recurring funding <img src="https://talk.nervos.org/images/emoji/apple/magnifying_glass_tilted_left.png?v=15" title=":magnifying_glass_tilted_left:" class="emoji" alt=":magnifying_glass_tilted_left:" loading="lazy" width="20" height="20"></h1>
-<p>With that in mind, here is how I see the trade-offs. This isn’t a complete list, and I’d like to hear what I’ve missed.</p>
-<h3><a name="p-28395-one-off-proposals-17" class="anchor" href="https://talk.nervos.org#p-28395-one-off-proposals-17" aria-label="Heading link"></a>One-off proposals</h3>
-<p>What works well:</p>
-<ul>
-<li>Easier to manage, scope and vote on</li>
-<li>Matches how current programs work, so applicants and voters already know the process</li>
-<li>Limits how much CKB, and how much voting or political power, any one entity can accumulate</li>
-<li>More resistant to long-term capture</li>
-</ul>
-<p>What’s harder:</p>
-<ul>
-<li>Downstream initiatives spend more of their time in the governance process just to stay funded</li>
-<li>Long-running work like protocol development has no predictable budget</li>
-<li>A proposal can fail because of voter apathy or a lack of quorum</li>
-<li>Large requests are hard to pass under the current 3x rule, which pushes teams toward many small proposals</li>
-</ul>
-<h3><a name="p-28395-fixed-term-recurring-funding-18" class="anchor" href="https://talk.nervos.org#p-28395-fixed-term-recurring-funding-18" aria-label="Heading link"></a>Fixed-term recurring funding</h3>
-<p>What works well:</p>
-<ul>
-<li>Less governance participation is needed, since funds keep flowing over a known period of time</li>
-<li>Programs and teams get predictable funding</li>
-<li>Unallocated funds are burned by default, and a programmed reset gives a regular point to re-decide</li>
-</ul>
-<p>What’s harder:</p>
-<ul>
-<li>Entities could accumulate CKB over a term</li>
-<li>It’s a big change in how funding works, for applicants, programs and voters</li>
-<li>It needs new contract work: something that splits incoming funds by percentage, and a way to vote on changes to that split</li>
-<li>Capture risk is concentrated in one place: the vote that changes the distribution</li>
-</ul>
-<p>I don’t think either option wins on every point. Some of these costs can be reduced by design, and I’d like to hear which ones you think matter most.</p>
-<h2><a name="p-28395-why-this-matters-long-term-19" class="anchor" href="https://talk.nervos.org#p-28395-why-this-matters-long-term-19" aria-label="Heading link"></a>Why this matters long term</h2>
-<p>This is important because once the hard fork is activated, the Treasury mechanism will be enshrined into the chain.</p>
-<p>I believe it’s better to leave it simpler to start and less open to untested implementations on meta-governance rules or technical features, and allow DAOs and programs to flexibly move underneath it.</p>
-<p>This will make it more sustainable in the long term, and allow DAOs/Programs/Teams to keep experimenting with less upstream risk to the Treasury itself. There’s no reason we can’t use what we learn from those experiments to make better informed decisions on the technical roadmap for the Treasury.</p>
-<p>The long-term vision is that this could sustainably fund the core initiatives of the chain and other programs the ecosystem finds worthwhile.</p>
-<h2><a name="p-28395-questions-for-the-community-thinking-20" class="anchor" href="https://talk.nervos.org#p-28395-questions-for-the-community-thinking-20" aria-label="Heading link"></a>Questions for the community <img src="https://talk.nervos.org/images/emoji/apple/thinking.png?v=15" title=":thinking:" class="emoji" alt=":thinking:" loading="lazy" width="20" height="20"></h2>
-<ol>
-<li>Should the Treasury provide one-off grants or recurring funding for a fixed term?</li>
-<li>What risks do you see with recurring funding compared to one-off proposals, and how should we handle them?</li>
-<li>If you believe fixed-term recurring funding is the right option, at what interval should the distribution hard reset?</li>
-</ol>
-<p><strong>What I’d like to table for future discussion</strong> <img src="https://talk.nervos.org/images/emoji/apple/raised_hand.png?v=15" title=":raised_hand:" class="emoji" alt=":raised_hand:" loading="lazy" width="20" height="20"></p>
-<ul>
-<li>Which specific programs should receive funding</li>
-<li>Specific meta-governance parameter values</li>
-</ul>
-<p>I look forward to hearing your views, including disagreements. <img src="https://talk.nervos.org/images/emoji/apple/ear.png?v=15" title=":ear:" class="emoji" alt=":ear:" loading="lazy" width="20" height="20"></p>
-            <p><small>23 posts - 7 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489</link>
-          <pubDate>Thu, 17 Dec 2026 14:52:47 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11489</guid>
-          <source url="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489.rss">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</source>
-        </item>
-        <item>
-          <title>CKB KeyWay: email sign-in, a CKB account and a Fiber node for every user of your React app</title>
-          <dc:creator><![CDATA[ChrisMG]]></dc:creator>
-          <category>Infrastructure</category>
-          <description><![CDATA[
-            <p>Hi everyone,</p>
-<p>I’m Chris, the builder of CKB KeyWay. KeyWay placed 2nd in Category 1 (Wallet &amp; Payment UX Infrastructure) at the Gone in 60ms hackathon in July (<a href="https://talk.nervos.org/t/gone-in-60ms-fiber-network-infrastructure-hackathon-results/10671">results</a>). I’ve been quietly building it since. This post covers the current product and where feedback would be most appreciated.</p>
-<h2><a name="p-28373-what-it-is-1" class="anchor" href="https://talk.nervos.org#p-28373-what-it-is-1" aria-label="Heading link"></a>What it is</h2>
-<p>KeyWay is an embedded wallet for CKB and Fiber Network, shipped as a React SDK: <a href="https://www.npmjs.com/package/@ckb-keyway/react" rel="noopener nofollow ugc"><code>@ckb-keyway/react</code></a>.</p>
-<p>Your users sign in with a code sent to their email. There is no seed phrase, no browser extension and no wallet to install. Each user gets:</p>
-<ul>
-<li><strong>A CKB account</strong> with the same address on every device, and a <a href="https://github.com/ckb-devrel/ccc" rel="noopener nofollow ugc">CCC</a> signer for transactions and messages. Nothing is signed before the user sees it in an approval dialog.</li>
-<li><strong>Their own Fiber node</strong>: channels, invoices and routed payments. KeyWay hosts the node by default, so it stays online after the tab closes. It can also run in the browser, as WebAssembly.</li>
-</ul>
-<p>You add one provider and a few hooks. There is no backend for you to run.</p>
-<p><strong>KeyWay runs on CKB testnet only. It has not been audited and is not ready for funds of real value.</strong></p>
-<h2><a name="p-28373-what-it-looks-like-in-code-2" class="anchor" href="https://talk.nervos.org#p-28373-what-it-looks-like-in-code-2" aria-label="Heading link"></a>What it looks like in code</h2>
-<pre data-code-wrap="bash"><code class="lang-bash">npm install @ckb-keyway/react
-</code></pre>
-<pre data-code-wrap="tsx"><code class="lang-tsx">import { KeyWayLoginButton, KeyWayProvider, useCkbWallet, useFiber } from "@ckb-keyway/react";
-
-export function App() {
-  return (
-    &lt;KeyWayProvider appId="keyway_..." appName="Acme Pay"&gt;
-      &lt;KeyWayLoginButton /&gt;
-      &lt;Wallet invoice="fibt1..." /&gt;
-    &lt;/KeyWayProvider&gt;
-  );
-}
-
-function Wallet({ invoice }: { invoice: string }) {
-  const account = useCkbWallet();
-  const fiber = useFiber();
-  if (!account.address) return null;
-
-  return (
-    &lt;&gt;
-      &lt;p&gt;{account.address}&lt;/p&gt;
-      &lt;button onClick={() =&gt; fiber.start()}&gt;Start Fiber&lt;/button&gt;
-      &lt;button onClick={() =&gt; fiber.openChannel({ fundingAmount: 500n * 100_000_000n })}&gt;Open a channel&lt;/button&gt;
-      &lt;button onClick={() =&gt; fiber.payInvoice(invoice)}&gt;Pay&lt;/button&gt;
-    &lt;/&gt;
-  );
-}
-</code></pre>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/2/23ff3e963fa384d0bac9049c84fc4a4464f4bd38.png" data-download-href="https://talk.nervos.org/uploads/default/23ff3e963fa384d0bac9049c84fc4a4464f4bd38" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/2/23ff3e963fa384d0bac9049c84fc4a4464f4bd38_2_690x462.png" alt="image" data-base62-sha1="58rzm0HnU9TYLRT8SzD7zn7ifrO" width="690" height="462" srcset="https://talk.nervos.org/uploads/default/optimized/2X/2/23ff3e963fa384d0bac9049c84fc4a4464f4bd38_2_690x462.png, https://talk.nervos.org/uploads/default/optimized/2X/2/23ff3e963fa384d0bac9049c84fc4a4464f4bd38_2_1035x693.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/2/23ff3e963fa384d0bac9049c84fc4a4464f4bd38_2_1380x924.png 2x" data-dominant-color="B5B8C0"></a></div><p></p>
-<p>The app ID comes from the <a href="https://ckbkeyway.dev/dashboard" rel="noopener nofollow ugc">developer console</a> and is public, not a secret. The <a href="https://docs.ckbkeyway.dev/quickstart" rel="noopener nofollow ugc">quickstart</a> has the full setup for Next.js and Vite.</p>
-<h2><a name="p-28373-what-you-can-build-with-it-today-3" class="anchor" href="https://talk.nervos.org#p-28373-what-you-can-build-with-it-today-3" aria-label="Heading link"></a>What you can build with it today</h2>
-<ul>
-<li><strong>Email sign-in for a CKB app.</strong> <code>useCkbWallet().signer</code> is a CCC signer, so CCC code you already have works with it: sending CKB, tokens (xUDT and sUDT), Spore NFTs, Nervos DAO deposits and withdrawals, and signed messages.</li>
-<li><strong>Fiber payments inside your app.</strong> Open and close channels, create invoices, estimate a route and its fee, and pay. <code>useFiber().node</code> exposes the user’s node with Fiber’s own method names, the same for a hosted and a browser node.</li>
-<li><strong>Your own interface.</strong> Every dialog can be replaced with your own.</li>
-<li><strong>Transaction limits the user controls.</strong> A daily send limit, with an emailed code required above it.</li>
-<li><strong>A way to recover funds that doesn’t depend on KeyWay.</strong> A user can add an EVM wallet or a JoyID passkey as a backup. That backup can move their funds through the <a href="https://ckbkeyway.dev/rescue" rel="noopener nofollow ugc">rescue page</a>, even if KeyWay is unavailable.</li>
-</ul>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/2/23ff3e963fa384d0bac9049c84fc4a4464f4bd38.png" data-download-href="https://talk.nervos.org/uploads/default/23ff3e963fa384d0bac9049c84fc4a4464f4bd38" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/2/23ff3e963fa384d0bac9049c84fc4a4464f4bd38_2_690x462.png" alt="image" data-base62-sha1="58rzm0HnU9TYLRT8SzD7zn7ifrO" width="690" height="462" srcset="https://talk.nervos.org/uploads/default/optimized/2X/2/23ff3e963fa384d0bac9049c84fc4a4464f4bd38_2_690x462.png, https://talk.nervos.org/uploads/default/optimized/2X/2/23ff3e963fa384d0bac9049c84fc4a4464f4bd38_2_1035x693.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/2/23ff3e963fa384d0bac9049c84fc4a4464f4bd38_2_1380x924.png 2x" data-dominant-color="B5B8C0"></a></div><p></p>
-<h2><a name="p-28373-what-is-proven-and-what-is-in-preview-4" class="anchor" href="https://talk.nervos.org#p-28373-what-is-proven-and-what-is-in-preview-4" aria-label="Heading link"></a>What is proven, and what is in preview</h2>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Area</th>
-<th>Status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Network</td>
-<td>CKB testnet only</td>
-</tr>
-<tr>
-<td>CKB channels and payments</td>
-<td>Run end to end on testnet, with hosted and browser nodes</td>
-</tr>
-<tr>
-<td>Token channels (xUDT, including RUSD)</td>
-<td>In preview: not yet run end to end</td>
-</tr>
-<tr>
-<td>Mainnet</td>
-<td>Not supported</td>
-</tr>
-</tbody>
-</table>
-</div><p>Hosted nodes are testnet infrastructure with limited capacity, so a new user can be refused one; the SDK can fall back to a browser node when that happens.</p>
-<h2><a name="p-28373-security-stated-plainly-5" class="anchor" href="https://talk.nervos.org#p-28373-security-stated-plainly-5" aria-label="Heading link"></a>Security, stated plainly</h2>
-<p>KeyWay is experimental and unaudited. The main things to know before you build on it:</p>
-<ul>
-<li>The account key lives in <a href="https://litprotocol.com" rel="noopener nofollow ugc">Lit Protocol</a>’s trusted hardware. KeyWay’s backend builds and checks each transaction, then asks a pinned Lit Action to sign it. KeyWay’s Lit Actions never return the key to the browser or to the backend.</li>
-<li>KeyWay’s backend is trusted to authorize signing with Lit. It never holds the account key. It does hold the keys of hosted Fiber nodes.</li>
-<li>Whoever controls a user’s email can sign in as them.</li>
-<li>Approval dialogs run in your app’s page, and the session token is kept in your app’s <code>localStorage</code>. A script-injection bug in your app can act as the user within their limits.</li>
-<li>Account recovery uses Omnilock and KeyWay’s own on-chain verifiers. Neither has a public audit.</li>
-</ul>
-<p>The full model and the current limits are in <a href="https://github.com/officialcmg/ckb-keyway/blob/main/docs/SECURITY_MODEL.md" rel="noopener nofollow ugc">SECURITY_MODEL.md</a>. I know a lot has to be done as far as the security model is concerned to bring this closer to production ready.</p>
-<h2><a name="p-28373-since-the-hackathon-6" class="anchor" href="https://talk.nervos.org#p-28373-since-the-hackathon-6" aria-label="Heading link"></a>Since the hackathon</h2>
-<p>The hackathon version ran each user’s Fiber node in the browser. Since then KeyWay has added hosted nodes (now the default), account recovery with the rescue page, send limits, token channels in preview, and a <a href="https://docs.ckbkeyway.dev" rel="noopener nofollow ugc">documentation site</a>.</p>
-<h2><a name="p-28373-try-it-and-tell-me-what-breaks-7" class="anchor" href="https://talk.nervos.org#p-28373-try-it-and-tell-me-what-breaks-7" aria-label="Heading link"></a>Try it, and tell me what breaks</h2>
-<ul>
-<li><strong>Demo wallet:</strong> <a href="https://ckbkeyway.dev/app" class="inline-onebox" rel="noopener nofollow ugc">Live demo · CKB KeyWay</a> (you need testnet CKB from the <a href="https://faucet.nervos.org" rel="noopener nofollow ugc">faucet</a> to open a channel)</li>
-<li><strong>Docs:</strong> <a href="https://docs.ckbkeyway.dev" rel="noopener nofollow ugc">https://docs.ckbkeyway.dev</a></li>
-<li><strong>Developer console:</strong> <a href="https://ckbkeyway.dev/dashboard" class="inline-onebox" rel="noopener nofollow ugc">Dashboard · CKB KeyWay</a></li>
-<li><strong>npm:</strong> <a href="https://www.npmjs.com/package/@ckb-keyway/react" rel="noopener nofollow ugc">https://www.npmjs.com/package/@ckb-keyway/react</a></li>
-<li><strong>Code (MIT):</strong> <a href="https://github.com/officialcmg/ckb-keyway" class="inline-onebox" rel="noopener nofollow ugc">GitHub - officialcmg/ckb-keyway: Email-native CKB wallet infrastructure that lets React applications onboard users and provide routed Fiber payments through one SDK. · GitHub</a></li>
-<li><strong>Site:</strong> <a href="https://ckbkeyway.dev" rel="noopener nofollow ugc">https://ckbkeyway.dev</a></li>
-</ul>
-<p>Three things I would most like to hear:</p>
-<ol>
-<li>If you try the quickstart, where did you get stuck?</li>
-<li>What would you build with an email-sign-in wallet and a Fiber node per user, and what is missing for it?</li>
-<li>Any general feedback.</li>
-</ol>
-<p>Bug reports are welcome in this thread or on <a href="https://github.com/officialcmg/ckb-keyway/issues" rel="noopener nofollow ugc">GitHub</a>. I will post updates here occasionally as I continue shipping.</p>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/ckb-keyway-email-sign-in-a-ckb-account-and-a-fiber-node-for-every-user-of-your-react-app/11487">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/ckb-keyway-email-sign-in-a-ckb-account-and-a-fiber-node-for-every-user-of-your-react-app/11487</link>
-          <pubDate>Thu, 17 Dec 2026 01:40:12 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11487</guid>
-          <source url="https://talk.nervos.org/t/ckb-keyway-email-sign-in-a-ckb-account-and-a-fiber-node-for-every-user-of-your-react-app/11487.rss">CKB KeyWay: email sign-in, a CKB account and a Fiber node for every user of your React app</source>
         </item>
   </channel>
 </rss>
