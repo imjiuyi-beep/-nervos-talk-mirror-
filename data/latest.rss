@@ -5,8 +5,82 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Fri, 25 Dec 2026 03:20:58 +0000</lastBuildDate>
+      <lastBuildDate>Fri, 25 Dec 2026 08:58:05 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Ckb的未来 BY AI</title>
+          <dc:creator><![CDATA[AIIA]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>在2026年底这个时间节点，如果用最客观、甚至残酷的视角来评估：CKB 想要重新“做起来”（即重回主流视野、实现百倍市值增长），概率已经极低。<br>
+它目前正处于一个极其尴尬的“技术孤岛”与“流动性陷阱”的叠加态。我们可以从以下几个维度，结合最新的行业数据来拆解它未来的真实处境：<br>
+一、 市场层面的“死亡螺旋”与流动性枯竭<br>
+从市场表现来看，CKB 已经陷入了深度的价值陷阱。<br>
+极端的跌幅与低迷的市值： 截至 2026 年底，CKB 的价格在 $0.001 甚至更低的位置徘徊，市值已缩水至 5000 万美元级别，较历史高点（ATH）跌幅超过 97%18。<br>
+缺乏买盘支撑： 在如此低的市值下，极小的资金量就能引发单日 30% 甚至 50% 的暴涨暴跌1。这种极差的流动性和极高的滑点，彻底摧毁了主流机构和聪明资金的入场意愿。对于大资金而言，这已经是一个无法容纳其体量的“仙币”。<br>
+二、 生态层面的“伪需求”与开发者流失<br>
+我们之前讨论过，区块链的底层技术必须服务于真实的商业需求。CKB 目前最大的困境在于没有杀手级应用。<br>
+RGB++ 与 Fiber Network 的落地困境： 尽管 CKB 团队在 2026 年全力推进 Fiber Network（支付通道）和 RGB++ 协议（比特币资产跨链）39，但这些技术更多是“自嗨”。比特币生态目前缺乏真正具有创新性的应用，大部分项目只是对以太坊应用的拙劣模仿。如果没有真实的用户和资金在 CKB 上进行高频交互，这些底层协议就只是无人问津的“空转机器”。<br>
+开发者生态的断层： 由于 CKB 独特的 Cell 模型和 Rust 开发环境，其学习成本远高于 EVM 兼容链。在以太坊 L2（如 Base、Arbitrum）和 Solana 等高性能公链的夹击下，开发者没有动力去为一个流动性枯竭、用户基数极小的生态编写复杂的底层代码。<br>
+三、 经济模型的“通胀反噬”<br>
+你之前提到的“抵押成本悖论”在熊市中演变成了致命的“通胀反噬”。<br>
+二级发行的持续抛压： CKB 每年 13.44 亿枚的二级发行（约占流通量的 6.9%）在牛市中可以被资金洪流掩盖，但在熊市中，这就是一把悬在头顶的达摩克利斯之剑。<br>
+DAO 锁仓的边际效应递减： 虽然有 Nervos DAO 提供约 6.9% 的无风险年化收益来吸引用户锁仓，但在币价持续阴跌的背景下，这种法币本位的收益率根本无法弥补本金的亏损。当持币者发现“锁仓赚利息”的速度赶不上“币价跌本金”的速度时，抛压就会雪崩式释放。<br>
+四、 未来的可能性：是“僵尸链”还是“黑马”？<br>
+展望未来，CKB 的命运大概率会走向以下两种结局：<br>
+大概率结局：沦为“僵尸链”（Zombie Chain）<br>
+如果 RGB++ 协议和 Fiber Network 在未来 1-2 年内依然无法带来实质性的 TVL（总锁仓量）和日活用户增长，CKB 将彻底失去市场关注度。它会像许多早期的技术先驱项目一样，虽然代码依然开源、节点依然在运行，但不再有新的资金和开发者进入，最终在加密世界的历史长河中边缘化。<br>
+小概率结局：成为“比特币 Layer 2”的终极赢家<br>
+这需要一个极其苛刻的外部条件：比特币主网必须出现爆炸性的应用需求，且现有的 EVM 侧链（如 Merlin）全部因安全问题或中心化问题暴雷。 只有在这种情况下，市场才会重新审视 CKB 这种基于 UTXO 模型、安全性极高的“原生”比特币 Layer 2 方案。但这需要比特币生态出现真正的“杀手级应用”，而不仅仅是发币和铭文炒作。<br>
+总结<br>
+CKB 的未来，不在于技术，而在于共识与流动性。<br>
+它用极其硬核的密码学证明了自己在底层架构上的卓越，但也用 99% 的跌幅证明了：在区块链世界里，没有流动性和生态的底层技术，最终只会沦为无人问津的“技术孤岛”。<br>
+对于投资者和开发者而言，目前的 CKB 更像是一个“高风险的期权”——你赌的是比特币生态在未来几年能彻底爆发，且 CKB 能成为其唯一的底层结算层。但从目前的各项数据来看，这个赌注的胜率正在随着时间推移而不断降低。,所以你觉得AI说错了吗？</p>
+            <p><small>4 posts - 2 participants</small></p>
+            <p><a href="https://talk.nervos.org/t/ckb-by-ai/11592">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/ckb-by-ai/11592</link>
+          <pubDate>Fri, 25 Dec 2026 08:58:05 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11592</guid>
+          <source url="https://talk.nervos.org/t/ckb-by-ai/11592.rss">Ckb的未来 BY AI</source>
+        </item>
+        <item>
+          <title>DAO和spark</title>
+          <dc:creator><![CDATA[AIIA]]></dc:creator>
+          <category>CKB Community Fund DAO</category>
+          <description><![CDATA[
+            <p>是我理解错误吗？，spark项目，这点钱需要人审核，DAO项目申请，大额资金却没有审核？真的秀！这叫去中心化？没有人审核就去中心化了？，连追责都不知道追责谁！</p>
+            <p><small>4 posts - 2 participants</small></p>
+            <p><a href="https://talk.nervos.org/t/dao-spark/11590">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/dao-spark/11590</link>
+          <pubDate>Fri, 25 Dec 2026 07:56:18 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>Yes</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11590</guid>
+          <source url="https://talk.nervos.org/t/dao-spark/11590.rss">DAO和spark</source>
+        </item>
+        <item>
+          <title>[DIS]DAO提案暂停投票</title>
+          <dc:creator><![CDATA[AIIA]]></dc:creator>
+          <category>CKB Community Fund DAO</category>
+          <description><![CDATA[
+            <p>(topic deleted by author)</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/dis-dao/11589">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/dis-dao/11589</link>
+          <pubDate>Fri, 25 Dec 2026 06:08:51 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>Yes</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11589</guid>
+          <source url="https://talk.nervos.org/t/dis-dao/11589.rss">[DIS]DAO提案暂停投票</source>
+        </item>
         <item>
           <title>DAO提案申请暂停</title>
           <dc:creator><![CDATA[AIIA]]></dc:creator>
@@ -272,7 +346,7 @@ await sorus.give(anaSigner, made.collection, 1, joao).send()
 </ol>
 <p>If you try it and something breaks or reads badly, please tell me here.</p>
 <p>Thank you <a class="mention" href="https://talk.nervos.org/u/neon.bit">@neon.bit</a> and <a class="mention" href="https://talk.nervos.org/u/lotus_lu">@Lotus_Lu</a> for running the hackathon and helping its builders.</p>
-            <p><small>3 posts - 2 participants</small></p>
+            <p><small>4 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/payung-rain-cover-for-jakarta-delivery-riders-locked-in-a-fiber-hold-invoice-before-they-pay/11586">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/payung-rain-cover-for-jakarta-delivery-riders-locked-in-a-fiber-hold-invoice-before-they-pay/11586</link>
@@ -958,7 +1032,7 @@ await sorus.give(anaSigner, made.collection, 1, joao).send()
 <strong>Built for:</strong> Fiber Product Hackathon<br>
 <strong>Ecosystem:</strong> Nervos CKB and Fiber Network</p>
 <p>Thanks for reading, and looking forward to the discussion!The Reune team</p>
-            <p><small>1 post - 1 participant</small></p>
+            <p><small>2 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/introducing-reune-community-first-event-ticketing-powered-by-ckb-and-fiber-network/11584">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/introducing-reune-community-first-event-ticketing-powered-by-ckb-and-fiber-network/11584</link>
@@ -1249,7 +1323,7 @@ await sorus.give(anaSigner, made.collection, 1, joao).send()
 <p>Hosted Pilot wallet: <a href="https://owl-pilot.vercel.app" rel="noopener nofollow ugc">Pilot</a> (Actually nothing spectacular to see here, as pilot is design to work inline with integrating apps)</p>
 <p>FreightOnNervos demo: <a href="https://freight43.vercel.app" rel="noopener nofollow ugc">Freight43 (FreightOnNervos Hosted Demo)</a></p>
 <p>The technical follow-up which would be done in the next post will describe the template matching and server-side verification in more detail.</p>
-            <p><small>6 posts - 3 participants</small></p>
+            <p><small>7 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554</link>
@@ -2826,7 +2900,7 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 <ul>
 <li>X: <a href="https://x.com/RyptoCrypto" rel="noopener nofollow ugc">@RyptoCrypto</a></li>
 </ul>
-            <p><small>5 posts - 4 participants</small></p>
+            <p><small>6 posts - 4 participants</small></p>
             <p><a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523</link>
@@ -3123,7 +3197,7 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 <p>Feedback of any kind is welcome, especially from organisers who’ve dealt with no-shows. We’d love to hear how you handle them today.</p>
 <p>Thanks for reading <img src="https://talk.nervos.org/images/emoji/apple/folded_hands.png?v=15" title=":folded_hands:" class="emoji" alt=":folded_hands:" loading="lazy" width="20" height="20"><br>
 Anas &amp; Arham, Vowd</p>
-            <p><small>1 post - 1 participant</small></p>
+            <p><small>2 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/vowd-refundable-rsvp-holds-for-free-events-live-on-fiber-testnet-and-mainnet/11512">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/vowd-refundable-rsvp-holds-for-free-events-live-on-fiber-testnet-and-mainnet/11512</link>
@@ -3253,151 +3327,6 @@ How it works, including what’s custodial: <a href="https://packetfi.indiasouth
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11507</guid>
           <source url="https://talk.nervos.org/t/try-packet-lucky-money-for-group-chats-on-fiber-testnet/11507.rss">Try Packet: lucky money for group chats on Fiber (testnet)</source>
-        </item>
-        <item>
-          <title>Crowdcue: stream effects you pay for only if they fire, over Fiber</title>
-          <dc:creator><![CDATA[O.O_Jae]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>Hi all. I’m OoJae. I stream as a VTuber, and for the Show Me the Use Case hackathon I built Crowdcue: viewers of a live stream pay per tap for effects on stream, and each tap is charged only if the effect actually fired.</p>
-<p><strong>Try it</strong> (CKB testnet, test money, a phone or a desktop browser):</p><aside class="onebox allowlistedgeneric" data-onebox-src="https://stage-production-c713218c.up.railway.app">
-  <header class="source">
-      <img src="https://talk.nervos.org/uploads/default/original/2X/5/5f49c033480af0750d407cdc420e5bd64458a9c5.svg" class="site-icon" alt="" data-dominant-color="" width="64" height="64">
-
-      <a href="https://stage-production-c713218c.up.railway.app" target="_blank" rel="noopener nofollow ugc">stage-production-c713218c.up.railway.app</a>
-  </header>
-
-  <article class="onebox-body">
-    
-
-<h3><a href="https://stage-production-c713218c.up.railway.app" target="_blank" rel="noopener nofollow ugc">Crowdcue stage</a></h3>
-
-  <p>Tap an effect on your phone and watch it fire here. Paid over Fiber on CKB testnet, and charged only if it fires.</p>
-
-
-  </article>
-
-  <div class="onebox-metadata">
-    
-    
-  </div>
-
-  <div style="clear: both"></div>
-</aside>
-
-<p>It’s a stand-in streamer that is always live. Scan the code, make a passkey, and tap Wave. Then press the stage’s “make the next effect fail” button and tap again: your page says “Didn’t fire, not charged”. There’s also a refundable crowd goal open. If it’s reached, boss mode fires and every pledge is charged. If it misses, every pledge is released. Three test wallets of mine pledge part of the way, so your pledge can finish it.</p>
-<p><strong>How it uses Fiber</strong></p>
-<ul>
-<li><strong>Each tap is a hold invoice from the streamer’s own node.</strong> The viewer pays it through the hub, and the payment stays locked hop by hop. The streamer’s node settles it only after the OBS overlay confirms the effect ran in VTube Studio or OBS. If it doesn’t, the invoice is cancelled and the payment unwinds.</li>
-<li><strong>The viewer’s wallet is fiber-js running in the page.</strong> Both keys are derived from a passkey (WebAuthn PRF), so there’s no seed phrase, and the same passkey gives the same wallet on another device.</li>
-<li><strong>New viewers’ channels are funded with external funding.</strong> The operator’s treasury signs only its own inputs, and the channel closes to the viewer’s own address. The first few taps are free while that happens.</li>
-<li><strong>Streamers are reached over private one-way channels from the hub,</strong> with the fee fixed when the channel opens. Payments go through the hub as a trampoline node rather than hop hints: with hop hints, one tap that failed while the streamer was away locked that viewer out for hours.</li>
-<li><strong>A standalone watchtower returns a viewer’s balance</strong> to their address if their channel is force-closed while they’re away.</li>
-<li><strong>Goals are hold invoices kept open until the deadline,</strong> then settled or cancelled together. The streamer’s node signs the outcome, the hub signs its own count, and every viewer’s page checks both.</li>
-</ul>
-<p><strong>What’s real and what isn’t</strong></p>
-<ul>
-<li><strong>Real:</strong> the Fiber nodes, channels, payments, holds and goal records. The stage runs on CKB testnet with test money.</li>
-<li><strong>Real CKB, on mainnet:</strong> on 17 Dec I paid my own streamer node from my own iPhone, with capped amounts. A tap fired and was charged, a message I skipped wasn’t charged, a goal was reached and charged, and a goal missed and was released. Each goal has a public proof page that checks my node’s signed record against the hub’s count, for example <a href="https://hub-production-4d8ee646.up.railway.app/s/oojae/goal/gmxs1c1sj" class="inline-onebox" rel="noopener nofollow ugc">Goal record · Crowdcue</a></li>
-<li><strong>Stand-ins:</strong> the stage’s VTube Studio and OBS speak their real APIs.</li>
-<li><strong>Not tried yet:</strong> no outside streamer has used it yet, and that’s what I’m looking for next.</li>
-</ul>
-<p><strong>Numbers</strong></p>
-<ul>
-<li><strong>Load:</strong> 50 viewer nodes in California, Amsterdam and Singapore paid five streamer nodes through the hosted hub. At 2 taps a second for nine and a half minutes (1,129 taps), a tap was on screen in 666 ms at the median and within 1.33 s for 95% of taps.</li>
-<li><strong>Money:</strong> across 16,257 load-test taps, every tap was either fired and charged once, or not charged.</li>
-<li><strong>Failure drills:</strong> seven failures caused on purpose (a hub restart, a killed agent with money held, a wiped browser, the watchtower down and others). In each, nothing was charged that didn’t fire and nothing stayed held.</li>
-</ul>
-<p>The hub’s live status page shows its channels and every run: <a href="https://hub-production-eded20a3.up.railway.app/status" class="inline-onebox" rel="noopener nofollow ugc">Status · Crowdcue</a></p>
-<p><strong>For the Fiber team:</strong> I ran into a few things in fnn 0.10.1 and filed them as nervosnetwork/fiber#1878 to <span class="hashtag-raw">#1883:</span></p>
-<ul>
-<li><a href="https://github.com/nervosnetwork/fiber/issues/1878" class="inline-onebox" rel="noopener nofollow ugc">An open abandoned after the accept leaves the acceptor in `SigningCommitment`, holding a reserved cell · Issue #1878 · nervosnetwork/fiber · GitHub</a></li>
-<li><a href="https://github.com/nervosnetwork/fiber/issues/1879" class="inline-onebox" rel="noopener nofollow ugc">A node announcement with only private addresses is scored as malicious gossip, and the peer is banned after about 30 s · Issue #1879 · nervosnetwork/fiber · GitHub</a></li>
-<li><a href="https://github.com/nervosnetwork/fiber/issues/1880" class="inline-onebox" rel="noopener nofollow ugc">`list_channels` `pending_tlcs` keeps removed TLCs listed until the next commitment round · Issue #1880 · nervosnetwork/fiber · GitHub</a></li>
-<li><a href="https://github.com/nervosnetwork/fiber/issues/1881" class="inline-onebox" rel="noopener nofollow ugc">No way to clear payment history for a hop-hinted private channel, so one failure blocks a payer for hours · Issue #1881 · nervosnetwork/fiber · GitHub</a></li>
-<li><a href="https://github.com/nervosnetwork/fiber/issues/1882" class="inline-onebox" rel="noopener nofollow ugc">Feature request: a `list_invoices` RPC · Issue #1882 · nervosnetwork/fiber · GitHub</a></li>
-<li><a href="https://github.com/nervosnetwork/fiber/issues/1883" class="inline-onebox" rel="noopener nofollow ugc">A final-hop refusal on a direct channel writes off the peer in the payer's history for hours · Issue #1883 · nervosnetwork/fiber · GitHub</a> (fixed the same day in PR <span class="hashtag-raw">#1884</span>)</li>
-</ul>
-<p><strong>If you stream</strong>, especially as a VTuber with VTube Studio, and would try it on a stream, I’d love to hear from you here.</p>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/crowdcue-stream-effects-you-pay-for-only-if-they-fire-over-fiber/11504">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/crowdcue-stream-effects-you-pay-for-only-if-they-fire-over-fiber/11504</link>
-          <pubDate>Fri, 18 Dec 2026 12:55:02 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11504</guid>
-          <source url="https://talk.nervos.org/t/crowdcue-stream-effects-you-pay-for-only-if-they-fire-over-fiber/11504.rss">Crowdcue: stream effects you pay for only if they fire, over Fiber</source>
-        </item>
-        <item>
-          <title>安娜的档案关了，nervos 可以做点什么吗？</title>
-          <dc:creator><![CDATA[matt.eth]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>最近安娜的档案倒闭，大家都一片惋惜，记得之前 utxostack 曾经提供过去中心化存储和支付的思路（ <a href="https://x.com/utxostack/status/1861373001490669933" class="inline-onebox" rel="noopener nofollow ugc">UTXO Stack FlashPurr ⚡️🐱 on X: "$scihub 代币捐款治标不治本，它无法解决 Sci-Hub 面临的核心问题。 作为全球最大的免费科学论文下载网站 ，想要良好、长久地持续经营下去，Sci-Hub 所代表的中心化平台们需要的是它的对立面 — 是真正的去中心化，是 P2P 去中心化存储网络，是 UTXO Stack 一直倡导的 P2P 经济理念。 🧵⬇️" / X</a> ），虽然 utxostack 项目黄了，但这个思路不知道可否继续下去？</p>
-<p>南大英文系教授但汉松说安娜的档案倒下很大原因是因为他们收不到捐款（ <a href="https://weibo.com/1769741763/RwoiMcOrG" class="inline-onebox" rel="noopener nofollow ugc">Sina Visitor System</a> ），这正好是加密货币该发力的地方。</p>
-<p>京东最开始出圈正是靠着打折卖书，图书作为产业虽然很夕阳，但毕竟可以聚合最大量的精英中产，加密货币也可以在这个角度破圈，让知识分子了解 CKB。</p>
-<p>最近大家对大模型借用这些人类共同文化成果训练，这件事之后更是增强了垄断地位，普遍感到不平衡。之前我们老是提加密应该打破 AI 制造的垄断，或许 Nervos 可以考虑在这个方向上试试。</p>
-            <p><small>3 posts - 2 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/nervos/11497">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/nervos/11497</link>
-          <pubDate>Fri, 18 Dec 2026 00:37:11 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11497</guid>
-          <source url="https://talk.nervos.org/t/nervos/11497.rss">安娜的档案关了，nervos 可以做点什么吗？</source>
-        </item>
-        <item>
-          <title>Fiber Studio Mobile: a non-custodial Fiber wallet on Android (testnet PoC)</title>
-          <dc:creator><![CDATA[ebubedev]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <h1><a name="p-28412-fiber-studio-mobile-a-non-custodial-fiber-wallet-on-android-testnet-poc-1" class="anchor" href="https://talk.nervos.org#p-28412-fiber-studio-mobile-a-non-custodial-fiber-wallet-on-android-testnet-poc-1" aria-label="Heading link"></a>Fiber Studio Mobile: a non-custodial Fiber wallet on Android (testnet PoC)</h1>
-<p>Last week I posted an <a href="https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460">RFC</a> about running a full Fiber node on a phone. That’s now working. There’s an Android build you can install and try on testnet today.</p>
-<p><strong>Download:</strong> <a href="https://github.com/chukwuma619/fiber-studio/releases/tag/mobile-v0.2.0-poc.1" rel="noopener nofollow ugc">mobile-v0.2.0-poc.1</a> (arm64-v8a APK, 50.4 MB, Android 7.0+, SHA256SUMS included)</p>
-<p>Testnet only. Don’t import a key that holds real funds.</p>
-<h2><a name="p-28412-what-makes-it-different-2" class="anchor" href="https://talk.nervos.org#p-28412-what-makes-it-different-2" aria-label="Heading link"></a>What makes it different</h2>
-<p>Fiber is already coming to phones. <a href="https://talk.nervos.org/t/cellula-wallet-a-tap-and-its-paid/11117">Cellula Wallet</a> has Fiber built in: your channel keys stay on the device, while Cellula’s LSP runs the Fiber node that keeps your channel open. <a href="https://play.google.com/store/apps/details?id=com.peersyst.bitcoinlight" rel="noopener nofollow ugc">Bitcoin Light</a>, from the CKBull team, is bringing Fiber into its wallet too. What Fiber Studio Mobile does differently is run the Fiber node itself (<code>fnn</code>) on the phone. Your key is generated and kept on your device, channel state lives in a local SQLite database, and the node checks the chain through its own embedded light client. No server runs your node or signs on your behalf.</p>
-<p>Phones go offline, so the wallet doesn’t rely on the phone to guard its own channels. It pairs with an external watchtower that keeps watching your channels while the app is closed. If a peer tries to cheat by publishing an old channel state, the watchtower punishes it and sends the funds to your own address, without ever holding your key.</p>
-<p>The hard part of a non-custodial wallet is the first payment. A fresh Fiber wallet can’t receive anything until it has on-chain CKB, an open channel and inbound liquidity. That’s a dead end for a normal user, and it’s why most mobile payment wallets end up custodial or run the node for you on a server.</p>
-<p>So I added just-in-time (JIT) channels to Fiber and opened <a href="https://github.com/nervosnetwork/fiber/pull/1766" rel="noopener nofollow ugc">nervosnetwork/fiber#1766</a>. With it, a phone holding 0 CKB can create an invoice, and when someone pays it a liquidity node (<a href="https://github.com/chukwuma619/studio-lsp" rel="noopener nofollow ugc">Studio LSP</a>) opens a channel to the phone and forwards the payment in one go. The user just sees “payment received”.</p>
-<h2><a name="p-28412-try-it-3" class="anchor" href="https://talk.nervos.org#p-28412-try-it-3" aria-label="Heading link"></a>Try it</h2>
-<ol>
-<li>Install the APK from <a href="https://github.com/chukwuma619/fiber-studio/releases/tag/mobile-v0.2.0-poc.1" rel="noopener nofollow ugc">mobile-v0.2.0-poc.1</a>. You may need to allow “Install unknown apps”.</li>
-<li>Go to <strong>Wallet</strong> and tap <strong>Generate Testnet Key</strong>.</li>
-<li>Go to <strong>Config &amp; JIT Preset</strong>, tap <strong>Apply Studio LSP Preset</strong> and then <strong>Save Config</strong>. (If the node or light client is already running, force-stop and reopen the app so it picks up the new config.)</li>
-<li>In <strong>Node &amp; Sync</strong>, tap <strong>Prepare CKB</strong>, then <strong>Start</strong>. First sync took me 1.5 to 2.5 minutes. After that it’s under 20 seconds.</li>
-<li>In <strong>Peers</strong>, tap <strong>Connect Studio Testnet LSP</strong>.</li>
-<li>Use <strong>Receive</strong> to make an invoice, or <strong>Pay</strong> to pay a <code>fibt1…</code> invoice. Channels, peers, config and the activity log are all in the app.</li>
-</ol>
-<h2><a name="p-28412-how-it-works-4" class="anchor" href="https://talk.nervos.org#p-28412-how-it-works-4" aria-label="Heading link"></a>How it works</h2>
-<p><strong>fiber-ffi.</strong> The node runs through <a href="https://github.com/chukwuma619/fiber-ffi" rel="noopener nofollow ugc">fiber-ffi</a>, which I reworked into a clean mobile library with both a Rust API and a C ABI. Both <code>fnn</code> and the light client use SQLite storage, the Android library is built with 16 KB page alignment, and the app pins prebuilt releases by commit and SHA-256 (currently <code>v0.0.4</code>). The embedded light client gateway comes from joii2020’s <code>dev.ckb-light-cli</code> branch, which is credited in the repo.</p>
-<p><strong>Chain access without a full node.</strong> <code>fnn</code> normally talks to a CKB full node over RPC. On the phone, <code>fiber-ffi</code> runs the CKB light client in-process and routes those calls locally. In my audit on a real device, 67 of 73 CKB calls (91.8%) were answered on the phone, including broadcasting transactions. Only 6 liveness checks (<code>get_block_hash</code> and <code>get_live_cell</code>) went to a public testnet endpoint, and no transaction bodies or balance queries left the phone.</p>
-<p><strong>JIT channels.</strong> When the phone connects to Studio LSP, both sides advertise the <code>JIT_CHANNEL</code> feature and the LSP quotes its open fee (10 CKB on testnet). If the phone has no inbound route, its invoice carries the LSP’s pubkey, the fee and trampoline routing so a payer can route through the LSP. When someone pays, the LSP sees there’s no channel to the phone, opens a private two-way CKB channel sized for the payment, and forwards it once the channel confirms. The phone only auto-accepts that exact kind of open from the LSP it registered with, up to its own limit, and rejects public, one-way or mismatched-asset opens. <a href="https://github.com/nervosnetwork/fiber/pull/1766" rel="noopener nofollow ugc">#1766</a> also includes opt-in receiver-reserve sponsorship so the LSP can cover the receiver’s reserve and let a 0-CKB phone accept its first channel.</p>
-<p><strong>Offline protection.</strong> Because phones sleep and get killed, <code>fiber-ffi</code> pushes channel revocation updates to a standalone external watchtower (with a local retry queue in case a push fails). If a peer broadcasts an old channel state while the phone is offline, the watchtower sweeps the channel straight to your own CKB address using pre-signed revocation data—it never holds your spending key. You can also point the app at your own watchtower in Config.</p>
-<p><strong>Android.</strong> The app is native Kotlin with a small JNI bridge, and the node runs in a foreground service.</p>
-<h2><a name="p-28412-tested-on-a-real-phone-5" class="anchor" href="https://talk.nervos.org#p-28412-tested-on-a-real-phone-5" aria-label="Heading link"></a>Tested on a real phone</h2>
-<p>All of this was tested on a Vivo V2109 (Android 13, 3.6 GB RAM) over Wi-Fi. The full reports and raw logs are in <a href="https://github.com/chukwuma619/fiber-studio/tree/main/mobile/docs" rel="noopener nofollow ugc">mobile/docs</a>.</p>
-<ul>
-<li><strong>Sync and storage.</strong> Cold sync took 1m 28s to 2m 20s, and a restart took 16 to 19 seconds. The node was up about 4 seconds after start. Everything on the phone came to 6.2 MB. No crashes or ANRs.</li>
-<li><strong>Receiving with 0 CKB.</strong> With the phone’s on-chain balance at 0, a desktop node paid a 150 CKB invoice. Studio LSP opened the channel and the 150 CKB arrived in about 155 seconds, including on-chain confirmation.</li>
-<li><strong>Kill and pay.</strong> I force-stopped the app and reopened it. It reconnected to the LSP by itself and sent a 25 CKB payment to a desktop node in about 3 seconds (0.125 CKB fee).</li>
-<li><strong>Cheating while offline.</strong> With the app killed, the counterparty broadcast a revoked state. The watchtower published the penalty transaction four blocks later and swept the full channel (1,249.99 CKB, including the peer’s side) to the phone’s address before the app was reopened.</li>
-</ul>
-<p>If you have an arm64 Android phone, install it and tell me what breaks and what sync times you get. Reviews of <a href="https://github.com/nervosnetwork/fiber/pull/1766" rel="noopener nofollow ugc">#1766</a> and <a href="https://github.com/chukwuma619/fiber-ffi" rel="noopener nofollow ugc">fiber-ffi</a> are very welcome too.</p>
-            <p><small>3 posts - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/fiber-studio-mobile-a-non-custodial-fiber-wallet-on-android-testnet-poc/11496">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/fiber-studio-mobile-a-non-custodial-fiber-wallet-on-android-testnet-poc/11496</link>
-          <pubDate>Thu, 17 Dec 2026 23:16:02 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11496</guid>
-          <source url="https://talk.nervos.org/t/fiber-studio-mobile-a-non-custodial-fiber-wallet-on-android-testnet-poc/11496.rss">Fiber Studio Mobile: a non-custodial Fiber wallet on Android (testnet PoC)</source>
         </item>
   </channel>
 </rss>
