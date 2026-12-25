@@ -5,8 +5,167 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Thu, 24 Dec 2026 14:55:05 +0000</lastBuildDate>
+      <lastBuildDate>Thu, 24 Dec 2026 19:50:57 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Payung: rain cover for Jakarta delivery riders, locked in a Fiber hold invoice before they pay</title>
+          <dc:creator><![CDATA[devmo]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/d/d17eaa303025e95774a8805aa9bc77b5d0b3f4e2.jpeg" data-download-href="https://talk.nervos.org/uploads/default/d17eaa303025e95774a8805aa9bc77b5d0b3f4e2" title="Payung: the payout goes in first"><img src="https://talk.nervos.org/uploads/default/optimized/2X/d/d17eaa303025e95774a8805aa9bc77b5d0b3f4e2_2_690x388.jpeg" alt="Payung: the payout goes in first" data-base62-sha1="tThavb83gg7HfGj0rhwz90eHZnk" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/d/d17eaa303025e95774a8805aa9bc77b5d0b3f4e2_2_690x388.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/d/d17eaa303025e95774a8805aa9bc77b5d0b3f4e2_2_1035x582.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/d/d17eaa303025e95774a8805aa9bc77b5d0b3f4e2_2_1380x776.jpeg 2x" data-dominant-color="546085"></a></div><p></p>
+<p><em>My entry in the Fiber Network hackathon, <strong>Show Me the Use Case</strong>.</em></p>
+<p>A motorcycle delivery rider in Surabaya told <a href="https://projectarek.id/cerita-mendalam/krisis-iklim-dibayar-nyawa-pengemudi-ojol-1" rel="noopener nofollow ugc">Project Arek</a> about making Rp 200,000 to 250,000 on a dry-season day. When the rains come, it’s Rp 100,000 to 150,000.</p>
+<p>Rain cover could fill that gap. But ordinary cover asks the rider to pay first and trust that the money will be there later.</p>
+<p><strong>Payung turns that around: the payout is locked before the rider pays.</strong></p>
+<p>I’m Mohamed, and I built Payung (“umbrella” in Indonesian). A rider buys 30 minutes of cover. 65 CKB is locked in a Fiber hold invoice, and only then is the premium charged. If 2 mm of rain falls, the payout settles by itself. If it stays dry, the lock is released. There is no claim form.</p>
+<h2><a name="p-28702-see-it-in-two-and-a-half-minutes-1" class="anchor" href="https://talk.nervos.org#p-28702-see-it-in-two-and-a-half-minutes-1" aria-label="Heading link"></a>See it in two and a half minutes</h2>
+<p><a href="https://www.youtube.com/watch?v=5xK6Edp8-M0">Payung</a></p>
+
+<p><strong>Try it, no wallet needed:</strong> <a href="https://payung-one.vercel.app/#/app" rel="noopener nofollow ugc">open the app</a>, pick a zone, choose “Monsoon replay”, and you get a payout in seconds.<br>
+<strong>Read the code (MIT):</strong> <a href="https://github.com/mohamedwael201193/payung" rel="noopener nofollow ugc">mohamedwael201193/payung</a></p>
+<blockquote>
+<p>Everything here runs on CKB testnet. No real money moves.</p>
+</blockquote>
+<p><strong>The idea in a few seconds:</strong> the payout is locked first, and only then does the rider pay.</p>
+<p><a href="https://x.com/usepayung/status/2136141382968377615" rel="noopener nofollow ugc"><img src="https://talk.nervos.org/uploads/default/original/2X/f/ffbd1b4c2f3b004a040cab9c62a72d341f054c05.gif" alt="65 CKB is locked in a Fiber hold invoice, only then does the rider pay" data-base62-sha1="AumUFCvrLEkLmrl9kiZ769wPaHH" width="640" height="360"></a></p>
+<p><strong><a href="https://x.com/usepayung/status/2136141382968377615" rel="noopener nofollow ugc"><img src="https://talk.nervos.org/images/emoji/apple/play_button.png?v=15" title=":play_button:" class="emoji" alt=":play_button:" loading="lazy" width="20" height="20"> Watch the full 58-second film, with sound, on X</a></strong></p>
+<h2><a name="p-28702-how-fiber-makes-it-work-2" class="anchor" href="https://talk.nervos.org#p-28702-how-fiber-makes-it-work-2" aria-label="Heading link"></a>How Fiber makes it work</h2>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/6/6890ec60c43982f07ef8d6aa5162baca4502e69d.jpeg" data-download-href="https://talk.nervos.org/uploads/default/6890ec60c43982f07ef8d6aa5162baca4502e69d" title="Payung holds the payout inside a Fiber channel"><img src="https://talk.nervos.org/uploads/default/optimized/2X/6/6890ec60c43982f07ef8d6aa5162baca4502e69d_2_690x339.jpeg" alt="Payung holds the payout inside a Fiber channel" data-base62-sha1="eV29x6YFxXuSYIJgcPsf7nibxNj" width="690" height="339" srcset="https://talk.nervos.org/uploads/default/optimized/2X/6/6890ec60c43982f07ef8d6aa5162baca4502e69d_2_690x339.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/6/6890ec60c43982f07ef8d6aa5162baca4502e69d_2_1035x508.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/6/6890ec60c43982f07ef8d6aa5162baca4502e69d_2_1380x678.jpeg 2x" data-dominant-color="544F54"></a></div><p></p>
+<p><em>Real calls from Payung’s inspector, during an archived-rain replay. Newest on top.</em></p>
+<ol>
+<li><strong>Lock.</strong> The hub node opens a 65 CKB hold invoice with <code>new_invoice</code>, on a payment hash that was committed on CKB before any policy was sold. The insurer node pays it with <code>send_payment</code>. The money is now held in the channel: it can’t be used for anything else, and it isn’t paid out yet.</li>
+<li><strong>Charge.</strong> Only now is the premium taken, over the same channel.</li>
+<li><strong>Decide.</strong> Rain at 2 mm or more: <code>settle_invoice</code>. Dry: <code>cancel_invoice</code>, and the insurer gets its collateral back.</li>
+</ol>
+<pre data-code-wrap="mermaid"><code class="lang-mermaid">flowchart LR
+    A["&lt;b&gt;Hub&lt;/b&gt;&lt;br/&gt;new_invoice&lt;br/&gt;65 CKB"] --&gt; B["&lt;b&gt;Insurer&lt;/b&gt;&lt;br/&gt;send_payment&lt;br/&gt;payout locked"]
+    B --&gt; C["&lt;b&gt;Rider&lt;/b&gt;&lt;br/&gt;pays the&lt;br/&gt;premium"]
+    C --&gt; D{"2 mm of&lt;br/&gt;rain?"}
+    D -- Yes --&gt; E["settle_invoice&lt;br/&gt;65 CKB paid"]
+    D -- No --&gt; G["cancel_invoice&lt;br/&gt;lock released"]
+    style B fill:#dbeafe,stroke:#2563eb
+    style E fill:#dcfce7,stroke:#16a34a
+</code></pre>
+<p>Without hold invoices, “the money is already there” would be a promise. Here it’s a payment already held in the channel before the premium moves. And a dry window costs no L1 transaction, which matters when cover lasts 30 minutes and costs 5 to 28 CKB.</p>
+<p><strong>CKB L1 does two more jobs.</strong> An <a href="https://testnet.explorer.nervos.org/transaction/0x786a79351c25f8efc0df043b11a46dab638fdba757c7497d27d2c5229b452115" rel="noopener nofollow ugc">anchor cell</a> holds the Merkle root of 64 payment hashes and the oracle’s public key. And a rider who gives a <code>ckt1...</code> address, pasted or filled in with JoyID, can claim a paid policy as a 65 CKB <a href="https://testnet.explorer.nervos.org/transaction/0x6eb12c255a92a2d794407947fa9df4a9089f7b0b25161e6f516d6526c38d3288" rel="noopener nofollow ugc">L1 transaction</a>.</p>
+<h2><a name="p-28702-on-24-december-live-rain-data-set-it-off-3" class="anchor" href="https://talk.nervos.org#p-28702-on-24-december-live-rain-data-set-it-off-3" aria-label="Heading link"></a>On 24 December, live rain data set it off</h2>
+<p><img src="https://talk.nervos.org/uploads/default/original/2X/d/d88a9e8084fad16e1f4f64f76a752b2e99e1761f.gif" alt="2.16 mm of rain, 65 testnet CKB paid" data-base62-sha1="uTC7FMAmgeSw9x9OYxIBL0COl31" width="640" height="360" class="animated"></p>
+<p>The demo video is from 18 December, when every payout so far had used archived weather. On 24 December I bought a live policy myself for South Jakarta and waited.</p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Jakarta time</th>
+<th>What happened</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14:02:01</td>
+<td>65 CKB locked in 163 ms, then the 28 CKB premium was paid</td>
+</tr>
+<tr>
+<td>14:15</td>
+<td>Weather data adds 1.08 mm</td>
+</tr>
+<tr>
+<td>14:30</td>
+<td>Another 1.08 mm: 2.16 mm in total, past the 2 mm trigger</td>
+</tr>
+<tr>
+<td>14:30:17</td>
+<td>65 CKB settled in 6.6 ms, 1 minute 44 seconds before the window closed</td>
+</tr>
+</tbody>
+</table>
+</div><p>This was my own test, not a real rider. Both Fiber nodes run on the same server with a direct channel, so read 6.6 ms as the settlement step, not as a routed payment.</p>
+<h2><a name="p-28702-you-dont-have-to-take-my-word-for-it-4" class="anchor" href="https://talk.nervos.org#p-28702-you-dont-have-to-take-my-word-for-it-4" aria-label="Heading link"></a>You don’t have to take my word for it</h2>
+<p>Every policy has a Verify page. Your browser re-checks the hashlock, the Merkle path, the CKB anchor, the oracle’s signature, the rainfall and, if there was one, the L1 claim. <a href="https://payung-one.vercel.app/#/app/verify/PYG-0C3BED9D" rel="noopener nofollow ugc">PYG-0C3BED9D</a> passes all six. From a clone of the repo, the same checks run in a terminal:</p>
+<pre data-code-wrap="bash"><code class="lang-bash">node scripts/reverify.mjs PYG-0C3BED9D
+</code></pre>
+<p><strong>The live test also showed me a problem.</strong> Right after the payout, all five checks that apply to <a href="https://payung-one.vercel.app/#/app/verify/PYG-FFC04271" rel="noopener nofollow ugc">PYG-FFC04271</a> passed. A few hours later the rainfall check turned red.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/f/f263fb25193a5afa3028892163212d8b7e5c36a6.png" data-download-href="https://talk.nervos.org/uploads/default/f263fb25193a5afa3028892163212d8b7e5c36a6" title="Verify page showing the revised rainfall, 4 of 5 checks"><img src="https://talk.nervos.org/uploads/default/optimized/2X/f/f263fb25193a5afa3028892163212d8b7e5c36a6_2_690x316.png" alt="Verify page showing the revised rainfall, 4 of 5 checks" data-base62-sha1="yAhKSWh9aArEmnXhwdI8cJxpXkW" width="690" height="316" srcset="https://talk.nervos.org/uploads/default/optimized/2X/f/f263fb25193a5afa3028892163212d8b7e5c36a6_2_690x316.png, https://talk.nervos.org/uploads/default/original/2X/f/f263fb25193a5afa3028892163212d8b7e5c36a6.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/f/f263fb25193a5afa3028892163212d8b7e5c36a6.png 2x" data-dominant-color="F5F6F6"></a></div><p></p>
+<p>Open-Meteo had revised that half hour from 2.16 mm to 3.86 mm. The payout is still right, since both numbers are above 2 mm, but the check asks for the same number and no longer gets it. If the revision had gone the other way, a correct payout could look wrong. I don’t have a good rule for this yet, so it’s my first question below.</p>
+<h2><a name="p-28702-when-something-fails-5" class="anchor" href="https://talk.nervos.org#p-28702-when-something-fails-5" aria-label="Heading link"></a>When something fails</h2>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>What Payung does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>It’s already raining (2 mm or more in the last hour)</td>
+<td>Refuses to sell live cover</td>
+</tr>
+<tr>
+<td>The payout can’t be locked</td>
+<td>Cancels the invoice. The rider is never charged</td>
+</tr>
+<tr>
+<td>The premium payment fails</td>
+<td>Cancels the hold and voids the policy</td>
+</tr>
+<tr>
+<td>2 mm is reached early</td>
+<td>Settles without waiting for the window to close</td>
+</tr>
+<tr>
+<td>Someone claims on L1 twice</td>
+<td>Refuses the second claim</td>
+</tr>
+<tr>
+<td>Live weather data can’t be loaded</td>
+<td>Pauses live sales, or uses the last good reading if it has one</td>
+</tr>
+</tbody>
+</table>
+</div><h2><a name="p-28702-what-is-real-and-what-isnt-6" class="anchor" href="https://talk.nervos.org#p-28702-what-is-real-and-what-isnt-6" aria-label="Heading link"></a>What is real and what isn’t</h2>
+<p><strong>Working on testnet:</strong> two fnn v0.11.0-rc2 nodes with a 2,900 CKB channel, hold invoices, settle and cancel, the L1 anchor, L1 claims, and the checks above. As of 24 December there are 22 policies: 13 paid (12 on archived weather, 1 on live rain) and 9 cancelled.</p>
+<p><strong>Simplified or simulated:</strong></p>
+<ul>
+<li><strong>Custody:</strong> the rider’s balance is a sub-account on my hub node, and the demo pays the premium from it.</li>
+<li><strong>Nodes:</strong> I run both the hub and the insurer.</li>
+<li><strong>Oracle:</strong> one key, which I run, signs every verdict.</li>
+<li><strong>L1 claims:</strong> paid from the hub’s testnet wallet, not straight out of the channel.</li>
+<li><strong>Rain:</strong> Open-Meteo’s weather model, not a rain gauge. For Indonesia its 15-minute values are interpolated from hourly data.</li>
+<li><strong>Weather outages:</strong> a settlement can use the last good reading, so this needs a stricter rule.</li>
+<li><strong>Rupiah amounts:</strong> the app uses an example rate.</li>
+</ul>
+<p>Payung is a prototype, not a licensed insurance product.</p>
+<h2><a name="p-28702-who-its-for-7" class="anchor" href="https://talk.nervos.org#p-28702-who-its-for-7" aria-label="Heading link"></a>Who it’s for</h2>
+<p>The first users are motorcycle delivery riders in Jakarta. Figures from Indonesia’s Ministry of MSMEs, <a href="https://ekonomi.bisnis.com/read/20251023/98/1922751/menimbang-untung-rugi-wacana-ojol-jadi-umkm" rel="noopener nofollow ugc">reported in October 2025</a>, add up to about 2.55 million active drivers nationwide across Gojek, Grab, Maxim and inDrive.</p>
+<p>Rain cover is already being sold there. In September 2026 <a href="https://www.vritimes.com/id/articles/27d4c87f-c437-49cf-9bdd-a1603385835c/635aad48-e41e-4c66-a34d-f30fdc304895" rel="noopener nofollow ugc">Igloo and DANA launched one</a> inside the DANA app, at Rp 500 per policy, paying automatically at 2.5 mm. I take that as a good sign for the idea, and as serious competition. Payung’s difference is narrow: the payout is locked before the buyer pays, and anyone can check the result afterwards.</p>
+<p><strong>Pricing still needs work.</strong> The premium follows the chance of rain, between 5 and 28 CKB. The formula isn’t calibrated on past seasons yet, and when rain is very likely the 28 CKB cap makes the cover too cheap.</p>
+<h2><a name="p-28702-what-comes-next-8" class="anchor" href="https://talk.nervos.org#p-28702-what-comes-next-8" aria-label="Heading link"></a>What comes next</h2>
+<ol>
+<li>Settle the evidence rule for revised weather data, and price on historical rain.</li>
+<li>Let riders hold their own Fiber wallet, with payments routed to them instead of a balance on my node.</li>
+<li>Use more than one oracle.</li>
+<li>Test with a small group of riders in South Jakarta.</li>
+<li>Work with a licensed insurer before any version with real money.</li>
+</ol>
+<h2><a name="p-28702-three-questions-for-you-9" class="anchor" href="https://talk.nervos.org#p-28702-three-questions-for-you-9" aria-label="Heading link"></a>Three questions for you</h2>
+<ol>
+<li><strong>Evidence:</strong> when a public data source revises its numbers after settlement, what should a verifier check? My first idea is to save the raw response at settlement and put its hash in the signed verdict. Is there a better way?</li>
+<li><strong>Rider wallets:</strong> if the payout goes to a rider’s own phone through an LSP, how would you handle a phone that’s offline when the rain settles the invoice?</li>
+<li><strong>Trust:</strong> which would you fix first, the single oracle key or the custodial balance?</li>
+</ol>
+<p>If you try it and something breaks or reads badly, please tell me here.</p>
+<p>Thank you <a class="mention" href="https://talk.nervos.org/u/neon.bit">@neon.bit</a> and <a class="mention" href="https://talk.nervos.org/u/lotus_lu">@Lotus_Lu</a> for running the hackathon and helping its builders.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/payung-rain-cover-for-jakarta-delivery-riders-locked-in-a-fiber-hold-invoice-before-they-pay/11586">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/payung-rain-cover-for-jakarta-delivery-riders-locked-in-a-fiber-hold-invoice-before-they-pay/11586</link>
+          <pubDate>Thu, 24 Dec 2026 19:50:57 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11586</guid>
+          <source url="https://talk.nervos.org/t/payung-rain-cover-for-jakarta-delivery-riders-locked-in-a-fiber-hold-invoice-before-they-pay/11586.rss">Payung: rain cover for Jakarta delivery riders, locked in a Fiber hold invoice before they pay</source>
+        </item>
         <item>
           <title>[DIS] Tranfr: Programmable Asset Recovery &amp; Inheritance for CKB – Mainnet Deployment</title>
           <dc:creator><![CDATA[SalmanDev]]></dc:creator>
@@ -1144,7 +1303,7 @@
 <p>Why CKB specifically? CKB’s Cell model and RISC-V VM make post-quantum cryptography and custom verification possible without waiting on hard forks, which is something most other chains cannot easily match right now. If it got real traction, it could also move the needle for the ecosystem itself in three ways: pulling real USDC and USDT liquidity onto CKB without asking users to bridge manually, letting holders lock shielded CKB long-term (similar to how Zcash locks a large share of its supply in shielded pools), and using CKB as collateral or slashing bonds for the cross-chain solvers handling dollar inflows and outflows.</p>
 <p>I know this is a big scope and there are real technical and compliance challenges involved, especially around cross-chain stablecoin routing and post-quantum ZK performance on CKB.</p>
 <p>What do you all think? Would everyday stablecoin users and holders outside CKB actually use something like this, what are the biggest weak points or blockers you see, and do you think this is a direction worth exploring further?</p>
-            <p><small>10 posts - 4 participants</small></p>
+            <p><small>11 posts - 4 participants</small></p>
             <p><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542</link>
@@ -3395,102 +3554,6 @@ function Wallet({ invoice }: { invoice: string }) {
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11487</guid>
           <source url="https://talk.nervos.org/t/ckb-keyway-email-sign-in-a-ckb-account-and-a-fiber-node-for-every-user-of-your-react-app/11487.rss">CKB KeyWay: email sign-in, a CKB account and a Fiber node for every user of your React app</source>
-        </item>
-        <item>
-          <title>CKB Mines: a mines game on testnet where the operator can&#39;t rig the board or keep your winnings</title>
-          <dc:creator><![CDATA[bach_trinh]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>Hi everyone <img src="https://talk.nervos.org/images/emoji/apple/waving_hand.png?v=15" title=":waving_hand:" class="emoji" alt=":waving_hand:" loading="lazy" width="20" height="20"> I’m Bach, a builder in the CKBuilders programme. I’ve been building <strong>CKB Mines</strong>, a 3x3 mines game on CKB testnet where the operator can’t rig the board and can’t keep your winnings. It’s live, and I’d love for you to play it and tell me what you think.</p>
-<p><strong>Play:</strong> <a href="https://ckb-mines.vercel.app" rel="noopener nofollow ugc">https://ckb-mines.vercel.app</a> (testnet, tokens have no value)<br>
-<strong>Code:</strong> <a href="https://github.com/Bachhsunkid/ckbuilder/tree/main/my-project" class="inline-onebox" rel="noopener nofollow ugc">ckbuilder/my-project at main · Bachhsunkid/ckbuilder · GitHub</a><br>
-<strong>Review request:</strong> <a href="https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/59" class="inline-onebox" rel="noopener nofollow ugc">CKB Mines: a 3x3 mines game where the operator cannot rig the board or keep winnings · Issue #59 · Nervos-Community-Catalyst/CKBuilder-projects · GitHub</a></p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/7/70de9a5fd444b4d6901b45eec76a4e63030626ab.png" data-download-href="https://talk.nervos.org/uploads/default/70de9a5fd444b4d6901b45eec76a4e63030626ab" title="Stats tab"><img src="https://talk.nervos.org/uploads/default/optimized/2X/7/70de9a5fd444b4d6901b45eec76a4e63030626ab_2_690x497.png" alt="Stats tab" data-base62-sha1="g6uoTfPVQMiOMs6Zc1epeOQ02zF" width="690" height="497" srcset="https://talk.nervos.org/uploads/default/optimized/2X/7/70de9a5fd444b4d6901b45eec76a4e63030626ab_2_690x497.png, https://talk.nervos.org/uploads/default/optimized/2X/7/70de9a5fd444b4d6901b45eec76a4e63030626ab_2_1035x745.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/7/70de9a5fd444b4d6901b45eec76a4e63030626ab.png 2x" data-dominant-color="EAEBEE"></a></div><p></p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/4/4940fda66c3e83fcc77dcba237308056766f495f.png" data-download-href="https://talk.nervos.org/uploads/default/4940fda66c3e83fcc77dcba237308056766f495f" title="Leaderboard"><img src="https://talk.nervos.org/uploads/default/optimized/2X/4/4940fda66c3e83fcc77dcba237308056766f495f_2_581x500.png" alt="Leaderboard" data-base62-sha1="as262V3dgVUHxm4b5X5dHFfld39" width="581" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/4/4940fda66c3e83fcc77dcba237308056766f495f_2_581x500.png, https://talk.nervos.org/uploads/default/optimized/2X/4/4940fda66c3e83fcc77dcba237308056766f495f_2_871x750.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/4/4940fda66c3e83fcc77dcba237308056766f495f_2_1162x1000.png 2x" data-dominant-color="EDEEF1"></a></div><p></p>
-<h2><a name="p-28367-why-i-built-it-1" class="anchor" href="https://talk.nervos.org#p-28367-why-i-built-it-1" aria-label="Heading link"></a>Why I built it</h2>
-<p>In most online games with money on them, you trust the operator. It deals the cards, it holds the money, and you can’t check either. I wanted a small game where the operator does not need to be trusted: the board is fixed before you pick, and if the operator disappears, you can still get your winnings without them.</p>
-<h2><a name="p-28367-what-it-is-2" class="anchor" href="https://talk.nervos.org#p-28367-what-it-is-2" aria-label="Heading link"></a>What it is</h2>
-<p>You pick a difficulty (how many mines on the 3x3 grid) and a stake, then open tiles. Each safe tile raises the payout, a mine loses the stake, and you can cash out any time after the first safe tile.</p>
-<ul>
-<li><strong>Sessions:</strong> deposit once, play as many rounds as you like, withdraw in one transaction. Rounds are signed off-chain, so there is no wallet popup per round.</li>
-<li><strong>Verify tab:</strong> re-check any finished round against the chain (five checks).</li>
-<li><strong>Leaderboard and Stats tabs:</strong> live numbers from the operator.</li>
-<li><strong>Wallets:</strong> JoyID and private-key wallets, through CCC.</li>
-<li><strong>How to play</strong> is in the app.</li>
-</ul>
-<h2><a name="p-28367-how-ckb-makes-it-fair-3" class="anchor" href="https://talk.nervos.org#p-28367-how-ckb-makes-it-fair-3" aria-label="Heading link"></a>How CKB makes it fair</h2>
-<ul>
-<li><strong>One Cell holds both sides’ money.</strong> A session Cell holds the player’s deposit and the operator’s deposit (250 times the chosen max bet, so the operator can always pay the best case). The lock script <code>mines-session</code> is the only thing that can move it.</li>
-<li><strong>The board is committed before you pick.</strong> The operator seals the layout up front, and after a round anyone can check that the board was not changed.</li>
-<li><strong>Each round is a newer state.</strong> Both sides sign it, you with a session key generated in your browser, the operator with its key. A round takes about 36 ms locally and about 1.2 s on the free public deployment.</li>
-<li><strong>Without the operator.</strong> You post your latest co-signed state, and after a challenge window (<code>since</code>) anyone can settle it. If the operator answers with an older state, a later one wins. If you lost, the operator proves the mine from the seed. Payouts always go to the wallet lock stored in the session args.</li>
-</ul>
-<p>The locks are written in TypeScript and run on ckb-js-vm. The game rules are one pure TypeScript package shared by the lock, the server and the web app.</p>
-<h2><a name="p-28367-status-on-testnet-4" class="anchor" href="https://talk.nervos.org#p-28367-status-on-testnet-4" aria-label="Heading link"></a>Status on testnet</h2>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>mines-session</code> lock (type)</td>
-<td><code>0xded4d77aa3f167ede81fb645e01a0f28aa37533557a2aa98fd4549e6d98ce11c</code></td>
-</tr>
-<tr>
-<td><code>mines-lock</code> (single game, type)</td>
-<td><code>0x61099b4eaf55abe66cb28d19a919e79cc89e4e29b101dfcd7dac8aab5126db11</code></td>
-</tr>
-<tr>
-<td>Tests</td>
-<td>120/120 (protocol 28, chain 26, lock scripts 62, server 4)</td>
-</tr>
-<tr>
-<td>Cash-out to confirmed payout</td>
-<td>32.3 to 45.5 s on the public site (4 session withdrawals)</td>
-</tr>
-<tr>
-<td>Players so far</td>
-<td>10 wallets, 26 sessions, 128 rounds (2026-12-13)</td>
-</tr>
-</tbody>
-</table>
-</div><p>Failure drills on testnet:</p>
-<ul>
-<li><strong>Operator killed mid-round:</strong> the player collects 153.39 CKB alone. <a href="https://testnet.explorer.nervos.org/transaction/0xced84c7bde7db9a92fea03419998156b48fcb91c84c1a2c49449d435224d2049" rel="noopener nofollow ugc">Settle tx</a></li>
-<li><strong>Stale state posted:</strong> the player answers with a newer one and collects 151.36 CKB. <a href="https://testnet.explorer.nervos.org/transaction/0xa9ff4c0c98b50f77b5e0ac68def4f7f2bc0d0dc71feba74685562c28d4c5031e" rel="noopener nofollow ugc">Settle tx</a></li>
-</ul>
-<h2><a name="p-28367-what-i-learned-on-ckb-5" class="anchor" href="https://talk.nervos.org#p-28367-what-i-learned-on-ckb-5" aria-label="Heading link"></a>What I learned on CKB</h2>
-<ul>
-<li><strong>Nothing is updated in place.</strong> Coming from an account model, “a transaction consumes Cells and creates new ones” took a while to click. It is also what made this design possible: each round is just a newer state of the same Cell.</li>
-<li><strong>The minimum Cell size depends on the lock.</strong> I assumed 61 CKB. A JoyID Cell needs 63, and a real session got stuck because of it.</li>
-<li><strong>A lock has to constrain the outputs.</strong> My first lock script did not, so funds could have been redirected. I fixed it in week 6 of the programme.</li>
-</ul>
-<h2><a name="p-28367-what-is-still-trusted-and-what-id-like-feedback-on-6" class="anchor" href="https://talk.nervos.org#p-28367-what-is-still-trusted-and-what-id-like-feedback-on-6" aria-label="Heading link"></a>What is still trusted, and what I’d like feedback on</h2>
-<ul>
-<li>The operator has to be online to sign rounds. If it isn’t, the player can exit, but only after the challenge window.</li>
-<li>It is testnet only, and I’ve only seen 10 wallets play, so there are no concurrency numbers beyond 4 players.</li>
-</ul>
-<p>Feedback I’d most like:</p>
-<ol>
-<li>Is one session Cell holding both deposits a sound way to build a two-party state channel on CKB? Anything you would do differently in the <code>mines-session</code> lock?</li>
-<li>What would be needed before something like this could handle real funds?</li>
-<li>Anything confusing or broken when you play. Reply here or comment on the tracker issue.</li>
-</ol>
-<p>Next I want to finish the house pool and fix bugs. Thanks for reading!</p>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/ckb-mines-a-mines-game-on-testnet-where-the-operator-cant-rig-the-board-or-keep-your-winnings/11484">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/ckb-mines-a-mines-game-on-testnet-where-the-operator-cant-rig-the-board-or-keep-your-winnings/11484</link>
-          <pubDate>Wed, 16 Dec 2026 17:23:48 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11484</guid>
-          <source url="https://talk.nervos.org/t/ckb-mines-a-mines-game-on-testnet-where-the-operator-cant-rig-the-board-or-keep-your-winnings/11484.rss">CKB Mines: a mines game on testnet where the operator can&#39;t rig the board or keep your winnings</source>
         </item>
   </channel>
 </rss>
