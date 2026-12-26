@@ -65,23 +65,6 @@ CKB 的未来，不在于技术，而在于共识与流动性。<br>
           <source url="https://talk.nervos.org/t/dao-spark/11590.rss">DAO和spark</source>
         </item>
         <item>
-          <title>[DIS]DAO提案暂停投票</title>
-          <dc:creator><![CDATA[AIIA]]></dc:creator>
-          <category>CKB Community Fund DAO</category>
-          <description><![CDATA[
-            <p>(topic deleted by author)</p>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/dis-dao/11589">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/dis-dao/11589</link>
-          <pubDate>Fri, 25 Dec 2026 06:08:51 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>Yes</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11589</guid>
-          <source url="https://talk.nervos.org/t/dis-dao/11589.rss">[DIS]DAO提案暂停投票</source>
-        </item>
-        <item>
           <title>DAO提案申请暂停</title>
           <dc:creator><![CDATA[AIIA]]></dc:creator>
           <category>CKB Community Fund DAO</category>
@@ -1323,7 +1306,7 @@ await sorus.give(anaSigner, made.collection, 1, joao).send()
 <p>Hosted Pilot wallet: <a href="https://owl-pilot.vercel.app" rel="noopener nofollow ugc">Pilot</a> (Actually nothing spectacular to see here, as pilot is design to work inline with integrating apps)</p>
 <p>FreightOnNervos demo: <a href="https://freight43.vercel.app" rel="noopener nofollow ugc">Freight43 (FreightOnNervos Hosted Demo)</a></p>
 <p>The technical follow-up which would be done in the next post will describe the template matching and server-side verification in more detail.</p>
-            <p><small>7 posts - 3 participants</small></p>
+            <p><small>9 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554</link>
@@ -3327,6 +3310,82 @@ How it works, including what’s custodial: <a href="https://packetfi.indiasouth
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11507</guid>
           <source url="https://talk.nervos.org/t/try-packet-lucky-money-for-group-chats-on-fiber-testnet/11507.rss">Try Packet: lucky money for group chats on Fiber (testnet)</source>
+        </item>
+        <item>
+          <title>Crowdcue: stream effects you pay for only if they fire, over Fiber</title>
+          <dc:creator><![CDATA[O.O_Jae]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>Hi all. I’m OoJae. I stream as a VTuber, and for the Show Me the Use Case hackathon I built Crowdcue: viewers of a live stream pay per tap for effects on stream, and each tap is charged only if the effect actually fired.</p>
+<p><strong>Try it</strong> (CKB testnet, test money, a phone or a desktop browser):</p><aside class="onebox allowlistedgeneric" data-onebox-src="https://stage-production-c713218c.up.railway.app">
+  <header class="source">
+      <img src="https://talk.nervos.org/uploads/default/original/2X/5/5f49c033480af0750d407cdc420e5bd64458a9c5.svg" class="site-icon" alt="" data-dominant-color="" width="64" height="64">
+
+      <a href="https://stage-production-c713218c.up.railway.app" target="_blank" rel="noopener nofollow ugc">stage-production-c713218c.up.railway.app</a>
+  </header>
+
+  <article class="onebox-body">
+    
+
+<h3><a href="https://stage-production-c713218c.up.railway.app" target="_blank" rel="noopener nofollow ugc">Crowdcue stage</a></h3>
+
+  <p>Tap an effect on your phone and watch it fire here. Paid over Fiber on CKB testnet, and charged only if it fires.</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<p>It’s a stand-in streamer that is always live. Scan the code, make a passkey, and tap Wave. Then press the stage’s “make the next effect fail” button and tap again: your page says “Didn’t fire, not charged”. There’s also a refundable crowd goal open. If it’s reached, boss mode fires and every pledge is charged. If it misses, every pledge is released. Three test wallets of mine pledge part of the way, so your pledge can finish it.</p>
+<p><strong>How it uses Fiber</strong></p>
+<ul>
+<li><strong>Each tap is a hold invoice from the streamer’s own node.</strong> The viewer pays it through the hub, and the payment stays locked hop by hop. The streamer’s node settles it only after the OBS overlay confirms the effect ran in VTube Studio or OBS. If it doesn’t, the invoice is cancelled and the payment unwinds.</li>
+<li><strong>The viewer’s wallet is fiber-js running in the page.</strong> Both keys are derived from a passkey (WebAuthn PRF), so there’s no seed phrase, and the same passkey gives the same wallet on another device.</li>
+<li><strong>New viewers’ channels are funded with external funding.</strong> The operator’s treasury signs only its own inputs, and the channel closes to the viewer’s own address. The first few taps are free while that happens.</li>
+<li><strong>Streamers are reached over private one-way channels from the hub,</strong> with the fee fixed when the channel opens. Payments go through the hub as a trampoline node rather than hop hints: with hop hints, one tap that failed while the streamer was away locked that viewer out for hours.</li>
+<li><strong>A standalone watchtower returns a viewer’s balance</strong> to their address if their channel is force-closed while they’re away.</li>
+<li><strong>Goals are hold invoices kept open until the deadline,</strong> then settled or cancelled together. The streamer’s node signs the outcome, the hub signs its own count, and every viewer’s page checks both.</li>
+</ul>
+<p><strong>What’s real and what isn’t</strong></p>
+<ul>
+<li><strong>Real:</strong> the Fiber nodes, channels, payments, holds and goal records. The stage runs on CKB testnet with test money.</li>
+<li><strong>Real CKB, on mainnet:</strong> on 17 Dec I paid my own streamer node from my own iPhone, with capped amounts. A tap fired and was charged, a message I skipped wasn’t charged, a goal was reached and charged, and a goal missed and was released. Each goal has a public proof page that checks my node’s signed record against the hub’s count, for example <a href="https://hub-production-4d8ee646.up.railway.app/s/oojae/goal/gmxs1c1sj" class="inline-onebox" rel="noopener nofollow ugc">Goal record · Crowdcue</a></li>
+<li><strong>Stand-ins:</strong> the stage’s VTube Studio and OBS speak their real APIs.</li>
+<li><strong>Not tried yet:</strong> no outside streamer has used it yet, and that’s what I’m looking for next.</li>
+</ul>
+<p><strong>Numbers</strong></p>
+<ul>
+<li><strong>Load:</strong> 50 viewer nodes in California, Amsterdam and Singapore paid five streamer nodes through the hosted hub. At 2 taps a second for nine and a half minutes (1,129 taps), a tap was on screen in 666 ms at the median and within 1.33 s for 95% of taps.</li>
+<li><strong>Money:</strong> across 16,257 load-test taps, every tap was either fired and charged once, or not charged.</li>
+<li><strong>Failure drills:</strong> seven failures caused on purpose (a hub restart, a killed agent with money held, a wiped browser, the watchtower down and others). In each, nothing was charged that didn’t fire and nothing stayed held.</li>
+</ul>
+<p>The hub’s live status page shows its channels and every run: <a href="https://hub-production-eded20a3.up.railway.app/status" class="inline-onebox" rel="noopener nofollow ugc">Status · Crowdcue</a></p>
+<p><strong>For the Fiber team:</strong> I ran into a few things in fnn 0.10.1 and filed them as nervosnetwork/fiber#1878 to <span class="hashtag-raw">#1883:</span></p>
+<ul>
+<li><a href="https://github.com/nervosnetwork/fiber/issues/1878" class="inline-onebox" rel="noopener nofollow ugc">An open abandoned after the accept leaves the acceptor in `SigningCommitment`, holding a reserved cell · Issue #1878 · nervosnetwork/fiber · GitHub</a></li>
+<li><a href="https://github.com/nervosnetwork/fiber/issues/1879" class="inline-onebox" rel="noopener nofollow ugc">A node announcement with only private addresses is scored as malicious gossip, and the peer is banned after about 30 s · Issue #1879 · nervosnetwork/fiber · GitHub</a></li>
+<li><a href="https://github.com/nervosnetwork/fiber/issues/1880" class="inline-onebox" rel="noopener nofollow ugc">`list_channels` `pending_tlcs` keeps removed TLCs listed until the next commitment round · Issue #1880 · nervosnetwork/fiber · GitHub</a></li>
+<li><a href="https://github.com/nervosnetwork/fiber/issues/1881" class="inline-onebox" rel="noopener nofollow ugc">No way to clear payment history for a hop-hinted private channel, so one failure blocks a payer for hours · Issue #1881 · nervosnetwork/fiber · GitHub</a></li>
+<li><a href="https://github.com/nervosnetwork/fiber/issues/1882" class="inline-onebox" rel="noopener nofollow ugc">Feature request: a `list_invoices` RPC · Issue #1882 · nervosnetwork/fiber · GitHub</a></li>
+<li><a href="https://github.com/nervosnetwork/fiber/issues/1883" class="inline-onebox" rel="noopener nofollow ugc">A final-hop refusal on a direct channel writes off the peer in the payer's history for hours · Issue #1883 · nervosnetwork/fiber · GitHub</a> (fixed the same day in PR <span class="hashtag-raw">#1884</span>)</li>
+</ul>
+<p><strong>If you stream</strong>, especially as a VTuber with VTube Studio, and would try it on a stream, I’d love to hear from you here.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/crowdcue-stream-effects-you-pay-for-only-if-they-fire-over-fiber/11504">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/crowdcue-stream-effects-you-pay-for-only-if-they-fire-over-fiber/11504</link>
+          <pubDate>Fri, 18 Dec 2026 12:55:02 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11504</guid>
+          <source url="https://talk.nervos.org/t/crowdcue-stream-effects-you-pay-for-only-if-they-fire-over-fiber/11504.rss">Crowdcue: stream effects you pay for only if they fire, over Fiber</source>
         </item>
   </channel>
 </rss>
