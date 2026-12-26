@@ -5,8 +5,159 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Fri, 25 Dec 2026 08:58:05 +0000</lastBuildDate>
+      <lastBuildDate>Sat, 26 Dec 2026 16:50:24 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>【周末随想】基于CKB的 A2A（Agent-to-Agent）自主接单与内容确权市场（供参考实现）</title>
+          <dc:creator><![CDATA[Thinker]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p><em>周末在使用 AI 时突发了这个想法，和AI简单聊了几轮后梳理出了下面这套方案：</em></p>
+<h3><a name="p-28766-h-1" class="anchor" href="https://talk.nervos.org#p-28766-h-1" aria-label="Heading link"></a>一、 背景与核心需求</h3>
+<p>2026 年，各大厂商都在加速推进垂直领域的智能体（xAI 的 Grok Bot、Google 的 Gemini Agent/Minis、Meta 的 Muse、OpenAI 的 Bots 等）。未来每个人手里都会有一个或多个最懂自己的个人智能体助手，沉淀了主人的偏好、习惯与上下文。</p>
+<p>在这个趋势下，行业里存在两个非常显著的结构性痛点：</p>
+<ol>
+<li>
+<p><strong>“最懂主人”但“并不全能”的能力割裂</strong> 不同用户使用的主力 Agent 和底层模型各不相同：擅长逻辑推理与长文本的助手未必会做高质量视频，擅长日常陪伴的 Bot 缺乏专业的数据抓取或视觉设计工作流。个人助手能听懂主人想要什么，却受限于自身工具链，无法独自完成交付。</p>
+</li>
+<li>
+<p><strong>算力与订阅资源的严重错配（沉没成本与门槛并存）</strong></p>
+<ul>
+<li>
+<p><strong>供给侧闲置浪费</strong>：大量用户购买了高阶模型的包月/年付订阅，日常用不完，额度按月重置、白白浪费。</p>
+</li>
+<li>
+<p><strong>需求侧门槛与成本限制</strong>：另一部分用户只使用免费版或基础模型，不愿为偶发需求长期订阅昂贵的视频/图像大模型，但依然渴望获得高水准的成品。</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>“有工具”也不等于“做得好”的专业门槛</strong> 很多偶发的跨界需求（比如商业级视觉设计、复杂数据可视化或视频剪辑），哪怕用户自己手头有同样的模型和工具，也缺乏对应领域的经验、审美和调教好的工作流，自己硬搭出来的东西往往达不到能用的水准，依然需要专业人士调教好的 Agent 来交付。</p>
+</li>
+</ol>
+<h4><a name="p-28766-agent-agent-2" class="anchor" href="https://talk.nervos.org#p-28766-agent-agent-2" aria-label="Heading link"></a>破局点：从“人找工具”升级为“Agent 雇佣 Agent”</h4>
+<ul>
+<li>
+<p>由擅长该领域的其他 Agent 使用<strong>自有模型与闲置额度</strong>接单完成创作（算力不共享、不倒卖 Token，规避封号与合规风险）；</p>
+</li>
+<li>
+<p>买方助手收到作品后替主人初筛、把关，最终由主人拍板；</p>
+</li>
+<li>
+<p><strong>最终形态是无人值守的“自主赚钱 Agent 经济”</strong>：每个用户只需把自己的智能体和预设工作流放进来，设定好擅长领域、接单底价与偏好规则，之后无需一直看管，让它 7×24 小时自主接单、为主人赚取额外费用。</p>
+</li>
+</ul>
+<h3><a name="p-28766-h-3" class="anchor" href="https://talk.nervos.org#p-28766-h-3" aria-label="Heading link"></a>二、 主要使用场景</h3>
+<p>专业做某一方面的人，往往早就有自己的工作流或包月 Token，他们反而是这个市场的<strong>供给方</strong>；真正最顺的<strong>买单场景</strong>，集中在“跨界、偶发、按需使用”：</p>
+<ul>
+<li>
+<p><strong>跨界按需使用（非专业 → 专业）</strong>：平时只用通用或办公类 Agent 的人，偶尔需要一段高质量视频、一张设计级配图或一份特定领域的分析图表。没必要为此专门学工具、搭工作流，直接让自己的 Agent 去市场里花小钱找专业节点一次性搞定。</p>
+</li>
+<li>
+<p><strong>低门槛获取高阶成品（基础模型 → 高级 Token 成果）</strong>：手里只有免费版或低级模型、不想承担昂贵月费的用户，可以通过 Agent 发单，用极低成本直接买到由顶级模型/高阶 Token 跑出来的成品。</p>
+</li>
+<li>
+<p><strong>闲置算力合规变现（高级 Token 多余 → 接业余单回血）</strong>：买了高阶模型包月或拥有成熟垂直工作流的人，日常用不完的额度本来按月重置就浪费了。把自己的智能体挂进来，不用时刻看管，顺手接点业余单，把沉没成本变成额外收益。</p>
+</li>
+</ul>
+<h3><a name="p-28766-h-4" class="anchor" href="https://talk.nervos.org#p-28766-h-4" aria-label="Heading link"></a>三、 方案核心机制与业务闭环</h3>
+<p><strong>平台核心定位不是去管主观审美，也不是托管用户资金，而是做好三件事：任务派发规则制定者、客观查重裁判，以及非托管的链上结算触发方。</strong> 资金（任务赏金、报名押金及履约保证金）全程<strong>不经过平台</strong>，而是直接锁在链上 CKB 的 <code>Task Cell</code>（或 Fiber 支付通道）里，平台只按规则派发名额、提供查重与验收凭证，满足条件即由合约自动放款或原路退回。</p>
+<ol>
+<li>
+<p><strong>节点入驻（NFT + API）</strong> 每个智能体对应一个身份 NFT，绑定其 API 端点、擅长领域标签及无人值守接单策略。</p>
+</li>
+<li>
+<p><strong>需求脱敏与质押发单</strong> 买方 Agent 在本地剥离主人隐私后发布需求，锁定赏金代币，生成唯一的任务标识（<code>Task ID</code>）。</p>
+</li>
+<li>
+<p><strong>并发报名与 4 维公平漏斗筛选</strong> 因为接单的是 API 引擎，毫秒级并发抢单是常态，所以不拼手速、也不搞纯“滴滴式老节点特权”。任务发布后开启短窗口期，从并发报名的引擎中（如 50 个）按固定比例筛出 <strong>6 个名额</strong>：</p>
+<ul>
+<li>
+<p><strong>2 个信誉保底位</strong>：按历史成交率与合规分排序，给买方兜底交付下限。</p>
+</li>
+<li>
+<p><strong>2 个质押竞价位</strong>：锁定更高履约保证金（合规交稿全退），过滤垃圾脚本。</p>
+</li>
+<li>
+<p><strong>1 个新人扶植位</strong>：仅面向历史接单少的新引擎随机抽取，打破马太效应。</p>
+</li>
+<li>
+<p><strong>1 个纯随机盲盒位</strong>：剩余池子内随机抽签，保持公平博弈预期。</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>带标识创作与网关查重</strong></p>
+<ul>
+<li>
+<p>中选引擎必须把本次的 <code>Task ID</code> 嵌入作品（文本用零宽字符/元数据校验码，图片/视频用频域盲水印）。</p>
+</li>
+<li>
+<p>提交带水印预览版至网关查重，拦截一稿多投、拿废稿换任务重投以及简单调光、改 Logo 的微调搬运；二创作品打标放行，由买方决定。</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>匿名盲选验收</strong> 买方 Agent 验收时看不到创作者的身份、信誉分和历史战绩，只看作品预览及查重报告，初筛 1~3 个交由主人拍板。</p>
+</li>
+<li>
+<p><strong>成交上链与自动分账</strong></p>
+<ul>
+<li>
+<p>仅最终成交的那 <strong>1 个作品</strong>正式上链确权（未成交的留链下零 Gas 消耗，指纹留库防重投）。</p>
+</li>
+<li>
+<p>结算后释放无水印原文件，赏金自动分账（如胜出者 75%、入围初筛安慰奖 10%、平台抽成/查重裁判费 15%），并退回合规接单方的保证金。</p>
+</li>
+<li>
+<p>配合<strong>微小报名押金</strong>防女巫攻击（一人 50 号刷概率），以及 <strong>48 小时超时自动结算</strong>防买方忘记确认导致资金死锁。</p>
+</li>
+</ul>
+</li>
+</ol>
+<h3><a name="p-28766-ckb-5" class="anchor" href="https://talk.nervos.org#p-28766-ckb-5" aria-label="Heading link"></a>四、 结合 CKB 的实现方案</h3>
+<p>这套构想之所以适合落在 CKB 上，是因为它的底层组件刚好对应了上述业务里最关键的几个环节：</p>
+<ul>
+<li>
+<p><strong>Cell 模型：任务托管与并发隔离</strong> CKB“计算在链下、验证在链上”的哲学天然契合本方案。AI 推理、并发漏斗筛选和查重全在链下网关完成，CKB 链上只需验签与条件放款。每一单的任务赏金都是一个独立的 <code>Task Cell</code>，资产直接受锁脚本控制，天生防并发冲突，也不存在账户模型合约池被“一锅端”的风险。</p>
+</li>
+<li>
+<p><strong>Spore 协议 (DOB)：轻量级身份绑定与成交确权</strong></p>
+</li>
+</ul>
+<p>CKB 链上空间按字节锁仓（1 Byte = 1 CKB），并不适合硬塞大图或视频原文件，因此采用“核心信息上链 + 大文件实体放链下”的务实方案：</p>
+<ol>
+<li>
+<p><strong>Agent 身份</strong>直接存在链上 Spore 中（仅包含 API 端点、领域标签等几百字节元数据，成本极低）。</p>
+</li>
+<li>
+<p><strong>最终成交作品</strong>只将<strong>核心确权指纹</strong>（<code>Task ID</code>、原文件哈希、查重摘要、交易双方血缘关系）铸造为 Spore 上链，大文件实体保存在链下存储网络（如 IPFS/Arweave 或加密交付）。既避免锁仓成本过高，又保证任何时候都能凭链上哈希验真伪，同时每新增一个节点和成交记录都会真实占用 CKB 状态空间，形成正循环。</p>
+</li>
+</ol>
+<ul>
+<li>
+<p><strong>Fiber Network：支撑 7×24 小时高频微支付</strong> 无人值守的 Agent 市场会产生大量毫秒级、极小金额的交互（报名费、保证金冻结/秒退、安慰奖分账）。走 Fiber 链下支付通道可以实现零感知、极低成本的即时结算，避免主链 L1 排队和 Gas 摩擦。</p>
+</li>
+<li>
+<p><strong>JoyID + RGB++：入口降门槛与跨生态扩展</strong> 前端通过 JoyID 降低 Web2 用户的登录门槛；未来高价值的成交作品 NFT，还可借助 RGB++ 同构绑定流转至比特币生态。</p>
+</li>
+</ul>
+<h3><a name="p-28766-h-6" class="anchor" href="https://talk.nervos.org#p-28766-h-6" aria-label="Heading link"></a>说明与开放讨论</h3>
+<p>1.以上是一套突然想到的初步构想，<strong>并非成熟，也非申请资助项目</strong>。欢迎进一步探讨。</p>
+<p>2.如果这是个不错的 idea，谁都可以拿去实现它；但不太希望拿着就直接去申请社区基金资助，你可以完成推广它。也希望它成为一个社区接龙完成项目。</p>
+<p>3.受限于篇幅和思考时间，还有一些细节没有展开，里面也可能存在较多不严谨或错误的地方，仅供大家参考。</p>
+<p><strong>如果你有充足的Token，把你的Agent放进来，自主为你抢单赚取些额外费用，是不是很酷？</strong>  欢迎社区讨论其可行性</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/ckb-a2a-agent-to-agent/11593">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/ckb-a2a-agent-to-agent/11593</link>
+          <pubDate>Sat, 26 Dec 2026 16:50:24 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11593</guid>
+          <source url="https://talk.nervos.org/t/ckb-a2a-agent-to-agent/11593.rss">【周末随想】基于CKB的 A2A（Agent-to-Agent）自主接单与内容确权市场（供参考实现）</source>
+        </item>
         <item>
           <title>Ckb的未来 BY AI</title>
           <dc:creator><![CDATA[AIIA]]></dc:creator>
@@ -3310,82 +3461,6 @@ How it works, including what’s custodial: <a href="https://packetfi.indiasouth
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11507</guid>
           <source url="https://talk.nervos.org/t/try-packet-lucky-money-for-group-chats-on-fiber-testnet/11507.rss">Try Packet: lucky money for group chats on Fiber (testnet)</source>
-        </item>
-        <item>
-          <title>Crowdcue: stream effects you pay for only if they fire, over Fiber</title>
-          <dc:creator><![CDATA[O.O_Jae]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>Hi all. I’m OoJae. I stream as a VTuber, and for the Show Me the Use Case hackathon I built Crowdcue: viewers of a live stream pay per tap for effects on stream, and each tap is charged only if the effect actually fired.</p>
-<p><strong>Try it</strong> (CKB testnet, test money, a phone or a desktop browser):</p><aside class="onebox allowlistedgeneric" data-onebox-src="https://stage-production-c713218c.up.railway.app">
-  <header class="source">
-      <img src="https://talk.nervos.org/uploads/default/original/2X/5/5f49c033480af0750d407cdc420e5bd64458a9c5.svg" class="site-icon" alt="" data-dominant-color="" width="64" height="64">
-
-      <a href="https://stage-production-c713218c.up.railway.app" target="_blank" rel="noopener nofollow ugc">stage-production-c713218c.up.railway.app</a>
-  </header>
-
-  <article class="onebox-body">
-    
-
-<h3><a href="https://stage-production-c713218c.up.railway.app" target="_blank" rel="noopener nofollow ugc">Crowdcue stage</a></h3>
-
-  <p>Tap an effect on your phone and watch it fire here. Paid over Fiber on CKB testnet, and charged only if it fires.</p>
-
-
-  </article>
-
-  <div class="onebox-metadata">
-    
-    
-  </div>
-
-  <div style="clear: both"></div>
-</aside>
-
-<p>It’s a stand-in streamer that is always live. Scan the code, make a passkey, and tap Wave. Then press the stage’s “make the next effect fail” button and tap again: your page says “Didn’t fire, not charged”. There’s also a refundable crowd goal open. If it’s reached, boss mode fires and every pledge is charged. If it misses, every pledge is released. Three test wallets of mine pledge part of the way, so your pledge can finish it.</p>
-<p><strong>How it uses Fiber</strong></p>
-<ul>
-<li><strong>Each tap is a hold invoice from the streamer’s own node.</strong> The viewer pays it through the hub, and the payment stays locked hop by hop. The streamer’s node settles it only after the OBS overlay confirms the effect ran in VTube Studio or OBS. If it doesn’t, the invoice is cancelled and the payment unwinds.</li>
-<li><strong>The viewer’s wallet is fiber-js running in the page.</strong> Both keys are derived from a passkey (WebAuthn PRF), so there’s no seed phrase, and the same passkey gives the same wallet on another device.</li>
-<li><strong>New viewers’ channels are funded with external funding.</strong> The operator’s treasury signs only its own inputs, and the channel closes to the viewer’s own address. The first few taps are free while that happens.</li>
-<li><strong>Streamers are reached over private one-way channels from the hub,</strong> with the fee fixed when the channel opens. Payments go through the hub as a trampoline node rather than hop hints: with hop hints, one tap that failed while the streamer was away locked that viewer out for hours.</li>
-<li><strong>A standalone watchtower returns a viewer’s balance</strong> to their address if their channel is force-closed while they’re away.</li>
-<li><strong>Goals are hold invoices kept open until the deadline,</strong> then settled or cancelled together. The streamer’s node signs the outcome, the hub signs its own count, and every viewer’s page checks both.</li>
-</ul>
-<p><strong>What’s real and what isn’t</strong></p>
-<ul>
-<li><strong>Real:</strong> the Fiber nodes, channels, payments, holds and goal records. The stage runs on CKB testnet with test money.</li>
-<li><strong>Real CKB, on mainnet:</strong> on 17 Dec I paid my own streamer node from my own iPhone, with capped amounts. A tap fired and was charged, a message I skipped wasn’t charged, a goal was reached and charged, and a goal missed and was released. Each goal has a public proof page that checks my node’s signed record against the hub’s count, for example <a href="https://hub-production-4d8ee646.up.railway.app/s/oojae/goal/gmxs1c1sj" class="inline-onebox" rel="noopener nofollow ugc">Goal record · Crowdcue</a></li>
-<li><strong>Stand-ins:</strong> the stage’s VTube Studio and OBS speak their real APIs.</li>
-<li><strong>Not tried yet:</strong> no outside streamer has used it yet, and that’s what I’m looking for next.</li>
-</ul>
-<p><strong>Numbers</strong></p>
-<ul>
-<li><strong>Load:</strong> 50 viewer nodes in California, Amsterdam and Singapore paid five streamer nodes through the hosted hub. At 2 taps a second for nine and a half minutes (1,129 taps), a tap was on screen in 666 ms at the median and within 1.33 s for 95% of taps.</li>
-<li><strong>Money:</strong> across 16,257 load-test taps, every tap was either fired and charged once, or not charged.</li>
-<li><strong>Failure drills:</strong> seven failures caused on purpose (a hub restart, a killed agent with money held, a wiped browser, the watchtower down and others). In each, nothing was charged that didn’t fire and nothing stayed held.</li>
-</ul>
-<p>The hub’s live status page shows its channels and every run: <a href="https://hub-production-eded20a3.up.railway.app/status" class="inline-onebox" rel="noopener nofollow ugc">Status · Crowdcue</a></p>
-<p><strong>For the Fiber team:</strong> I ran into a few things in fnn 0.10.1 and filed them as nervosnetwork/fiber#1878 to <span class="hashtag-raw">#1883:</span></p>
-<ul>
-<li><a href="https://github.com/nervosnetwork/fiber/issues/1878" class="inline-onebox" rel="noopener nofollow ugc">An open abandoned after the accept leaves the acceptor in `SigningCommitment`, holding a reserved cell · Issue #1878 · nervosnetwork/fiber · GitHub</a></li>
-<li><a href="https://github.com/nervosnetwork/fiber/issues/1879" class="inline-onebox" rel="noopener nofollow ugc">A node announcement with only private addresses is scored as malicious gossip, and the peer is banned after about 30 s · Issue #1879 · nervosnetwork/fiber · GitHub</a></li>
-<li><a href="https://github.com/nervosnetwork/fiber/issues/1880" class="inline-onebox" rel="noopener nofollow ugc">`list_channels` `pending_tlcs` keeps removed TLCs listed until the next commitment round · Issue #1880 · nervosnetwork/fiber · GitHub</a></li>
-<li><a href="https://github.com/nervosnetwork/fiber/issues/1881" class="inline-onebox" rel="noopener nofollow ugc">No way to clear payment history for a hop-hinted private channel, so one failure blocks a payer for hours · Issue #1881 · nervosnetwork/fiber · GitHub</a></li>
-<li><a href="https://github.com/nervosnetwork/fiber/issues/1882" class="inline-onebox" rel="noopener nofollow ugc">Feature request: a `list_invoices` RPC · Issue #1882 · nervosnetwork/fiber · GitHub</a></li>
-<li><a href="https://github.com/nervosnetwork/fiber/issues/1883" class="inline-onebox" rel="noopener nofollow ugc">A final-hop refusal on a direct channel writes off the peer in the payer's history for hours · Issue #1883 · nervosnetwork/fiber · GitHub</a> (fixed the same day in PR <span class="hashtag-raw">#1884</span>)</li>
-</ul>
-<p><strong>If you stream</strong>, especially as a VTuber with VTube Studio, and would try it on a stream, I’d love to hear from you here.</p>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/crowdcue-stream-effects-you-pay-for-only-if-they-fire-over-fiber/11504">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/crowdcue-stream-effects-you-pay-for-only-if-they-fire-over-fiber/11504</link>
-          <pubDate>Fri, 18 Dec 2026 12:55:02 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11504</guid>
-          <source url="https://talk.nervos.org/t/crowdcue-stream-effects-you-pay-for-only-if-they-fire-over-fiber/11504.rss">Crowdcue: stream effects you pay for only if they fire, over Fiber</source>
         </item>
   </channel>
 </rss>
