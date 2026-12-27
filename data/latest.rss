@@ -5,8 +5,237 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Sat, 26 Dec 2026 16:50:24 +0000</lastBuildDate>
+      <lastBuildDate>Sun, 27 Dec 2026 13:36:23 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Builder Story No. 02 - At First, He Just Thought It Was Cool: Tea and Quantum Purse</title>
+          <dc:creator><![CDATA[yixiu.ckbfans.bit]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p><img src="https://talk.nervos.org/images/emoji/apple/backhand_index_pointing_right.png?v=15" title=":backhand_index_pointing_right:" class="emoji" alt=":backhand_index_pointing_right:" loading="lazy" width="20" height="20"> <a href="https://talk.nervos.org/t/builder-story-no-02-at-first-he-just-thought-it-was-cool-tea-and-quantum-purse/11594/2">中文版</a></p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/0/06f27fd84d89e4fd248bfda1cc724129e8bfbdd3.jpeg" data-download-href="https://talk.nervos.org/uploads/default/06f27fd84d89e4fd248bfda1cc724129e8bfbdd3" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/0/06f27fd84d89e4fd248bfda1cc724129e8bfbdd3_2_690x388.jpeg" alt="image" data-base62-sha1="ZspSp2U8peEq28t4SmDNMvGe0X" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/0/06f27fd84d89e4fd248bfda1cc724129e8bfbdd3_2_690x388.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/0/06f27fd84d89e4fd248bfda1cc724129e8bfbdd3_2_1035x582.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/0/06f27fd84d89e4fd248bfda1cc724129e8bfbdd3_2_1380x776.jpeg 2x" data-dominant-color="DED5CC"></a></div><p></p>
+<blockquote>
+<p><strong>Builder Story No. 02</strong> · First published on CKBdapps: <a href="https://ckbdapps.com/zh/stories/thought-it-was-cool"> <strong>At First, He Just Thought It Was Cool: Tea and Quantum Purse</strong></a> . Mirrored here for discussion — Tea is on this forum as <a class="mention" href="https://talk.nervos.org/u/tea">@tea</a> , questions welcome.</p>
+</blockquote>
+<p>One word kept coming up in my conversation with <a href="https://github.com/tea2x">Tea</a>.</p>
+<p>Cool.</p>
+<p>That was Tea’s reaction when he discovered that on CKB, you could take an existing cryptography library, compile it for RISC-V and run it right there on the blockchain.</p>
+<p>Then someone asked if he’d be interested in building a quantum-resistant wallet for CKB. He said yes almost immediately.</p>
+<p>His reason sounded familiar.</p>
+<p>That wallet is <a href="https://www.quantumpurse.org/">Quantum Purse</a>.</p>
+<p>If quantum computers one day become powerful enough to threaten much of the cryptography we rely on today, how will we keep our digital assets safe?</p>
+<p>Tea’s introduction to the subject was rather more casual.</p>
+<p>He’d seen something he thought was cool, and he wanted to know how it worked.</p>
+<h2><a name="p-28771-fewer-and-fewer-bugs-1" class="anchor" href="https://talk.nervos.org#p-28771-fewer-and-fewer-bugs-1" aria-label="Heading link"></a><strong>Fewer and fewer bugs</strong></h2>
+<p>Years before he came across RISC-V on CKB, Tea tested CPUs for a living. He and his colleagues worked in assembly language and C++, writing software that generated random assembly programs to flush out bugs in a processor.</p>
+<p>The trick was to make them both random and runnable.</p>
+<p>A processor might have hundreds of instructions, each with its own set of constraints. Then there were all the ways those instructions could interact.</p>
+<p>The team had to make sense of all those rules and translate them into code that could generate valid test programs. Tea likens it to fuzz testing, except the bugs they were looking for were in the hardware.</p>
+<p>He enjoyed those early days and learnt a great deal from the people he worked with.</p>
+<p>Gradually, though, he began to realise that truly mastering the field might take up the rest of his life.</p>
+<p>Meanwhile, with each new generation of CPUs, the designers fixed more of the problems the team’s software had picked up. They were finding fewer and fewer bugs.</p>
+<p>Good news for the testing system, perhaps.</p>
+<p>Tea was getting bored.</p>
+<p>He wanted to work for a smaller company, on a smaller project.</p>
+<p>“It’s the desire to build complete products and to be more involved in the bigger picture.”</p>
+<p>In early 2021, he left.</p>
+<h2><a name="p-28771-the-first-time-he-asked-strangers-for-help-2" class="anchor" href="https://talk.nervos.org#p-28771-the-first-time-he-asked-strangers-for-help-2" aria-label="Heading link"></a><strong>The first time he asked strangers for help</strong></h2>
+<p>It was the middle of the pandemic. The interviews, the onboarding and the work itself all took place remotely. The new company had about 50 employees, compared with 700 at his last one. Tea liked the change.</p>
+<p>It was his first job in crypto. The team was building applications on EOS. Everything about it was unfamiliar, which suited Tea just fine. Here was his chance to explore this new world everyone was talking about. One of his colleagues, a developer with a passion for blockchain, taught him everything he knew.</p>
+<p>Less than six months into the job, Tea was asked to bring a stalled EOSIO network back online without losing any of its data.</p>
+<p>He dug through the documentation, got in touch with one of the maintainers of the original code repository and reached out to a developer community in his own country. It was the first time he’d turned to strangers in an open-source community for help with a problem at work.</p>
+<p>“They were really nice people, maybe even a little surprised that someone came to them with those questions. But they helped me tirelessly.”</p>
+<p>It took him a while to piece together what he’d learnt from each of them. Eventually the network came back up, all the data intact.</p>
+<p>“Yeah, that was quite a moment. Happy debugging <img src="https://talk.nervos.org/images/emoji/apple/smiley.png?v=15" title=":smiley:" class="emoji" alt=":smiley:" loading="lazy" width="20" height="20">”</p>
+<p>People on different continents, complete strangers to one another, were wrestling with the same problems. What Tea found so refreshing was how readily they shared what they knew. With a little help from each of them, he’d managed to get a whole network running again.</p>
+<p>Years later, he still remembers those exchanges fondly.</p>
+<p>“Actually, that’s one of the things I kind of miss about the pre-AI days of development. Something that took me hours, if not days, of digging through documentation and asking people for help could probably be solved by AI in minutes today.”</p>
+<h2><a name="p-28771-ckb-was-just-sitting-there-waiting-for-me-3" class="anchor" href="https://talk.nervos.org#p-28771-ckb-was-just-sitting-there-waiting-for-me-3" aria-label="Heading link"></a><strong>CKB was just sitting there waiting for me</strong></h2>
+<p>Tea’s stint on EOS was short. When the project ran into funding trouble, the team began looking for a new home. Ethereum looked like the safer bet for the business.</p>
+<p>“So, we started by building on an Ethereum killer, and when the killer didn’t make it, we moved to Ethereum. LOL.”</p>
+<p>One of the alternatives Tea had suggested was Godwoken, a Layer 2 network on CKB. The team wanted low fees, fast transactions and compatibility with the Ethereum Virtual Machine (EVM). Godwoken seemed a natural choice.</p>
+<p>“Well, I didn’t know much about Layer 2s back then, and I probably knew even less about CKB itself. I honestly can’t remember how I first came across CKB, but all the promotion around it in 2021 somehow worked on me.”</p>
+<p>“CKB felt like a blockchain for big-brain developers back then.”</p>
+<p>“But its design choices just felt right to me: PoW, RISC-V, UTXO, state rent, and the founders’ long-term vision. Everything seemed so thoughtfully designed.”</p>
+<p>“I guess that’s what good design feels like.”</p>
+<p>RISC-V caught his eye first. He’d long wondered why the EVM was everywhere in crypto. Here was a blockchain whose virtual machine used the RISC-V instruction set.</p>
+<p>In his first job, Tea had spent hours poring over the rules for hundreds of CPU instructions and working out how they interacted. What he liked about RISC-V was its simplicity. The base instruction set was small, and you could add new capabilities through independent extensions without complicating the core.</p>
+<p>There was one trick Tea found particularly clever.</p>
+<p>Say you wanted to use the same signature scheme on CKB that Bitcoin uses. Bitcoin already had a widely used library for the job, libsecp256k1. You could compile that very code for RISC-V and use it in a CKB lock script, the program that sets the conditions for spending an asset.</p>
+<p><strong>“It’s kind of cheating, but in an amazing way.”</strong></p>
+<p>I asked if that discovery had changed his sense of what you could build on a blockchain.</p>
+<p>“I think it’s cool <img src="https://talk.nervos.org/images/emoji/apple/smiley.png?v=15" title=":smiley:" class="emoji" alt=":smiley:" loading="lazy" width="20" height="20">”</p>
+<p>“I was simply impressed.”</p>
+<p>CKB would have to wait. The team went with Ethereum.</p>
+<p>The move went smoothly. The programming language was familiar, and the tools were already well established.</p>
+<p>So what finally got him to take a closer look at CKB?</p>
+<p>“Obviously, another funding problem in 2022, around the time of the Luna and FTX crashes. LOL.”</p>
+<p>“I was also getting bored again and looking for something more intellectually stimulating. <strong>CKB was just sitting there waiting for me. =))</strong>”</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/d/db7e425a26bbc359283c0f9cc175a0914a5ffb99.jpeg" data-download-href="https://talk.nervos.org/uploads/default/db7e425a26bbc359283c0f9cc175a0914a5ffb99" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/d/db7e425a26bbc359283c0f9cc175a0914a5ffb99_2_690x313.jpeg" alt="image" data-base62-sha1="vjJ4EElRub7OndHNfM5tVh271RT" width="690" height="313" srcset="https://talk.nervos.org/uploads/default/optimized/2X/d/db7e425a26bbc359283c0f9cc175a0914a5ffb99_2_690x313.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/d/db7e425a26bbc359283c0f9cc175a0914a5ffb99_2_1035x469.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/d/db7e425a26bbc359283c0f9cc175a0914a5ffb99_2_1380x626.jpeg 2x" data-dominant-color="C5B9AA"></a></div><p></p>
+<p>“So I started digging deeper, learning how it worked and building on it. And I’ve been doing that ever since.”</p>
+<h2><a name="p-28771-because-i-wanted-to-use-it-4" class="anchor" href="https://talk.nervos.org#p-28771-because-i-wanted-to-use-it-4" aria-label="Heading link"></a><strong>Because I wanted to use it</strong></h2>
+<p>Tea was a big fan of the JoyID wallet. One thing annoyed him, though. He couldn’t use it to deposit his CKB into Nervos DAO.</p>
+<p>So he built JoyDAO, his first application on CKB, to connect the two.</p>
+<p>“First, because I wanted to use it, and second, because I thought it would be a nice project to add to my portfolio.”</p>
+<p>Building JoyDAO meant learning the rules of Nervos DAO and CKB’s Cell model at the same time.</p>
+<p>CKB’s Cells build on the concept of unspent transaction outputs, or UTXOs. Even that was a new way of thinking for Tea after working on Ethereum.</p>
+<p>“It’s an entirely different way of thinking about how a blockchain works.”</p>
+<p>“But once you find the right analogy, it starts to make sense. I often think of it as <strong>programmable cash</strong>.”</p>
+<p>Pay in cash and you hand over a few notes and get change back. A UTXO transaction works much the same way. You spend existing outputs and get new ones in return. On CKB, a Cell can hold data as well as assets, and you can write a program to specify when and how it can be spent.</p>
+<p>From a user’s point of view, it was simple enough. Deposit some CKB and withdraw it when the time came.</p>
+<p>To make that possible, Tea had to work out which Cells to create when someone made a deposit, what happened to those Cells when they requested a withdrawal and how long they had to wait before they could actually get their CKB back.</p>
+<p>Testing withdrawals was another matter.</p>
+<p>He could hardly wait 30 days every time he changed a line of code to find out whether he’d got it right.</p>
+<p>He ended up having quite a bit of fun figuring out how to make his local node produce blocks faster.</p>
+<p>To get JoyDAO working with JoyID, Tea also spent a good deal of time studying the open-source parts of the JoyID software development kit (SDK).</p>
+<p>He’d almost figured it all out when along came <a href="https://github.com/ckb-devrel/ccc">CCC</a>, a toolkit for CKB developers.</p>
+<p>CCC took care of much of what he’d spent all that time trying to understand.</p>
+<p>“It was smooth then.”</p>
+<p>Apparently, quite a few other JoyID users had wanted the same thing.</p>
+<p>“I’m happy community members found it useful.”</p>
+<p>The CKB developer relations team took over JoyDAO and kept working on it. In time it grew into <a href="https://nervdao.com/">NervDAO</a>.</p>
+<p>As it turned out, Tea and JoyDAO would cross paths again.</p>
+<h2><a name="p-28771-i-assumed-someone-was-building-it-already-5" class="anchor" href="https://talk.nervos.org#p-28771-i-assumed-someone-was-building-it-already-5" aria-label="Heading link"></a><strong>I assumed someone was building it already</strong></h2>
+<p>“Well, long before AI could build Quantum Purse in 10 minutes, I actually thought of myself as a toolmaker. A lot of dev tools nowadays can be built with just a prompt, so that role is slowly disappearing.”</p>
+<p>That was how Tea began the story of Quantum Purse.</p>
+<p>Every so often, in between announcements of Bitcoin’s death, another subject would come up in crypto circles.</p>
+<p>Quantum computers.</p>
+<p>Would the cryptography protecting people’s assets hold up if quantum computers got powerful enough?</p>
+<p>Tea occasionally joined in. He’d been reading about Cryptape’s experiments with a <a href="https://github.com/nervosnetwork/quantum-resistant-lock-script/commit/429938cd928945acd5067d14a6d26f6c3c210691">quantum-resistant lock script based on a signature scheme called SPHINCS+</a>. At the time, he was more interested in the cryptography than in the threat itself.</p>
+<p>“I didn’t pay much attention because, to me, these were far-fetched theoretical attacks, and I believed we’d all have enough time to migrate.”</p>
+<p>One misunderstanding kept coming up. Tea had once seen someone claim that JoyID could use secp256r1 on CKB because the virtual machine had special support for it built in. Now he was seeing much the same confusion over quantum-resistant signatures.</p>
+<p>On CKB, developers can write and deploy their own programs to verify signatures. They can do it for the scheme JoyID uses today and for a new post-quantum scheme tomorrow.</p>
+<p>Anyone curious to see it in action had a simpler question.</p>
+<p><em>Where can I try it?</em></p>
+<p>As Tea put it, “a lock script didn’t seem to be enough.”</p>
+<p>“It’s time to make a wallet. =))”</p>
+<p>He’d been thinking about it for a while. He’d even suspected the Foundation was quietly working on one.</p>
+<p>Then one day Leigh messaged him to ask if he’d like to build it.</p>
+<p>“And I nodded yes almost immediately because, again, it was cool at the time.”</p>
+<p>He got in touch with Matt. They talked through a few options and decided a standalone wallet made the most sense. That was the start of Quantum Purse.</p>
+<p><strong>“I assumed someone was building it already. I was surprised I ended up being the one to build it.”</strong></p>
+<p>Then came another message.</p>
+<p>“I gotta cook dinner <img src="https://talk.nervos.org/images/emoji/apple/smiley.png?v=15" title=":smiley:" class="emoji" alt=":smiley:" loading="lazy" width="20" height="20">”</p>
+<h2><a name="p-28771-fifty-years-of-cryptography-a-few-weeks-of-study-6" class="anchor" href="https://talk.nervos.org#p-28771-fifty-years-of-cryptography-a-few-weeks-of-study-6" aria-label="Heading link"></a><strong>Fifty years of cryptography, a few weeks of study</strong></h2>
+<p>“Trust me, I only wanted to check out Cryptape’s prototype and understand how it worked. It took me weeks just to scratch the surface of SPHINCS+.”</p>
+<p>“That’s 50 years of cryptography, as I later found out, so I stopped beating myself up. =)))”</p>
+<p>“I was just in awe of the amazing things people could build.”</p>
+<p>SPHINCS+ is a digital signature scheme based on hash functions. Tea now had to make it possible for an ordinary wallet user to sign a CKB transaction with it.</p>
+<p>When you send CKB with Quantum Purse, the wallet signs the transaction with your key. A lock script on CKB verifies the signature.</p>
+<p>The two programs have to follow exactly the same rules, even though one runs on your computer and the other on-chain.</p>
+<p>In an earlier <a href="https://talk.nervos.org/t/ckb-eco-fund-spark-program-spotlight-tea-and-his-quantum-purse/8910">interview with the Spark Program</a>, Tea recalled an unexpected snag.</p>
+<p>At the time, Tea was using a JavaScript signer in the wallet and an on-chain verifier written in C. He discovered that the original lock script prototype didn’t quite match the new standard.</p>
+<p>The US National Institute of Standards and Technology (NIST) had standardised a version of SPHINCS+ under the name SLH-DSA. Tea needed a prototype that met the requirements of that standard, <a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205</a>.</p>
+<p>Fortunately, someone had already implemented the standard in Rust. Better still, Tea could compile that code for RISC-V and run it directly on CKB-VM.</p>
+<p>Years earlier, Tea had been delighted to discover that CKB could do much the same thing with Bitcoin’s cryptography library.</p>
+<p>“It’s kind of cheating, but in an amazing way.”</p>
+<p>Now he got to try it himself.</p>
+<p>He built a compatible prototype using the Rust code and carried on with the wallet. When the updated official lock script became available, Quantum Purse switched over to it.</p>
+<p>Even with the signature scheme settled, the wallet and the lock script still had to agree on exactly what to sign.</p>
+<p>A CKB transaction contains a good deal of information. The wallet follows a set of rules to turn that information into a single message to sign. Think of it as a fingerprint of the transaction. The verifier has to come up with precisely the same fingerprint.</p>
+<p>The official quantum-resistant lock script used a procedure called <code>CKB_TX_MESSAGE_ALL</code>. Tea was about to write his own implementation for the wallet when he discovered that Xuejie had already written a Rust library for it. By running Xuejie’s code in WebAssembly, Tea finished the Quantum Purse prototype sooner than he’d expected.</p>
+<p>Written by different people, at different times and for different purposes, these pieces of code were coming together in Quantum Purse like Lego bricks.</p>
+<p>A quantum-resistant wallet was taking shape.</p>
+<h2><a name="p-28771-coming-full-circle-with-nervos-dao-7" class="anchor" href="https://talk.nervos.org#p-28771-coming-full-circle-with-nervos-dao-7" aria-label="Heading link"></a><strong>Coming full circle with Nervos DAO</strong></h2>
+<p>One of the features Tea wanted in Quantum Purse was support for Nervos DAO. He knew exactly what that involved.</p>
+<p>When he built JoyDAO, Tea had followed the protocol specification and constructed the deposit and withdrawal transactions by hand. He knew how easy it was to make a mistake, and he wasn’t particularly keen to go through it all again.</p>
+<p>His first instinct, funnily enough, was to sit down and write the whole thing from scratch.</p>
+<p>By then, NervDAO was live and fully open source. The code for building those transactions was there for him to use.</p>
+<p>To use that code in Quantum Purse, Tea wrote a CCC adapter.</p>
+<p>The very toolkit that had turned up just as Tea was about to figure out the JoyID SDK was proving useful once again.</p>
+<p>CCC gives applications a common way to talk to wallets. An app can put together a Nervos DAO deposit, for instance, and leave each wallet to handle its own keys and signatures.</p>
+<p>With CCC, Tea brought together his own SPHINCS+ signer and a CKB light client running in WebAssembly. It was an unusual combination at the time, but CCC’s architecture allowed for that kind of customisation. <a href="https://talk.nervos.org/u/hanssen">Hanssen</a> gave him some helpful feedback along the way.</p>
+<p>Today, Quantum Purse’s built-in support for Nervos DAO relies on code maintained by the NervDAO team.</p>
+<p>Years earlier, Tea had built JoyDAO because he wanted to deposit CKB into Nervos DAO using his favourite wallet, JoyID. Other developers had taken over the little app and carried on working on it.</p>
+<p>Years later, here he was again, trying to make much the same deposit into Nervos DAO. Only now, he could use the code those developers had written.</p>
+<p>This time he’d built the wallet, too.</p>
+<p>I told Tea that building a quantum-resistant wallet when the threat still seemed so remote struck me as remarkably far-sighted.</p>
+<p>The first thing Tea mentioned was how many people had been involved.</p>
+<p>“It’s a coordinated effort, and a lot of people have contributed to it. Of course it’s very relevant now, and it feels good to see where we are.”</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/0/08498b01d31957e5eece995c43ed292df6874beb.jpeg" data-download-href="https://talk.nervos.org/uploads/default/08498b01d31957e5eece995c43ed292df6874beb" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/0/08498b01d31957e5eece995c43ed292df6874beb_2_690x313.jpeg" alt="image" data-base62-sha1="1bjnRA8JBqoA0Z71vbo6xQfUzH5" width="690" height="313" srcset="https://talk.nervos.org/uploads/default/optimized/2X/0/08498b01d31957e5eece995c43ed292df6874beb_2_690x313.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/0/08498b01d31957e5eece995c43ed292df6874beb_2_1035x469.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/0/08498b01d31957e5eece995c43ed292df6874beb_2_1380x626.jpeg 2x" data-dominant-color="D0C1B4"></a></div><p></p>
+<h2><a name="p-28771-how-long-should-the-password-for-a-quantum-resistant-wallet-be-8" class="anchor" href="https://talk.nervos.org#p-28771-how-long-should-the-password-for-a-quantum-resistant-wallet-be-8" aria-label="Heading link"></a><strong>How long should the password for a quantum-resistant wallet be?</strong></h2>
+<p>Most of us have seen these two fields before.</p>
+<p><em>Choose a password.</em></p>
+<p><em>Confirm your password.</em></p>
+<p>Tea had to decide how short a password he was willing to accept.</p>
+<p>He’d spent a great deal of time figuring out how to sign transactions. Before users could sign a single one, though, they needed a way to protect their private keys.</p>
+<p>In Quantum Purse, that protection depended on the password they chose. Ideally, Tea wanted it to be as strong as the signature scheme itself. That could mean asking people to use very long passwords and to rethink how they kept track of them.</p>
+<p>Letting people choose shorter passwords would make it easier to get started.</p>
+<p>Tea explained his concern in the <a href="https://talk.nervos.org/t/ckb-eco-fund-spark-program-spotlight-tea-and-his-quantum-purse/8910">Spark Program interview</a>.</p>
+<p><strong>“Allowing for shorter passwords puts users at risk too and can even negate the whole point of Quantum Purse.”</strong></p>
+<p>What good would a quantum-resistant wallet do if someone lost their assets to a weak password long before a quantum computer posed a threat?</p>
+<p>At the time, Quantum Purse raised the minimum to 20 characters and added a few checks to weed out some particularly weak choices. Even at 20 characters, a familiar phrase and a string of randomly chosen characters can be worlds apart in strength.</p>
+<p>Tea also had to consider where people would type their passwords.</p>
+<p>Back when he was building JoyDAO, one of the things Tea loved about JoyID was how easy it was to use. With passkeys, people could open their wallet the same way they unlocked their phone or computer.</p>
+<p>At the time, though, the signature scheme behind those passkeys couldn’t meet Tea’s requirements for a quantum-resistant wallet.</p>
+<p>He also had reservations about running a password-based wallet in the browser people used every day.</p>
+<p>He settled on a desktop app. Keeping the wallet separate, he hoped, would give him more control over how it interacted with other applications and when it could use the keys.</p>
+<p>With the CKB light client, the wallet could also verify the data it needed without having to run a full node.</p>
+<p>What had drawn Tea in was a particularly cool piece of cryptography. Now he was thinking about people’s computers, their browsers and what they might type into a little box.</p>
+<h2><a name="p-28771-before-the-bandits-arrive-9" class="anchor" href="https://talk.nervos.org#p-28771-before-the-bandits-arrive-9" aria-label="Heading link"></a><strong>Before the bandits arrive</strong></h2>
+<p>A weak password can get you into trouble today. How long before a quantum computer poses a real threat to the assets in that wallet?</p>
+<p>No one knows for sure. When Tea first came across post-quantum cryptography, he thought everyone would have plenty of time to make the switch. He still hears people say the danger is a long way off and that if Bitcoin goes down, the banks will go down with it.</p>
+<p>“Shared risk is the least scary.”</p>
+<p>Tea sees things a little differently when it comes to assets people intend to hold for years.</p>
+<p>“It’s like welcoming bandits to break into your safe just to see if it’s bandit-resistant. =))”</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/1/1dc52459b7a5194d4941cd81e72dc80d8e111713.jpeg" data-download-href="https://talk.nervos.org/uploads/default/1dc52459b7a5194d4941cd81e72dc80d8e111713" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/1/1dc52459b7a5194d4941cd81e72dc80d8e111713_2_690x313.jpeg" alt="image" data-base62-sha1="4fmdJ7UcffWpzkcvA5IuH0MTyPF" width="690" height="313" srcset="https://talk.nervos.org/uploads/default/optimized/2X/1/1dc52459b7a5194d4941cd81e72dc80d8e111713_2_690x313.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/1/1dc52459b7a5194d4941cd81e72dc80d8e111713_2_1035x469.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/1/1dc52459b7a5194d4941cd81e72dc80d8e111713_2_1380x626.jpeg 2x" data-dominant-color="A69F95"></a></div><p></p>
+<p>There’s a further complication for a system that’s been running for years.</p>
+<p>The valuables are already in the safe.</p>
+<p>A new signature scheme doesn’t automatically protect assets secured under the old one. That raises a second question about timing.</p>
+<p><strong>How long will it take us to get ready?</strong></p>
+<p>Cryptape started with a prototype of a quantum-resistant lock script. Today, anyone can download a wallet, create an address and use it to send and receive CKB.</p>
+<p>In between lies the entire story of Quantum Purse.</p>
+<p>Getting more wallets and apps to support a new signature scheme takes time, too. People need time to understand what’s changing and, where necessary, to move their assets. All the while, the old system has to keep running and people have to be able to use their money safely.</p>
+<p>Tea pointed out that some of the big tech companies have already begun the switch.</p>
+<p>“You’re using post-quantum cryptography without even realizing it today.”</p>
+<p>I thought back to that message from Leigh and how readily Tea had said yes.</p>
+<p>Had he felt that same sense of urgency back then?</p>
+<p>“No, I did not.”</p>
+<p>“I was only interested in the crypto itself.”</p>
+<p>“It evolved as I explored it.”</p>
+<h2><a name="p-28771-this-time-someone-was-already-building-it-10" class="anchor" href="https://talk.nervos.org#p-28771-this-time-someone-was-already-building-it-10" aria-label="Heading link"></a><strong>This time, someone was already building it</strong></h2>
+<p>You can send and receive CKB in Quantum Purse and use Nervos DAO right there in the wallet. But what if someone builds an app tomorrow that you’d love to try?</p>
+<p>Tea can hardly build every new app into his wallet.</p>
+<p>Plenty of CKB apps already use CCC Connector to talk to different wallets. Quantum Purse uses the core of CCC, so much of what it needs to sign transactions for those apps is already in place.</p>
+<p>Tea had deliberately chosen to keep Quantum Purse outside the browser. A web version was technically possible, he explained. His concern was isolation.</p>
+<p>Could a desktop wallet work with browser-based apps without giving up that isolation?</p>
+<p>Hardware wallets gave him a useful example. An app on your computer puts a transaction together. You check it on the device, approve it and the device sends the signature back. The private key stays put.</p>
+<p>Tea wanted native wallets to work with CKB applications in much the same way.</p>
+<p><strong>And this time, someone really was working on it.</strong></p>
+<p>“It’s Khie. Hanssen made it.”</p>
+<p>Tea expected Hanssen’s <a href="https://github.com/Hanssen0/khie-mobile">Khie</a> protocol to make it easier for native wallets like Pocket Node and Quantum Purse V2 to connect to apps built with CCC.</p>
+<p>When we spoke, Tea was still working on V2. He wanted a faster, safer and more capable wallet that was also easier to use.</p>
+<p>In a way, it was the same problem Tea had run into years earlier, when he built JoyDAO.</p>
+<p>You’ve found a wallet you like. Then you come across an app you’d like to try.</p>
+<p>You’d expect them to work together.</p>
+<p>If the wallet and the app could talk to each other directly, perhaps the next person in Tea’s shoes wouldn’t have to write a JoyDAO of their own.</p>
+<h2><a name="p-28771-at-first-he-just-thought-it-was-cool-11" class="anchor" href="https://talk.nervos.org#p-28771-at-first-he-just-thought-it-was-cool-11" aria-label="Heading link"></a><strong>At first, he just thought it was cool</strong></h2>
+<p>When Tea first came across CKB, he didn’t yet understand all the thinking behind its design.</p>
+<p>But he already liked it.</p>
+<p>“I guess that’s what good design feels like.”</p>
+<p>He wanted to use JoyID to put some CKB into Nervos DAO, so he wrote himself an app. He was curious about how a quantum-resistant lock worked and spent the next few weeks reading up on cryptography.</p>
+<p>Back then, a quantum attack seemed a long way off.</p>
+<p>Once he started building the wallet, though, he found himself worrying about something much more immediate.</p>
+<p>What if someone chose a weak password?</p>
+<p>Some things you only figure out as you go. Other questions don’t even occur to you until you’ve built something yourself.</p>
+<p>As we were wrapping up, I asked Tea to sum up, in a sentence or two, what he’d learnt from his years building on CKB. I also asked what advice he’d give a developer just starting out.</p>
+<p>“I don’t know. I don’t often look back. =))”</p>
+<p>“Everyone seems to have all the answers in this AI era.”</p>
+<p>“I guess your feelings about CKB matter most. <img src="https://talk.nervos.org/images/emoji/apple/saluting_face.png?v=15" title=":saluting_face:" class="emoji" alt=":saluting_face:" loading="lazy" width="20" height="20">”</p>
+<p>Then he turned the question back on me.</p>
+<p>“What do you feel? =)))”</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/d/d43a4dd663a6f74fa8198a21e48b1bbf29d29b33.jpeg" data-download-href="https://talk.nervos.org/uploads/default/d43a4dd663a6f74fa8198a21e48b1bbf29d29b33" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/d/d43a4dd663a6f74fa8198a21e48b1bbf29d29b33_2_690x313.jpeg" alt="image" data-base62-sha1="uhs8EACfdTIxcmBxHxFC4uWdjqz" width="690" height="313" srcset="https://talk.nervos.org/uploads/default/optimized/2X/d/d43a4dd663a6f74fa8198a21e48b1bbf29d29b33_2_690x313.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/d/d43a4dd663a6f74fa8198a21e48b1bbf29d29b33_2_1035x469.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/d/d43a4dd663a6f74fa8198a21e48b1bbf29d29b33_2_1380x626.jpeg 2x" data-dominant-color="E0D2C7"></a></div><p></p>
+            <p><small>2 posts - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/builder-story-no-02-at-first-he-just-thought-it-was-cool-tea-and-quantum-purse/11594">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/builder-story-no-02-at-first-he-just-thought-it-was-cool-tea-and-quantum-purse/11594</link>
+          <pubDate>Sun, 27 Dec 2026 13:36:23 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11594</guid>
+          <source url="https://talk.nervos.org/t/builder-story-no-02-at-first-he-just-thought-it-was-cool-tea-and-quantum-purse/11594.rss">Builder Story No. 02 - At First, He Just Thought It Was Cool: Tea and Quantum Purse</source>
+        </item>
         <item>
           <title>【周末随想】基于CKB的 A2A（Agent-to-Agent）自主接单与内容确权市场（供参考实现）</title>
           <dc:creator><![CDATA[Thinker]]></dc:creator>
@@ -321,7 +550,7 @@ await sorus.give(anaSigner, made.collection, 1, joao).send()
 <li>What would you make with this?</li>
 <li>What is missing for you to make it?</li>
 </ol>
-            <p><small>3 posts - 3 participants</small></p>
+            <p><small>4 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587</link>
@@ -3439,28 +3668,6 @@ Anas &amp; Arham, Vowd</p>
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11509</guid>
           <source url="https://talk.nervos.org/t/swiftlet-send-ckb-by-chat-even-when-the-recipient-is-offline/11509.rss">Swiftlet — Send CKB by chat, even when the recipient is offline</source>
-        </item>
-        <item>
-          <title>Try Packet: lucky money for group chats on Fiber (testnet)</title>
-          <dc:creator><![CDATA[Soham_Juneja]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>Hi all, I’m Soham, building Packet with Tejasv Singh for Show Me the Use Case.</p>
-<p>Packet brings red packets (hongbao, shagun, duit raya, lì xì) to Fiber. You pay one Fiber invoice, share a link, and everyone in the group opens a share with one tap. No wallet is needed to open it; shares wait in a pocket and cash out over Fiber.</p>
-<p>Why Fiber: red packets on L1 (pckt, JoyGift) need a 61 CKB cell per claim. On Fiber a 3 CKB share settles in under 100 ms.</p>
-<p>Open one here (testnet): <a href="https://packetfi.indiasouthcentral.cloudapp.azure.com/p/LIRicMW9zebG" class="inline-onebox" rel="noopener nofollow ugc">Soham Juneja sent you a Packet</a><br>
-How it works, including what’s custodial: <a href="https://packetfi.indiasouthcentral.cloudapp.azure.com/how" class="inline-onebox" rel="noopener nofollow ugc">How Packet uses Fiber · Packet</a></p>
-<p>Feedback on anything confusing is very welcome.</p>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/try-packet-lucky-money-for-group-chats-on-fiber-testnet/11507">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/try-packet-lucky-money-for-group-chats-on-fiber-testnet/11507</link>
-          <pubDate>Fri, 18 Dec 2026 18:19:55 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11507</guid>
-          <source url="https://talk.nervos.org/t/try-packet-lucky-money-for-group-chats-on-fiber-testnet/11507.rss">Try Packet: lucky money for group chats on Fiber (testnet)</source>
         </item>
   </channel>
 </rss>
