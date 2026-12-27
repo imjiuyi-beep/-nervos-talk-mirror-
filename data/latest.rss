@@ -5,8 +5,83 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Sun, 27 Dec 2026 13:36:23 +0000</lastBuildDate>
+      <lastBuildDate>Sun, 27 Dec 2026 18:37:42 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Cais 7: a browser shooter built on CKB, in open beta until December 31</title>
+          <dc:creator><![CDATA[LusoCryptoLabs]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>Cais 7 is a first-person shooter that runs in the browser, on a computer or a phone. There is nothing to install. The open beta is on now, on CKB testnet, and ends on <strong>Thursday 31 December at 23:59 UTC</strong>.</p>
+<p><strong>Play:</strong> <a href="https://cais7.com" rel="noopener nofollow ugc">https://cais7.com</a></p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/6/63b9941f380a591aca86f551449f7b0120860970.jpeg" data-download-href="https://talk.nervos.org/uploads/default/63b9941f380a591aca86f551449f7b0120860970" title="Every week, the best player's name is painted on a container"><img src="https://talk.nervos.org/uploads/default/optimized/2X/6/63b9941f380a591aca86f551449f7b0120860970_2_690x288.jpeg" alt="Every week, the best player's name is painted on a container" data-base62-sha1="eecRVS8qZ9LzypNPNot6LZhRt60" width="690" height="288" srcset="https://talk.nervos.org/uploads/default/optimized/2X/6/63b9941f380a591aca86f551449f7b0120860970_2_690x288.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/6/63b9941f380a591aca86f551449f7b0120860970_2_1035x432.jpeg 1.5x, https://talk.nervos.org/uploads/default/original/2X/6/63b9941f380a591aca86f551449f7b0120860970.jpeg 2x" data-dominant-color="333D3D"></a></div><p></p>
+<p><em>From our trailer, not gameplay. The rest of the pictures are the game.</em></p>
+<h2><a name="p-28776-the-game-1" class="anchor" href="https://talk.nervos.org#p-28776-the-game-1" aria-label="Heading link"></a>The game</h2>
+<p>It is a small container yard with rooms of up to eight people. Online there are no bots, so it needs players. There is also a free mode against bots, to learn the controls or to play while you wait.</p>
+<p>Every week, Monday to Sunday UTC, the player with the most points gets their name painted on a container in the yard, where everyone sees it until the next week ends. Weeks close every Sunday at 23:59 UTC.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/d/debdbb3304321c22291c08c8dde6dd499a88f774.jpeg" data-download-href="https://talk.nervos.org/uploads/default/debdbb3304321c22291c08c8dde6dd499a88f774" title="The free mode, against bots"><img src="https://talk.nervos.org/uploads/default/optimized/2X/d/debdbb3304321c22291c08c8dde6dd499a88f774_2_690x388.jpeg" alt="The free mode, against bots" data-base62-sha1="vMsuJHYS5Gibx5uyGCN4wwdlloE" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/d/debdbb3304321c22291c08c8dde6dd499a88f774_2_690x388.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/d/debdbb3304321c22291c08c8dde6dd499a88f774_2_1035x582.jpeg 1.5x, https://talk.nervos.org/uploads/default/original/2X/d/debdbb3304321c22291c08c8dde6dd499a88f774.jpeg 2x" data-dominant-color="594B59"></a></div><p></p>
+<h2><a name="p-28776-two-ways-in-2" class="anchor" href="https://talk.nervos.org#p-28776-two-ways-in-2" aria-label="Heading link"></a>Two ways in</h2>
+<ul>
+<li><strong>Email:</strong> a six-digit code and a player name. There is a daily limit of email sign-ins. When it runs out, you can still enter with a wallet.</li>
+<li><strong>CKB wallet, on testnet:</strong> you sign a short text and pick a player name. There is no transaction and nothing to pay.</li>
+</ul>
+<p>Both ways you can play everything, and your points count in the beta. To turn points into CAIS you need a wallet with a .cell name, which you register with test CKB on <a href="https://testnet.cellula.id" rel="noopener nofollow ugc">testnet.cellula.id</a>. The other players then see that name.</p>
+<p>If you start with email, you can connect a wallet later and keep your points.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/8/82b8b24b2fac615e47e48c0ea467739c1c9985c5.jpeg" data-download-href="https://talk.nervos.org/uploads/default/82b8b24b2fac615e47e48c0ea467739c1c9985c5" title="The entry page"><img src="https://talk.nervos.org/uploads/default/optimized/2X/8/82b8b24b2fac615e47e48c0ea467739c1c9985c5_2_690x275.jpeg" alt="The entry page" data-base62-sha1="iEpMs4WT1eA9lrZyd28OqkRdzdH" width="690" height="275" srcset="https://talk.nervos.org/uploads/default/optimized/2X/8/82b8b24b2fac615e47e48c0ea467739c1c9985c5_2_690x275.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/8/82b8b24b2fac615e47e48c0ea467739c1c9985c5_2_1035x412.jpeg 1.5x, https://talk.nervos.org/uploads/default/original/2X/8/82b8b24b2fac615e47e48c0ea467739c1c9985c5.jpeg 2x" data-dominant-color="4C443C"></a></div><p></p>
+<h2><a name="p-28776-what-it-is-built-with-3" class="anchor" href="https://talk.nervos.org#p-28776-what-it-is-built-with-3" aria-label="Heading link"></a>What it is built with</h2>
+<p><strong>On CKB</strong></p>
+<ul>
+<li><strong>Wallets:</strong> they connect through <a href="https://github.com/ckb-devrel/ccc" rel="noopener nofollow ugc">CCC</a>. Cellula Wallet comes first in the list, and it opens with a passkey. Its <a href="https://github.com/LusoCryptoLabs/cellula-wallet-scripts" rel="noopener nofollow ugc">lock contracts</a> are public.</li>
+<li><strong>Login:</strong> Ward (<a href="https://www.npmjs.com/package/ckb-ward" rel="noopener nofollow ugc">npm</a>, <a href="https://github.com/LusoCryptoLabs/ckb-ward" rel="noopener nofollow ugc">code</a>). Our server runs your wallet’s own lock script on <a href="https://github.com/nervosnetwork/ckb-vm" rel="noopener nofollow ugc">CKB-VM</a> to check the signature, through ckb-vm-js (<a href="https://www.npmjs.com/package/ckb-vm-js" rel="noopener nofollow ugc">npm</a>, <a href="https://github.com/Hanssen0-Alter-Ego/ckb-vm-js" rel="noopener nofollow ugc">code</a>), so it does not need special code for each kind of wallet.</li>
+<li><strong>Player name:</strong> if your wallet has a .cell name from Cellula (<a href="https://github.com/LusoCryptoLabs/cells-contracts" rel="noopener nofollow ugc">contracts</a>), the game reads it from the chain with cellula-sdk (<a href="https://www.npmjs.com/package/cellula-sdk" rel="noopener nofollow ugc">npm</a>) and checks it again when you reconnect.</li>
+<li><strong>CAIS:</strong> the game’s token, an <a href="https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0052-extensible-udt/0052-extensible-udt.md" rel="noopener nofollow ugc">xUDT</a>. Ten points give one CAIS, up to 1,000 a day. You claim it yourself, in a transaction that you and the game both sign.</li>
+<li><strong>Badges:</strong> three collections on Sorus (<a href="https://talk.nervos.org/t/11587">topic</a>, <a href="https://github.com/LusoCryptoLabs/sorus" rel="noopener nofollow ugc">code</a>): Founder, for playing online in the beta; the weekly top 10; and eight kills in one life. They belong to your wallet, cannot be transferred, and lock none of your CKB.</li>
+<li><strong>Crates:</strong> these come from CKB <strong>mainnet</strong>. About one block in six drops a crate in the yard, with a radar, stronger bullets, a mortar or a drone. The first player to reach it gets it.</li>
+</ul>
+<p>The block hash alone decides the crate, so nobody can choose it, and neither can we. You can check it yourself. Take the last three bytes of the hash as numbers. If the first divides by 6, there is a crate. The remainder of the second by 13 is the place, and the remainder of the third by 8 is what is inside.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/0/09a0c6e5a55f3410467da7c6e440e7858f1ffc01.jpeg" data-download-href="https://talk.nervos.org/uploads/default/09a0c6e5a55f3410467da7c6e440e7858f1ffc01" title="The crate from CKB mainnet block 21,353,611"><img src="https://talk.nervos.org/uploads/default/optimized/2X/0/09a0c6e5a55f3410467da7c6e440e7858f1ffc01_2_690x388.jpeg" alt="The crate from CKB mainnet block 21,353,611" data-base62-sha1="1naL8n9hhkJT1X1ICw1mwWDluFj" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/0/09a0c6e5a55f3410467da7c6e440e7858f1ffc01_2_690x388.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/0/09a0c6e5a55f3410467da7c6e440e7858f1ffc01_2_1035x582.jpeg 1.5x, https://talk.nervos.org/uploads/default/original/2X/0/09a0c6e5a55f3410467da7c6e440e7858f1ffc01.jpeg 2x" data-dominant-color="6C7C68"></a></div><p></p>
+<p>Block 21,353,611 ends in <code>8a662e</code>, which is 138, 102 and 46. 138 divides by 6, so there is a crate, and 46 leaves 6, which is the mortar.</p>
+<p><strong>Off chain</strong></p>
+<ul>
+<li>The 3D runs in the browser with <a href="https://github.com/mrdoob/three.js" rel="noopener nofollow ugc">three.js</a>. The soldiers move with motion-captured animations.</li>
+<li>A Node.js server runs the rooms over WebSocket. It counts the points and refuses shots, speed and damage that were not possible.</li>
+<li>Matches, scores and the leaderboard are on our server, not on chain. Login codes go out through Resend.</li>
+<li>The game is in English, Chinese and Portuguese.</li>
+<li>The game’s own code is not public.</li>
+</ul>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/0/0bd11800e30699ac493917423ee5495ccba0d4ba.jpeg" data-download-href="https://talk.nervos.org/uploads/default/0bd11800e30699ac493917423ee5495ccba0d4ba" title="The three badges: Founder, weekly top 10, eight kills in one life"><img src="https://talk.nervos.org/uploads/default/optimized/2X/0/0bd11800e30699ac493917423ee5495ccba0d4ba_2_690x241.jpeg" alt="The three badges: Founder, weekly top 10, eight kills in one life" data-base62-sha1="1GxetyVEBFA4PU57rRQMfznUlyq" width="690" height="241" srcset="https://talk.nervos.org/uploads/default/optimized/2X/0/0bd11800e30699ac493917423ee5495ccba0d4ba_2_690x241.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/0/0bd11800e30699ac493917423ee5495ccba0d4ba_2_1035x361.jpeg 1.5x, https://talk.nervos.org/uploads/default/original/2X/0/0bd11800e30699ac493917423ee5495ccba0d4ba.jpeg 2x" data-dominant-color="403829"></a></div><p></p>
+<h2><a name="p-28776-what-comes-on-mainnet-4" class="anchor" href="https://talk.nervos.org#p-28776-what-comes-on-mainnet-4" aria-label="Heading link"></a>What comes on mainnet</h2>
+<p>There is no date yet. This is the plan:</p>
+<ul>
+<li><strong>CAIS:</strong> it is already issued on mainnet, 100 million, and no more can be made. <a href="https://cais7.com/cais.html" rel="noopener nofollow ugc">This page</a> shows which one is the official token. The game does not pay it yet; in the beta you earn the testnet one.</li>
+<li><strong>A vault with a daily limit:</strong> a contract, written in Rust with <a href="https://github.com/nervosnetwork/ckb-std" rel="noopener nofollow ugc">ckb-std</a>, that will hold the game’s CAIS and release only so much each day, even to us. It works on testnet. It needs an outside review before we use it.</li>
+<li><strong>Your Founder badge:</strong> it stays on your account. We plan to issue it again to your mainnet wallet, once Sorus is on mainnet. You will connect that wallet while signed in with your beta account.</li>
+<li><strong>Points</strong> go back to zero on 4 January, after the last weekly top 10. You can claim your CAIS until 3 January, 23:59 UTC: points you have not claimed by then will not count later.</li>
+<li><strong>Other outfits:</strong> you can see them in the game, but they are locked and nothing is for sale now. They will be paid, and open on mainnet.</li>
+</ul>
+<h2><a name="p-28776-good-to-know-5" class="anchor" href="https://talk.nervos.org#p-28776-good-to-know-5" aria-label="Heading link"></a>Good to know</h2>
+<ul>
+<li>To claim CAIS for the first time you need about 240 test CKB, from the <a href="https://faucet.nervos.org" rel="noopener nofollow ugc">faucet</a>. About 143 stay in your own cell.</li>
+<li>The yard has signs for CKB projects, Fiber among them. They are signs: the game does not use Fiber.</li>
+<li>We tested on computers and on phone screens. If your phone struggles, that is what we want to hear.</li>
+</ul>
+<h2><a name="p-28776-tell-us-6" class="anchor" href="https://talk.nervos.org#p-28776-tell-us-6" aria-label="Heading link"></a>Tell us</h2>
+<ul>
+<li>Which device and browser did you use, and did it run well?</li>
+<li>If you used a wallet, which one, and where did you get stuck?</li>
+<li>What would make you come back for a second match?</li>
+</ul>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/cais-7-a-browser-shooter-built-on-ckb-in-open-beta-until-december-31/11595">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/cais-7-a-browser-shooter-built-on-ckb-in-open-beta-until-december-31/11595</link>
+          <pubDate>Sun, 27 Dec 2026 18:37:42 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11595</guid>
+          <source url="https://talk.nervos.org/t/cais-7-a-browser-shooter-built-on-ckb-in-open-beta-until-december-31/11595.rss">Cais 7: a browser shooter built on CKB, in open beta until December 31</source>
+        </item>
         <item>
           <title>Builder Story No. 02 - At First, He Just Thought It Was Cool: Tea and Quantum Purse</title>
           <dc:creator><![CDATA[yixiu.ckbfans.bit]]></dc:creator>
@@ -3630,44 +3705,6 @@ Anas &amp; Arham, Vowd</p>
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11510</guid>
           <source url="https://talk.nervos.org/t/proba-get-paid-to-test-apps-or-get-real-testers-for-yours-live-on-ckb-mainnet-ckb/11510.rss">Proba | Get Paid to Test Apps, or Get Real Testers for Yours | Live on CKB Mainnet / 按步骤付费的真人测试平台，现已上线 CKB 主网</source>
-        </item>
-        <item>
-          <title>Swiftlet — Send CKB by chat, even when the recipient is offline</title>
-          <dc:creator><![CDATA[RikoKurnia]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>GM Nervos! <img src="https://talk.nervos.org/images/emoji/apple/waving_hand.png?v=15" title=":waving_hand:" class="emoji" alt=":waving_hand:" loading="lazy" width="20" height="20"></p>
-<p><strong>You owe Maya 100 CKB for a design bounty. She’s asleep, and all you have is her Telegram handle. How do you pay her?</strong></p>
-<p>I built <strong>Swiftlet</strong> for the Fiber Network Product Hackathon so you can leave a payment in the same conversation where the work happened. You can pay an invoice, send CKB to a saved contact, or share a private claim link, all through one AI chat.</p>
-<p><a href="https://youtu.be/bVH73y9o3b4" rel="noopener nofollow ugc">Watch the 2-minute demo</a> · <a href="https://swiftlet.vercel.app/app" rel="noopener nofollow ugc">Try the web app</a> · <a href="https://github.com/rikokurnia/swiftlet" rel="noopener nofollow ugc">GitHub</a></p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/1/187bed542459475ab082ecb66e0e1b9c8c610692.jpeg" data-download-href="https://talk.nervos.org/uploads/default/187bed542459475ab082ecb66e0e1b9c8c610692" title="Swiftlet overview and three ways to pay"><img src="https://talk.nervos.org/uploads/default/optimized/2X/1/187bed542459475ab082ecb66e0e1b9c8c610692_2_690x388.jpeg" alt="Swiftlet overview and three ways to pay" data-base62-sha1="3uAYfBWGSwmaO2kwfFIftD4xAJ4" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/1/187bed542459475ab082ecb66e0e1b9c8c610692_2_690x388.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/1/187bed542459475ab082ecb66e0e1b9c8c610692_2_1035x582.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/1/187bed542459475ab082ecb66e0e1b9c8c610692_2_1380x776.jpeg 2x" data-dominant-color="163A5C"></a></div><p></p>
-<h2><a name="p-28461-how-id-pay-maya-1" class="anchor" href="https://talk.nervos.org#p-28461-how-id-pay-maya-1" aria-label="Heading link"></a>How I’d pay Maya</h2>
-<p>I’d open Swiftlet’s Chrome side panel beside Telegram and type in my own language:</p>
-<blockquote>
-<p>Create a 100 CKB claim link for Maya. Give her 24 hours.</p>
-</blockquote>
-<p>The AI prepares a review card. I check the amount, route and expiry, then confirm. Only then does Swiftlet reserve the CKB. I paste the link into Maya’s private chat. <strong>Anyone with the link can redeem it</strong>, so I keep it out of the group chat.</p>
-<p>When Maya wakes up, she can claim on her phone using a CKB address or a Fiber invoice. She doesn’t need the extension or a Swiftlet account.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/9/9c252869259f56d12fd7f2f929186bf11c58a028.jpeg" data-download-href="https://talk.nervos.org/uploads/default/9c252869259f56d12fd7f2f929186bf11c58a028" title="From a chat request to a confirmed payment or claim link"><img src="https://talk.nervos.org/uploads/default/optimized/2X/9/9c252869259f56d12fd7f2f929186bf11c58a028_2_690x388.jpeg" alt="From a chat request to a confirmed payment or claim link" data-base62-sha1="mhk5VYbdsaJPuVmfxGxR3fCcN4c" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/9/9c252869259f56d12fd7f2f929186bf11c58a028_2_690x388.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/9/9c252869259f56d12fd7f2f929186bf11c58a028_2_1035x582.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/9/9c252869259f56d12fd7f2f929186bf11c58a028_2_1380x776.jpeg 2x" data-dominant-color="173C5C"></a></div><p></p>
-<h2><a name="p-28461-why-fiber-2" class="anchor" href="https://talk.nervos.org#p-28461-why-fiber-2" aria-label="Heading link"></a>Why Fiber?</h2>
-<p><a href="https://talk.nervos.org/t/dular-what-mobile-money-users-taught-us-building-on-fiber/10717">Dular’s field test</a> put numbers to a familiar frustration. Of 23 respondents, 19 said they’d use Dular again, yet <strong>reliability scored lowest at 3.39/5</strong>. The team described repeated delays when recipients were offline and users being told to keep their wallets open.</p>
-<p><strong>What if the payment could wait for Maya?</strong></p>
-<p>A direct Fiber payment needs a route to the receiver. With <strong>Fiber Hold Invoices</strong>, Swiftlet reserves the CKB between its two nodes until Maya claims it. If the link expires or I cancel it before she claims, the funds unlock.</p>
-<p>For an on-chain claim, Swiftlet’s relay waits for the CKB transaction to commit before settling the hold. That’s how Maya can receive CKB without opening a Fiber channel.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/e/e6446787ab15395cdaf842546fdc7628a4d2856f.jpeg" data-download-href="https://talk.nervos.org/uploads/default/e6446787ab15395cdaf842546fdc7628a4d2856f" title="How Swiftlet connects the AI chat, Fiber nodes and CKB Layer 1"><img src="https://talk.nervos.org/uploads/default/optimized/2X/e/e6446787ab15395cdaf842546fdc7628a4d2856f_2_690x388.jpeg" alt="How Swiftlet connects the AI chat, Fiber nodes and CKB Layer 1" data-base62-sha1="wR2nbAT1gMID3FN9QkVphD3IHRZ" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/e/e6446787ab15395cdaf842546fdc7628a4d2856f_2_690x388.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/e/e6446787ab15395cdaf842546fdc7628a4d2856f_2_1035x582.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/e/e6446787ab15395cdaf842546fdc7628a4d2856f_2_1380x776.jpeg 2x" data-dominant-color="CBDAE8"></a></div><p></p>
-<p>On <strong>Pudge testnet</strong>, a 3 CKB invoice settled over Fiber in <strong>56 ms</strong> in one run. I also tested a <a href="https://pudge.explorer.nervos.org/transaction/0xf262169e72f3583ccbe8a7ad8cc8722167b1462f8ecac1364fa6faadf7f9e8aa" rel="noopener nofollow ugc">100 CKB on-chain claim</a> and cancelled an unclaimed link with <strong>zero Fiber fees</strong>.</p>
-<p>The demo uses a shared testnet vault and a Swiftlet-operated relay. You can <a href="https://swiftlet.vercel.app/Swiftlet.zip" rel="noopener nofollow ugc">try the Chrome extension</a> or <a href="https://swiftlet.vercel.app/guide" rel="noopener nofollow ugc">follow the browser walkthrough</a> without funding a wallet.</p>
-<p><strong>If you run community bounties, what would you want to see on the review card before confirming a payout?</strong> I’d love to hear how you handle this today.</p>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/swiftlet-send-ckb-by-chat-even-when-the-recipient-is-offline/11509">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/swiftlet-send-ckb-by-chat-even-when-the-recipient-is-offline/11509</link>
-          <pubDate>Fri, 18 Dec 2026 22:19:57 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11509</guid>
-          <source url="https://talk.nervos.org/t/swiftlet-send-ckb-by-chat-even-when-the-recipient-is-offline/11509.rss">Swiftlet — Send CKB by chat, even when the recipient is offline</source>
         </item>
   </channel>
 </rss>
