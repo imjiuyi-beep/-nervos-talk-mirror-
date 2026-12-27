@@ -321,7 +321,7 @@ await sorus.give(anaSigner, made.collection, 1, joao).send()
 <li>What would you make with this?</li>
 <li>What is missing for you to make it?</li>
 </ol>
-            <p><small>2 posts - 2 participants</small></p>
+            <p><small>3 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587</link>
