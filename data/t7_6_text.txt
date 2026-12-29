@@ -1,0 +1,236 @@
+URL: https://talk.nervos.org/t/11554
+STATUS: 200
+
+Skip to last reply
+Skip to top
+Skip to main content
+Sign Up
+Log In
+​
+Topics
+More
+CATEGORIES
+Announcements & Meta
+Infrastructure
+Applications & Ecosystem
+Cryptoeconomics & Mechanism Design
+Miners Pub
+DAOs & Funding
+All categories
+TAGS
+lang-zh
+lang-en
+CKB
+dapp
+lang-es
+All tags
+​
+​
+
+The forum now supports rendering Mermaid diagrams directly in posts, and the Babel Reunited translation plugin has completed an important fix to the underlying rendering layer.
+
+This feature came from community suggestions and analysis: @ArthurZhang raised the need in Forum tooling suggestion: Mermaid diagram support for technical posts, identified the official component, and pinpointed its compatibility issue with the translation plugin; @phroi’s ongoing testing feedback helped us dig out the root cause of the rendering problem. Thanks to both of you.
+
+You can now draw diagrams like this:
+
+Just write a ```mermaid code block in your post and it will automatically render as a diagram after publishing. For example, a flowchart:
+
+​
+
+Write a mermaid block
+
+Post it
+
+Rendered as SVG
+
+Fullscreen on hover
+
+Other diagram types such as sequence diagrams are also supported:
+
+​
+Translator
+Forum
+Author
+Translator
+Forum
+Author
+Diagram source is protected
+Post with a diagram
+Translate the prose
+Translated text
+Same diagram, translated prose
+
+For syntax reference, see the Mermaid official documentation. You can see the rendered result in real time in the editor preview.
+
+A few notes:
+
+Hovering over a diagram shows a fullscreen button; syntax errors won’t break the page — they’ll just display an error message box.
+Also shipping with this release is a fix to the underlying rendering layer: post body content now goes through Discourse’s core rendering pipeline in full. Features that had stopped working in translation-enabled categories are restored — the copy/fullscreen buttons in the top-right corner of code blocks, click-to-enlarge for images, and so on — and they work in translated views as well. You can verify this by switching the language tab at the top of this post: diagrams render correctly in the translated version too.
+Text inside diagrams is intentionally left untranslated. This is a deliberate trade-off: diagram source code is structure-sensitive, and having a model translate labels can easily corrupt the diagram. Better to leave it untranslated than to translate it badly.
+
+Feel free to give it a try.
+
+Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees
+Applications & Ecosystem
+126
+views
+13
+likes
+1
+link
+read
+5 min
+Dec 23
+1 / 9
+Dec 23
+3d ago
+post by Birdmannn on Dec 23
+Birdmannn
+1
+6d
+Original · English
+简体中文
+Español
+
+Hello everyone. I’m building Pilot, a passkey wallet and signing session for CKB applications. Freight on Nervos (FON) is a substantial integration in this repository, so I would like feedback on both the user experience and the permission model.
+
+FON It is a SocialFi application built around posts called freights. A freight can be a task, gift, raffle, or ordinary post. Its on-chain flow includes publishing a freight, updating its status, buying raffle tickets, approving a campaign, depositing support, tipping a creator, claiming a gift, and distributing rewards.
+
+Without Pilot, each of these actions requires a separate wallet interaction. With Pilot, a user connects the hosted Pilot wallet, selects the actions they want to automate, reviews the spending budget, and approves one general signing account. Freight then prepares the exact transaction for each action. Pilot checks it against the selected transaction templates, adds the wallet-managed authority and account change, and has the paymaster contribute the eligible network fee.
+
+The user still controls the important boundaries:
+
+Pilot requires explicit selection of the app’s permissions.
+The approved account has a cumulative CKB spending allowance and a sequence.
+A template cannot be silently changed after approval.
+The owner can review receipts, stop the session, replace the grant, or recover the account.
+The freight contract still validates every transaction.
+
+The app uses PilotWalletProvider.connect({ accountMode: "general" }) with a policy builder. The builder receives the selected public account, verifies the owner/session relationship, resolves supported recipient scripts, and returns templates for the Freight operations. The catalog currently covers campaign publication, status changes, raffle ticket purchases, approvals, gift claims, support deposits, creator tips, reward delivery, withdrawals, and recurring-raffle actions.
+
+The integration also uses Pilot for off-chain actions. Its backend issues a purpose-specific challenge; the Pilot wallet signs the selected scope; and the backend verifies the owner, Pilot account, app origin, policy state, nonce, and expiry before atomically consuming the challenge. This is used for profile and Google-link flows as well as application messages. These proofs do not authorize CKB transactions.
+
+Freight keeps the spending identity and the profile identity separate. The Pilot account signs the CKB transaction, while the passkey owner remains the stable profile identity. When it creates a freight, the backend checks the committed transaction, confirms that the Pilot owner matches the profile, and verifies that the campaign output belongs to the Pilot account.
+
+The integration is designed around durable submission. Before asking Pilot to sign or broadcast, the app stores the prepared transaction bytes, effect hash, and request ID. If the response is lost, it retries the same bytes and request ID instead of constructing a second payment. FreightPilotSigner also reconciles Pilot’s wallet receipts before starting another automatic action.
+
+Why the paymaster?
+
+New CKB applications often need people to try them before they have an established user base. On mainnet, asking every tester to acquire CKB just to pay a small network fee adds friction to the first experience. A developer may also want to sponsor fees as a simple promotion: “try this feature, and the app covers the transaction cost”, or “for this period of promotion period, transaction fees are covered”, per app, so the developer’s funds doesn’t go into sponsoring an app’s users he or she never intended to.
+
+Pilot’s paymaster is designed for that use case. It lets an app or sponsor subsidize eligible CKB transaction fees from a controlled pool, so testers can focus on the application flow. The sponsor pays the network fee; the user still provides the app’s storage capacity, transferred assets, and any application payment. This turns a promotion budget into bounded, auditable fee assistance instead of asking the app to custody the user’s funds.
+
+Today, the paymaster can:
+
+quote a specific transaction and add one pool input/change pair;
+
+verify that the user’s original effects and witnesses are unchanged;
+
+cap the fee per transaction and enforce global and per-owner daily subsidy limits;
+
+restrict requests by configured app origins and approved code hashes;
+
+lease pool cells, co-sign only after a successful dry-run, persist exact bytes, and retry an uncertain submission;
+
+reject expired or conflicting quotes without silently charging the user.
+
+The sponsored contract variants are built, tested, and deployed on CKB public testnet. The service and demo still require operator configuration, and mainnet activation has not happened. Current sponsorship does not cover arbitrary transaction shapes, transferred assets, occupied capacity, automatic refunds, or pool management/consolidation. There is no silent user-paid fallback when the sponsor is unavailable.
+
+The next stage is app-specific sponsorship. Planned Pilot work would let a verified developer define a project and manifest, let a sponsor fund a campaign for that project, set action and fee limits, and see reserved, confirmed, and remaining subsidy. Quotes would bind the verified app, wallet/session authority, selected action, network, campaign, and exact transaction effects. Campaign funds would have to remain isolated from the shared pool, with atomic reservations, safe retries, pause/revocation, and recovery of unreserved funds. These are planned features, not current paymaster guarantees.
+
+Pilot and Freight are still testnet software. The general account lock enforces authority continuity, sequence, cumulative net CKB allowance, owner recovery, and pool-only network fees. The transaction templates are wallet-enforced; they do not make arbitrary contract methods safe, and they do not measure token or NFT value. Browser session keys are kept on the Pilot wallet origin, but this is not being presented as a production key vault.
+
+I would like feedback from CKB developers and app builders:
+
+Is a general signing account with explicit whole-transaction templates a useful integration boundary for CKB apps?
+
+What should users see when an app asks to add or replace a template after the first approval?
+
+Which recovery and sponsorship guarantees would make this practical for a real CKB application?
+
+Repository: Owl Pilot and Paymaster
+
+FreightOnNervos: FreightOnNervos Repository
+
+Hosted Pilot wallet: Pilot (Actually nothing spectacular to see here, as pilot is design to work inline with integrating apps)
+
+FreightOnNervos demo: Freight43 (FreightOnNervos Hosted Demo)
+
+The technical follow-up which would be done in the next post will describe the template matching and server-side verification in more detail.
+
+
+
+4
+1 Reply
+​
+​
+126
+views
+13
+likes
+1
+link
+read
+5 min
+post by Ayoub_Lesfer on Dec 23
+post by matt_ckb on Dec 23
+post by Birdmannn 5 days ago
+post by Birdmannn 5 days ago
+post by matt_ckb 5 days ago
+post by Birdmannn 4 days ago
+post by Ayoub_Lesfer 3 days ago
+post by Birdmannn 3 days ago
+Reply
+
+
+New & Unread Topics
+Topic list, column headers with buttons are sortable.
+Topic	Replies	Views	Activity
+
+Receive-first payments on Fiber: what I learned from exploring a Lightning-style LSP path
+Applications & Ecosystem
+Infrastructure
+fiber
+lang-en
+payments
+	0	66	Jul 24
+
+React Native hooks for Fiber Network payments (`@fiber-pay/react-native`)
+Applications & Ecosystem
+CKB
+	2	99	Nov 9
+
+ScryveHQ Tipping Roadmap Discussion: Cell‑Model vs. Fiber Micropayments
+Applications & Ecosystem
+CKB
+dapp
+lang-en
+partnership
+	1	134	Feb 27
+
+DAO V1.1 Whitelist and Beyond: Community-Led Code Review
+Applications & Ecosystem
+lang-en
+	10	571	Apr 13
+
+SkillPass: Portable Service Rights on CKB — Looking for Community Feedback
+Applications & Ecosystem
+CKB
+dapp
+fiber
+testnet
+	8	223	Sep 25
+
+Recap: BPSC Knowledge Sharing – Exploring Nervos CKB
+Applications & Ecosystem
+CKB
+CKB-VM
+Nervos-项目动态
+appchain
+fiber
+lang-en
+	0	65	Nov 9
+Want to read more? Browse other topics in 
+Applications & Ecosystem
+ or view latest topics.
+Powered by Discourse

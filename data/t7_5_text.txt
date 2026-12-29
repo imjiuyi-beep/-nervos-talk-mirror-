@@ -1,0 +1,250 @@
+URL: https://talk.nervos.org/t/11487
+STATUS: 200
+
+Skip to main content
+Sign Up
+Log In
+​
+Topics
+More
+CATEGORIES
+Announcements & Meta
+Infrastructure
+Applications & Ecosystem
+Cryptoeconomics & Mechanism Design
+Miners Pub
+DAOs & Funding
+All categories
+TAGS
+lang-zh
+lang-en
+CKB
+dapp
+lang-es
+All tags
+​
+​
+
+The forum now supports rendering Mermaid diagrams directly in posts, and the Babel Reunited translation plugin has completed an important fix to the underlying rendering layer.
+
+This feature came from community suggestions and analysis: @ArthurZhang raised the need in Forum tooling suggestion: Mermaid diagram support for technical posts, identified the official component, and pinpointed its compatibility issue with the translation plugin; @phroi’s ongoing testing feedback helped us dig out the root cause of the rendering problem. Thanks to both of you.
+
+You can now draw diagrams like this:
+
+Just write a ```mermaid code block in your post and it will automatically render as a diagram after publishing. For example, a flowchart:
+
+​
+
+Write a mermaid block
+
+Post it
+
+Rendered as SVG
+
+Fullscreen on hover
+
+Other diagram types such as sequence diagrams are also supported:
+
+​
+Translator
+Forum
+Author
+Translator
+Forum
+Author
+Diagram source is protected
+Post with a diagram
+Translate the prose
+Translated text
+Same diagram, translated prose
+
+For syntax reference, see the Mermaid official documentation. You can see the rendered result in real time in the editor preview.
+
+A few notes:
+
+Hovering over a diagram shows a fullscreen button; syntax errors won’t break the page — they’ll just display an error message box.
+Also shipping with this release is a fix to the underlying rendering layer: post body content now goes through Discourse’s core rendering pipeline in full. Features that had stopped working in translation-enabled categories are restored — the copy/fullscreen buttons in the top-right corner of code blocks, click-to-enlarge for images, and so on — and they work in translated views as well. You can verify this by switching the language tab at the top of this post: diagrams render correctly in the translated version too.
+Text inside diagrams is intentionally left untranslated. This is a deliberate trade-off: diagram source code is structure-sensitive, and having a model translate labels can easily corrupt the diagram. Better to leave it untranslated than to translate it badly.
+
+Feel free to give it a try.
+
+CKB KeyWay: email sign-in, a CKB account and a Fiber node for every user of your React app
+Infrastructure
+CKB
+Hackathon
+fiber
+payments
+user-experience
+Dec 16
+1 / 1
+Dec 16
+13d ago
+post by ChrisMG on Dec 16
+ChrisMG
+13d
+Original · English
+简体中文
+Español
+
+Hi everyone,
+
+I’m Chris, the builder of CKB KeyWay. KeyWay placed 2nd in Category 1 (Wallet & Payment UX Infrastructure) at the Gone in 60ms hackathon in July (results). I’ve been quietly building it since. This post covers the current product and where feedback would be most appreciated.
+
+What it is
+
+KeyWay is an embedded wallet for CKB and Fiber Network, shipped as a React SDK: @ckb-keyway/react.
+
+Your users sign in with a code sent to their email. There is no seed phrase, no browser extension and no wallet to install. Each user gets:
+
+A CKB account with the same address on every device, and a CCC signer for transactions and messages. Nothing is signed before the user sees it in an approval dialog.
+Their own Fiber node: channels, invoices and routed payments. KeyWay hosts the node by default, so it stays online after the tab closes. It can also run in the browser, as WebAssembly.
+
+You add one provider and a few hooks. There is no backend for you to run.
+
+KeyWay runs on CKB testnet only. It has not been audited and is not ready for funds of real value.
+
+What it looks like in code
+npm install @ckb-keyway/react
+
+import { KeyWayLoginButton, KeyWayProvider, useCkbWallet, useFiber } from "@ckb-keyway/react";
+
+export function App() {
+  return (
+    <KeyWayProvider appId="keyway_..." appName="Acme Pay">
+      <KeyWayLoginButton />
+      <Wallet invoice="fibt1..." />
+    </KeyWayProvider>
+  );
+}
+
+function Wallet({ invoice }: { invoice: string }) {
+  const account = useCkbWallet();
+  const fiber = useFiber();
+  if (!account.address) return null;
+
+  return (
+    <>
+      <p>{account.address}</p>
+      <button onClick={() => fiber.start()}>Start Fiber</button>
+      <button onClick={() => fiber.openChannel({ fundingAmount: 500n * 100_000_000n })}>Open a channel</button>
+      <button onClick={() => fiber.payInvoice(invoice)}>Pay</button>
+    </>
+  );
+}
+
+
+image
+1760×1180 138 KB
+
+The app ID comes from the developer console and is public, not a secret. The quickstart has the full setup for Next.js and Vite.
+
+What you can build with it today
+Email sign-in for a CKB app. useCkbWallet().signer is a CCC signer, so CCC code you already have works with it: sending CKB, tokens (xUDT and sUDT), Spore NFTs, Nervos DAO deposits and withdrawals, and signed messages.
+Fiber payments inside your app. Open and close channels, create invoices, estimate a route and its fee, and pay. useFiber().node exposes the user’s node with Fiber’s own method names, the same for a hosted and a browser node.
+Your own interface. Every dialog can be replaced with your own.
+Transaction limits the user controls. A daily send limit, with an emailed code required above it.
+A way to recover funds that doesn’t depend on KeyWay. A user can add an EVM wallet or a JoyID passkey as a backup. That backup can move their funds through the rescue page, even if KeyWay is unavailable.
+
+image
+1760×1180 138 KB
+
+What is proven, and what is in preview
+Area	Status
+Network	CKB testnet only
+CKB channels and payments	Run end to end on testnet, with hosted and browser nodes
+Token channels (xUDT, including RUSD)	In preview: not yet run end to end
+Mainnet	Not supported
+
+Hosted nodes are testnet infrastructure with limited capacity, so a new user can be refused one; the SDK can fall back to a browser node when that happens.
+
+Security, stated plainly
+
+KeyWay is experimental and unaudited. The main things to know before you build on it:
+
+The account key lives in Lit Protocol’s trusted hardware. KeyWay’s backend builds and checks each transaction, then asks a pinned Lit Action to sign it. KeyWay’s Lit Actions never return the key to the browser or to the backend.
+KeyWay’s backend is trusted to authorize signing with Lit. It never holds the account key. It does hold the keys of hosted Fiber nodes.
+Whoever controls a user’s email can sign in as them.
+Approval dialogs run in your app’s page, and the session token is kept in your app’s localStorage. A script-injection bug in your app can act as the user within their limits.
+Account recovery uses Omnilock and KeyWay’s own on-chain verifiers. Neither has a public audit.
+
+The full model and the current limits are in SECURITY_MODEL.md. I know a lot has to be done as far as the security model is concerned to bring this closer to production ready.
+
+Since the hackathon
+
+The hackathon version ran each user’s Fiber node in the browser. Since then KeyWay has added hosted nodes (now the default), account recovery with the rescue page, send limits, token channels in preview, and a documentation site.
+
+Try it, and tell me what breaks
+Demo wallet: Live demo · CKB KeyWay (you need testnet CKB from the faucet to open a channel)
+Docs: https://docs.ckbkeyway.dev
+Developer console: Dashboard · CKB KeyWay
+npm: https://www.npmjs.com/package/@ckb-keyway/react
+Code (MIT): GitHub - officialcmg/ckb-keyway: Email-native CKB wallet infrastructure that lets React applications onboard users and provide routed Fiber payments through one SDK. · GitHub
+Site: https://ckbkeyway.dev
+
+Three things I would most like to hear:
+
+If you try the quickstart, where did you get stuck?
+What would you build with an email-sign-in wallet and a Fiber node per user, and what is missing for it?
+Any general feedback.
+
+Bug reports are welcome in this thread or on GitHub. I will post updates here occasionally as I continue shipping.
+
+
+
+3
+​
+​
+CKB Ecosystem Biweekly Update
+57
+views
+2
+links
+Reply
+
+
+New & Unread Topics
+Topic list, column headers with buttons are sortable.
+Topic	Replies	Views	Activity
+
+[ Patent-Pending] Luxvoid-Project Monolith: Anchoring Physical Matter to Bitcoin (RGB++ & ZK-STARKs)
+Infrastructure
+CKB
+dapp
+lang-en
+testnet
+	7	292	Mar 21
+
+Fiber Website & Docs Update
+Infrastructure
+fiber
+lang-en
+	2	153	Mar 27
+
+Learn CKB in 45 Minutes — A Developer’s Fast Track Guide
+Infrastructure
+CKB
+lang-en
+	0	107	Apr 4
+
+Wraith Protocol: Stealth Address Payments on CKB
+Infrastructure
+CKB
+dapp
+lang-en
+testnet
+	0	132	Apr 18
+
+CellScript Official Site Release Notes
+Infrastructure
+CellScript
+lang-en
+	2	190	Jun 25
+
+[CN/EN] 你可听见 CCC 呼唤？：来吧，我们要建造一座塔 | Do You Hear the CCC?: Come, Let Us Build a Tower
+Infrastructure
+lang-zh
+	4	365	Jan 21
+Want to read more? Browse other topics in 
+Infrastructure
+ or view latest topics.
+Powered by Discourse

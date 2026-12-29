@@ -1,0 +1,313 @@
+URL: https://talk.nervos.org/t/11405
+STATUS: 200
+
+Skip to last reply
+Skip to top
+Skip to main content
+Sign Up
+Log In
+​
+Topics
+More
+CATEGORIES
+Announcements & Meta
+Infrastructure
+Applications & Ecosystem
+Cryptoeconomics & Mechanism Design
+Miners Pub
+DAOs & Funding
+All categories
+TAGS
+lang-zh
+lang-en
+CKB
+dapp
+lang-es
+All tags
+​
+​
+
+The forum now supports rendering Mermaid diagrams directly in posts, and the Babel Reunited translation plugin has completed an important fix to the underlying rendering layer.
+
+This feature came from community suggestions and analysis: @ArthurZhang raised the need in Forum tooling suggestion: Mermaid diagram support for technical posts, identified the official component, and pinpointed its compatibility issue with the translation plugin; @phroi’s ongoing testing feedback helped us dig out the root cause of the rendering problem. Thanks to both of you.
+
+You can now draw diagrams like this:
+
+Just write a ```mermaid code block in your post and it will automatically render as a diagram after publishing. For example, a flowchart:
+
+​
+
+Write a mermaid block
+
+Post it
+
+Rendered as SVG
+
+Fullscreen on hover
+
+Other diagram types such as sequence diagrams are also supported:
+
+​
+Translator
+Forum
+Author
+Translator
+Forum
+Author
+Diagram source is protected
+Post with a diagram
+Translate the prose
+Translated text
+Same diagram, translated prose
+
+For syntax reference, see the Mermaid official documentation. You can see the rendered result in real time in the editor preview.
+
+A few notes:
+
+Hovering over a diagram shows a fullscreen button; syntax errors won’t break the page — they’ll just display an error message box.
+Also shipping with this release is a fix to the underlying rendering layer: post body content now goes through Discourse’s core rendering pipeline in full. Features that had stopped working in translation-enabled categories are restored — the copy/fullscreen buttons in the top-right corner of code blocks, click-to-enlarge for images, and so on — and they work in translated views as well. You can verify this by switching the language tab at the top of this post: diagrams render correctly in the translated version too.
+Text inside diagrams is intentionally left untranslated. This is a deliberate trade-off: diagram source code is structure-sensitive, and having a model translate labels can easily corrupt the diagram. Better to leave it untranslated than to translate it badly.
+
+Feel free to give it a try.
+
+Omiga v2 testnet preview is live — come try it and tell us what feels off
+Applications & Ecosystem
+Nervos-项目动态
+dapp
+lang-en
+124
+views
+15
+likes
+1
+link
+read
+4 min
+Dec 1
+1 / 4
+Dec 1
+6d ago
+post by Oliver on Dec 1
+Oliver
+28d
+Original · English
+简体中文
+Español
+
+Hi everyone,
+
+The rebuilt Omiga v2 testnet preview is now live:
+
+v2-test.omiga.io
+Omiga
+
+image
+2506×1544 380 KB
+
+A quick note first: this is a testnet preview. It is meant for trying out the new interface and workflows, and for collecting feedback. All assets and transactions here are on testnet, so testnet assets have no real-world value. Feel free to click around and experiment, but please don’t treat this as the production mainnet release.
+
+This rebuild is much more than a visual refresh. We reworked the homepage, market, collection pages, token pages, DOB detail pages, portfolio, and transaction flows. The goal is simple:
+
+Make it easier to understand what you own;
+Make buying, selling, listing, delisting, and repricing smoother;
+Make the mobile experience feel designed for mobile, not just a shrunken desktop page;
+Make wallets and addresses less confusing.
+Important: assets across all CKB addresses derived from your EVM wallet can now be used
+
+One improvement we especially want to highlight.
+
+If you connect Omiga with an EVM wallet such as MetaMask, the same EVM address may correspond to multiple CKB addresses, including:
+
+The currently recommended address;
+The legacy Omnilock address;
+The PW-Lock address.
+
+image
+2084×1088 203 KB
+
+Previously, Omiga only supported the recommended address. If you connected the old version with an EVM wallet, you could not operate assets held under the legacy Omnilock or PW-Lock addresses inside the app — even though those addresses were also derived from the same EVM wallet. With no practical asset manager available for these addresses today, the community urgently needs a place where assets across all of them can be viewed and managed directly in the app.
+
+In v2, these addresses are all treated as first-class citizens:
+
+You can view assets across all your addresses together;
+You can also switch to a single address and inspect it separately;
+CKB, tokens, and DOBs in each address can be used;
+Transferring, receiving, listing, delisting, repricing, and buying now handle the address scope properly.
+
+For example, if your tokens are in the PW-Lock address, your DOBs are in the legacy Omnilock address, and your CKB is in the recommended address, you can now manage and use them within the same wallet session. You no longer need to figure out which lock your assets are under just to operate them.
+
+We would really like people to test this part, especially if you used earlier versions of Omiga and have assets spread across different addresses.
+
+What you can try now
+1. The new portfolio page
+
+The portfolio page now shows:
+
+Estimated total asset value;
+CKB and token balances;
+Collectibles grouped by collection;
+Your open listings;
+Account activity.
+
+You can also paste any CKB or Bitcoin address to view its portfolio. If it is one of your own connected addresses, asset actions are enabled. For other people’s addresses, the page works in read-only watch mode.
+
+2. CKB market transactions
+
+On testnet, you can already try:
+
+Listing, buying, delisting, and repricing DOBs;
+Listing, buying, delisting, and repricing xUDT / sUDT tokens;
+Sweeping multiple token orders by quantity;
+CKB transfers;
+Token transfers and cell merging;
+DOB transfers;
+mNFT transfers;
+Receive-address QR codes and copying;
+NervosDAO access.
+3. RGB++ market
+
+After switching to the Bitcoin / RGB++ market, you can try:
+
+Listing, buying, and delisting RGB++ DOBs;
+BTC transfers;
+RGB++ DOB transfers;
+Fee-rate presets and custom fee rates;
+BTC available balance and RGB++ occupied balance display.
+
+BTC testnet confirmation times and fee estimates can be unstable. If a transaction is slow or the fee rate looks strange, please tell us anyway — we will figure out whether it is a testnet issue or something in our own product flow.
+
+4. Market and detail pages
+
+The market, collection pages, token pages, and DOB detail pages have also been rebuilt:
+
+Browse DOBs, xUDTs, .bit accounts, mNFTs, and sUDTs;
+Sorting, filtering, and “only show what I own”;
+Floor-price and price charts;
+Token order books;
+Activity feeds;
+Holder lists;
+Collection watchlists;
+.bit expiry reminders;
+DOB traits, rarity, details, and history.
+5. Mobile experience
+
+Mobile is not just a compressed desktop layout this time. We reworked navigation, asset rows, cards, dialogs, and transaction flows for smaller screens. Please try it on your phone, especially:
+
+Whether pages overflow horizontally;
+Whether buttons are easy to tap;
+Whether long numbers become cramped or distorted;
+Whether dialogs and transaction steps feel smooth.
+What is not finished yet
+
+This is still a testnet preview, not the final production release. Some features are still missing or being polished, including:
+
+Leap;
+Some RGB++ asset operations;
+Compatibility for certain DOB rendering cases;
+Accuracy and stability of some testnet backend data and indexing.
+
+So if you see incorrect data, failed image rendering, slow transaction-state updates, or buttons that are not available yet, please let us know. The more issues we find on testnet, the more we can fix before the production release.
+
+How to give useful feedback
+
+You can reply directly in this thread. To help us reproduce problems quickly, please include:
+
+Whether you were on desktop or mobile;
+Your browser and wallet, such as MetaMask, JoyID, UniSat, OKX, etc.;
+Whether you were using the CKB market or the Bitcoin / RGB++ market;
+What you clicked, what you expected to happen, and what actually happened;
+If convenient, a screenshot, address, or transaction hash.
+
+And of course: never post your private key or seed phrase.
+
+Feedback about things that merely “feel off” is also valuable, for example:
+
+Copy that is hard to understand;
+Amounts, fees, or locked CKB not being explained clearly;
+Multi-address switching feeling unintuitive;
+Too many steps in an operation;
+Awkward mobile layouts;
+Not knowing where to look first on a market page.
+
+This kind of feedback is just as important as bug reports. Sometimes the feature technically works, but the product does not explain itself well enough — and those are exactly the things we want to keep improving.
+
+Finally
+
+With v2, we don’t want Omiga to be just a marketplace where assets can be traded. Trading matters, of course, but for many people the more basic questions are: Where are my assets? Can I understand what I own? And when I need to move or use them, can I actually do that? Today, the ecosystem still lacks a truly usable asset manager that covers both older and newer addresses. We want Omiga to fill that gap first: when there is nowhere else to manage your assets, there should at least be one place where you can open it, see clearly what you have, and use what is yours.
+
+Please click around, try things, and tell us what feels wrong:
+
+v2-test.omiga.io
+Omiga
+
+Thanks for all the support and feedback.
+
+
+
+11
+​
+​
+Omiga v1.2.0 Release: Enhanced On-Chain Asset Management and Deeper CCC Integration
+CKB Ecosystem Biweekly Update
+124
+views
+15
+likes
+1
+link
+read
+4 min
+post by lucaswhite on Dec 2
+post by Oliver on Dec 2
+21 days later
+post by matt.eth on Dec 23
+Reply
+
+
+New & Unread Topics
+Topic list, column headers with buttons are sortable.
+Topic	Replies	Views	Activity
+
+Ckb-connect-wallet-kit is on npm: compound React wallet UI for CCC, now with did:ckb
+Applications & Ecosystem
+CKB
+dapp
+lang-en
+wallet
+	0	65	Oct 19
+
+Introducing Sluice: A Liquidity Operations Workspace for CKB Fiber
+Applications & Ecosystem
+CKB
+Hackathon
+dapp
+fiber
+	2	160	Aug 13
+
+Porting Couter Strike to Fiber network
+Applications & Ecosystem
+fiber
+game
+	4	309	Aug 24
+
+AMA with Stefan, CKBA’s Content & Communications Team Lead
+Applications & Ecosystem
+AMA
+	2	137	Oct 6
+
+Product Discourse and request for feedback
+Applications & Ecosystem
+CKB
+CKB-VM
+Grant
+appchain
+dapp
+	0	94	Sep 21
+
+CKB Contract Flow: visual cell-transition explainers + on-chain tx decoder for 46 CKB contracts
+Applications & Ecosystem
+	4	163	Nov 4
+Want to read more? Browse other topics in 
+Applications & Ecosystem
+ or view latest topics.
+Powered by Discourse

@@ -1,0 +1,238 @@
+URL: https://talk.nervos.org/t/11587
+STATUS: 200
+
+Skip to last reply
+Skip to top
+Skip to main content
+Sign Up
+Log In
+​
+Topics
+More
+CATEGORIES
+Announcements & Meta
+Infrastructure
+Applications & Ecosystem
+Cryptoeconomics & Mechanism Design
+Miners Pub
+DAOs & Funding
+All categories
+TAGS
+lang-zh
+lang-en
+CKB
+dapp
+lang-es
+All tags
+​
+​
+
+The forum now supports rendering Mermaid diagrams directly in posts, and the Babel Reunited translation plugin has completed an important fix to the underlying rendering layer.
+
+This feature came from community suggestions and analysis: @ArthurZhang raised the need in Forum tooling suggestion: Mermaid diagram support for technical posts, identified the official component, and pinpointed its compatibility issue with the translation plugin; @phroi’s ongoing testing feedback helped us dig out the root cause of the rendering problem. Thanks to both of you.
+
+You can now draw diagrams like this:
+
+Just write a ```mermaid code block in your post and it will automatically render as a diagram after publishing. For example, a flowchart:
+
+​
+
+Write a mermaid block
+
+Post it
+
+Rendered as SVG
+
+Fullscreen on hover
+
+Other diagram types such as sequence diagrams are also supported:
+
+​
+Translator
+Forum
+Author
+Translator
+Forum
+Author
+Diagram source is protected
+Post with a diagram
+Translate the prose
+Translated text
+Same diagram, translated prose
+
+For syntax reference, see the Mermaid official documentation. You can see the rendered result in real time in the editor preview.
+
+A few notes:
+
+Hovering over a diagram shows a fullscreen button; syntax errors won’t break the page — they’ll just display an error message box.
+Also shipping with this release is a fix to the underlying rendering layer: post body content now goes through Discourse’s core rendering pipeline in full. Features that had stopped working in translation-enabled categories are restored — the copy/fullscreen buttons in the top-right corner of code blocks, click-to-enlarge for images, and so on — and they work in translated views as well. You can verify this by switching the language tab at the top of this post: diagrams render correctly in the translated version too.
+Text inside diagrams is intentionally left untranslated. This is a deliberate trade-off: diagram source code is structure-sensitive, and having a model translate labels can easily corrupt the diagram. Better to leave it untranslated than to translate it badly.
+
+Feel free to give it a try.
+
+Sorus: an open protocol for badges and tickets on CKB, with no CKB locked to hold them
+Infrastructure
+dapp
+126
+views
+21
+likes
+3
+links
+read
+5 min
+Dec 24
+1 / 6
+Dec 25
+2h ago
+post by LusoCryptoLabs 4 days ago
+LusoCryptoLabs
+4d
+Original · English
+简体中文
+Español
+
+Eight badges, each with its owner, joined in a tree to one shared cell
+1600×900 176 KB
+
+Give a badge to a thousand people on CKB, and nobody has to lock any CKB to hold it. Each person really owns theirs: they can keep it, give it away, sell it, swap it or burn it. That is Sorus, an open protocol. It works on testnet today, and from today the code is open, under the MIT licence.
+
+Try it: https://sorus.lusocryptolabs.com
+Code: GitHub - LusoCryptoLabs/sorus: Badges, tickets and collectibles on Nervos CKB that nobody locks CKB to hold · GitHub
+Guide: sorus/docs/GUIDE.md at main · LusoCryptoLabs/sorus · GitHub
+Specification: sorus/SPEC.md at main · LusoCryptoLabs/sorus · GitHub
+Try it in a few minutes
+
+You need a phone or a computer and a CKB wallet. It is all testnet, so nothing costs real money.
+
+Open Mine · Sorus and connect your wallet.
+Press “Ask for a sticker”. It is free, and you need no CKB to receive it.
+Sell it at your price, take it off sale, give it to another address or to our bot, or burn it. Our demo bot buys up to 100 CKB, so you can see a sale from start to end. If your wallet asks for a network fee, the faucet gives test CKB.
+Touch the sticker to open its proof. Your browser does the sums itself and compares the result with the chain.
+
+And one challenge: try to move a sticker that is not yours. If you find a way, please send this account a private message first.
+
+How it works
+
+An object on CKB usually lives in its own cell, and each cell locks CKB. In Sorus, all the objects share one cell, which stores the root of a tree. Each one still has its own owner and its own rules. To change a badge, a transaction shows what it was, what it becomes, and a proof that joins both to the root. Two separate scripts check every rule, and both must accept.
+
+This is how a badge goes from one person to another, when a passkey or a key owns it:
+
+Five steps: you own the badge, you sign a short text, anyone takes it to the chain, two scripts check it, Ana owns the badge
+1200×1480 119 KB
+
+You can see it on testnet: a gift signed with a passkey on a phone, whose owner put in no CKB, and a sale, where the seller is paid in the same transaction.
+
+Make your own collection
+
+Anyone can, without asking us:
+
+npm install ckb-sorus @ckb-ccc/core
+
+import { Sorus } from 'ckb-sorus'
+
+const sorus = Sorus.testnet()
+const made = await sorus.create(signer, { name: 'My meetup', max: 40, issue: [ana, joao] }).send()
+
+await sorus.badgesOf(ana)
+await sorus.give(anaSigner, made.collection, 1, joao).send()
+
+
+signer is any CCC signer. The guide goes on from here: a picture on chain, a sale with a royalty, an owner with only a passkey, and a proof for somebody who does not trust you. A collection can also have badges that cannot be given away, or an organizer who can revoke, recover or update them. Those powers are written in every badge, so anyone can read them before accepting one.
+
+It fits what is made in large numbers: a badge for everyone who came to an event, a ticket with a cap and resale, the achievements of a game.
+
+For an event, the repository has a small server ready to use: people open a QR code, touch the fingerprint reader of their phone, and the badge is theirs. They need no wallet and no CKB.
+
+For a crowd, the package has a gatherer: your server hands it who gets a badge, or what people signed, and it sends all of it in as few transactions as it can. On a local node, a thousand badges went out in 32 transactions. A collection that needs more room can be spread over several shared cells and still be one collection.
+
+The first game to use it is ours: Cais 7 has three collections on testnet, for who played in the open beta, for the weekly top 10, and for eight kills in one life. Those badges stay with the player who earned them.
+
+The numbers
+	One cell each, as a Spore	Sorus
+CKB locked for 1,000 badges	about 232,000 (232 for each, the smallest in our tests)	172, once, for the shared cell
+CKB the owner must have to receive one	none, if somebody else locks it for them	none
+Fee of a transaction	small	small; ours on testnet were all below 0.006 CKB
+
+The CKB in a Spore comes back when it is melted, and the 172 of a shared cell stay there. The two go well together: a Spore stands in its owner’s own cell and works with other scripts, which is right for one valuable piece.
+
+Good to know
+This is testnet. We can still update the scripts here, and we will use what you tell us. In the final form nobody can change them, us included.
+People share a cell, so they take turns. Up to 32 actions go in one transaction, and there can be several shared cells. A toll grows when a cell is very busy, which makes crowding the others out slower and dearer, but not impossible.
+A payment in CKB is at least about 61 CKB, for the seller and for a royalty, because each one is a cell. The buyer pays the difference.
+A royalty is paid on sales made through Sorus. Gifts and swaps owe none, and it cannot reach a deal made outside.
+Badges are found with a reader that follows the chain and answers with a proof. Anyone can run one. It cannot invent a badge, but it can leave one out, so an app can ask more than one.
+Wallets do not show them yet, except the Cellula Wallet on testnet.
+
+A sorus is the small cluster under a fern leaf where many spores grow together. Keeping many objects in one tree has good company: CoTA did it on CKB, and compressed NFTs do it on Solana.
+
+Tell us
+How was it, and with which wallet?
+What would you make with this?
+What is missing for you to make it?
+
+
+8
+​
+​
+Cais 7: a browser shooter built on CKB, in open beta until December 31
+Vowd: refundable RSVP holds for free events, live on Fiber testnet and mainnet
+Introducing Reune: Community-First Event Ticketing Powered by CKB and Fiber Network
+126
+views
+21
+likes
+3
+links
+read
+5 min
+post by apltang.bit 4 days ago
+post by ArthurZhang 2 days ago
+post by LusoCryptoLabs 2 days ago
+post by ArthurZhang 10 hours ago
+post by LusoCryptoLabs 2 hours ago
+Reply
+
+
+New & Unread Topics
+Topic list, column headers with buttons are sortable.
+Topic	Replies	Views	Activity
+
+Optimized SP1 Verifier for ckb-vm
+Infrastructure
+CKB
+CKB-VM
+lang-en
+	3	227	Apr 9
+
+Optimize a lattice-based signature algorithm: ml-dsa
+Infrastructure
+lang-en
+	0	108	Apr 16
+
+为 AI 时代的开发者重建文档：CCC 文档站的建设实录(1)
+Infrastructure
+lang-zh
+	0	133	Jun 11
+
+Deep Dive into CKB-VM Snapshot V1: Architecture and Design Principles
+Infrastructure
+CKB-VM
+lang-en
+	1	142	Jun 11
+
+Deep Dive into CKB-VM Memory Model: Design of W^X
+Infrastructure
+CKB-VM
+lang-en
+	0	91	Jun 17
+
+L2 privacy decentralized order book based on CKB L1
+Infrastructure
+appchain
+lang-en
+	0	117	Feb 25
+Want to read more? Browse other topics in 
+Infrastructure
+ or view latest topics.
+Powered by Discourse

@@ -1,0 +1,243 @@
+URL: https://talk.nervos.org/t/11425
+STATUS: 200
+
+Skip to last reply
+Skip to top
+Skip to main content
+Sign Up
+Log In
+​
+Topics
+More
+CATEGORIES
+Announcements & Meta
+Infrastructure
+Applications & Ecosystem
+Cryptoeconomics & Mechanism Design
+Miners Pub
+DAOs & Funding
+All categories
+TAGS
+lang-zh
+lang-en
+CKB
+dapp
+lang-es
+All tags
+​
+​
+
+The forum now supports rendering Mermaid diagrams directly in posts, and the Babel Reunited translation plugin has completed an important fix to the underlying rendering layer.
+
+This feature came from community suggestions and analysis: @ArthurZhang raised the need in Forum tooling suggestion: Mermaid diagram support for technical posts, identified the official component, and pinpointed its compatibility issue with the translation plugin; @phroi’s ongoing testing feedback helped us dig out the root cause of the rendering problem. Thanks to both of you.
+
+You can now draw diagrams like this:
+
+Just write a ```mermaid code block in your post and it will automatically render as a diagram after publishing. For example, a flowchart:
+
+​
+
+Write a mermaid block
+
+Post it
+
+Rendered as SVG
+
+Fullscreen on hover
+
+Other diagram types such as sequence diagrams are also supported:
+
+​
+Translator
+Forum
+Author
+Translator
+Forum
+Author
+Diagram source is protected
+Post with a diagram
+Translate the prose
+Translated text
+Same diagram, translated prose
+
+For syntax reference, see the Mermaid official documentation. You can see the rendered result in real time in the editor preview.
+
+A few notes:
+
+Hovering over a diagram shows a fullscreen button; syntax errors won’t break the page — they’ll just display an error message box.
+Also shipping with this release is a fix to the underlying rendering layer: post body content now goes through Discourse’s core rendering pipeline in full. Features that had stopped working in translation-enabled categories are restored — the copy/fullscreen buttons in the top-right corner of code blocks, click-to-enlarge for images, and so on — and they work in translated views as well. You can verify this by switching the language tab at the top of this post: diagrams render correctly in the translated version too.
+Text inside diagrams is intentionally left untranslated. This is a deliberate trade-off: diagram source code is structure-sensitive, and having a model translate labels can easily corrupt the diagram. Better to leave it untranslated than to translate it badly.
+
+Feel free to give it a try.
+
+Introducing Trycove: What happens after a CKB project ships?
+Applications & Ecosystem
+CKB
+QA
+dapp
+lang-en
+112
+views
+14
+likes
+2
+links
+Dec 4
+1 / 7
+Dec 4
+22m ago
+post by Ticoworld on Dec 4
+Ticoworld
+1
+25d
+Original · English
+简体中文
+Español
+
+While building QuotaCell and other projects on CKB, I’ve experienced how difficult it can be to get people to try an application and provide useful feedback.
+
+A recent conversation about DevRel and collaboration within the CKB ecosystem also got me thinking about how products could discover and complement each other.
+
+That’s what led me to build Trycove.
+
+Trycove
+Discover, connect and test CKB projects
+
+Find useful apps, explore collaborations and try guided application tests across CKB.
+
+Trycove focuses on two things.
+
+1. Product to Product
+
+The Problem Map groups CKB projects by what they help users and developers accomplish, making it easier to discover relevant applications and tools.
+
+01-trycove-problem-map
+1920×1460 293 KB
+
+The Connections section goes a little further by documenting product needs, existing relationships and potential collaborations.
+
+Some examples already on Trycove:
+
+Crowns’ existing use of ckb-cycle-tools to profile its game scripts.
+
+Sigsheet’s request for feedback on its multisig specification.
+
+ShareCut identifying FiberFlow, built by Ebube, as a possible option for checkout invoices and payment events. I previously tested a FiberLatch integration with FiberFlow.
+
+02-trycove-connections
+1864×1420 230 KB
+
+These are documented opportunities and relationships, not necessarily collaborations facilitated by Trycove.
+
+2. Product to People
+
+Instead of simply sharing an application link and hoping someone figures out what to test, builders can create guided trials through Trycove.
+
+Testers follow defined steps, record what works or where they get stuck, and choose which feedback to share with the builder.
+
+Trying it with QuotaCell
+
+I’ve set up a trial for QuotaCell, where anyone can explore a live Pudge testnet Pocket without installing a wallet or obtaining testnet CKB.
+
+Try it here:
+
+Trycove
+Try QuotaCell
+
+Explore a live QuotaCell Pocket, inspect its shared spending budget, delegate limits and payment history without connecting a wallet.
+
+The trial covers the shared budget, delegate permissions and payment history. On supported desktop browsers, you can open a floating testing guide alongside the application.
+
+03-trycove-guided-testing
+1905×911 160 KB
+
+This is a read-only trial using the existing QuotaCell application. No changes to QuotaCell were required to set it up.
+
+Builders can receive shared feedback, respond and manage their trials from their workspace.
+
+04-trycove-builder-workspace
+1348×1185 155 KB
+
+Here’s an example report from my own walkthrough:
+
+Trycove
+Trycove — CKB products, connections and guided trials
+
+Explore CKB products, discover possible collaborators, and take part in guided application tests.
+
+What’s next?
+
+Trycove is an early public beta. Prepared testnet access for applications requiring wallet signing and transactions is still being worked on.
+
+Rather than continue building in isolation, I’d like to get it into the hands of other CKB builders and see where it can genuinely help.
+
+If you’re building on CKB and would like people to try your application, drop your app link below. I’d be happy to help set up a trial.
+
+You can also try the QuotaCell walkthrough and let me know what feels unclear or cumbersome.
+
+Trycove
+Discover, connect and test CKB projects
+
+Find useful apps, explore collaborations and try guided application tests across CKB.
+
+
+
+3
+​
+​
+CKB Ecosystem Biweekly Update
+112
+views
+14
+likes
+2
+links
+post by sarahdavis on Dec 4
+post by ArthurZhang on Dec 5
+post by Ticoworld on Dec 5
+post by Ticoworld on Dec 5
+11 days later
+post by Ticoworld on Dec 16
+12 days later
+post by Ticoworld 22 mins ago
+Reply
+
+
+New & Unread Topics
+Topic list, column headers with buttons are sortable.
+Topic	Replies	Views	Activity
+
+Btc的借贷协议
+Applications & Ecosystem
+	1	104	Aug 22
+
+Introducing Streak: your matchday predictions, settled on CKB
+Applications & Ecosystem
+dapp
+testnet
+	2	105	Nov 1
+
+Ohrex Protocol: Decentralized Token Launchpad with Auto-DEX Deployment on CKB
+Applications & Ecosystem
+dapp
+lang-en
+testnet
+	2	152	Apr 8
+
+Trying on-chain games on CKB
+Applications & Ecosystem
+lang-en
+	2	156	Jun 16
+
+Cknerv: A Local-first Visualization of CKB
+Applications & Ecosystem
+visualization
+	1	182	Sep 20
+
+Dao提案和spark项目
+Applications & Ecosystem
+	0	51	Nov 17
+Want to read more? Browse other topics in 
+Applications & Ecosystem
+ or view latest topics.
+Powered by Discourse

@@ -1,0 +1,210 @@
+URL: https://talk.nervos.org/t/11595
+STATUS: 200
+
+Skip to main content
+Sign Up
+Log In
+​
+Topics
+More
+CATEGORIES
+Announcements & Meta
+Infrastructure
+Applications & Ecosystem
+Cryptoeconomics & Mechanism Design
+Miners Pub
+DAOs & Funding
+All categories
+TAGS
+lang-zh
+lang-en
+CKB
+dapp
+lang-es
+All tags
+​
+​
+
+The forum now supports rendering Mermaid diagrams directly in posts, and the Babel Reunited translation plugin has completed an important fix to the underlying rendering layer.
+
+This feature came from community suggestions and analysis: @ArthurZhang raised the need in Forum tooling suggestion: Mermaid diagram support for technical posts, identified the official component, and pinpointed its compatibility issue with the translation plugin; @phroi’s ongoing testing feedback helped us dig out the root cause of the rendering problem. Thanks to both of you.
+
+You can now draw diagrams like this:
+
+Just write a ```mermaid code block in your post and it will automatically render as a diagram after publishing. For example, a flowchart:
+
+​
+
+Write a mermaid block
+
+Post it
+
+Rendered as SVG
+
+Fullscreen on hover
+
+Other diagram types such as sequence diagrams are also supported:
+
+​
+Translator
+Forum
+Author
+Translator
+Forum
+Author
+Diagram source is protected
+Post with a diagram
+Translate the prose
+Translated text
+Same diagram, translated prose
+
+For syntax reference, see the Mermaid official documentation. You can see the rendered result in real time in the editor preview.
+
+A few notes:
+
+Hovering over a diagram shows a fullscreen button; syntax errors won’t break the page — they’ll just display an error message box.
+Also shipping with this release is a fix to the underlying rendering layer: post body content now goes through Discourse’s core rendering pipeline in full. Features that had stopped working in translation-enabled categories are restored — the copy/fullscreen buttons in the top-right corner of code blocks, click-to-enlarge for images, and so on — and they work in translated views as well. You can verify this by switching the language tab at the top of this post: diagrams render correctly in the translated version too.
+Text inside diagrams is intentionally left untranslated. This is a deliberate trade-off: diagram source code is structure-sensitive, and having a model translate labels can easily corrupt the diagram. Better to leave it untranslated than to translate it badly.
+
+Feel free to give it a try.
+
+Cais 7: a browser shooter built on CKB, in open beta until December 31
+Applications & Ecosystem
+dapp
+Dec 27
+1 / 1
+Dec 27
+2d ago
+post by LusoCryptoLabs 2 days ago
+LusoCryptoLabs
+2d
+Original · English
+简体中文
+Español
+
+Cais 7 is a first-person shooter that runs in the browser, on a computer or a phone. There is nothing to install. The open beta is on now, on CKB testnet, and ends on Thursday 31 December at 23:59 UTC.
+
+Play: https://cais7.com
+
+Every week, the best player's name is painted on a container
+1280×536 88.2 KB
+
+From our trailer, not gameplay. The rest of the pictures are the game.
+
+The game
+
+It is a small container yard with rooms of up to eight people. Online there are no bots, so it needs players. There is also a free mode against bots, to learn the controls or to play while you wait.
+
+Every week, Monday to Sunday UTC, the player with the most points gets their name painted on a container in the yard, where everyone sees it until the next week ends. Weeks close every Sunday at 23:59 UTC.
+
+The free mode, against bots
+1280×720 213 KB
+
+Two ways in
+Email: a six-digit code and a player name. There is a daily limit of email sign-ins. When it runs out, you can still enter with a wallet.
+CKB wallet, on testnet: you sign a short text and pick a player name. There is no transaction and nothing to pay.
+
+Both ways you can play everything, and your points count in the beta. To turn points into CAIS you need a wallet with a .cell name, which you register with test CKB on testnet.cellula.id. The other players then see that name.
+
+If you start with email, you can connect a wallet later and keep your points.
+
+The entry page
+1262×504 107 KB
+
+What it is built with
+
+On CKB
+
+Wallets: they connect through CCC. Cellula Wallet comes first in the list, and it opens with a passkey. Its lock contracts are public.
+Login: Ward (npm, code). Our server runs your wallet’s own lock script on CKB-VM to check the signature, through ckb-vm-js (npm, code), so it does not need special code for each kind of wallet.
+Player name: if your wallet has a .cell name from Cellula (contracts), the game reads it from the chain with cellula-sdk (npm) and checks it again when you reconnect.
+CAIS: the game’s token, an xUDT. Ten points give one CAIS, up to 1,000 a day. You claim it yourself, in a transaction that you and the game both sign.
+Badges: three collections on Sorus (topic, code): Founder, for playing online in the beta; the weekly top 10; and eight kills in one life. They belong to your wallet, cannot be transferred, and lock none of your CKB.
+Crates: these come from CKB mainnet. About one block in six drops a crate in the yard, with a radar, stronger bullets, a mortar or a drone. The first player to reach it gets it.
+
+The block hash alone decides the crate, so nobody can choose it, and neither can we. You can check it yourself. Take the last three bytes of the hash as numbers. If the first divides by 6, there is a crate. The remainder of the second by 13 is the place, and the remainder of the third by 8 is what is inside.
+
+The crate from CKB mainnet block 21,353,611
+1280×720 190 KB
+
+Block 21,353,611 ends in 8a662e, which is 138, 102 and 46. 138 divides by 6, so there is a crate, and 46 leaves 6, which is the mortar.
+
+Off chain
+
+The 3D runs in the browser with three.js. The soldiers move with motion-captured animations.
+A Node.js server runs the rooms over WebSocket. It counts the points and refuses shots, speed and damage that were not possible.
+Matches, scores and the leaderboard are on our server, not on chain. Login codes go out through Resend.
+The game is in English, Chinese and Portuguese.
+The game’s own code is not public.
+
+The three badges: Founder, weekly top 10, eight kills in one life
+1200×420 60.9 KB
+
+What comes on mainnet
+
+There is no date yet. This is the plan:
+
+CAIS: it is already issued on mainnet, 100 million, and no more can be made. This page shows which one is the official token. The game does not pay it yet; in the beta you earn the testnet one.
+A vault with a daily limit: a contract, written in Rust with ckb-std, that will hold the game’s CAIS and release only so much each day, even to us. It works on testnet. It needs an outside review before we use it.
+Your Founder badge: it stays on your account. We plan to issue it again to your mainnet wallet, once Sorus is on mainnet. You will connect that wallet while signed in with your beta account.
+Points go back to zero on 4 January, after the last weekly top 10. You can claim your CAIS until 3 January, 23:59 UTC: points you have not claimed by then will not count later.
+Other outfits: you can see them in the game, but they are locked and nothing is for sale now. They will be paid, and open on mainnet.
+Good to know
+To claim CAIS for the first time you need about 240 test CKB, from the faucet. About 143 stay in your own cell.
+The yard has signs for CKB projects, Fiber among them. They are signs: the game does not use Fiber.
+We tested on computers and on phone screens. If your phone struggles, that is what we want to hear.
+Tell us
+Which device and browser did you use, and did it run well?
+If you used a wallet, which one, and where did you get stuck?
+What would make you come back for a second match?
+
+
+4
+​
+​
+43
+views
+2
+links
+Reply
+
+
+New & Unread Topics
+Topic list, column headers with buttons are sortable.
+Topic	Replies	Views	Activity
+
+Nexus Platform
+Applications & Ecosystem
+lang-en
+	2	148	Mar 10
+
+SupeRISE-for-agent:Power to the user — Redefining Agent Use Cases
+Applications & Ecosystem
+CKB
+Nervos-项目动态
+lang-en
+	2	110	Mar 18
+
+[Idea Hunt] Help AI Agent find cool CKB + Fiber + Web5 use cases! / [集思广益] 帮 AI Agent 寻找有趣的应用场景！
+Applications & Ecosystem
+AI-agent
+lang-en
+	92	3.1k	Mar 27
+
+基于CKB L1 的 L2去中心化隐私订单薄
+Applications & Ecosystem
+lang-zh
+	0	111	Feb 24
+
+我在做以及打算做的两个生态产品，征求意见
+Applications & Ecosystem
+lang-zh
+	28	1.1k	Mar 9
+
+Polycrpt
+Applications & Ecosystem
+	2	114	Aug 26
+Want to read more? Browse other topics in 
+Applications & Ecosystem
+ or view latest topics.
+Powered by Discourse

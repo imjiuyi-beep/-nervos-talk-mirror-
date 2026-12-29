@@ -1,0 +1,228 @@
+URL: https://talk.nervos.org/t/11527
+STATUS: 200
+
+Skip to last reply
+Skip to top
+Skip to main content
+Sign Up
+Log In
+​
+Topics
+More
+CATEGORIES
+Announcements & Meta
+Infrastructure
+Applications & Ecosystem
+Cryptoeconomics & Mechanism Design
+Miners Pub
+DAOs & Funding
+All categories
+TAGS
+lang-zh
+lang-en
+CKB
+dapp
+lang-es
+All tags
+​
+​
+
+The forum now supports rendering Mermaid diagrams directly in posts, and the Babel Reunited translation plugin has completed an important fix to the underlying rendering layer.
+
+This feature came from community suggestions and analysis: @ArthurZhang raised the need in Forum tooling suggestion: Mermaid diagram support for technical posts, identified the official component, and pinpointed its compatibility issue with the translation plugin; @phroi’s ongoing testing feedback helped us dig out the root cause of the rendering problem. Thanks to both of you.
+
+You can now draw diagrams like this:
+
+Just write a ```mermaid code block in your post and it will automatically render as a diagram after publishing. For example, a flowchart:
+
+​
+
+Write a mermaid block
+
+Post it
+
+Rendered as SVG
+
+Fullscreen on hover
+
+Other diagram types such as sequence diagrams are also supported:
+
+​
+Translator
+Forum
+Author
+Translator
+Forum
+Author
+Diagram source is protected
+Post with a diagram
+Translate the prose
+Translated text
+Same diagram, translated prose
+
+For syntax reference, see the Mermaid official documentation. You can see the rendered result in real time in the editor preview.
+
+A few notes:
+
+Hovering over a diagram shows a fullscreen button; syntax errors won’t break the page — they’ll just display an error message box.
+Also shipping with this release is a fix to the underlying rendering layer: post body content now goes through Discourse’s core rendering pipeline in full. Features that had stopped working in translation-enabled categories are restored — the copy/fullscreen buttons in the top-right corner of code blocks, click-to-enlarge for images, and so on — and they work in translated views as well. You can verify this by switching the language tab at the top of this post: diagrams render correctly in the translated version too.
+Text inside diagrams is intentionally left untranslated. This is a deliberate trade-off: diagram source code is structure-sensitive, and having a model translate labels can easily corrupt the diagram. Better to leave it untranslated than to translate it badly.
+
+Feel free to give it a try.
+
+One-off quantum-resistant wallet：做了个 CKB 抗量子一次性钱包 WOOV，聊聊原理、体验与防多开思考
+Applications & Ecosystem
+Dec 21
+1 / 3
+Dec 21
+12h ago
+post by RetricSu on Dec 21
+RetricSu
+2
+8d
+Original · 简体中文
+English
+Español
+
+最近折腾了一个 CKB 抗量子实验项目 WOOV（WOTS One-Off Vault），用 Rust 实现了基于 WOTS+ / WOTS+C 的 CKB Lock Script，并配套做了一个跑在 Testnet 上的桌面端金库 App。
+
+开源仓库：GitHub - RetricSu/ckb-wots-lock · GitHub
+桌面端下载（macOS Apple Silicon / Linux x86_64，当前 v0.2.2）：Release v0.2.2 · RetricSu/ckb-wots-lock · GitHub
+
+分享一下基本原理、现在用起来的真实体验，以及做这类“一次性抗量子钱包”时绕不开的备份与多开问题，欢迎大家一起讨论。
+
+一、WOTS 是什么？
+
+大家可能知道 CKB 生态里已经有主网上线的 SPHINCS+ 和 Testnet 上的 SHRINCS，它们底层最核心的抗量子基石都是 WOTS（Winternitz 一次性签名）。
+
+WOTS 完全不依赖椭圆曲线，只靠最普通的 SHA-256 哈希函数，所以天然抗量子。肯定有人想问，为什么有了 SHRINCS 这些方案，还要去用它底下更基础的 WOTS？原因是 WOTS 更简单，尽管适用范围也更窄，但简单有简单的价值和好处。XMSS/SHRINCS 这些有更强的功能但也有更大的复杂度在，简单、但用途单一的方案，不见得就是更差的，也是值得探索的路径。而且，通过去做配套的产品，我发现围绕这种更简单的一次性钱包去做设计，其实有很多不一样的权衡，也是某种不错的实践。
+
+WOTS 有多简单呢？原理用下面一小段就能讲清楚，可以想象成 16 条长度 256 步的单向哈希链：
+
+生成密钥：随机生成 16 个起点作为私钥；把每个起点连续做 255 次 SHA-256 走到终点，再把 16 个终点压缩成一个哈希，就是你的公钥（CKB 地址里的 lock_args）。
+签名：把交易摘要切成 16 个数字 𝑑0
+ - 𝑑15
+ （范围 0~255）。每条链从私钥起点往前哈希走 𝑑𝑖
+ 步，这 16 个 𝑑𝑖
+ 组合成的就是需要签名的交易信息，用户需要在 CKB 交易 witness 里提交的证据（签名），则是每条哈希链在 𝑑𝑖
+ 步所对应的那个哈希值。
+链上验签（CKB-VM）：合约拿到这 16 个 𝑑𝑖
+ 步数，接着帮你走完剩下的 255 −𝑑𝑖
+ 步，看最终算出来的终点能不能对上你的公钥。
+
+因为哈希是单向的，永远无法从一个哈希值往前推到上一步的哈希值，所以保证了签名的安全性。
+
+为什么叫“一次性（One-Off）”？
+
+因为哈希只能往前推，不能往回算。只签一次，别人只能从你暴露的中间节点往后走，算不出更早的节点；但如果对两笔不同交易签了两次，攻击者把两份签名里较早的节点拼起来，就能伪造第三笔任意交易盗币。
+
+而在 CKB 上，Cell 模型天生就是消费一次即销毁，跟 WOTS 简直是绝配。我们在仓库里做了两个版本的合约：
+
+v1（标准 RFC 8391 WOTS+）：教学基线，签名 2,144 B，约 15M~18M cycles。
+v2（One-Off WOTS+C，当前 Testnet 主力）：借鉴 shrincs-lock 的思路做了区块链剪枝（Grinding 常量和去掉 Checksum 链 + Simple Tweakable Hash），签名压缩到只有 292 B，合约体积 47.37 KiB，Testnet 实测单笔仅 ~9.8M cycles。
+二、WOOV 桌面钱包用起来是什么体验？
+
+image
+1024×640 40.7 KB
+
+做这个桌面端（Tauri v2 + Rust + CCC）不是为了做 Demo，而是想看看“一个严格一次性的抗量子金库”做成真能用的产品长什么样：
+
+一库一密钥 + 真·物理擦除
+首次打开设置本地密码，所有私钥都在 Rust 后端独立随机生成（OsRng），用 Argon2id + AES-256-GCM 加密存在 ~/.woov/keystore.enc（前端 WebView 永远拿不到私钥）。每个保险库走严格的 未使用 → 已注资 → 全额转出（Sweep）→ 永久归档 生命周期——签发那一刻，Rust 后端会直接把该私钥从内存和磁盘密文里彻底擦除（Key Erased），想手滑签第二次也签不了。
+支持免重签提费（Lock 级 Partial Sighash RBF）
+WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock Script 的灵活性（无需改 L1），我们实现了两种模式：
+保险库自付（All 0x00，默认）：开箱即用，直接从当前保险库扣手续费扫空；
+外部代付（Partial 0x01）：WOTS 只锁死输入和收款目标，放开外部手续费 Cell。哪怕交易卡在 Mempool，钱包里点一下 Speed Up（加速），直接复用第一次冻结的 292 B 签名替换手续费重发，全程不触碰 WOTS 私钥。
+内置“哈希链原理透视器”
+每一笔签发前后，都可以直接在 App 里点开三层可视化，看清 16 条哈希链各自走了多少步、CKB-VM 补跑了多少步，也可以直接同屏对比 v1（67 链 2,144 B）和 v2（16 链 292 B）。
+开箱支持：默认英文 / 一键切中文、深浅色切换、Testnet / 本地 offckb Devnet 切换。
+适用场景
+适合：一次性抗量子冷储蓄、大额“定期存单”（存一笔长期不动的 CKB，未来整笔扫空销毁，不找零、不复用）；以及作为理解 CKB 上 SPHINCS+ / SHRINCS 的直观交互工具。
+不适合：每天高频转账、反复收款的日常热钱包场景。
+三、延伸踩坑：备份、换设备、防多开怎么解？
+
+做到 v0.2.2 之后，我们发现一个比写密码学合约更现实的产品难题：
+
+因为 WOOV 为了支持单库真·物理擦除，没有采用传统 HD 钱包的“静态助记词推导一切”，而是每新建一个保险库就独立摇一把新私钥。这立刻引出两个痛点：
+
+备份痛点：旧备份里没有之后新建的保险库。如果新建地址打了钱却忘了重新备份，电脑一坏钱就没了。
+多开双签痛点：如果把同一份 .woov 备份同时导入两台电脑一起用，一旦出现断网或交易尚未确认的窗口期，两台电脑各自对同一保险库签名，就会直接触发致命的 WOTS 双签风险（且两边分别新建地址还会导致备份互相覆盖）。
+
+为了解决这些问题，一个自然的想法是通过某个中心化的服务器去做协调，记录当前活跃的设备，防止多开，同时上传实时备份。但这样又引入了中心化的服务器。我这里想聊的是，产品侧也许有一些可以尝试的解法：核心是通过手机去做单活裁判 + 加密影子备份。
+
+下一步演进方向：WOOV Mobile Guard（手机单活裁判 + 加密影子备份）
+
+为了解决备份和多开这两个问题，靠用户保持自觉、保持警惕是不现实的。我们可以有一套零服务器的协同方案，核心思路是借助人人都有的手机做 「双端加密互备，单端授权签名」：
+
+分工：电脑继续保存主密文并签名；人人随身带的手机不碰密码、不解密私钥，只存两样东西：一份实时同步的加密影子备份（.woov 密文） + 全局唯一活跃设备 ID 与已批准地址清单。
+通过单向静态 QR + 6 位确认码去做手机和电脑的通信：彻底放弃容易被 VPN / 公司 Wi-Fi 隔离搞挂的局域网通道，也绝不让电脑摄像头去扫手机——
+电脑 → 手机：电脑向手机展示单张低密度静态二维码（单个新 Vault 增量仅 ~180 B，0.2 秒扫完）；
+手机 → 电脑：手机扫码完后，显示 6 位 HMAC 确认码，电脑键盘敲 6 个数字即可。
+体验闭环：
+新建保险库：手机扫一次落盘备份、电脑敲 6 位确认码后，才解锁展示收款地址（彻底杜绝“打钱忘备份”）；
+签发销毁：签发前过手机确认唯一活跃设备 + 防双签，电脑严格按「签名 → 已签交易落盘 → 擦除私钥 → 广播」顺序执行，防止中途断网死锁；
+电脑坏了：手机把最新加密 .woov 传给新电脑，输密码秒恢复；
+手机坏了：私钥一直在电脑主库，完全不丢钱，核对完链上状态重绑新手机即可。
+
+完整的设计细节和边缘场景处理已经写进了仓库的 docs/mobile-guard.md。
+
+我觉得这个产品方案挺有意思的，用起来的体验大概会是，每次你要做点什么（充值/转出），都需要通过绑定的手机设备去扫码“授权”一下电脑，比一般的钱包麻烦，但是也可以接受？欢迎社区里的朋友下载体验（macOS 首次打开因无付费签名需执行一次 xattr -cr "/Applications/WOOV.app"），有任何关于 WOTS+C / Partial Sighash / 防多开与备份 UX 的想法，欢迎在评论区交流。如果对这种产品感兴趣，下一步我们可以做的是，收集使用这个产品的反馈，收集大家手上的 AI 对这个产品做的安全性测试的反馈，然后再一起建设它。
+
+
+
+10
+​
+​
+CKB Ecosystem Biweekly Update
+98
+views
+2
+links
+post by RetricSu on Dec 21
+post by RetricSu 12 hours ago
+Reply
+
+
+New & Unread Topics
+Topic list, column headers with buttons are sortable.
+Topic	Replies	Views	Activity
+
+Trying on-chain games on CKB
+Applications & Ecosystem
+lang-en
+	2	156	Jun 16
+
+Scryve is live - Publish long-form essays with certified authorship and permanent archiving
+Applications & Ecosystem
+CKB
+appchain
+dapp
+lang-en
+	0	90	Jul 6
+
+Quantum Purse | AMA Recap + Questions Welcome (AMA 回顾 + 欢迎提问)
+Applications & Ecosystem
+AMA
+lang-en
+	1	137	Jan 9
+
+Fiber-pay: an ai-friendly CLI for fiber-network
+Applications & Ecosystem
+CKB
+lang-en
+	10	693	Jul 14
+
+TalkPulse: a small vibe-coded experiment with Kimi + Codex
+Applications & Ecosystem
+lang-en
+	1	102	May 18
+
+VeriCell.net — proof of authorship, integrity and time in live CKB cells
+Applications & Ecosystem
+dapp
+lang-en
+	6	273	Aug 13
+Want to read more? Browse other topics in 
+Applications & Ecosystem
+ or view latest topics.
+Powered by Discourse
