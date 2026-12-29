@@ -5,8 +5,244 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Tue, 29 Dec 2026 05:08:25 +0000</lastBuildDate>
+      <lastBuildDate>Tue, 29 Dec 2026 17:18:57 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Introducing DiCoBa: Bringing Millions of Community Bank Savers onto Nervos CKB and the Fiber Network</title>
+          <dc:creator><![CDATA[baclaire]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/3/3e60c590bdaa254f1c730e6dd66d2fc866966781.png" data-download-href="https://talk.nervos.org/uploads/default/3e60c590bdaa254f1c730e6dd66d2fc866966781" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/3/3e60c590bdaa254f1c730e6dd66d2fc866966781_2_690x363.png" alt="image" data-base62-sha1="8TOW0GYAUzMl5IkmQuYXectt3oZ" width="690" height="363" srcset="https://talk.nervos.org/uploads/default/optimized/2X/3/3e60c590bdaa254f1c730e6dd66d2fc866966781_2_690x363.png, https://talk.nervos.org/uploads/default/optimized/2X/3/3e60c590bdaa254f1c730e6dd66d2fc866966781_2_1035x544.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/3/3e60c590bdaa254f1c730e6dd66d2fc866966781.png 2x" data-dominant-color="121924"></a></div><p></p>
+<p>Across East Africa, grassroots finance does not wait for commercial bank branches<sup></sup>. Every week, millions of traders, market vendors, teachers, and families pool capital and issue micro-loans through <strong>Village Community Banks (VICOBAs)</strong>—member-owned groups of 15 to 50 neighbors governed by shared bylaws and social accountability<sup></sup>.</p>
+<p>Yet the infrastructure underneath these community banks remains trapped between two fragile extremes<sup></sup>. Thousands of groups still rely on three-padlock metal cash boxes and paper passbooks vulnerable to burglary and arithmetic drift, while groups that digitize typically hand custody to a single treasurer’s mobile-money SIM card or a closed telecom group wallet controlled by 2-of-3 officer PINs<sup></sup>. When officers collude, a SIM swap succeeds, or a corporate database freezes an account, everyday savers have no independent cryptographic path to verify their ledger or recover their share of funds<sup></sup>.</p>
+<p><strong>DiCoBa (Digital Community Bank)</strong>, replaces fragile custodial bookkeeping with a non-custodial Layer 1 + Layer 2 microfinance architecture built natively on <strong>Nervos CKB</strong> and the <strong>Fiber Network</strong><sup></sup>. Currently running on <strong>CKB Pudge Public Testnet</strong> with live RISC-V scripts, <strong>Fiber (<code>fnn</code> v0.9.1)</strong> payment channels, <strong>JoyID</strong> biometric passkeys, and <strong>AWS KMS</strong> hardware-isolated sponsorship, DiCoBa turns CKB byte capacity and Fiber payment channels into productive real-world financial rails<sup></sup>.</p>
+<h2><a name="p-28819-h-1-why-dicoba-required-nervos-ckb-not-an-account-chain-port-1" class="anchor" href="https://talk.nervos.org#p-28819-h-1-why-dicoba-required-nervos-ckb-not-an-account-chain-port-1" aria-label="Heading link"></a>1. Why DiCoBa Required Nervos CKB (Not an Account-Chain Port)</h2>
+<p>Grassroots microfinance breaks conventional smart-contract assumptions<sup></sup>. Weekly savings deposits are small and frequent, smartphone users reject 12-word seed phrases and volatile gas tokens, and community treasuries require sovereign exit rights without forcing 35 neighbors to pay Layer 1 execution fees every weekend<sup></sup>.</p>
+<p>The table below maps how specific Nervos primitives resolve operational constraints that typically stall microfinance on account-based or single-asset networks:</p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th><strong>Microfinance Bottleneck</strong></th>
+<th><strong>Standard Blockchain Limitation</strong></th>
+<th><strong>DiCoBa’s Nervos CKB + Fiber Architecture</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Frequent small weekly deposits</strong></td>
+<td>Layer 1 gas fees or 61+ CKB cell floors make small recurring deposits uneconomical on-chain</td>
+<td><strong>Fiber Network Multi-Asset Channels:</strong> Settles custom <code>xUDT_TZS</code> (1:1 Tanzanian Shilling atomics) and <code>CKB_NATIVE</code> off-chain in seconds at micro-fees without per-deposit cell minimums</td>
+</tr>
+<tr>
+<td><strong>Seed-phrase friction &amp; PIN theft</strong></td>
+<td>Mnemonic backups cause irreversible user lockouts; SMS/PIN wallets remain exposed to SIM swaps</td>
+<td><strong>JoyID WebAuthn Passkeys:</strong> Hardware-backed <code>secp256r1</code> fingerprint/face approvals (<code>UP + UV</code> flags) with server-issued challenges and replay burning</td>
+</tr>
+<tr>
+<td><strong>Opaque operator databases</strong></td>
+<td>Users cannot exit if a fintech operator goes offline or censors withdrawals</td>
+<td><strong>250 CKB Genesis Cell + 21-Day Escape Hatch:</strong> Compresses group state into a 48-byte Sparse Merkle Tree (SMT) cell with an RFC-0017 relative time-lock for unilateral L1 exits</td>
+</tr>
+<tr>
+<td><strong>Permanent onboarding gas burn</strong></td>
+<td>Sponsoring millions of user identities permanently burns treasury capital as non-recoverable gas</td>
+<td><strong>Refundable State Rent (1 CKB = 1 Byte):</strong> Sponsored Identity Spore DOBs (~63–65 CKB) and 250 CKB Genesis anchors lock recyclable byte capacity rather than burning gas</td>
+</tr>
+<tr>
+<td><strong>Oracle-dependent staking collateral</strong></td>
+<td>Liquid staking derivatives typically require external price feeds vulnerable to manipulation</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>Consensus <code>dao</code> Header Math (<span class="math">AR_n</span>):</strong> Reads NervosDAO’s Accumulated Rate directly from CKB block headers to value <code>iCKB</code> (<code>ickb.UDT</code>) borrower collateral deterministically<sup></sup></p>
+<h2><a name="p-28819-h-2-inside-the-three-layer-zero-trust-architecture-2" class="anchor" href="https://talk.nervos.org#p-28819-h-2-inside-the-three-layer-zero-trust-architecture-2" aria-label="Heading link"></a>2. Inside the Three-Layer Zero-Trust Architecture</h2>
+<p>DiCoBa separates high-frequency operational state, instant Layer 2 settlement, and Layer 1 cryptographic finality so each layer performs only what it does best<sup></sup>.</p>
+<h3><a name="p-28819-layer-1-the-250-ckb-genesis-anchor-21-day-dead-mans-switch-3" class="anchor" href="https://talk.nervos.org#p-28819-layer-1-the-250-ckb-genesis-anchor-21-day-dead-mans-switch-3" aria-label="Heading link"></a>Layer 1: The 250 CKB Genesis Anchor &amp; 21-Day Dead Man’s Switch</h3>
+<p>Instead of asking communities to trust a PostgreSQL database alone, every DiCoBa banking group anchors its collective treasury inside an exact <strong>250 CKB (<code>25_000_000_000</code> shannons) Genesis Cell</strong> governed by the custom <code>no_std</code> RISC-V type script <code>group-validator</code> (v3 deployed on Pudge Testnet)<sup></sup>:</p>
+<ul>
+<li>
+<p><strong>48-Byte State Compression:</strong> Each Genesis Cell stores a compact 48-byte payload consisting of the group’s 16-byte <code>u128</code> aggregate balance paired with a 32-byte <strong>Blake2b-256 Sparse Merkle Tree (SMT)</strong> root (<code>sparse-merkle-tree</code> running identically in the Rust backend and inside CKB-VM).</p>
+</li>
+<li>
+<p><strong>Self-Healing Treasury Heartbeat:</strong> An automated background worker monitors group anchors and broadcasts a sponsor-signed zero-delta anchor refresh every 14 days for dormant groups, keeping active communities shielded against sudden unilateral liquidity runs.</p>
+</li>
+<li>
+<p><strong>RFC-0017 Burn-to-Redeem Exit:</strong> If the platform operator ceases heartbeats for <strong>21 days</strong> (<code>since = 0xC000_0000_001B_AF80</code>), the Genesis lock yields control to <code>group-validator</code>. Any member can submit their cryptographic SMT proof in the transaction witness to claim their verified net unencumbered share directly on Layer 1 while updating the SMT root to zero out their leaf<sup></sup>.</p>
+</li>
+</ul>
+<h3><a name="p-28819-layer-2-strict-dual-rail-settlement-on-the-fiber-network-4" class="anchor" href="https://talk.nervos.org#p-28819-layer-2-strict-dual-rail-settlement-on-the-fiber-network-4" aria-label="Heading link"></a>Layer 2: Strict Dual-Rail Settlement on the Fiber Network</h3>
+<p>Inside the everyday banking engine, DiCoBa operates a hub-and-spoke <strong>Fiber Network</strong> topology paired with local mobile-money perimeters (Selcom and nTZS sandbox bridges protected by 300-second HMAC replay windows)<sup></sup>. To prevent currency-conflation bugs, interior ledgers enforce strict integer-only accounting (<code>u128</code> / <code>u64</code> / <code>BigInt</code>, with floating-point math excluded) across two isolated rails<sup></sup>:</p>
+<ul>
+<li>
+<p><strong><code>xUDT_TZS</code> Community Fiat Rail :</strong> Serves grassroots savers who deposit, borrow, and cash out in local Tanzanian Shilling terms without crypto exchange-rate exposure. This rail can be any other country fiat currency, i.e USD. YUAN. KSH</p>
+</li>
+<li>
+<p><strong><code>CKB_NATIVE</code> Ecosystem Rail :</strong> Powers CKB-denominated groups, Layer 1 capacity leases, channel state rent, and native ecosystem liquidity.</p>
+</li>
+<li>
+<p><strong>Cross-Rail Circuit Breakers:</strong> Pre-dispatch guards (<code>native_keysend_guard</code> and <code>shareout_keysend_plan</code>), <code>IN_FLIGHT</code> single-row state bindings, and an append-only invalid-pubkey quarantine table prevent native CKB reserves from being misrouted to cover <code>xUDT_TZS</code> liabilities or double-paid during network timeouts<sup></sup>.</p>
+</li>
+</ul>
+<p>As of today, groups choose at creation between two operating modes on the same settlement core<sup></sup>:</p>
+<ol>
+<li>
+<p><strong><code>CYCLE</code> Mode (Classic VICOBA):</strong> Structured periodic meetings for share purchases, social-fund contributions, micro-loans, and automated end-of-cycle dividend share-outs over Fiber<sup></sup>.</p>
+</li>
+<li>
+<p><strong><code>CONTINUOUS</code> Mode (Integer ERC-4626 Vaults):</strong> An always-open savings pool (<code>VIRTUAL_SHARES = 1_000_000</code>) where borrower interest repayments continuously compound share redemption value, allowing members to redeem available liquid cash on demand via a biometric JoyID signature<sup></sup>.</p>
+</li>
+</ol>
+<h3><a name="p-28819-identity-governance-biometric-passkeys-51-consensus-5" class="anchor" href="https://talk.nervos.org#p-28819-identity-governance-biometric-passkeys-51-consensus-5" aria-label="Heading link"></a>Identity &amp; Governance: Biometric Passkeys &amp; 51% Consensus</h3>
+<p>Onboarding hides blockchain complexity while preserving cryptographic ownership<sup></sup>. When a member joins, Operator’s KMS-backed treasury sponsors a <strong>Spore Digital Object (DOB)</strong> identity cell and assigns a human-readable <code>.dicoba.cell</code> routing alias locked directly to the user’s <strong>JoyID</strong> passkey<sup></sup>.</p>
+<p>High-value actions—vault redemptions, payout key updates, passkey rotations, and cycle closures—verify W3C WebAuthn <code>secp256r1</code> signatures over <code>authenticatorData</code> and <code>clientDataJSON</code>, enforcing <code>UP + UV</code> (<code>0x05</code>) biometric flags, monotonic signature counters, and canonical low-S SHA-256 assertion burning<sup></sup>. For community emergency and welfare funds, DiCoBa replaces 2-of-3 officer control with  <strong>51% consensus</strong>: claims require cryptographic signatures from active members—dynamically recounted right before Fiber disbursement so M2M agents or colluding officers cannot forge quorum<sup></sup>.</p>
+<h2><a name="p-28819-h-3-productive-ckb-economics-pure-rail-investing-self-collateralized-credit-6" class="anchor" href="https://talk.nervos.org#p-28819-h-3-productive-ckb-economics-pure-rail-investing-self-collateralized-credit-6" aria-label="Heading link"></a>3. Productive CKB Economics: Pure Rail Investing + Self-Collateralized Credit</h2>
+<p>A recurring weakness in emerging-market DeFi protocols is exposing external token holders to unhedged off-chain credit defaults. DiCoBa resolves this by separating <strong>infrastructure capacity investing</strong> from <strong>borrower credit collateralization</strong><sup></sup>:</p>
+<ul>
+<li>
+<p><strong>CKB Holders Fund Recoverable Storage &amp; Payment Pipes:</strong> Through the <code>/investor</code> portal and scoped <code>/agent/v1/rpc</code> automation, CKB holders deploy native CKB into <strong>Layer 1 Genesis Capacity Leases</strong> (<code>capacity-lease-lock</code> v3, <code>250.01 CKB</code> slots supporting atomic Path <code>0x01</code> buyouts) and <strong>Just-In-Time (JIT) Fiber Liquidity Pools</strong> (<code>200.01 CKB</code> native channel reserves and <code>143.01 CKB</code> UDT channel state rent provisioned via concurrency-safe <code>FOR UPDATE SKIP LOCKED</code> claims).</p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/b/be3c288a0a9f4c6d7f7f0ee0ee014f127f7a05ad.png" data-download-href="https://talk.nervos.org/uploads/default/be3c288a0a9f4c6d7f7f0ee0ee014f127f7a05ad" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/b/be3c288a0a9f4c6d7f7f0ee0ee014f127f7a05ad_2_690x365.png" alt="image" data-base62-sha1="r8TBHpXdJH6ExsxCsrkElcBIqiV" width="690" height="365" srcset="https://talk.nervos.org/uploads/default/optimized/2X/b/be3c288a0a9f4c6d7f7f0ee0ee014f127f7a05ad_2_690x365.png, https://talk.nervos.org/uploads/default/optimized/2X/b/be3c288a0a9f4c6d7f7f0ee0ee014f127f7a05ad_2_1035x547.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/b/be3c288a0a9f4c6d7f7f0ee0ee014f127f7a05ad.png 2x" data-dominant-color="1D222B"></a></div><p></p>
+</li>
+<li>
+<p><strong>Velocity-Driven Service Fees (Not Unhedged Credit Risk):</strong> Because investor CKB backs recoverable state cells and hub payment channels rather than unsecured borrower principal, liquidity providers earn variable service fees generated by real economic velocity—Fiber routing micro-fees, L1 storage lease fees, perimeter bridge fees, and loan rail settlement fees.</p>
+</li>
+<li>
+<p><strong>Full Borrower Self-Collateralization (Shares, <code>CKB</code>, and <code>iCKB</code>):</strong> Every borrower backs their own loan principal and scheduled interest through either an <strong>Internal Share/Vault Lien</strong> (freezing encumbered shares across both Layer 2 redemptions and Layer 1 SMT escape-hatch leaves) or a <strong>Layer 1 Borrower Collateral Cell</strong> (<code>underwriting-vault-lock</code> v3). By pinning official <strong>iCKB (<code>ickb/v1-core</code>)</strong> <code>xUDT</code> scripts and reading NervosDAO’s Accumulated Rate (<span class="math">AR_n</span>) directly from CKB block headers, borrowers holding <code>iCKB</code> can draw liquid working capital over Fiber while their locked <code>iCKB</code> continues accruing NervosDAO inflation shelter on Layer 1—protected by a 21-day post-maturity emergency reclaim path (<code>0x02</code>) if the operator ever stalls<sup></sup>.</p>
+</li>
+</ul>
+<h2><a name="p-28819-h-4-status-today-public-testnet-reality-vs-mainnet-gates-7" class="anchor" href="https://talk.nervos.org#p-28819-h-4-status-today-public-testnet-reality-vs-mainnet-gates-7" aria-label="Heading link"></a>4. Status Today: Public Testnet Reality vs. Mainnet Gates</h2>
+<p>In the spirit of rigorous engineering transparency on Nervos Talk, DiCoBa distinguishes strictly between what is proven on live infrastructure today and what remains gated prior to Mainnet capital<sup></sup>.</p>
+<p><strong>Live &amp; Proven Today (<code>COBABANK_ENV=public_testnet</code> / Pudge + Fiber <code>v0.9.1</code>):</strong></p>
+<ul>
+<li>
+<p><strong>Deployed v3 RISC-V Contracts on Pudge:</strong> <code>group-validator</code> (<code>0x4bfe3558…6410</code>), <code>underwriting-vault-lock</code> (<code>0x9e96d3d4…69a8</code>), and <code>capacity-lease-lock</code> (<code>0xeb80d25f…b2aa</code>) verified with on-chain execution across normal, settlement, and recovery paths.</p>
+</li>
+<li>
+<p><strong>Hardware-Isolated AWS KMS Cutover:</strong> Server-side L1 sponsorship, Spore cluster custody, and 14-day Treasury Heartbeats sign exclusively via AWS KMS (<code>ECC_SECG_P256K1</code>), with plaintext treasury/sponsor private keys purged from runtime environments and fail-closed startup panics blocking mock or simulation flags on public testnet.</p>
+</li>
+<li>
+<p><strong>End-to-End Desktop &amp; Backend Engine:</strong> Hardened Rust backend (<code>cobabank_server</code>, 170+ forward-only SQL migrations, ~700+ passing unit tests) paired with the <code>fiber-agent</code> Tauri client bundling a SHA-256-pinned <code>fnn</code> v0.9.1 sidecar, Stronghold local key isolation, dual-mode <code>CYCLE</code> and <code>CONTINUOUS</code> group workflows, and end-to-end L1 Burn-to-Redeem witness signing<sup></sup>.</p>
+</li>
+</ul>
+<p><strong>Explicit Security Gates Before Open Distribution &amp; Mirana Mainnet:</strong></p>
+<ul>
+<li>
+<p><strong>Commercial Hardware Code-Signing:</strong> Closed-wave Windows <code>.msi</code> / <code>.exe</code> pilot testers currently verify out-of-band <code>SHA-256</code> checksums; open public web downloads remain gated on OV/EV HSM Authenticode signing.</p>
+</li>
+<li>
+<p><strong>Dual-Control Payout Signer &amp; Live Production Feeds:</strong> Mainnet deployment awaits an isolated Mainnet KMS key, live dual-control <code>payout-signer</code> enforcement, dual-source median TZS market oracles, live SMS/SMTP OTP providers, and per-user channel-open quotas.</p>
+</li>
+<li>
+<p><strong>Smartphone-First Web/WASM Client:</strong> Expanding beyond the desktop sidecar to browser/mobile light-client transport (<code>@nervosnetwork/fiber-js</code> + WebSocket relays) after coordinated upgrade from Fiber <code>v0.9.1</code> to <code>v0.10.1+</code><sup></sup>.</p>
+</li>
+</ul>
+<h2><a name="p-28819-h-5-protocol-roadmap-pushing-ckb-exclusive-capabilities-further-8" class="anchor" href="https://talk.nervos.org#p-28819-h-5-protocol-roadmap-pushing-ckb-exclusive-capabilities-further-8" aria-label="Heading link"></a>5. Protocol Roadmap: Pushing CKB-Exclusive Capabilities Further</h2>
+<p>The phases below reflect illustrative engineering sequencing anchored to DiCoBa’s current Public Testnet baseline, starting with additive Layer 1 modules that require zero Fiber daemon disruption before advancing to cross-chain and CKB-VM v2 upgrades:</p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th><strong>Phase</strong></th>
+<th><strong>Milestone</strong></th>
+<th><strong>Core Nervos Primitive</strong></th>
+<th><strong>Capability Unlocked for Communities &amp; Ecosystem</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Phase 0</strong></td>
+<td><strong>Production Gate Closure</strong></td>
+<td>Pudge L1 + Fiber <code>v0.9.1</code> + KMS</td>
+<td>Hardware Authenticode installer signing, live dual-control <code>payout_gate</code> verification, and closed-wave group pilot receipts</td>
+</tr>
+<tr>
+<td><strong>Phase 1</strong></td>
+<td><strong>Header-Verified <code>iCKB</code> &amp; Credit Spores</strong></td>
+<td>Consensus <code>dao</code> (<span class="math">AR_n</span>) + Spore DOBs</td>
+<td>Self-collateralized <code>iCKB</code> borrower vaults + KMS-clustered, zero-PII <strong>Group Cycle Credit Spores</strong> that melt back into raw CKB when retired</td>
+</tr>
+<tr>
+<td><strong>Phase 2</strong></td>
+<td><strong>Mobile Light Client &amp; Diaspora Swaps</strong></td>
+<td>Fiber <code>v0.10.1+</code> WASM + CCH</td>
+<td>Smartphone browser onboarding without desktop installs + atomic <strong>Bitcoin Lightning ↔ Fiber</strong> cross-chain diaspora remittances at the account perimeter</td>
+</tr>
+<tr>
+<td><strong>Phase 3</strong></td>
+<td><strong>Modular VM Libraries &amp; Batch Exits</strong></td>
+<td>CKB-VM v2 <code>spawn</code>/<code>pipe</code> + OTX</td>
+<td>Shared <code>data2</code>-pinned on-chain crypto verifiers + <strong>Open Transactions (OTX)</strong> allowing 35+ group members to batch L1 Burn-to-Redeem exits in one contention-free block</td>
+</tr>
+<tr>
+<td><strong>Phase 4</strong></td>
+<td><strong>Post-Quantum Reserve Hardening</strong></td>
+<td>Hybrid <code>secp256k1</code> + <code>SPHINCS+</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div><p>Air-gapped NIST FIPS 205 <code>SPHINCS+</code> co-locks on cold treasury/reserve cells, hybrid <code>X25519MLKEM768</code> TLS ingress, and COSE <code>ML-DSA</code> passkey agility<sup> </sup></p>
+<h2><a name="p-28819-h-6-how-the-nervos-community-can-get-involved-9" class="anchor" href="https://talk.nervos.org#p-28819-h-6-how-the-nervos-community-can-get-involved-9" aria-label="Heading link"></a>6. How the Nervos Community Can Get Involved</h2>
+<p>DiCoBa is built to prove that <strong>Common Knowledge Base</strong> and the <strong>Fiber Network</strong> can anchor daily economic life for communities far beyond crypto speculation—turning idle CKB into recoverable digital land and high-speed payment pipes for real savers and small businesses<sup></sup>.</p>
+<p>We are actively looking to collaborate with builders and researchers across the ecosystem:</p>
+<ul>
+<li>
+<p><strong>Fiber &amp; Light-Client Engineers:</strong> Stress-testing multi-peer <code>xUDT</code> liquidity routing, channel watchtowers, <code>v0.10.1+</code> WASM browser transport, and CCH Lightning swap edge cases.</p>
+</li>
+<li>
+<p><strong>iCKB, Spore &amp; CKB-VM Developers:</strong> Reviewing our <code>dao</code> header, integer collateral math, zero-PII meltable Credit Spore schemas, and OTX batch-exit witness bindings.</p>
+</li>
+<li>
+<p><strong>Closed-Wave Public Testnet Pilots:</strong> Running <code>SHA-256</code>-verified desktop nodes against Pudge Testnet and our Fiber clearing hub to benchmark multi-member <code>CYCLE</code> share-outs, <code>CONTINUOUS</code> vault redemptions, and L1 Burn-to-Redeem recovery flows.</p>
+</li>
+</ul>
+<p>Nervos CKB was built on a distinct thesis: Layer 1 should anchor verifiable state and sovereign ownership like digital land, while Layer 2 moves value at the speed of everyday life<sup></sup>. DiCoBa puts that architecture to work where financial trust matters most—turning physical cash boxes, fragile spreadsheets, and closed telecom ledgers into biometric, community-governed banks where neighbors control their own shares and CKB holders power the underlying rails<sup></sup>. Thank you</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network/11605">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network/11605</link>
+          <pubDate>Tue, 29 Dec 2026 17:18:57 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11605</guid>
+          <source url="https://talk.nervos.org/t/introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network/11605.rss">Introducing DiCoBa: Bringing Millions of Community Bank Savers onto Nervos CKB and the Fiber Network</source>
+        </item>
+        <item>
+          <title>What you can build with Sorus, in a few lines</title>
+          <dc:creator><![CDATA[LusoCryptoLabs]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <pre data-code-wrap="js"><code class="lang-js">import { Sorus } from 'ckb-sorus'
+
+const sorus = Sorus.testnet()
+const made = await sorus.create(signer, { name: 'My first meetup', max: 100, issue: [ana, joao] }).send()
+</code></pre>
+<p>That is a collection on testnet, with a badge for Ana and one for João. A JoyID or a Cellula Wallet is enough to own one, with no CKB in it. <code>signer</code> is any CCC signer with a little test CKB from the <a href="https://faucet.nervos.org" rel="noopener nofollow ugc">faucet</a>.</p>
+<p>Some things to make with it, each a page of code to copy:</p>
+<ul>
+<li><strong><a href="https://github.com/LusoCryptoLabs/sorus/blob/main/docs/cookbook/09-ticket.md" rel="noopener nofollow ugc">A ticket and its door</a>:</strong> cancel it, move it to somebody else, and let each one in once.</li>
+<li><strong><a href="https://github.com/LusoCryptoLabs/sorus/blob/main/docs/cookbook/11-object.md" rel="noopener nofollow ugc">A certificate for a watch</a>:</strong> it goes to the next owner when the watch is sold.</li>
+<li><strong><a href="https://github.com/LusoCryptoLabs/sorus/blob/main/docs/cookbook/10-certificate.md" rel="noopener nofollow ugc">A diploma</a>:</strong> change one word of the document and the check fails.</li>
+<li><strong><a href="https://github.com/LusoCryptoLabs/sorus/blob/main/docs/cookbook/05-pieces.md" rel="noopener nofollow ugc">Pieces to collect</a></strong>, one at each event, that <a href="https://github.com/LusoCryptoLabs/sorus/blob/main/docs/cookbook/07-trade-in.md" rel="noopener nofollow ugc">trade in for the whole picture</a>.</li>
+<li><strong><a href="https://github.com/LusoCryptoLabs/sorus/blob/main/docs/cookbook/06-dress.md" rel="noopener nofollow ugc">A badge that grows</a>:</strong> add to its picture later.</li>
+</ul>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/4/4583e22688435736fe022234af95e3b4c04bd5f9.jpeg" data-download-href="https://talk.nervos.org/uploads/default/4583e22688435736fe022234af95e3b4c04bd5f9" title="Six ways to make the picture of a badge"><img src="https://talk.nervos.org/uploads/default/optimized/2X/4/4583e22688435736fe022234af95e3b4c04bd5f9_2_645x499.jpeg" alt="Six ways to make the picture of a badge" data-base62-sha1="9UXvgH8gojMqXbYDAH48ZDc4rLH" width="645" height="499" srcset="https://talk.nervos.org/uploads/default/optimized/2X/4/4583e22688435736fe022234af95e3b4c04bd5f9_2_645x499.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/4/4583e22688435736fe022234af95e3b4c04bd5f9_2_967x748.jpeg 1.5x, https://talk.nervos.org/uploads/default/original/2X/4/4583e22688435736fe022234af95e3b4c04bd5f9.jpeg 2x" data-dominant-color="A5B4BC"></a></div><p></p>
+<p>All eleven are in the <a href="https://github.com/LusoCryptoLabs/sorus/tree/main/docs/cookbook" rel="noopener nofollow ugc">cookbook</a>, and a test runs every block of code in it.</p>
+<p><strong>It holds a crowd.</strong> On 27 December we gave badges to 1,000 test owners on testnet, in <a href="https://testnet.explorer.nervos.org/block/23527611" rel="noopener nofollow ugc">one block</a>. Fifteen blocks later all 1,000 were passed on in <a href="https://testnet.explorer.nervos.org/block/23527626" rel="noopener nofollow ugc">three</a>, each signed by its owner. Those owners were plain keys, which sign a short text; a badge in a wallet goes in a transaction of its own. It took two cells, 344 CKB for everyone, and 0.026 CKB in fees, all sent by one gatherer that anybody can run.</p>
+<p><strong>Start here:</strong> <code>npm install ckb-sorus @ckb-ccc/core</code>, then the <a href="https://github.com/LusoCryptoLabs/sorus/blob/main/docs/GUIDE.md" rel="noopener nofollow ugc">guide</a>. There is a <a href="https://x.com/LusoCryptoLabs/status/2137240247138177272" rel="noopener nofollow ugc">65 second video</a> if you want the idea first.</p>
+<p>Tell us what you would make with it. If a recipe is missing, say which one.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/what-you-can-build-with-sorus-in-a-few-lines/11602">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/what-you-can-build-with-sorus-in-a-few-lines/11602</link>
+          <pubDate>Tue, 29 Dec 2026 12:41:57 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11602</guid>
+          <source url="https://talk.nervos.org/t/what-you-can-build-with-sorus-in-a-few-lines/11602.rss">What you can build with Sorus, in a few lines</source>
+        </item>
         <item>
           <title>Show Me the Use Case: Fiber Network Product Hackathon Roundup</title>
           <dc:creator><![CDATA[Lotus_Lu777]]></dc:creator>
@@ -360,7 +596,7 @@
 <p>The <strong>next Fiber campaign on CKBoost</strong> is expected to go live in <strong>early January</strong>. We are also exploring sponsoring and supporting <strong>community testing campaigns</strong> to help ecosystem projects gather product feedback and acquire early users. A reminder that all of these activities happen on our <a href="https://t.me/+FpFa74ubID4xNzg0" rel="noopener nofollow ugc">Build on CKB Telegram group</a>, so we recommend community developers join to stay up to date with the latest news.</p>
 <p>We encourage community members to explore the submitted projects and share their feedback, and builders to keep us updated on their progress.</p>
 <p>Stay tuned!</p>
-            <p><small>3 posts - 3 participants</small></p>
+            <p><small>6 posts - 6 participants</small></p>
             <p><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600</link>
@@ -384,7 +620,7 @@
 <p>第二个问题是否可以提供类似的产品来解决：</p>
 <p>提供一个 lock ，专门让对项目感兴趣的成员赞助借出一个大额的 CKB Cell，专门提供给开发者来部署合约，之后按照固定的时间到期后自动把 cell 回收。这个时间点可以视为公测阶段，假设的场景是：过了一定期限，没人用，产品验证失败，结束这个项目，收回部署的cell；项目成功了，有用户在使用，有一定的使用前景，开发者自己掏钱或者申请到融资/赞助去部署合约，对项目方来说这样也更可控。公测期间也可以尝试激烈用户。</p>
 <p>进一步想，为了让社区愿意租界大额 Cell，这个 lock 的逻辑也可以写成需要收取一定的费用才租借出去，比如开发者需要先支付500 CKB才能租到一个大 Cell 来部署合约，这样降低大家往主网上做生产级项目的门槛。</p>
-            <p><small>2 posts - 2 participants</small></p>
+            <p><small>3 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/idea-a-sponsor-lock-for-the-mainnet-launch/11599">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/idea-a-sponsor-lock-for-the-mainnet-launch/11599</link>
@@ -1013,7 +1249,7 @@ await sorus.give(anaSigner, made.collection, 1, joao).send()
 <li>What would you make with this?</li>
 <li>What is missing for you to make it?</li>
 </ol>
-            <p><small>5 posts - 3 participants</small></p>
+            <p><small>6 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587</link>
@@ -3825,134 +4061,6 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11518</guid>
           <source url="https://talk.nervos.org/t/nervos-all-stars-an-open-call-to-build-something-together/11518.rss">Nervos All-Stars: an open call to build something together</source>
-        </item>
-        <item>
-          <title>Ownd: play free for 10 minutes, then pay per minute over Fiber toward owning the game (live on mainnet)</title>
-          <dc:creator><![CDATA[AliyaanNasir]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>Hi everyone <img src="https://talk.nervos.org/images/emoji/apple/waving_hand.png?v=15" title=":waving_hand:" class="emoji" alt=":waving_hand:" loading="lazy" width="20" height="20"></p>
-<p>We’re the team behind <strong>Ownd</strong>, built for the Fiber hackathon. It’s live on both CKB testnet and mainnet.</p>
-<p><strong>The idea</strong></p>
-<p>You shouldn’t have to pay for a game before you know you like it.</p>
-<p>On Ownd you play any game free for 10 minutes. If you keep going, your browser pays a few cents a minute over Fiber, and every minute counts toward owning the game. Once you’ve paid its price, billing stops for good and your own key mints a Spore licence on CKB. You never pay more than the price, and you never pay for minutes you didn’t play.</p>
-<p>For developers it means being paid for every minute someone chooses to keep playing, instead of a few cents per thousand ad views. 90% of each minute lands on their own Fiber node in under a second.</p>
-<p><strong>How it works</strong></p>
-<ul>
-<li><strong>A Fiber node in the tab.</strong> When you press Play, the page starts <code>fiber-js</code>, a full Fiber node in WebAssembly, and opens a one-way channel to Ownd’s hub. There’s no extension and no seed phrase: a passkey (WebAuthn PRF) protects the keys, which never leave the browser.</li>
-<li><strong>One invoice per minute.</strong> The developer’s node issues an invoice for 90% of each minute, and the browser pays it one minute ahead, through the hub (which keeps 10% as its forwarding fee) to the developer’s node. Each invoice is unique per player, game and minute, so a retry can never charge twice.</li>
-<li><strong>Ownership on chain.</strong> At the price, the player’s own key mints a compact Spore licence (268 bytes). Anyone can verify it from chain data alone.</li>
-<li><strong>Your money is safe if the browser is lost.</strong> If you clear your browser, the restored wallet asks the hub to close the lost channel, Ownd’s watchtower claims your share, and it’s sent back to your address.</li>
-</ul>
-<p><strong>Proof on mainnet</strong> (real CKB):</p>
-<ul>
-<li>First licence: <a href="https://explorer.nervos.org/transaction/0xa652ea7a82ec5548c4be17df9b795e2b172b1fb936d7aa9067f7929b18e96724" rel="noopener nofollow ugc">0xa652ea7a…</a></li>
-<li>A full run: <a href="https://explorer.nervos.org/transaction/0x26e86b6b83a41705ffa3c52bf0ff9699130f5120775fbd9fc0d5d32660ab923a" rel="noopener nofollow ugc">deposit</a> → <a href="https://explorer.nervos.org/transaction/0xd82b85cfce7036d29c219dd9258326bb9bc5ba412c837bc20850f44c93f7c35b" rel="noopener nofollow ugc">channel</a> → <a href="https://explorer.nervos.org/transaction/0x3b5f3ce767dbc10987fc3e2f23eb9134ff50db1a7c7c8cf631ee831462d02cea" rel="noopener nofollow ugc">licence</a> → <a href="https://explorer.nervos.org/transaction/0x0b006e11d0010e983f648f35cf89d2df35ccd0968e538fba17811f1edc9e7fe5" rel="noopener nofollow ugc">close</a> → <a href="https://explorer.nervos.org/transaction/0x4ad2c7e6757b0a6de04daec0d95edc7fdb7c0dc4dde9b6585ce9062bf17edac2" rel="noopener nofollow ugc">funds home</a></li>
-<li>Recovery after a cleared browser, with 954.29 CKB returned: <a href="https://explorer.nervos.org/transaction/0x603965daedbca8926079b893c24b9a7c10f921f47a98368acee276a094c9855a" rel="noopener nofollow ugc">claim</a> → <a href="https://explorer.nervos.org/transaction/0x78dd33d7ebf00f9f93663ad0f7a04dd79d8950cb7f2b07a415dbe5e0054b44fb" rel="noopener nofollow ugc">returned</a></li>
-</ul>
-<p><strong>Things we learned running fiber-js in a browser:</strong></p>
-<ul>
-<li><strong>Dead connections.</strong> The browser node can take a long time to notice a dead WebSocket, while Fiber force-closes a channel after 30 seconds without a reply. Our wallet drops and redials after 3 seconds, and channels came through a 2-hour soak with deliberate network cuts (120 of 120 payments).</li>
-<li><strong>Hop hints.</strong> Invoices need <code>allow_trampoline_routing: true</code>, or their hop hints are rejected.</li>
-<li><strong>Hub cells.</strong> Keep the hub’s CKB split into many cells, or concurrent channel opens fail.</li>
-</ul>
-<p>All of this is written up in <a href="https://github.com/Aliyaan-Nasir/Ownd/blob/main/docs/evidence.md" rel="noopener nofollow ugc">docs/evidence.md</a>, in case it saves another Fiber builder some time.</p>
-<p><strong>Links:</strong></p>
-<ul>
-<li>Try it free on testnet: <a href="https://tryownd.site" rel="noopener nofollow ugc">https://tryownd.site</a></li>
-<li>Mainnet pilot: <a href="https://mainnet.tryownd.site" rel="noopener nofollow ugc">https://mainnet.tryownd.site</a></li>
-<li>Follow along: <a href="https://x.com/TryOwnd" rel="noopener nofollow ugc">https://x.com/TryOwnd</a></li>
-</ul>
-<p>If you make games, or you’re building with Fiber and want to compare notes, we’d love to hear from you here or in our DMs <img src="https://talk.nervos.org/images/emoji/apple/raising_hands.png?v=15" title=":raising_hands:" class="emoji" alt=":raising_hands:" loading="lazy" width="20" height="20"></p>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/ownd-play-free-for-10-minutes-then-pay-per-minute-over-fiber-toward-owning-the-game-live-on-mainnet/11516">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/ownd-play-free-for-10-minutes-then-pay-per-minute-over-fiber-toward-owning-the-game-live-on-mainnet/11516</link>
-          <pubDate>Sat, 19 Dec 2026 07:28:31 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11516</guid>
-          <source url="https://talk.nervos.org/t/ownd-play-free-for-10-minutes-then-pay-per-minute-over-fiber-toward-owning-the-game-live-on-mainnet/11516.rss">Ownd: play free for 10 minutes, then pay per minute over Fiber toward owning the game (live on mainnet)</source>
-        </item>
-        <item>
-          <title>Should CKB’s Post-Quantum Migration Assume That All Public Keys Are Already Public?</title>
-          <dc:creator><![CDATA[ArthurZhang]]></dc:creator>
-          <category>Infrastructure</category>
-          <description><![CDATA[
-            <p>So in <a href="https://delvingbitcoin.org/t/is-public-key-confidentiality-desirable-important-or-even-possible/3802">a recent thread on Delving Bitcoin</a>, Jordi asks whether Bitcoin wallets and protocols can realistically keep public keys confidential. In other words, if an output has a post-quantum (PQ) spending path, should its owner still be able to spend it with a secp256k1 signature alone?</p>
-<p>Problem is , a merchant could follow Jordi’s suggestion and give a payment processor a batch of receiving addresses in place of an xpub. Howerver In a payment channel, even if I keep my xpub to myself, my peer still needs the relevant public key to verify my signature on a state update.</p>
-<p>Like <a href="https://delvingbitcoin.org/t/is-public-key-confidentiality-desirable-important-or-even-possible/3802/2">instagibbs</a>, I’d sooner put the engineering effort into upgrading the cryptography. In our context, CKB already lets us deploy new signature schemes in Lock Scripts without a fork. But we still have to decide when a wallet can tell someone that their funds have been migrated.</p>
-<p>My starting assumption is a bit extreme, that every classical public key is already public. A user shouldn’t have to remember whether they exported an xpub five years ago to know how safe their funds are today.</p>
-<h2><a name="p-28481-what-we-can-see-on-chain-1" class="anchor" href="https://talk.nervos.org#p-28481-what-we-can-see-on-chain-1" aria-label="Heading link"></a>What we can see on-chain</h2>
-<p>On 17 December, <a class="mention" href="https://talk.nervos.org/u/ebubedev">@ebubedev</a> published a <a href="https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453">preview of the CKB Quantum Exposure Index</a>. Of the 47 billion CKB under the default lock, an estimated <strong>34.16 billion CKB (72.7%)</strong> sat in Cells whose lock had already appeared on the input side of a committed transaction. For default-lock funds in Nervos DAO, the figure was 25.4%.</p>
-<p>CKB’s <a href="https://docs.nervos.org/docs/getting-started/how-ckb-works">default lock</a> checks a recoverable signature. Once you spend one Cell, the transaction gives observers enough information to recover the public key for every other Cell under that same lock.</p>
-<p>The <a href="https://github.com/chukwuma619/repro">study</a> counted every default-lock Cell holding at least 1 million CKB and sampled smaller Cells. The 95% bootstrap interval for the overall estimate was 70.4–74.4%. A few large holders dominate the estimate, so we can infer very little about the average user’s address reuse habits.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/a/add0368d097b71529b280640ef3b0f2d2b046578.png" data-download-href="https://talk.nervos.org/uploads/default/add0368d097b71529b280640ef3b0f2d2b046578" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/a/add0368d097b71529b280640ef3b0f2d2b046578_2_690x341.png" alt="image" data-base62-sha1="oNCHcMKA4cQ3AlMc4WlEw3CCh9S" width="690" height="341" srcset="https://talk.nervos.org/uploads/default/optimized/2X/a/add0368d097b71529b280640ef3b0f2d2b046578_2_690x341.png, https://talk.nervos.org/uploads/default/optimized/2X/a/add0368d097b71529b280640ef3b0f2d2b046578_2_1035x511.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/a/add0368d097b71529b280640ef3b0f2d2b046578.png 2x" data-dominant-color="DCE7E4"></a></div><p></p>
-<p>The index also misses any exchange of public keys with a co-signer or a channel peer, which can happen long before the first on-chain spend.</p>
-<h2><a name="p-28481-the-cost-of-the-next-spend-2" class="anchor" href="https://talk.nervos.org#p-28481-the-cost-of-the-next-spend-2" aria-label="Heading link"></a>The cost of the next spend</h2>
-<p>A shop takes 100 payments in a day and wants to sweep the proceeds into cold storage that evening. On CKB, issuing a fresh address for each invoice can determine whether the sweep fits in a block.</p>
-<p>CKB <a href="https://docs.nervos.org/docs/tech-explanation/script-group-exe">groups inputs by their complete Lock Script</a>. Even with the same verifier, different args give you different groups. For a lock that checks one signature per group, the first Cell in a group costs a full signature and the rest add no signature bytes.</p>
-<p>The figures below assume 100 payments, one Cell per payment and 7,856 bytes per <a href="https://docs.nervos.org/docs/ckb-features/native-quantum-resistance">SPHINCS+ SHA2-128s</a> signature.</p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Distinct input locks</th>
-<th>Signatures</th>
-<th>Signature bytes alone</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>1</td>
-<td>7,856</td>
-</tr>
-<tr>
-<td>10</td>
-<td>10</td>
-<td>78,560</td>
-</tr>
-<tr>
-<td>100</td>
-<td>100</td>
-<td>785,600</td>
-</tr>
-</tbody>
-</table>
-</div><p>That last row exceeds CKB’s <a href="https://talk.nervos.org/t/post-quantum-survey-on-ckb/11455">597,000-byte block limit</a> before we count the inputs, outputs or any other witness data. A wallet may have to split the sweep well before that point to stay within transaction pool limits.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/b/bce4f5f2543e6df4b834103d01899f91125b171c.png" data-download-href="https://talk.nervos.org/uploads/default/bce4f5f2543e6df4b834103d01899f91125b171c" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/b/bce4f5f2543e6df4b834103d01899f91125b171c_2_690x424.png" alt="image" data-base62-sha1="qX2jfJgeulH9os5u81hzyk0zYrW" width="690" height="424" srcset="https://talk.nervos.org/uploads/default/optimized/2X/b/bce4f5f2543e6df4b834103d01899f91125b171c_2_690x424.png, https://talk.nervos.org/uploads/default/optimized/2X/b/bce4f5f2543e6df4b834103d01899f91125b171c_2_1035x636.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/b/bce4f5f2543e6df4b834103d01899f91125b171c.png 2x" data-dominant-color="EAEDEA"></a></div><p></p>
-<p>When I move funds from a classical lock to a PQ lock, the old lock authorises the transfer. A migration test that stops there misses the cost of the PQ signature on the next spend.</p>
-<p>It may well also be worth paying extra to keep customers from tracking the shop’s takings, though sweeping everything together can undo some of that privacy. (A treasury that already publishes its holdings may be quite happy to reuse a lock.)</p>
-<h2><a name="p-28481-which-signatures-can-change-who-gets-paid-3" class="anchor" href="https://talk.nervos.org#p-28481-which-signatures-can-change-who-gets-paid-3" aria-label="Heading link"></a>Which signatures can change who gets paid?</h2>
-<p><a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/12">Jan proposed a 2-of-2 secp256k1 + SPHINCS+ lock</a> on 6 December. I share his concern about asking users to move their savings into a new implementation.</p>
-<blockquote>
-<p>Any PQC lock is new code, and users can’t fully trust it on day one.</p>
-</blockquote>
-<p>If both signatures cover the same transaction and the lock enforces both checks correctly, the classical signature gives us some protection while the PQ implementation gains a track record. If either signature suffices, even a wallet that uses the PQ path for every payment leaves the funds dependent on the security of the classical path.</p>
-<p>A public key can be known for years while its signature scheme remains secure. If we could no longer rely on classical signatures, who could still change the recipient or the amount?</p>
-<h3><a name="p-28481-a-channel-with-two-pq-withdrawal-addresses-4" class="anchor" href="https://talk.nervos.org#p-28481-a-channel-with-two-pq-withdrawal-addresses-4" aria-label="Heading link"></a>A channel with two PQ withdrawal addresses</h3>
-<p>With the current implementation, the peers in a Fiber channel exchange funding public keys in the <a href="https://github.com/nervosnetwork/fiber/blob/1705ddcb84e015b353c2271bcbe4bd5b988c4061/crates/fiber-types/src/schema/fiber.mol#L145-L175">opening messages</a>, even if they never announce the channel.</p>
-<p>In the migration test I have in mind for Fiber or Morph, Alice and Bob each put 5,000 CKB into a channel and choose their own PQ withdrawal address. Alice pays Bob 1,000 CKB off-chain, then goes offline.</p>
-<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/f/f42e8a34ed63d5878b0d13cef0d3a073609cebf8.png" data-download-href="https://talk.nervos.org/uploads/default/f42e8a34ed63d5878b0d13cef0d3a073609cebf8" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/f/f42e8a34ed63d5878b0d13cef0d3a073609cebf8_2_690x360.png" alt="image" data-base62-sha1="yQ8dgCwIW9oHGJpxccZ0EDMDdfW" width="690" height="360" srcset="https://talk.nervos.org/uploads/default/optimized/2X/f/f42e8a34ed63d5878b0d13cef0d3a073609cebf8_2_690x360.png, https://talk.nervos.org/uploads/default/optimized/2X/f/f42e8a34ed63d5878b0d13cef0d3a073609cebf8_2_1035x540.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/f/f42e8a34ed63d5878b0d13cef0d3a073609cebf8.png 2x" data-dominant-color="BBCCCF"></a></div><p></p>
-<p>Can Bob unilaterally settle for 6,000 CKB before fees? What guarantees that Alice’s remaining 4,000 CKB goes to her address? If that guarantee depends on a dispute window, what must Alice or her watchtower be able to do before it closes?</p>
-<p>By the time the withdrawal locks come into play, the channel rules have already determined who gets paid what. A migration review needs to cover who authorises each balance update, what either party can settle unilaterally and how much block space each would need to contest a settlement before the deadline.</p>
-<h3><a name="p-28481-who-can-change-the-rules-5" class="anchor" href="https://talk.nervos.org#p-28481-who-can-change-the-rules-5" aria-label="Heading link"></a>Who can change the rules?</h3>
-<p>Say a wallet requires both signatures for everyday payments but lets a quorum of guardians replace the PQ key after a delay. Which signatures do the guardians need, and what happens if the owner is offline for the whole period?</p>
-<p>On CKB, who controls the code Cell? If a lock references its verifier through a <a href="https://docs.nervos.org/docs/script/script-upgrade-workflow">Type ID</a> and the code Cell is still upgradable, whoever controls the upgrade can change the spending rules for existing Cells without changing their address.</p>
-<p>I’d reserve “migration complete” for funds whose payout and spending rules remain protected even if classical signatures fail. For a channel, either party must also be able to exit in time without the other’s co-operation.</p>
-<p>Would you mark a balance as migrated if every payment required a PQ signature today, but a classical quorum could still replace the verifier tomorrow?</p>
-            <p><small>5 posts - 3 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/should-ckb-s-post-quantum-migration-assume-that-all-public-keys-are-already-public/11514">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/should-ckb-s-post-quantum-migration-assume-that-all-public-keys-are-already-public/11514</link>
-          <pubDate>Sat, 19 Dec 2026 06:15:03 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11514</guid>
-          <source url="https://talk.nervos.org/t/should-ckb-s-post-quantum-migration-assume-that-all-public-keys-are-already-public/11514.rss">Should CKB’s Post-Quantum Migration Assume That All Public Keys Are Already Public?</source>
         </item>
   </channel>
 </rss>
