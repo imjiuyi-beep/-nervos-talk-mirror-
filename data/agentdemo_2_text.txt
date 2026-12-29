@@ -1,0 +1,12 @@
+URL: https://mucelent.wyltekindustries.com/demo-video
+STATUS: 200
+
+FIBER NETWORK PRODUCT HACKATHON
+
+Mucelent: demo video
+
+A typed idea becomes a finished song, paid for once over Fiber. The hold invoice's preimage is the song's decryption key, so the provider is paid at the moment the listener's in-browser node receives the key.
+
+Try it live
+Source on GitHub
+CKB testnet demo. No real funds move.

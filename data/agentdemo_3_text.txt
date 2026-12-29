@@ -1,0 +1,15 @@
+URL: https://taskdrip.vercel.app/demo
+STATUS: 200
+
+TaskDrip
+Work
+Post tasks
+TaskDrip, start to finish
+
+One complete journey, recorded live on CKB testnet: a requester pays for a batch over Fiber; a new worker with no wallet gets a Fiber node in the browser and a payout channel, is paid for each accepted answer, and cashes out on-chain. The video says what is mocked.
+
+3 minutes 43 seconds, narrated, with captions in the picture. Long waits (the testnet faucet, one block, the closing transaction) are cut, and the video says each time how long the wait was. The explorer view of the closing transaction was filmed after the rest.
+
+Try the worker's side
+Post tasks
+Demo on CKB testnet: testnet CKB has no value. Payments run over Fiber Network.
