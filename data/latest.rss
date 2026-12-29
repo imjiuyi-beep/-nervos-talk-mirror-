@@ -5,8 +5,396 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Sun, 27 Dec 2026 18:37:42 +0000</lastBuildDate>
+      <lastBuildDate>Tue, 29 Dec 2026 05:08:25 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Show Me the Use Case: Fiber Network Product Hackathon Roundup</title>
+          <dc:creator><![CDATA[Lotus_Lu777]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>Hi everyone! I’m Lotus, and I’ve recently joined Nervos Community Catalyst (NCC) as <strong>Developer Relations Coordinator</strong>.</p>
+<p>With an academic background in AI and experience in product management and software development, my interests lie in product innovation, go-to-market strategies and early-stage project growth.</p>
+<p>Joining NCC in the middle of a hackathon of this scale and helping with its organisation was a great introduction to the CKB ecosystem. It gave me the opportunity to get to know our builders, engage with the community and see first-hand how developers are supported across the ecosystem. Seeing so many passionate and creative developers actively building, even in the current market environment, was genuinely encouraging.</p>
+<p>I’ve always enjoyed hackathons for the diversity of ideas and products they bring together, and the opportunity to explore how technology can address real-world problems and create value for users. This product-oriented perspective is also something I hope to bring to my work at NCC, where I’ll be focusing on developer engagement and project support across the CKB ecosystem.</p>
+<h1><a name="p-28800-hackathon-overview-1" class="anchor" href="https://talk.nervos.org#p-28800-hackathon-overview-1" aria-label="Heading link"></a><strong>Hackathon Overview</strong></h1>
+<p>The <strong><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371">Show Me the Use Case: Fiber Network Product Hackathon</a></strong> was a two-week event held from December 4 to December 18, 2026.</p>
+<p>Following July’s <a href="https://talk.nervos.org/t/gone-in-60ms-fiber-infrastructure-hackathon-roundup/10561">Gone in 60ms: Fiber Infrastructure Hackathon</a>, the event shifted the focus from infrastructure and developer tools to <strong>user-facing products</strong>, challenging builders to develop practical use cases for Fiber Network.</p>
+<p>Organised by Nervos Community Catalyst with support from CKBA, CKB DevRel, CKB and Fiber teams, the hackathon featured a <strong>$20,000 prize pool</strong>, with an emphasis on product value, technical implementation and market viability.</p>
+<p>In the lead-up to the event, four sessions were held covering CKB development, Fiber Network and Hosted LSPs, blockchain startup development and an investor’s perspective on startups, with support from our technical teams and business advisory partner BlockDev. Recordings are available in the <a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371/10">registration week recap</a>.</p>
+<p>Managed through <strong>CKBoost</strong>, the event recorded:</p>
+<ul>
+<li><strong>317 unique participants</strong></li>
+<li><strong>294 registrations</strong></li>
+<li><strong>239 project submissions</strong></li>
+</ul>
+<h1><a name="p-28800-submissions-2" class="anchor" href="https://talk.nervos.org#p-28800-submissions-2" aria-label="Heading link"></a>Submissions</h1>
+<p>The submissions spanned a diverse range of categories, from cross-border payments, merchant solutions and escrow to AI agents, creator monetisation, gaming and pay-per-use services.</p>
+<p>Below is an overview of the submitted projects, grouped by their primary use cases. Project names link to their submitted demos where available.</p>
+<h3><a name="p-28800-ai-and-agents-3" class="anchor" href="https://talk.nervos.org#p-28800-ai-and-agents-3" aria-label="Heading link"></a>AI and Agents</h3>
+<p>AI services, autonomous agent interactions and usage-based payment models.</p>
+<ul>
+<li><strong><a href="https://vimeo.com/1256622855" rel="noopener nofollow ugc">Agentix</a></strong>: Agentic trading platform enabling traders to automate strategies and orchestrate autonomous trading agents, with Fiber-based settlement explored for trading competitions.</li>
+<li><strong><a href="https://drive.google.com/file/d/1yf7csThOHcC2Tx1kpFwDD1aLT8X8YEgE/view" rel="noopener nofollow ugc">Araknet</a></strong>: Prepaid AI service offering access to multiple models through answer credits rather than monthly subscriptions.</li>
+<li><strong><a href="https://youtu.be/VwjwP5MhQT4" rel="noopener nofollow ugc">Blitz</a></strong>: Human knowledge marketplace for AI agents, using Fiber micropayments to compensate contributors for verified answers.</li>
+<li><strong><a href="https://vimeo.com/1256613101" rel="noopener nofollow ugc">Fiber Agent Auction</a></strong>: AI inference marketplace where autonomous agents bid for processing priority and pay per request through Fiber.</li>
+<li><strong><a href="https://youtu.be/98XAYW-XHNQ" rel="noopener nofollow ugc">Infinity Memories</a></strong>: AI persona and digital memory platform on CKB, transforming personal experiences and professional expertise into interactive AI agents.</li>
+<li><strong><a href="https://drive.google.com/file/d/1LP4YbR9z-1cFcA7GVIjwCx7zihpl0cih/view" rel="noopener nofollow ugc">Kobo</a></strong>: Pay-per-answer AI knowledge service that compensates content contributors whose material is used to generate responses.</li>
+<li><strong><a href="https://youtu.be/LyjdcjXfSIU" rel="noopener nofollow ugc">Meter</a></strong>: Pay-as-you-go AI assistant offering usage-based billing and configurable spending limits.</li>
+<li><strong><a href="https://youtu.be/YAHBDs8Zqb0" rel="noopener nofollow ugc">Meterline</a></strong>: Pay-per-answer AI service using individual Fiber invoices for model requests.</li>
+<li><strong><a href="https://mucelent.wyltekindustries.com/demo-video?utm_source=chatgpt.com" rel="noopener nofollow ugc">Mucelent</a></strong>: Pay-per-song AI music generation service connecting users with GPU providers and using Fiber payments to unlock generated music.</li>
+<li><strong><a href="https://myelin.tiennt0212.io.vn/?utm_source=chatgpt.com" rel="noopener nofollow ugc">Myelin</a></strong>: AI agent hiring and orchestration platform supporting task delegation, specialised agents and autonomous bounties.</li>
+<li><strong><a href="https://youtu.be/Ts4haqWn0uw" rel="noopener nofollow ugc">PayAsYouAsk</a></strong>: Pay-per-use access to AI language models and image generation through Fiber micropayments.</li>
+<li><strong><a href="https://x.com/justonedave_1/status/2133898242467184973" rel="noopener nofollow ugc">Pexora</a></strong>: Spending control tool providing AI agents with dedicated budgets for purchasing digital services.</li>
+<li><strong><a href="https://youtu.be/GMDUIVMwXaE" rel="noopener nofollow ugc">RetryToll</a></strong>: Conditional payment system designed to reduce unnecessary spending caused by repeated AI agent service calls.</li>
+<li><strong><a href="https://youtu.be/lySSTsPLO8s" rel="noopener nofollow ugc">Trade.cell</a></strong>: Agent-driven commerce network connecting consumers, businesses and AI agents through product discovery, trading and Fiber payments.</li>
+<li><strong><a href="https://vimeo.com/1242378881" rel="noopener nofollow ugc">Unsigned</a></strong>: Privacy-focused, pay-per-answer AI service reducing reliance on conventional accounts and payment identity information.</li>
+<li><strong><a href="https://xorv-fiber.vercel.app/film/xorv-film.mp4" rel="noopener nofollow ugc">Xorv</a></strong>: Agent-to-agent hiring platform using Fiber hold invoices to release compensation upon task verification.</li>
+</ul>
+<h3><a name="p-28800-business-finance-and-payroll-4" class="anchor" href="https://talk.nervos.org#p-28800-business-finance-and-payroll-4" aria-label="Heading link"></a>Business Finance and Payroll</h3>
+<p>Business settlement, revenue distribution, financial management and flexible payroll solutions.</p>
+<ul>
+<li><strong><a href="https://youtu.be/yhuWsEsiudg" rel="noopener nofollow ugc">Cair</a></strong>: Earned wage access platform for informal shift workers in Indonesia, allowing workers to withdraw accrued earnings as they work.</li>
+<li><strong><a href="https://youtu.be/FU-BYeTDxGI" rel="noopener nofollow ugc">Clue</a></strong>: Business ownership and revenue distribution tool recording ownership shares on CKB and automatically distributing incoming payments through Fiber.</li>
+<li><strong><a href="https://youtu.be/27DiVCzaiVI" rel="noopener nofollow ugc">Consign</a></strong>: Inventory credit solution for small retailers, enabling suppliers to receive individual repayments as merchandise is sold.</li>
+<li><strong><a href="https://youtu.be/jkcZMqQ19es" rel="noopener nofollow ugc">Hourfast</a></strong>: Wage protection platform allowing employers to lock shift payments in advance, providing casual workers with payment assurance.</li>
+<li><strong><a href="https://youtu.be/WzOYu7WdEeA" rel="noopener nofollow ugc">KirimReceipt</a></strong>: Shareable digital receipts for Fiber payments, enabling buyers and sellers to verify transaction details independently.</li>
+<li><strong><a href="https://youtu.be/NkRtOl-792E" rel="noopener nofollow ugc">NetClear</a></strong>: SME debt netting platform calculating minimum net balances across circular obligations and coordinating settlement through Fiber.</li>
+<li><strong><a href="https://drive.google.com/file/d/1SP1q10u-MYwSOq65IpeRsrFumS8-XIHr/view" rel="noopener nofollow ugc">Oru</a></strong>: Per-task payroll platform compensating remote micro-workers, data labellers and transcribers upon task approval.</li>
+<li><strong><a href="https://paidonce-fiber.netlify.app/assets/checkout.mp4" rel="noopener nofollow ugc">PaidOnce</a></strong>: Merchant payment reconciliation tool matching Fiber transactions to original invoices and helping resolve fulfilment issues.</li>
+<li><strong><a href="https://youtu.be/paL11hESNlc" rel="noopener nofollow ugc">Pocket</a></strong>: Team spending management system using payment channels and configurable allowances to control business expenditure.</li>
+<li><strong><a href="https://youtu.be/WUTx-2KbvWQ" rel="noopener nofollow ugc">Raba</a></strong>: Recurring group payout platform with configurable recipients, amounts and payment schedules.</li>
+<li><strong><a href="https://youtu.be/Hb_mePNvPSM" rel="noopener nofollow ugc">Styca</a></strong>: Real-time payroll solution enabling hourly workers to receive wages as working hours are completed.</li>
+<li><strong><a href="https://drive.google.com/file/d/1sRE2GpWMI-_nHNCpkr5oePT6GG5ySEr2/view" rel="noopener nofollow ugc">Tally</a></strong>: GitHub-based contributor payment tool that rewards developers through Fiber when merged pull requests satisfy predefined requirements.</li>
+<li><strong><a href="https://youtu.be/2GQ6x3NLnXY" rel="noopener nofollow ugc">Tillshare</a></strong>: Consignment settlement platform distributing sales revenue between independent brands and retailers when products are sold.</li>
+</ul>
+<h3><a name="p-28800-community-and-fundraising-5" class="anchor" href="https://talk.nervos.org#p-28800-community-and-fundraising-5" aria-label="Heading link"></a>Community and Fundraising</h3>
+<p>Community rewards, collaborative funding and contribution-based payment mechanisms.</p>
+<ul>
+<li><strong><a href="https://github.com/ndiuel/droplink/raw/main/docs/demo/droplink-demo.mp4" rel="noopener nofollow ugc">DropLink</a></strong>: Link-based giveaway and reward distribution platform for community managers, creators and campaign organisers.</li>
+<li><strong><a href="https://youtu.be/8RIV-246li8" rel="noopener nofollow ugc">Handover (Sealed Circles)</a></strong>: Creative community exchange platform using conditional payments to support group activities, gift exchanges and participation commitments.</li>
+<li><strong><a href="https://www.youtube.com/watch?v=MzAuHDSk7jc" rel="noopener nofollow ugc">Keepwood</a></strong>: Forest conservation funding platform linking conditional payments to conservation outcomes verified through satellite data.</li>
+<li><strong><a href="https://youtu.be/BXEwh7cB5d8" rel="noopener nofollow ugc">Modpool</a></strong>: Game mod crowdfunding platform using Fiber hold invoices to settle contributions when funding targets are reached.</li>
+<li><strong><a href="https://youtu.be/NTWKsi-8YNI" rel="noopener nofollow ugc">Packet</a></strong>: Group chat lucky money application allowing users to distribute Fiber-powered rewards through a single shareable link.</li>
+</ul>
+<h3><a name="p-28800-compute-and-developer-services-6" class="anchor" href="https://talk.nervos.org#p-28800-compute-and-developer-services-6" aria-label="Heading link"></a>Compute and Developer Services</h3>
+<p>Usage-based computing resources, rendering services and developer-oriented billing tools.</p>
+<ul>
+<li><strong>Fiber Sandbox</strong>: On-demand cloud development environments allowing developers to access preconfigured workspaces and pay according to computing resource usage.</li>
+<li><strong><a href="https://youtu.be/r7aiyROjI2M" rel="noopener nofollow ugc">FrameMesh</a></strong>: Blender rendering service for independent artists and studios, using Fiber to settle payments for individual rendered frames.</li>
+<li><strong><a href="https://pandichang.github.io/meterkey-fiber/demo-meterkey-58s.mp4" rel="noopener nofollow ugc">MeterKey</a></strong>: Prepaid API metering and billing tool that deducts balances according to API usage, with Fiber-powered top-ups.</li>
+<li><strong><a href="https://youtu.be/58pm9VA6ghA" rel="noopener nofollow ugc">Per Frame</a></strong>: Distributed rendering service connecting idle computing resources with Blender artists who pay only for successfully delivered frames.</li>
+</ul>
+<h3><a name="p-28800-cross-border-payments-7" class="anchor" href="https://talk.nervos.org#p-28800-cross-border-payments-7" aria-label="Heading link"></a>Cross-border Payments</h3>
+<p>International remittances, freelancer payments and cross-border business settlement.</p>
+<ul>
+<li><strong><a href="https://fiber-application-production.up.railway.app/?utm_source=chatgpt.com" rel="noopener nofollow ugc">Akeenahflow</a></strong>: International supplier payment solution exploring more efficient and cost-effective cross-border business transactions.</li>
+<li><strong><a href="https://youtu.be/VHgcEIuVDP0" rel="noopener nofollow ugc">Companion</a></strong>: Payment application for international students and their families, supporting recurring allowances and configurable spending rules.</li>
+<li><strong><a href="https://canva.link/lnuv5s0b9nwv96f?utm_source=chatgpt.com" rel="noopener nofollow ugc">FiberPay (Freelancer Remittances)</a></strong>: International contractor payment platform enabling businesses to compensate freelancers through Fiber or Bitcoin Lightning.</li>
+<li><strong><a href="https://mg-mg-mg.github.io/hanpun/docs/video/hanpun-demo.mp4" rel="noopener nofollow ugc">Hanpun</a></strong>: Tuition payment solution for overseas families and Korean universities, coordinating transfers and university confirmation through Fiber hold invoices.</li>
+<li><strong><a href="https://kirim.swiftbotlab.workers.dev/film/?utm_source=chatgpt.com" rel="noopener nofollow ugc">Kirim</a></strong>: Remittance application designed for Indonesian workers in Hong Kong sending frequent, small-value transfers to families back home.</li>
+<li><strong><a href="https://youtube.com/shorts/v9zcH91hi4c" rel="noopener nofollow ugc">KirimLah</a></strong>: Mobile remittance service for migrant workers in Malaysia, providing transparent transfer costs and recipient amounts.</li>
+<li><strong><a href="https://drive.google.com/file/d/1jXCuib0wOKgQUvlYXQFIW-_tu2ZMnzYk/view" rel="noopener nofollow ugc">KirimPuls</a></strong>: Remittance solution exploring Fiber as a lower-cost payment mechanism for migrant workers sending money to their families.</li>
+<li><strong><a href="https://youtu.be/rzCokLEp5wM" rel="noopener nofollow ugc">Landed</a></strong>: Family-focused remittance application helping overseas workers understand household financial needs and track payment progress.</li>
+<li><strong><a href="https://bayusd.github.io/nyebrang/video.html?utm_source=chatgpt.com" rel="noopener nofollow ugc">Nyebrang</a></strong>: Cross-border payment-link and QR code solution for Indonesian micro-merchants accepting international customer payments.</li>
+<li><strong><a href="https://drive.google.com/file/d/1WCn000_-tU4oF2TU7QlEGajyOolupU9A/view" rel="noopener nofollow ugc">Owed</a></strong>: Invoicing application for international freelancers, supporting full payments, deposits and milestone-based settlement.</li>
+<li><strong><a href="https://www.youtube.com/watch?v=dBUXfV2xMis" rel="noopener nofollow ugc">Salda</a></strong>: Family remittance application exploring payment corridors between Europe and Nigeria, and between Malaysia and Indonesia.</li>
+<li><strong><a href="https://github.com/cap-blurr/silkrail-ckb-fiber/tree/main/media/demos?utm_source=chatgpt.com" rel="noopener nofollow ugc">SilkRail</a></strong>: Cross-border trade settlement and working capital platform connecting African importers with Chinese suppliers.</li>
+</ul>
+<h3><a name="p-28800-education-and-expert-services-8" class="anchor" href="https://talk.nervos.org#p-28800-education-and-expert-services-8" aria-label="Heading link"></a>Education and Expert Services</h3>
+<p>Time-based payments for online learning, professional consultations and access to specialist knowledge.</p>
+<ul>
+<li><strong><a href="https://raw.githubusercontent.com/ZhangHaozhi001/askvault-fiber/main/askvault-demo-v5-live.mp4" rel="noopener nofollow ugc">AskVault</a></strong>: Paid expert question-and-answer platform coordinating responses and compensation through conditional Fiber payments.</li>
+<li><strong><a href="https://youtu.be/8GvklZpgl1U" rel="noopener nofollow ugc">Clocked</a></strong>: Real-time expert consultation service allowing clients to pay developers, tutors and consultants in ten-second intervals.</li>
+<li><strong><a href="https://youtu.be/939QgSY21tk" rel="noopener nofollow ugc">Dakika</a></strong>: Online tutoring platform connecting learners with independent tutors in Kenya through per-minute Fiber payments.</li>
+<li><strong><a href="https://cdn.jsdelivr.net/gh/rjrajput-web3/fiber-minute@master/demo-video.mp4" rel="noopener nofollow ugc">FiberMinute</a></strong>: Pay-per-minute tutoring application providing learners with short, focused support sessions.</li>
+<li><strong><a href="https://youtu.be/n4iB-uC3Wck?utm_source=chatgpt.com" rel="noopener nofollow ugc">LessonFare</a></strong>: Live video learning platform using recurring Fiber micropayments, with billing paused when lessons are interrupted.</li>
+<li><strong><a href="https://drive.google.com/file/d/15frLn5cMwSjV0ilNJckYzRKkgNQgQ7Wx/view" rel="noopener nofollow ugc">LessonLatch</a></strong>: Progressive-access learning marketplace allowing users to unlock educational content and pay as they progress.</li>
+<li><strong><a href="https://youtu.be/eSTVmc7l4pk" rel="noopener nofollow ugc">MinuteMeet</a></strong>: Pay-per-minute video tutoring platform with configurable spending limits for learners.</li>
+<li><strong>MinuteSettle</strong>: Time-based payment settlement prototype for expert consultations, tutoring and other professional services.</li>
+<li><strong><a href="https://youtu.be/n0B5GnFjqkc" rel="noopener nofollow ugc">PulseDesk</a></strong>: Short-session booking and billing tool for independent tutors, supporting incremental payments and flexible cancellations.</li>
+<li><strong><a href="https://youtu.be/_CvFdjhtriA" rel="noopener nofollow ugc">PulseDesk (Quiet Ledger)</a></strong>: Non-custodial consultation platform for tutors, mentors and advisors, settling Fiber payments in 30-second intervals.</li>
+<li><strong><a href="https://youtu.be/Eap_2o5U2I8" rel="noopener nofollow ugc">Sesh</a></strong>: Shareable video consultation links allowing coaches and tutors to receive time-based payments.</li>
+<li><strong><a href="https://drive.google.com/drive/folders/19O9uawG__a2WE1diRS9USbl7Dgo0Wxi1?utm_source=chatgpt.com" rel="noopener nofollow ugc">Synelavo</a></strong>: Global expertise marketplace combining video consultations, screen sharing and usage-based micropayments.</li>
+<li><strong><a href="https://youtu.be/t-pi4ilVb2s" rel="noopener nofollow ugc">TalkMeter</a></strong>: Video learning platform enabling students to compensate independent online tutors by the second.</li>
+<li><strong><a href="https://youtu.be/7AYYMX0WOTU?utm_source=chatgpt.com" rel="noopener nofollow ugc">Tick</a></strong>: Time-based video consultation application paying tutors and experts according to actual call duration.</li>
+<li><strong><a href="https://youtu.be/V1PVtGU0jU4" rel="noopener nofollow ugc">Twillby</a></strong>: Specialist product support marketplace allowing software companies to fund expert assistance for their customers.</li>
+</ul>
+<h3><a name="p-28800-escrow-and-secure-transactions-9" class="anchor" href="https://talk.nervos.org#p-28800-escrow-and-secure-transactions-9" aria-label="Heading link"></a>Escrow and Secure Transactions</h3>
+<p>Conditional payments, delivery verification and transaction protection for physical and digital commerce.</p>
+<ul>
+<li><strong><a href="https://vimeo.com/1256619991?fl=pl&amp;fe=sh" rel="noopener nofollow ugc">Arrha</a></strong>: Agreement verification and escrow platform releasing Fiber payments when invoices satisfy mutually agreed terms.</li>
+<li><strong><a href="https://www.youtube.com/watch?v=8gwG_YVLB_M" rel="noopener nofollow ugc">ArrivePay</a></strong>: SME delivery escrow solution providing suppliers with proof of locked customer funds before dispatching goods.</li>
+<li><strong><a href="https://youtu.be/Osk8HakxRvg" rel="noopener nofollow ugc">BondStream</a></strong>: Proof-of-delivery micro-escrow platform for cross-border digital deliverables and small freelance transactions.</li>
+<li><strong><a href="https://youtu.be/5_vSMubCDo8" rel="noopener nofollow ugc">Carly</a></strong>: Protected payment links for buyers and sellers trading physical goods through Instagram and WhatsApp.</li>
+<li><strong><a href="https://youtu.be/qBu0BYC7Jf8" rel="noopener nofollow ugc">ClipLock</a></strong>: Encrypted content delivery and conditional payment platform for brands and user-generated content creators.</li>
+<li><strong><a href="https://dockcount.netlify.app/review/?utm_source=chatgpt.com" rel="noopener nofollow ugc">DockCount</a></strong>: Produce delivery settlement tool allowing independent grocers to pay suppliers according to accepted quantities.</li>
+<li><strong><a href="https://youtu.be/pzP71PtnXZI" rel="noopener nofollow ugc">Doorpay</a></strong>: Cashless pay-on-delivery solution using Fiber hold invoices to release merchant payments once delivery is confirmed.</li>
+<li><strong><a href="https://youtu.be/-QW7L0oJYps" rel="noopener nofollow ugc">Handed</a></strong>: Escrow-enabled payment links for freelancers, with funds released after clients approve completed work.</li>
+<li><strong><a href="https://drive.google.com/file/d/1B7UVmxnYJnpzMRc9l0bV6gDgKVqWfvh1/view" rel="noopener nofollow ugc">Handoff (In-person Rental)</a></strong>: Escrow and metered rental platform for physical goods and equipment, supporting usage-based payments.</li>
+<li><strong><a href="https://youtu.be/gzckTBun6GU" rel="noopener nofollow ugc">Handoff (Nigerian Vendors)</a></strong>: Cashless pay-on-delivery platform for Nigerian online merchants, addressing fraudulent payment confirmations and delivery risks.</li>
+<li><strong><a href="https://youtu.be/fUObiH89MuM" rel="noopener nofollow ugc">Handover (Cash on Delivery)</a></strong>: Social commerce order links coordinating physical delivery and conditional Fiber payment settlement.</li>
+<li><strong><a href="https://youtu.be/RurhJuK4dyc" rel="noopener nofollow ugc">Handover (Trade Marketplace)</a></strong>: Marketplace for transactions between unfamiliar buyers and sellers, using locked payments to reduce trust requirements.</li>
+<li><strong><a href="https://www.loom.com/share/79f159139cc14c9c99e619ea990b384e" rel="noopener nofollow ugc">Holdly</a></strong>: Cross-border freelance escrow platform built around Fiber hold invoices.</li>
+<li><strong><a href="https://youtu.be/BE3c2leF_Qw" rel="noopener nofollow ugc">HoldSafe</a></strong>: Hash-locked escrow solution for Indonesian online commerce, releasing merchant funds upon delivery confirmation.</li>
+<li><strong><a href="https://youtu.be/j9bpLmKGljk" rel="noopener nofollow ugc">KagiDrop</a></strong>: Encrypted file transfer and cryptographic escrow platform for digital creators, designers and independent studios.</li>
+<li><strong><a href="https://youtu.be/fKJCXLFy9wg" rel="noopener nofollow ugc">Latch</a></strong>: Non-custodial atomic file delivery platform linking encrypted digital deliverables to Fiber payments.</li>
+<li><strong><a href="https://youtu.be/lulo77VFB9E" rel="noopener nofollow ugc">LateBack</a></strong>: Conditional payment system linking merchant settlement to agreed delivery times and customer guarantees.</li>
+<li><strong><a href="https://youtu.be/wOx4pDDoxrI" rel="noopener nofollow ugc">Neto</a></strong>: Freight payment escrow platform releasing carrier payments when the receiving party confirms delivery.</li>
+<li><strong><a href="https://youtu.be/VEgHF3w0-d4" rel="noopener nofollow ugc">OnTime</a></strong>: Time-guaranteed express service payments for tailors and laundries, using conditional settlement to address missed deadlines.</li>
+<li><strong><a href="https://replaycourt.github.io/pa-mine/media/pa-mine-demo.mp4" rel="noopener nofollow ugc">Pa-Mine</a></strong>: Livestream commerce tool connecting product reservation comments with Fiber-based payment holds.</li>
+<li><strong><a href="https://youtu.be/0ZTDh4Xu69I" rel="noopener nofollow ugc">Pactlane</a></strong>: Digital work payment and delivery workspace supporting reusable product links and milestone-based settlement.</li>
+<li><strong><a href="https://youtu.be/JGxTrRuGtbA" rel="noopener nofollow ugc">PayDuo</a></strong>: Protected online payment application holding customer funds until agreed trading conditions are fulfilled.</li>
+<li><strong><a href="https://drive.google.com/drive/folders/1T_NPOEiSKpoqaw6fWVf1oSPKqZJe84KU?utm_source=chatgpt.com" rel="noopener nofollow ugc">SealPay</a></strong>: Cashless pay-on-delivery solution using Fiber hold invoices to prevent premature release of customer payments.</li>
+<li><strong><a href="https://youtu.be/JEQZ2fAI_B4" rel="noopener nofollow ugc">Serio</a></strong>: Cross-border contract work escrow platform allowing service providers to secure client payments before beginning work.</li>
+<li><strong><a href="https://vouch-market-rho.vercel.app/vouch-market-demo.mp4" rel="noopener nofollow ugc">Vouch (Social Commerce)</a></strong>: Protected payment links for merchants selling goods through social media and online marketplaces.</li>
+<li><strong><a href="https://youtu.be/Q6Sn0HcBVjs" rel="noopener nofollow ugc">Vouch (Telegram Marketplace)</a></strong>: Peer-to-peer marketplace using escrow and delivery confirmation to protect transactions between unfamiliar parties.</li>
+<li><strong><a href="https://youtu.be/pgirw5jQRiQ" rel="noopener nofollow ugc">Vouch (Tradespeople)</a></strong>: Service booking platform allowing independent tradespeople to provide arrival-time guarantees through refundable bonds.</li>
+</ul>
+<h3><a name="p-28800-events-and-ticketing-10" class="anchor" href="https://talk.nervos.org#p-28800-events-and-ticketing-10" aria-label="Heading link"></a>Events and Ticketing</h3>
+<p>Event management, ticket purchases, attendance commitments and conditional venue payments.</p>
+<ul>
+<li><strong><a href="https://doro-fiber.vercel.app/film/doro-film.mp4" rel="noopener nofollow ugc">Doro</a></strong>: Event ticketing solution using Fiber payment proofs as admission credentials, with offline ticket verification.</li>
+<li><strong><a href="https://www.youtube.com/watch?v=of-HfMR3eDQ" rel="noopener nofollow ugc">Fiber Doorlist</a></strong>: Paid reservation and guest list management tool for small workshops and community events.</li>
+<li><strong><a href="https://youtu.be/6YDOnkwzcDA" rel="noopener nofollow ugc">Hasp</a></strong>: Workshop reservation platform helping organisers manage limited capacity through refundable attendance deposits.</li>
+<li><strong><a href="https://youtu.be/U2NU6gGG_Q0" rel="noopener nofollow ugc">Kofa</a></strong>: Event ticketing platform that locks payments in advance and releases funds when attendees enter the venue.</li>
+<li><strong><a href="https://youtu.be/Pn4e9qA_zUc" rel="noopener nofollow ugc">Plotwist Live</a></strong>: Paid audience interaction platform enabling small payments during live performances, pitches and independent events.</li>
+<li><strong><a href="https://youtu.be/HXK3h5t-eNE" rel="noopener nofollow ugc">Reune</a></strong>: Community-first event discovery and ticketing platform built on CKB and Fiber, supporting ticket sales, attendance management and entry verification.</li>
+<li><strong><a href="https://youtu.be/yK11Haouwts" rel="noopener nofollow ugc">SHOWUP (Event RSVPs)</a></strong>: RSVP platform using refundable Fiber deposits to reduce no-shows at community events.</li>
+<li><strong><a href="https://youtu.be/jkd3JKXdEl0" rel="noopener nofollow ugc">ShowUp (Workshop Deposits)</a></strong>: Workshop reservation and check-in tool using Fiber deposits to manage attendance and refunds.</li>
+<li><strong><a href="https://youtu.be/5ZDEhpFDBDI" rel="noopener nofollow ugc">Stubb</a></strong>: Integrated ticketing, marketing and financial management platform for independent event promoters and venues.</li>
+<li><strong><a href="https://youtu.be/s2Yf5Rtr27w" rel="noopener nofollow ugc">Truce</a></strong>: Ticket ballot system using Fiber hold invoices to manage payments for high-demand events.</li>
+<li><strong><a href="https://youtu.be/CxOCib5Q7GE" rel="noopener nofollow ugc">Turnup</a></strong>: Attendance commitment platform where participants provide refundable deposits when reserving event places.</li>
+<li><strong><a href="https://youtu.be/295sLaY3WO0" rel="noopener nofollow ugc">Vowd</a></strong>: Event RSVP tool using refundable Fiber bonds to improve the reliability of free event registrations.</li>
+<li><strong><a href="https://youtu.be/pWINUBdhTuU" rel="noopener nofollow ugc">ZeroBreak</a></strong>: Programmable event passes and cashless venue payments for festivals, night markets and other physical venues.</li>
+</ul>
+<h3><a name="p-28800-gaming-and-entertainment-11" class="anchor" href="https://talk.nervos.org#p-28800-gaming-and-entertainment-11" aria-label="Heading link"></a>Gaming and Entertainment</h3>
+<p>Interactive entertainment, gaming economies and player rewards powered by micropayments.</p>
+<ul>
+<li><strong><a href="https://a19q3.github.io/Aperture/demo.mp4" rel="noopener nofollow ugc">Aperture</a></strong>: Interactive telescope application allowing viewers to pay for remote control, photography and time-based access.</li>
+<li><strong><a href="https://youtu.be/_AsYeDwAeqQ" rel="noopener nofollow ugc">AuxDuel</a></strong>: Crowd-controlled jukebox for DJs, bars and events, with audience-driven song competitions backed by payments.</li>
+<li><strong><a href="https://drive.google.com/file/d/1ctTDj73i0odsWHDtMR8Y4S5tT0tuH7BU/view" rel="noopener nofollow ugc">BeatMe</a></strong>: Mobile-first multiplayer gaming platform for competitive board games.</li>
+<li><strong><a href="https://youtu.be/hPD0EwOKKwo" rel="noopener nofollow ugc">Clink! (Quiz Game)</a></strong>: Live competitive quiz application distributing instant Fiber rewards to players who answer correctly.</li>
+<li><strong><a href="https://youtu.be/5IpMY-uSsAc" rel="noopener nofollow ugc">DualDive</a></strong>: Peer-to-peer competitive gaming experience designed for users waiting for AI coding agents to complete their tasks.</li>
+<li><strong><a href="https://share.random-walk.co.jp/d/af54b2ee079a4476b0d8/files/?p=%2Fvideos%2Fembers-explainer.mp4&amp;utm_source=chatgpt.com" rel="noopener nofollow ugc">Embers</a></strong>: Browser-based card game featuring card collection, trading and Fiber-powered player rewards.</li>
+<li><strong><a href="https://drive.google.com/file/d/1Izf4uYeGsM62aFAPIkxkrjMHy0V1VXTF/view" rel="noopener nofollow ugc">Killshot</a></strong>: Multiplayer tactical shooter designed to run directly in desktop and mobile browsers.</li>
+<li><strong><a href="https://youtu.be/lTR4MWDQsSY" rel="noopener nofollow ugc">Locare</a></strong>: Browser-based dungeon game enabling players to rent equipment from other players and pay according to usage.</li>
+<li><strong><a href="https://youtu.be/VG-hu4xF3U0" rel="noopener nofollow ugc">Ownd</a></strong>: Pay-per-use independent gaming platform where usage payments contribute towards eventual ownership of a game.</li>
+<li><strong><a href="https://drive.google.com/file/d/1y5C9GfCdHqoXQBiqxEt4qotAgkUo8gk5/view" rel="noopener nofollow ugc">Skippa</a></strong>: In-game advertising solution allowing players to skip advertisements through small Fiber payments.</li>
+<li><strong><a href="https://youtu.be/FD5n62u2EZY" rel="noopener nofollow ugc">SlipStream</a></strong>: Football sportsbook prototype exploring Fiber payments and settlement on CKB testnet.</li>
+</ul>
+<h3><a name="p-28800-group-payments-and-savings-12" class="anchor" href="https://talk.nervos.org#p-28800-group-payments-and-savings-12" aria-label="Heading link"></a>Group Payments and Savings</h3>
+<p>Collaborative spending, rotating savings circles and shared financial commitments.</p>
+<ul>
+<li><strong><a href="https://youtu.be/F24AkdBLTyE" rel="noopener nofollow ugc">Ajo over Fiber</a></strong>: Rotating savings circle using Fiber payments to coordinate group contributions without relying on a central fund holder.</li>
+<li><strong><a href="https://youtu.be/EFumJlVKK6k" rel="noopener nofollow ugc">Aldgate</a></strong>: Group savings platform combining traditional rotating savings arrangements with digital payment mechanisms.</li>
+<li><strong><a href="https://github.com/lembang78/bagirata-fiber/blob/main/video/bagirata-demo.mp4" rel="noopener nofollow ugc">BagiRata</a></strong>: Fiber-powered bill splitting application for friends and groups sharing expenses.</li>
+<li><strong><a href="https://drive.google.com/file/d/184WuATn5qEPO_4nuP1djqmI_nXzCPLZc/view" rel="noopener nofollow ugc">CircleCart</a></strong>: Protected group purchasing platform coordinating multiple contributors towards collective purchases.</li>
+<li><strong><a href="https://coin-together-film.vercel.app/?utm_source=chatgpt.com" rel="noopener nofollow ugc">Coin Together</a></strong>: Collaborative purchasing application allowing multiple wallets to contribute towards a shared purchase.</li>
+<li><strong>DiCoBa</strong>: Community-focused digital banking and micro-lending concept.</li>
+<li><strong><a href="https://youtu.be/fL52tMf0_54" rel="noopener nofollow ugc">Evenlane</a></strong>: Shared expense management platform simplifying group repayments through net settlement.</li>
+<li><strong><a href="https://youtu.be/Ip7zhw5ngBw" rel="noopener nofollow ugc">Ikvara</a></strong>: Rotating savings circle using conditional Fiber payments to coordinate contributions for each round.</li>
+<li><strong><a href="https://youtu.be/aj9T-f7pM8Q" rel="noopener nofollow ugc">Kinfund</a></strong>: Family contribution platform helping relatives across different countries collectively fund specific household expenses.</li>
+<li><strong><a href="https://youtu.be/wvso6Lv1rLg" rel="noopener nofollow ugc">Knot</a></strong>: Savings circle management tool integrating traditional group savings practices with WhatsApp communities and Fiber payments.</li>
+<li><strong><a href="https://youtu.be/ThYdFuB3WrE" rel="noopener nofollow ugc">LiveSplit</a></strong>: Collaborative pay-per-use platform splitting shared service costs in real time through Fiber micropayments.</li>
+<li><strong><a href="https://github.com/sadiomonro-boop/patungan-fiber-demo/releases/download/v1.0-demo/patungan-demo.mp4" rel="noopener nofollow ugc">Patungan</a></strong>: Conditional group funding application for shared gifts, class funds and collective activities.</li>
+<li><strong><a href="https://youtu.be/uqhrPgrwUqA" rel="noopener nofollow ugc">Quorate</a></strong>: Collaborative sports venue booking tool allowing friends to share reservation costs without one person funding the entire booking.</li>
+<li><strong><a href="https://youtu.be/E707aAXOdD0" rel="noopener nofollow ugc">Settle</a></strong>: Shared expense application combining bill tracking, expense splitting and direct Fiber repayments.</li>
+<li><strong><a href="https://youtu.be/eqG-5kflrbU" rel="noopener nofollow ugc">Togeda</a></strong>: Group payment collection tool for students, teams and communities.</li>
+</ul>
+<h3><a name="p-28800-health-and-fitness-13" class="anchor" href="https://talk.nervos.org#p-28800-health-and-fitness-13" aria-label="Heading link"></a>Health and Fitness</h3>
+<p>Healthcare access, wellness activities and participation-based incentives.</p>
+<ul>
+<li><strong><a href="https://youtu.be/cGPmRtFVLtM" rel="noopener nofollow ugc">NaviCare</a></strong>: Healthcare navigation and paid consultation application helping users in Nigeria and other African markets access appropriate medical support.</li>
+<li><strong><a href="https://x.com/uledjend/status/2133594120287404413" rel="noopener nofollow ugc">Walk</a></strong>: Fitness and social activity application centred around everyday walking, exploring community interactions and participation rewards.</li>
+</ul>
+<h3><a name="p-28800-infrastructure-and-governance-14" class="anchor" href="https://talk.nervos.org#p-28800-infrastructure-and-governance-14" aria-label="Heading link"></a>Infrastructure and Governance</h3>
+<p>Payment gateways, programmable settlement tools and governance mechanisms.</p>
+<ul>
+<li><strong>FiberGate (API Payments)</strong>: Pay-per-call gateway enabling API and digital tool providers to charge for individual requests through Fiber.</li>
+<li><strong><a href="https://youtu.be/EVT-SKhh7sA" rel="noopener nofollow ugc">FiberGuard Escrow</a></strong>: Programmable streaming payment and escrow middleware combining CKB’s programmability with Fiber payment channels.</li>
+<li><strong><a href="https://youtu.be/8KtepMVBdss" rel="noopener nofollow ugc">FiberStream Pay</a></strong>: HTTP 402 micropayment gateway exploring usage-based alternatives to traditional SaaS subscriptions.</li>
+<li><strong><a href="https://sealkeeper.github.io/fibertap-ckb-l402/fibertap_demo.mp4" rel="noopener nofollow ugc">FiberTap</a></strong>: Pay-per-use micro-tool platform and creator paywall generator combining HTTP 402/L402 with Fiber micropayments.</li>
+<li><strong><a href="https://youtu.be/4jUzXva7zuw" rel="noopener nofollow ugc">Quorum</a></strong>: CKB governance application exploring conviction-based voting through the amount and duration of locked funds.</li>
+</ul>
+<h3><a name="p-28800-insurance-and-lending-15" class="anchor" href="https://talk.nervos.org#p-28800-insurance-and-lending-15" aria-label="Heading link"></a>Insurance and Lending</h3>
+<p>Merchant financing, community-backed credit and conditional insurance payments.</p>
+<ul>
+<li><strong><a href="https://agie-frontend-5sen.onrender.com/?utm_source=chatgpt.com" rel="noopener nofollow ugc">Agie</a></strong>: Merchant financing platform helping small businesses turn everyday sales into verifiable financial records and explore access to working capital.</li>
+<li><strong><a href="https://youtu.be/FFdy-fos2nk" rel="noopener nofollow ugc">Kinloop</a></strong>: Community-backed micro-lending platform using social trust and member guarantees to support borrowers.</li>
+<li><strong><a href="https://youtu.be/5xK6Edp8-M0" rel="noopener nofollow ugc">Payung</a></strong>: Short-term weather protection product for Indonesian delivery riders, linking compensation to rainfall conditions.</li>
+<li><strong><a href="https://usepluvio.vercel.app/demo.mp4?utm_source=chatgpt.com" rel="noopener nofollow ugc">Pluvio</a></strong>: Parametric rain-income protection concept for informal market vendors.</li>
+<li><strong><a href="https://youtu.be/wU5aKEe50PE" rel="noopener nofollow ugc">RainPeg</a></strong>: Short-term parametric rainfall protection for outdoor workers and event organisers.</li>
+<li><strong><a href="https://drive.google.com/file/d/1ADC2J1vWYrMYTxs7iYeHf7StfvOIOJGG/view" rel="noopener nofollow ugc">Rovlo</a></strong>: Supplier credit platform linking repayment obligations to merchant sales through shared financial records.</li>
+<li><strong><a href="https://youtu.be/lLAMOUTYlds" rel="noopener nofollow ugc">TitLo</a></strong>: Verifiable asset financing and ownership management platform designed for emerging markets.</li>
+</ul>
+<h3><a name="p-28800-marketplaces-and-commerce-16" class="anchor" href="https://talk.nervos.org#p-28800-marketplaces-and-commerce-16" aria-label="Heading link"></a>Marketplaces and Commerce</h3>
+<p>Digital marketplaces, auctions, task-based work and alternative commerce models.</p>
+<ul>
+<li><strong><a href="https://youtu.be/7pqHei9U6Cw" rel="noopener nofollow ugc">BidLock</a></strong>: Real-time flash auction platform where individual bids are backed by funds locked through Fiber hold invoices.</li>
+<li><strong><a href="https://youtu.be/-AzI3BbVeNA" rel="noopener nofollow ugc">GigEarn</a></strong>: Online task marketplace connecting researchers, developers and contributors with small paid assignments.</li>
+<li><strong><a href="https://im-in-if-8lka.onrender.com/demo/" rel="noopener nofollow ugc">I’m In If</a></strong>: Multi-party barter marketplace coordinating exchanges between participants with different goods and payment requirements.</li>
+<li><strong><a href="https://youtu.be/X9XpT92uQmU" rel="noopener nofollow ugc">Outbid</a></strong>: Live auction platform for independent collectible sellers operating across social media communities.</li>
+<li><strong><a href="https://printpermit-production.up.railway.app/demo/" rel="noopener nofollow ugc">PrintPermit</a></strong>: Digital licensing and payment platform for 3D models and printing services.</li>
+<li><strong><a href="https://drive.google.com/file/d/1Urx87JUYquS5657OxXFhcrKhbB0pVdLH/view" rel="noopener nofollow ugc">Reworth</a></strong>: Resale marketplace for unused prepaid services, subscriptions, memberships, tickets and service credits.</li>
+<li><strong><a href="https://youtu.be/Nx_svDVjVWo" rel="noopener nofollow ugc">Sesen</a></strong>: Malay-language data microtask platform compensating student contributors in Malaysia through individual Fiber payments.</li>
+<li><strong><a href="https://taskdrip.vercel.app/demo" rel="noopener nofollow ugc">TaskDrip</a></strong>: Microtask application paying contributors through Fiber once submitted work is accepted.</li>
+<li><strong><a href="https://youtu.be/RpifrRaJC4M" rel="noopener nofollow ugc">TaskFiber</a></strong>: AI data annotation and evaluation marketplace enabling payments for individual approved results.</li>
+<li><strong><a href="https://drive.google.com/file/d/1TBy8ugMmIdfM_TVdpBHa4iZW7dtPKmZH/view" rel="noopener nofollow ugc">Topolect</a></strong>: Speech data marketplace connecting voice-AI teams with contributors and rewarding verified regional accent and dialect recordings.</li>
+</ul>
+<h3><a name="p-28800-media-and-creator-economy-17" class="anchor" href="https://talk.nervos.org#p-28800-media-and-creator-economy-17" aria-label="Heading link"></a>Media and Creator Economy</h3>
+<p>Content monetisation, creator rewards, digital licensing and advertising.</p>
+<ul>
+<li><strong><a href="https://airorder.pages.dev/watch" rel="noopener nofollow ugc">AirOrder</a></strong>: Radio advertising platform linking advertiser payments to verifiable evidence that advertisements have been broadcast as agreed.</li>
+<li><strong><a href="https://youtu.be/CV-qdD_t0WI" rel="noopener nofollow ugc">Asklane</a></strong>: Paid question queue for live AMAs, settling Fiber payments only when the host answers submitted questions.</li>
+<li><strong><a href="https://youtu.be/N1BLfgekecg" rel="noopener nofollow ugc">BibDrop</a></strong>: Sponsor-funded photography delivery platform for local running events, coordinating photographer payments and image access through Fiber.</li>
+<li><strong><a href="https://youtu.be/JUNOks5GZQQ" rel="noopener nofollow ugc">Clutch Pot (Cipoklean)</a></strong>: Conditional livestream support application combining Fiber hold invoices and OBS overlays to reward completed creator challenges.</li>
+<li><strong><a href="https://youtu.be/bWK477gfVCc" rel="noopener nofollow ugc">ClutchPot</a></strong>: Livestream tipping platform allowing viewers to pledge rewards for specific gaming challenges completed by streamers.</li>
+<li><strong><a href="https://youtu.be/DcVB0SRkyQk" rel="noopener nofollow ugc">Crowdcue</a></strong>: Paid livestream interactions where payments are settled when viewer-requested effects are successfully executed.</li>
+<li><strong><a href="https://youtu.be/1G9ysiumeA4" rel="noopener nofollow ugc">CutRights</a></strong>: Stock footage licensing platform allowing video editors to purchase content rights by the second.</li>
+<li><strong><a href="https://youtu.be/8HeyydI8-qg" rel="noopener nofollow ugc">CutSheet</a></strong>: Digital music licensing and instant royalty distribution platform for independent producers and collaborating creators.</li>
+<li><strong><a href="https://drive.google.com/file/d/1tlGXHkKpB3e_ZRWwqUKp6gogcuko73xC/view" rel="noopener nofollow ugc">Fanfold</a></strong>: Sponsorship campaign management platform connecting digital content brands with livestream creators.</li>
+<li><strong><a href="https://music.fanrelay.app/demo?utm_source=chatgpt.com" rel="noopener nofollow ugc">FanRelay</a></strong>: Music promotion payment platform helping artists and labels coordinate compensation between creators and promoters.</li>
+<li><strong><a href="https://github.com/Klowor2002/fibergate/releases/download/hackathon-submit-2026-12-17/fibergate-demo-v2.mp4" rel="noopener nofollow ugc">FiberGate (Paid Links)</a></strong>: Paid-link platform enabling creators to monetise articles, videos and digital files through individual Fiber payments.</li>
+<li><strong><a href="https://youtu.be/xUWO0LMZE2U" rel="noopener nofollow ugc">fiberRoom</a></strong>: Pay-to-enter, end-to-end encrypted group chat application built on CKB and Fiber.</li>
+<li><strong><a href="https://github.com/muse-gs32/fiber-tipjar?utm_source=chatgpt.com" rel="noopener nofollow ugc">FiberTipJar</a></strong>: Content monetisation tool providing independent creators with pay-per-article access and reader tipping.</li>
+<li><strong><a href="https://youtu.be/wInYoMPtfG8" rel="noopener nofollow ugc">Grevit</a></strong>: Creator promotion platform distributing compensation according to actual video views during campaigns.</li>
+<li><strong><a href="https://youtu.be/yEhR4nU3IeQ" rel="noopener nofollow ugc">Groundling</a></strong>: Interactive livestream application allowing viewers to trigger in-game effects through conditional Fiber micropayments.</li>
+<li><strong><a href="https://x.com/CRYPTFRANI/status/2133510415598428185" rel="noopener nofollow ugc">Held</a></strong>: Browser extension and payment gateway allowing creators to introduce paid direct messages on existing social platforms.</li>
+<li><strong><a href="https://x.com/RM_Shinigami/status/2133386182935404755" rel="noopener nofollow ugc">Holla</a></strong>: Paid direct messaging inbox designed for creators and professionals receiving high volumes of messages.</li>
+<li><strong><a href="https://youtu.be/LJc7o_tYgN4" rel="noopener nofollow ugc">Overarm</a></strong>: Backup sports livestream service compensating alternative camera operators according to the duration of their coverage.</li>
+<li><strong><a href="https://github.com/sdwous/payperread-fiber/releases/download/demo-video-v1/payperread-demo.mp4" rel="noopener nofollow ugc">PayPerRead (Pay-per-article Access)</a></strong>: Pay-per-article monetisation platform allowing independent writers to sell access to individual pieces of content.</li>
+<li><strong><a href="https://drive.google.com/file/d/1C7D62bmZFc_nN5hZJ0zevY3F3iDExDGf/view" rel="noopener nofollow ugc">PayPerRead (Reading Platform)</a></strong>: Digital reading platform using Fiber payment channels to enable instant article access and creator revenue distribution.</li>
+<li><strong><a href="https://www.loom.com/share/ffd5c9e645b2423f8d0bd3227a25c040" rel="noopener nofollow ugc">Pennyread</a></strong>: Pay-per-use platform combining digital reading, learning and direct interactions with content creators.</li>
+<li><strong><a href="https://x.com/Riska527990/status/2131648618910392560" rel="noopener nofollow ugc">Receh</a></strong>: Creator monetisation platform allowing fans to unlock individual livestream clips and send tips through Fiber micropayments.</li>
+<li><strong><a href="https://youtu.be/fz-aSCdUfDY" rel="noopener nofollow ugc">Sabi Tips</a></strong>: Tipping, community payment and reward distribution application for creators and group organisers.</li>
+<li><strong><a href="https://youtu.be/VZRBTQV8Ww0" rel="noopener nofollow ugc">SawerFiber (Creator Tips)</a></strong>: Instant creator tipping application using Fiber to facilitate small payments from fans.</li>
+<li><strong><a href="https://youtu.be/nI-Rbkh-2RE" rel="noopener nofollow ugc">SawerFiber (Non-custodial Streaming Tips)</a></strong>: Non-custodial tipping solution for Indonesian livestream creators, combining dedicated tipping pages with OBS integrations.</li>
+<li><strong><a href="https://youtu.be/J7bnchcCF40" rel="noopener nofollow ugc">SawerKu</a></strong>: Instant micro-tipping and paid shoutout application for Indonesian livestream creators.</li>
+<li><strong><a href="https://drive.google.com/file/d/1G7V0mDoBsRje-blk0heLVtBuZnNxbK29/view" rel="noopener nofollow ugc">Slotstream</a></strong>: Sponsorship marketplace connecting independent website publishers with AI agents purchasing advertising placements.</li>
+<li><strong><a href="https://youtu.be/Q1-0zOo9o_8" rel="noopener nofollow ugc">Tetes</a></strong>: Micropayment application for the Indonesian market, covering article access, API calls and creator tipping.</li>
+<li><strong><a href="https://drive.google.com/file/d/bc1qn7vc5w2njc29rrnjr9xxkva89u4fsse8495ccl/view" rel="noopener nofollow ugc">Tikly</a></strong>: Video clipping marketplace compensating content contributors according to actual views generated by their clips.</li>
+<li><strong>TipJar Reads</strong>: Digital content platform exploring single-article monetisation through Fiber payment channels.</li>
+<li><strong><a href="https://youtu.be/JaTzPh3D4kc" rel="noopener nofollow ugc">Tsunagu</a></strong>: Unified creator payment page integrating tips, paid file access, product sales and other monetisation options.</li>
+<li><strong><a href="https://worldshuffle-live.netlify.app/clips/demo.mp4" rel="noopener nofollow ugc">WorldShuffle</a></strong>: Interactive entertainment application allowing viewers to switch between livestream hosts and pay for individual viewing experiences.</li>
+</ul>
+<h3><a name="p-28800-merchant-payments-and-pos-18" class="anchor" href="https://talk.nervos.org#p-28800-merchant-payments-and-pos-18" aria-label="Heading link"></a>Merchant Payments and POS</h3>
+<p>Retail checkout, merchant payment links and point-of-sale solutions for digital and physical businesses.</p>
+<ul>
+<li><strong><a href="https://x.com/iamyoungjohnn/status/2133989344692080993" rel="noopener nofollow ugc">Cartly</a></strong>: Digital commerce and payment-link platform for independent creators, software sellers and digital asset merchants.</li>
+<li><strong><a href="https://youtu.be/7B1JExqVPUo" rel="noopener nofollow ugc">Clink (Merchant POS)</a></strong>: Mobile point-of-sale solution enabling merchants to accept face-to-face payments using existing smartphones.</li>
+<li><strong><a href="https://soho7895-blip.github.io/cupshift/media/cupshift.mp4" rel="noopener nofollow ugc">Cupshift</a></strong>: Sponsored coffee platform using verifiable Fiber receipts to coordinate purchases, redemption and delivery.</li>
+<li><strong>DropPay</strong>: Digital resource storefront exploring Fiber payments for digital goods and fulfilment.</li>
+<li><strong><a href="https://youtu.be/e8Cyp5OkU-s" rel="noopener nofollow ugc">Fatropay</a></strong>: Creator payment platform supporting sales of digital downloads, usage credits and custom work.</li>
+<li><strong><a href="https://youtube.com/shorts/CMz3sqMQiM4" rel="noopener nofollow ugc">Fiber Checkout (Fiat-to-CKB)</a></strong>: Merchant checkout solution exploring local currency payments with CKB settlement through Fiber.</li>
+<li><strong><a href="https://github.com/hadidzn/fiber-checkout-demo/blob/main/fiber-checkout-demo-video.mp4" rel="noopener nofollow ugc">Fiber Checkout (Indonesian Cashier)</a></strong>: Cashier application for Indonesian micro-merchants, generating Fiber invoices from predefined product and service prices.</li>
+<li><strong><a href="https://github.com/masboyalexandria/fiber-paylink/blob/main/demo/fiber-paylink-demo.mp4" rel="noopener nofollow ugc">Fiber PayLink</a></strong>: Merchant checkout tool enabling small businesses to accept Fiber payments through shareable links.</li>
+<li><strong><a href="https://raw.githubusercontent.com/Alfonova-Node/fiberpay/master/video/demo_fiberpay.mp4" rel="noopener nofollow ugc">FiberPay (Hosted Checkout)</a></strong>: Hosted merchant checkout supporting payments through Fiber-compatible wallets.</li>
+<li><strong><a href="https://youtu.be/1tPiTHnuFi4" rel="noopener nofollow ugc">FiberPay (Stablecoin Checkout)</a></strong>: Stablecoin checkout application enabling small merchants to create payment links and QR codes.</li>
+<li><strong><a href="https://youtu.be/kX6uppH3Qs8" rel="noopener nofollow ugc">FiberTill</a></strong>: Fiber payment-link builder for small online sellers and freelancers.</li>
+<li><strong><a href="https://youtu.be/CXkh-iw-YZA" rel="noopener nofollow ugc">Market Mode</a></strong>: Event merchandise checkout tool linking individual Fiber payment records to order collection and fulfilment.</li>
+<li><strong><a href="https://youtu.be/WTQmJIY1Y4o" rel="noopener nofollow ugc">Warung Pay (Vendor Cashier)</a></strong>: Fiber-powered QR payment cashier for small vendors.</li>
+<li><strong><a href="https://warungpay.43.228.213.52.sslip.io/warungpay-demo.mp4?utm_source=chatgpt.com" rel="noopener nofollow ugc">WarungPay (QR Checkout and Sales Ledger)</a></strong>: Merchant payment and sales management platform combining QR checkout with digital transaction records.</li>
+<li><strong><a href="https://www.youtube.com/watch?v=rI7cejJvpL8" rel="noopener nofollow ugc">WarungPay (Shops and Cafés)</a></strong>: Fiber-powered QR checkout application for small Indonesian shops and cafés.</li>
+</ul>
+<h3><a name="p-28800-saas-and-business-tools-19" class="anchor" href="https://talk.nervos.org#p-28800-saas-and-business-tools-19" aria-label="Heading link"></a>SaaS and Business Tools</h3>
+<p>Software testing, business operations, professional tools and pay-per-use services.</p>
+<ul>
+<li><strong><a href="https://adglance.netlify.app/#demo" rel="noopener nofollow ugc">AdGlance</a></strong>: Advertising testing platform helping businesses improve advertising content through user feedback sessions and Fiber-powered testing rewards.</li>
+<li><strong><a href="https://drive.google.com/file/d/1DCBs3OijIC3rLfno7maGPibDCO_2bbo5/view" rel="noopener nofollow ugc">ApplyBond</a></strong>: Job application platform exploring refundable application bonds to reduce automated spam and low-quality applications.</li>
+<li><strong><a href="https://youtu.be/LFNHTOE3qL0" rel="noopener nofollow ugc">CetakDulu</a></strong>: Order-ahead campus printing application allowing students to upload documents and pay before collecting printed materials.</li>
+<li><strong><a href="https://drive.google.com/drive/folders/1Ei9EARAz6OK7e9AQ9lJAnAxewWEaFS1L?utm_source=chatgpt.com" rel="noopener nofollow ugc">FiberBounty</a></strong>: Software testing bounty platform connecting development teams with independent testers and rewarding accepted bug reports through Fiber.</li>
+<li><strong><a href="https://youtu.be/wiZfqPjkV9o" rel="noopener nofollow ugc">Fidela</a></strong>: Bug bounty management tool using refundable Fiber deposits to discourage low-quality vulnerability reports.</li>
+<li><strong><a href="https://github.com/Mc3yohan/fotolista-fiber/releases/download/v2.0.0/fotolista_fiber_demo_v3_1080p.mp4" rel="noopener nofollow ugc">FotoLista</a></strong>: Product photography tool for independent merchants, offering free image previews and micropayments for high-resolution exports.</li>
+<li><strong><a href="https://youtu.be/_k2YRTJRnnY" rel="noopener nofollow ugc">Frictionless</a></strong>: Paid usability testing platform connecting product teams with first-time users to identify friction points in product usage.</li>
+<li><strong><a href="https://drive.google.com/file/d/1Lg3v0MnJFiWQxa1tveI9a_ABKpremK43/view" rel="noopener nofollow ugc">Gonaki</a></strong>: Agricultural satellite data service providing farmers with field assessments through pay-per-scan micropayments.</li>
+<li><strong><a href="https://stordkled.github.io/layerpass/watch.html" rel="noopener nofollow ugc">LayerPass</a></strong>: Equipment booking, payment and access management platform for shared makerspaces.</li>
+<li><strong><a href="https://youtu.be/Vd9CBR-wtqA" rel="noopener nofollow ugc">MergeMint</a></strong>: GitHub-native open-source bounty platform enabling maintainers to attach funded rewards to repository issues.</li>
+<li><strong><a href="https://youtu.be/u2zxTSj4gsg" rel="noopener nofollow ugc">Proba</a></strong>: Product testing marketplace connecting application developers with real users and rewarding verified testing steps.</li>
+<li><strong><a href="https://youtu.be/gKThXzJ9c4o" rel="noopener nofollow ugc">Proofdesk</a></strong>: Bug marketplace combining zero-knowledge proofs and conditional Fiber payments to verify vulnerabilities before report details are disclosed.</li>
+<li><strong><a href="https://youtu.be/hM9chWfckFQ" rel="noopener nofollow ugc">ProofSLA</a></strong>: Financially backed service-level agreement platform for AI infrastructure and API providers, coordinating service commitments and rebates through conditional payments.</li>
+<li><strong><a href="https://youtu.be/0ohMj9VX4kw" rel="noopener nofollow ugc">ShowUp (Shop Appointments)</a></strong>: Appointment management tool helping small businesses reduce customer no-shows through refundable deposits.</li>
+<li><strong><a href="https://youtu.be/R2wDbgou6Ew" rel="noopener nofollow ugc">SiteCalc Pay</a></strong>: Pay-per-report construction estimation tool for engineers, architects and independent contractors.</li>
+<li><strong><a href="https://youtu.be/_uHGvHOJaQg" rel="noopener nofollow ugc">Two Cents</a></strong>: Product feedback platform connecting builders with first-time users and rewarding approved feedback through Fiber payments.</li>
+</ul>
+<h3><a name="p-28800-travel-and-mobility-20" class="anchor" href="https://talk.nervos.org#p-28800-travel-and-mobility-20" aria-label="Heading link"></a>Travel and Mobility</h3>
+<p>Transportation payments, parking management and conditional settlement for travel-related services.</p>
+<ul>
+<li><strong><a href="https://vimeo.com/user267077820/fareflow?share=copy" rel="noopener nofollow ugc">FareFlow</a></strong>: Mobility payment and merchant management platform exploring digital payments between passengers, drivers and fuel stations in Nigeria.</li>
+<li><strong><a href="https://youtu.be/tCHCenGZP5Y" rel="noopener nofollow ugc">KARCIS</a></strong>: Street parking payment application for Indonesian cities, coordinating fee distribution between multiple parties through a single payment.</li>
+<li><strong><a href="https://www.youtube.com/watch?v=kAq_Bt-UMHg" rel="noopener nofollow ugc">TarmacHold</a></strong>: Conditional payment platform helping airlines manage passenger refreshment allowances during flight delays.</li>
+<li><strong><a href="https://drive.google.com/drive/folders/1OyATpILArtAvu4fJIKK8hVlgwffYilET?utm_source=chatgpt.com" rel="noopener nofollow ugc">Transit</a></strong>: Pay-on-delivery solution for informal courier services, locking delivery fees in advance and releasing them upon receipt confirmation.</li>
+</ul>
+<h3><a name="p-28800-utilities-and-connectivity-21" class="anchor" href="https://talk.nervos.org#p-28800-utilities-and-connectivity-21" aria-label="Heading link"></a>Utilities and Connectivity</h3>
+<p>Usage-based payments for energy, mobile services and internet connectivity.</p>
+<ul>
+<li><strong><a href="https://drive.google.com/file/d/1jZcpZCYBCm3orJDX8L2FuK7DhbNK5XS4/view" rel="noopener nofollow ugc">ChargeTap</a></strong>: Pay-per-minute mobile phone charging application for public charging facilities.</li>
+<li><strong><a href="https://youtu.be/sT2e7eap9KY" rel="noopener nofollow ugc">Compound Light</a></strong>: Shared generator payment system allocating household expenses according to actual usage through Fiber.</li>
+<li><strong><a href="https://youtu.be/_yj4TL2T3vU" rel="noopener nofollow ugc">Fibup</a></strong>: Prepaid digital services storefront supporting mobile airtime, data bundles, electricity tokens and other digital products.</li>
+<li><strong><a href="https://youtu.be/HGgsEJ0WfWo" rel="noopener nofollow ugc">Karto</a></strong>: Browser-based application allowing CKB holders to purchase mobile airtime and pay utility bills.</li>
+<li><strong><a href="https://youtu.be/5J7UjzKR9YA" rel="noopener nofollow ugc">KioskPulse</a></strong>: Metered payment system for solar-powered phone charging kiosks, billing users according to actual charging time.</li>
+<li><strong><a href="https://youtu.be/FZa2TVreYUc" rel="noopener nofollow ugc">LightKey</a></strong>: Fiber-based payment mechanism allowing retail agents to purchase unlock codes for pay-as-you-go solar equipment.</li>
+<li><strong><a href="https://youtu.be/TF2HQ_bbHcA" rel="noopener nofollow ugc">PerByte</a></strong>: Bandwidth sharing platform enabling households to monetise unused internet capacity through data-based micropayments.</li>
+<li><strong><a href="https://youtu.be/72dDkxSWbbE" rel="noopener nofollow ugc">RecehNet</a></strong>: Pay-per-minute Wi-Fi access solution for small Indonesian merchants.</li>
+<li><strong><a href="https://youtu.be/xD9HCOc-kfc" rel="noopener nofollow ugc">Wattify</a></strong>: Metered household electricity payment platform exploring recurring micropayments based on actual power consumption in Nigeria.</li>
+</ul>
+<h3><a name="p-28800-wallets-and-personal-finance-22" class="anchor" href="https://talk.nervos.org#p-28800-wallets-and-personal-finance-22" aria-label="Heading link"></a>Wallets and Personal Finance</h3>
+<p>Consumer payment wallets, personal spending management and accessible financial services.</p>
+<ul>
+<li><strong><a href="https://youtu.be/zNBYA50JLLY" rel="noopener nofollow ugc">etra</a></strong>: Digital payment application simplifying peer-to-peer and merchant transactions through username-based payment identities.</li>
+<li><strong><a href="https://www.loom.com/share/7e3ef859b4914527b6a4f576b551fe2e" rel="noopener nofollow ugc">FlickPay</a></strong>: Disposable, spend-capped virtual payment tool for individuals, development teams and AI agents.</li>
+<li><strong><a href="https://youtu.be/XiDAkUbciTQ" rel="noopener nofollow ugc">Kivo</a></strong>: Passkey-secured family wallet designed around Fiber, supporting configurable allowances and household spending rules.</li>
+<li><strong><a href="https://youtu.be/N71U5o8t-KQ" rel="noopener nofollow ugc">Oppalix</a></strong>: Non-custodial exchange exploring rapid, low-cost digital asset trading through Fiber payment channels.</li>
+<li><strong><a href="https://youtu.be/fi_bUfgQ0Fs" rel="noopener nofollow ugc">Pila</a></strong>: Custodial multi-asset Fiber wallet simplifying node operations, payment channel management and private key handling for users.</li>
+<li><strong><a href="https://youtu.be/D7X_CQMNHpQ" rel="noopener nofollow ugc">Restante</a></strong>: Payment application supporting transfers to temporarily offline recipients through locked payments claimable upon reconnection.</li>
+<li><strong><a href="https://youtu.be/bVH73y9o3b4" rel="noopener nofollow ugc">Swiftlet</a></strong>: AI chat-native wallet combining conversational interfaces with Fiber payments for communities and frequent micropayment users.</li>
+<li><strong><a href="https://tortipascal5000.wistia.com/s/asyq3f21sx2n8kz" rel="noopener nofollow ugc">Tap</a></strong>: Programmable personal salary management tool converting irregular lump-sum earnings into recurring allowances.</li>
+<li><strong><a href="https://youtu.be/ifSHbFrljHQ" rel="noopener nofollow ugc">Zitere</a></strong>: Consumer-facing dollar wallet prototype for Nigeria, combining a familiar fintech interface with Fiber testnet payment functionality.</li>
+</ul>
+<h1><a name="p-28800-whats-happening-now-judging-23" class="anchor" href="https://talk.nervos.org#p-28800-whats-happening-now-judging-23" aria-label="Heading link"></a>What’s happening now: judging</h1>
+<p>Judges are currently conducting the <strong>preliminary assessment</strong>, evaluating eligible submissions against standardised criteria covering product value, market potential, functional completeness and user experience.</p>
+<p>High-scoring projects will progress to a further round of judging, including technical assessment and verification, before the final prize-winning positions are determined.</p>
+<p>Results will be announced once the judging process is complete. Due to the large volume of submissions, we currently cannot give an ETA as to the results announcement. We are working to a tentative target of late January or early February, and will update closer to the time.</p>
+<h1><a name="p-28800-whats-next-from-prototypes-to-early-users-24" class="anchor" href="https://talk.nervos.org#p-28800-whats-next-from-prototypes-to-early-users-24" aria-label="Heading link"></a>What’s next: from prototypes to early users</h1>
+<p>Many of the projects developed during this hackathon have the potential to evolve further beyond the competition.</p>
+<p>Our desire is to see developers, so many of whom joined the community during this hackathon, use this experience as a springboard for deeper exploration of CKB and Fiber, as well as continuing development to progress from building their product to building a user base. As such, we will engage with developers to help them on this journey.</p>
+<p>The <strong>next Fiber campaign on CKBoost</strong> is expected to go live in <strong>early January</strong>. We are also exploring sponsoring and supporting <strong>community testing campaigns</strong> to help ecosystem projects gather product feedback and acquire early users. A reminder that all of these activities happen on our <a href="https://t.me/+FpFa74ubID4xNzg0" rel="noopener nofollow ugc">Build on CKB Telegram group</a>, so we recommend community developers join to stay up to date with the latest news.</p>
+<p>We encourage community members to explore the submitted projects and share their feedback, and builders to keep us updated on their progress.</p>
+<p>Stay tuned!</p>
+            <p><small>3 posts - 3 participants</small></p>
+            <p><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600</link>
+          <pubDate>Tue, 29 Dec 2026 05:08:25 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11600</guid>
+          <source url="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600.rss">Show Me the Use Case: Fiber Network Product Hackathon Roundup</source>
+        </item>
+        <item>
+          <title>Idea: a sponsor Lock for the mainnet launch?</title>
+          <dc:creator><![CDATA[RetricSu]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>测试网项目越来越多了，按照一定比例来算，肯定能产生一部分想要、值得上主网的项目。目前我能观察到一个项目上主网的几个障碍：</p>
+<ol>
+<li>合约需要审计——可以通过社区内成员的测试、ai agent 的多层review，一定程度上缓解这个问题</li>
+<li>部署合约需要比较多的 CKB</li>
+</ol>
+<p>第二个问题是否可以提供类似的产品来解决：</p>
+<p>提供一个 lock ，专门让对项目感兴趣的成员赞助借出一个大额的 CKB Cell，专门提供给开发者来部署合约，之后按照固定的时间到期后自动把 cell 回收。这个时间点可以视为公测阶段，假设的场景是：过了一定期限，没人用，产品验证失败，结束这个项目，收回部署的cell；项目成功了，有用户在使用，有一定的使用前景，开发者自己掏钱或者申请到融资/赞助去部署合约，对项目方来说这样也更可控。公测期间也可以尝试激烈用户。</p>
+<p>进一步想，为了让社区愿意租界大额 Cell，这个 lock 的逻辑也可以写成需要收取一定的费用才租借出去，比如开发者需要先支付500 CKB才能租到一个大 Cell 来部署合约，这样降低大家往主网上做生产级项目的门槛。</p>
+            <p><small>2 posts - 2 participants</small></p>
+            <p><a href="https://talk.nervos.org/t/idea-a-sponsor-lock-for-the-mainnet-launch/11599">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/idea-a-sponsor-lock-for-the-mainnet-launch/11599</link>
+          <pubDate>Tue, 29 Dec 2026 03:17:09 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11599</guid>
+          <source url="https://talk.nervos.org/t/idea-a-sponsor-lock-for-the-mainnet-launch/11599.rss">Idea: a sponsor Lock for the mainnet launch?</source>
+        </item>
         <item>
           <title>Cais 7: a browser shooter built on CKB, in open beta until December 31</title>
           <dc:creator><![CDATA[LusoCryptoLabs]]></dc:creator>
@@ -625,7 +1013,7 @@ await sorus.give(anaSigner, made.collection, 1, joao).send()
 <li>What would you make with this?</li>
 <li>What is missing for you to make it?</li>
 </ol>
-            <p><small>4 posts - 3 participants</small></p>
+            <p><small>5 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587</link>
@@ -2563,7 +2951,7 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
 </ul>
 <p>完整的设计细节和边缘场景处理已经写进了仓库的 <a href="https://github.com/RetricSu/ckb-wots-lock/blob/main/docs/mobile-guard.md" rel="noopener nofollow ugc"><code>docs/mobile-guard.md</code></a>。</p>
 <p>我觉得这个产品方案挺有意思的，用起来的体验大概会是，每次你要做点什么（充值/转出），都需要通过绑定的手机设备去扫码“授权”一下电脑，比一般的钱包麻烦，但是也可以接受？欢迎社区里的朋友下载体验（macOS 首次打开因无付费签名需执行一次 <code>xattr -cr "/Applications/WOOV.app"</code>），有任何关于 <strong>WOTS+C / Partial Sighash / 防多开与备份 UX</strong> 的想法，欢迎在评论区交流。如果对这种产品感兴趣，下一步我们可以做的是，收集使用这个产品的反馈，收集大家手上的 AI 对这个产品做的安全性测试的反馈，然后再一起建设它。</p>
-            <p><small>2 posts - 1 participant</small></p>
+            <p><small>3 posts - 1 participant</small></p>
             <p><a href="https://talk.nervos.org/t/one-off-quantum-resistant-wallet-ckb-woov/11527">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/one-off-quantum-resistant-wallet-ckb-woov/11527</link>
@@ -3565,146 +3953,6 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11514</guid>
           <source url="https://talk.nervos.org/t/should-ckb-s-post-quantum-migration-assume-that-all-public-keys-are-already-public/11514.rss">Should CKB’s Post-Quantum Migration Assume That All Public Keys Are Already Public?</source>
-        </item>
-        <item>
-          <title>Vowd: refundable RSVP holds for free events, live on Fiber testnet and mainnet</title>
-          <dc:creator><![CDATA[AnasKaleem]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>Hi everyone,</p>
-<p>I’m Anas. Together with Arham Khan, I built <strong>Vowd</strong> for the Fiber Network Product Hackathon. Arham leads the Fiber and backend side, and I look after the product, outreach and growth. We wanted to share what we built, what we learned, and ask for your help with one thing at the end.</p>
-<h4><a name="p-28470-why-we-built-it-1" class="anchor" href="https://talk.nervos.org#p-28470-why-we-built-it-1" aria-label="Heading link"></a>Why we built it</h4>
-<p>Reading event reports on this forum, we kept seeing the same problem. The Kisumu CKB Builders Workshop had <a href="https://talk.nervos.org/t/11012">37 people walk in from 70 RSVPs</a>. The Kaze x CKB Unitour in Machakos planned for 70-100 and <a href="https://talk.nervos.org/t/10736/33">180 showed up</a>. And when the Spark committee reviewed a meetup in Thika, the attendance evidence was <a href="https://talk.nervos.org/t/10807">mostly photos and videos</a>.</p>
-<p>Free RSVPs are easy to give and easy to break. Organisers end up guessing, and food, rooms and grant budgets get planned on that guess.</p>
-<h4><a name="p-28470-what-vowd-does-2" class="anchor" href="https://talk.nervos.org#p-28470-what-vowd-does-2" aria-label="Heading link"></a>What Vowd does</h4>
-<p>A guest reserves a free seat by holding a small refundable bond:</p>
-<ol>
-<li><strong>Reserve:</strong> open the event link, enter a name and email, and tap Reserve. One passkey prompt starts a Fiber node inside the page, with no wallet app, no seed phrase and no faucet.</li>
-<li><strong>Hold:</strong> the bond is locked as a <strong>Fiber hold invoice</strong> from the guest’s own channel. Nothing is paid; it’s held.</li>
-<li><strong>Check in:</strong> the host scans the guest’s QR code at the door on any phone. The hold is cancelled instantly: nothing moves, and the fee is 0.</li>
-<li><strong>No-show:</strong> only if a guest doesn’t come is their hold settled to the host, after the event ends plus a grace period.</li>
-<li><strong>Can’t come?</strong> Release the seat for free before the cutoff, and it goes to the next person on the waitlist.</li>
-</ol>
-<p>The host gets a headcount they can plan around and a signed, hash-chained attendance log that anyone can verify. That’s much easier to put in front of a grant committee than photos.</p>
-<h4><a name="p-28470-why-fiber-3" class="anchor" href="https://talk.nervos.org#p-28470-why-fiber-3" aria-label="Heading link"></a>Why Fiber</h4>
-<p>This only works because of Fiber’s hold invoices. The money never leaves the guest’s channel unless the outcome says it should, and check-in is a cancelled payment rather than a refund. With cards or a smart-contract deposit, you need custody, fees and a refund step. With Fiber, showing up costs nothing at all.</p>
-<h4><a name="p-28470-whats-live-4" class="anchor" href="https://talk.nervos.org#p-28470-whats-live-4" aria-label="Heading link"></a>What’s live</h4>
-<ul>
-<li><strong>Testnet, open to anyone:</strong> <a href="https://vowd.online" rel="noopener nofollow ugc">https://vowd.online</a></li>
-<li><strong>Mainnet, with real CKB:</strong> <a href="https://mainnet.vowd.online" rel="noopener nofollow ugc">https://mainnet.vowd.online</a>. It’s invite only for now, with small bonds while we onboard hosts.</li>
-</ul>
-<p>Hosts can also set:</p>
-<ul>
-<li>minimum turnout, and doors that close with a late-arrival share;</li>
-<li>guest approvals, and trusted guests who skip the bond;</li>
-<li>kept bonds sent to a charity’s node;</li>
-<li>stablecoin bonds;</li>
-<li>attendance badges minted as Spores;</li>
-<li>Luma sync and recurring events.</li>
-</ul>
-<p>On the safety side:</p>
-<ul>
-<li>a watchtower guards guest channels while the page is closed;</li>
-<li>if a guest clears their browser, the same passkey restores the same wallet and the money comes back;</li>
-<li>every hold is resolved before Fiber’s own deadline.</li>
-</ul>
-<h4><a name="p-28470-things-we-learned-about-fiber-along-the-way-5" class="anchor" href="https://talk.nervos.org#p-28470-things-we-learned-about-fiber-along-the-way-5" aria-label="Heading link"></a>Things we learned about Fiber along the way</h4>
-<p>A few practical notes for other builders:</p>
-<ul>
-<li><strong>Trampoline flag:</strong> hold invoices on a receiving node need <code>allow_trampoline_routing: true</code>, or fnn rejects the payer’s hop hint.</li>
-<li><strong>Private channels:</strong> <code>update_channel</code> refuses them, so set the fee and <code>tlc_expiry_delta</code> when you call <code>open_channel</code>.</li>
-<li><strong>Settling offline:</strong> a successful <code>settle_invoice</code> is final even if the invoice still reads <code>Received</code> while the payer is offline.</li>
-<li><strong>Restarts:</strong> hold-invoice crash recovery isn’t merged upstream yet, so never restart a node while holds are live.</li>
-</ul>
-<p>We’ve written up more of these in the repo’s README and SECURITY.md if they’re useful.</p>
-<h4><a name="p-28470-try-it-in-5-minutes-6" class="anchor" href="https://talk.nervos.org#p-28470-try-it-in-5-minutes-6" aria-label="Heading link"></a>Try it in 5 minutes</h4>
-<ol>
-<li>Open the always-open judge event: <a href="https://vowd.online/e/judge-demo" class="inline-onebox" rel="noopener nofollow ugc">Vowd judge session (always open) · Vowd</a> (desktop Chrome).</li>
-<li>Reserve and approve the passkey. The wallet sets itself up in about 2-3 minutes the first time.</li>
-<li>Get the venue code from <a href="https://vowd.online/door/self/judge-demo" class="inline-onebox" rel="noopener nofollow ugc">Self check-in · Vowd</a> , enter it on your ticket, and watch the hold release.</li>
-</ol>
-<h4><a name="p-28470-honest-limits-7" class="anchor" href="https://talk.nervos.org#p-28470-honest-limits-7" aria-label="Heading link"></a>Honest limits</h4>
-<ul>
-<li><strong>Testnet money:</strong> testnet bonds use test CKB from our treasury, so they can’t show real deterrence. That’s what the mainnet pilots are for.</li>
-<li><strong>Devices:</strong> desktop Chrome is the tested path. Real phones and real passkey providers are next on our list.</li>
-<li><strong>Mainnet limits:</strong> mainnet is capped and invite only while the first hosts run their events.</li>
-</ul>
-<h4><a name="p-28470-how-you-can-help-8" class="anchor" href="https://talk.nervos.org#p-28470-how-you-can-help-8" aria-label="Heading link"></a>How you can help</h4>
-<p><strong>If you run free meetups, workshops, campus sessions or community calls,</strong> we’d love to run a bonded lane at your next one. It’s free, we set it up and run it with you, and you get a firm headcount and a signed attendance log you can attach to a grant or sponsor report. We’re starting on testnet, then moving willing hosts to mainnet.</p>
-<p>DM me, or find us at <a href="https://x.com/UseVowd" rel="noopener nofollow ugc">x.com/UseVowd</a>.</p>
-<p>Feedback of any kind is welcome, especially from organisers who’ve dealt with no-shows. We’d love to hear how you handle them today.</p>
-<p>Thanks for reading <img src="https://talk.nervos.org/images/emoji/apple/folded_hands.png?v=15" title=":folded_hands:" class="emoji" alt=":folded_hands:" loading="lazy" width="20" height="20"><br>
-Anas &amp; Arham, Vowd</p>
-            <p><small>4 posts - 2 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/vowd-refundable-rsvp-holds-for-free-events-live-on-fiber-testnet-and-mainnet/11512">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/vowd-refundable-rsvp-holds-for-free-events-live-on-fiber-testnet-and-mainnet/11512</link>
-          <pubDate>Fri, 18 Dec 2026 23:21:57 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11512</guid>
-          <source url="https://talk.nervos.org/t/vowd-refundable-rsvp-holds-for-free-events-live-on-fiber-testnet-and-mainnet/11512.rss">Vowd: refundable RSVP holds for free events, live on Fiber testnet and mainnet</source>
-        </item>
-        <item>
-          <title>Proba | Get Paid to Test Apps, or Get Real Testers for Yours | Live on CKB Mainnet / 按步骤付费的真人测试平台，现已上线 CKB 主网</title>
-          <dc:creator><![CDATA[Emad_Qureshi]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>Hi everyone, I’m Emad. My team and I (Ibrahim and Seher) just submitted Proba to the Show Me the Use Case hackathon, and I wanted to share it properly here, since this community is pretty much where the idea came from.</p>
-<p>If you’ve spent any time in the builder chats, you’ve seen it: “can a few people try my app?” A few people say yes, maybe one actually opens it, and nobody gets paid for their time. Outside crypto it’s the same problem with a deadline attached: a new Google Play developer needs 12 testers for 14 days before they can publish, and most of them end up buying a pack of testers who install and never open the app.</p>
-<p>So we built Proba. A builder lists the steps they want tested, testers complete them with a recording or a payment proof, and every step the builder approves is paid out in about a second over Fiber. No PayPal, no two-week wait, no minimum payout. It’s live on CKB mainnet today.</p>
-<p><strong>If you want to test apps and get paid</strong></p>
-<ul>
-<li>Join with a passkey. No wallet to install, no seed phrase, no faucet. Your wallet is a Fiber node running in your own browser.</li>
-<li>Pick a step (record your first run, make a payment inside the app, report a bug), complete it, and submit.</li>
-<li>Every step the builder approves pays you within seconds.</li>
-<li>Try an open campaign now (20 places, testnet): <a href="https://testnet.proba.fyi/c/proba-sample-shop-first-4h4fk" class="inline-onebox" rel="noopener nofollow ugc">Proba: pay testers per verified step</a></li>
-<li>Or with real CKB (2 places, mainnet): <a href="https://proba.fyi/c/proba-sample-shop-first-d4pca" class="inline-onebox" rel="noopener nofollow ugc">Proba: pay testers per verified step</a></li>
-</ul>
-<p><strong>If you’re building something and want real testers</strong></p>
-<ul>
-<li>Set up a campaign in about two minutes: choose a template, write your steps, and set what each one pays.</li>
-<li>Your budget stays locked in your own wallet. You only pay for the steps you approve, and anything unused comes back to you.</li>
-<li>Every paid step comes with a recording, a payment proof or a reproducible bug, plus a public report you can drop into a grant or milestone update.</li>
-<li>Your first round on testnet is free: <a href="https://testnet.proba.fyi" rel="noopener nofollow ugc">https://testnet.proba.fyi</a> (choose “I build apps”)</li>
-</ul>
-<p><strong>Building on CKB or Fiber? It fits especially well.</strong> Point a campaign at your dApp, wallet or Fiber app, and add steps like “complete onboarding”, “make a payment in the app” or “open a channel and send a transfer”. When your app accepts Fiber payments, testers pay your app’s own invoice from their Proba wallet, and the payment proof verifies the step by itself, with no manual checking. It’s a quick way to get real people through your on-chain flows, with receipts you can show in a Spark, DAO or hackathon milestone report.</p>
-<p>One rule we don’t bend: no step can ever pay for a rating, a review or a public install. Only real people genuinely using your app.</p>
-<p><strong>What we’re working on next</strong></p>
-<ul>
-<li>Stablecoin payouts, once a stablecoin is live on Fiber mainnet.</li>
-<li>Payouts that reach testers even when their browser is closed (a hosted LSP).</li>
-<li>Tester reputation, so builders can find testers with a proven record.</li>
-<li>Support for Google Play’s 12-tester requirement and TestFlight, so mobile developers can run their closed tests here.</li>
-<li>Better Windows support for passkey sign-up. We’re testing it right now, so if anything breaks for you, tell us.</li>
-</ul>
-<p><strong>Links</strong></p>
-<ul>
-<li>Website: <a href="https://proba.fyi" rel="noopener nofollow ugc">https://proba.fyi</a></li>
-<li>Updates: <a href="https://x.com/TryProba" rel="noopener nofollow ugc">https://x.com/TryProba</a></li>
-</ul>
-<p>If you’re building something and want testers, or you just want to try testing for a bit, reply here or message <span class="mention">@Thecorgod</span> or <span class="mention">@SeherArtpixil</span> on Telegram. We’ll help you set up your first round. Honest feedback is very welcome too, that’s the whole point of the thing.</p>
-<p>With Love!, Emad.</p>
-<hr>
-<p>大家好，我是 Emad。我们团队刚刚把 Proba 提交到了 Show Me the Use Case 黑客松。</p>
-<p>Proba 是一个按步骤付费的真人测试平台：开发者列出想要测试的步骤，测试者完成后提交录屏或支付证明。开发者每批准一个步骤，测试者大约一秒内就能通过 Fiber 收到报酬。不用 PayPal，不用等两周，也没有最低提现金额。目前已上线 CKB 主网。</p>
-<ul>
-<li><strong>想做测试赚报酬</strong>：使用通行密钥（passkey）加入即可，无需安装钱包，也不需要助记词。现在就可以试试： <a href="https://testnet.proba.fyi/c/proba-sample-shop-first-4h4fk" class="inline-onebox" rel="noopener nofollow ugc">Proba: pay testers per verified step</a></li>
-<li><strong>想找真实的测试者</strong>：两分钟即可创建测试活动，自行设定每个步骤的报酬，只为你批准的步骤付费。首轮在测试网上免费：<a href="https://testnet.proba.fyi" rel="noopener nofollow ugc">https://testnet.proba.fyi</a></li>
-<li><strong>特别适合 CKB 和 Fiber 项目</strong>：可以让测试者完成注册、在应用内付款、开通通道并转账等链上操作。如果你的应用接受 Fiber 付款，测试者会直接支付你的应用开出的发票，支付证明会自动验证该步骤。这些记录也可以用在 Spark、DAO 或黑客松的里程碑报告中。</li>
-</ul>
-<p>欢迎在下方回复，或通过 Telegram 联系 <span class="mention">@Thecorgod</span> 和 <span class="mention">@SeherArtpixil</span>。</p>
-            <p><small>2 posts - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/proba-get-paid-to-test-apps-or-get-real-testers-for-yours-live-on-ckb-mainnet-ckb/11510">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/proba-get-paid-to-test-apps-or-get-real-testers-for-yours-live-on-ckb-mainnet-ckb/11510</link>
-          <pubDate>Fri, 18 Dec 2026 22:27:12 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11510</guid>
-          <source url="https://talk.nervos.org/t/proba-get-paid-to-test-apps-or-get-real-testers-for-yours-live-on-ckb-mainnet-ckb/11510.rss">Proba | Get Paid to Test Apps, or Get Real Testers for Yours | Live on CKB Mainnet / 按步骤付费的真人测试平台，现已上线 CKB 主网</source>
         </item>
   </channel>
 </rss>
