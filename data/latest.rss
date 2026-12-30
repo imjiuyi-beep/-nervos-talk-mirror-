@@ -5,8 +5,25 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Tue, 29 Dec 2026 22:43:47 +0000</lastBuildDate>
+      <lastBuildDate>Wed, 30 Dec 2026 08:14:55 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Request for Trust Level 1 on Nervos Talk</title>
+          <dc:creator><![CDATA[NervosGrid]]></dc:creator>
+          <category>Announcements &amp; Meta</category>
+          <description><![CDATA[
+            <p>Hi, my Nervos Grid account can already create new topics, but I’m currently unable to include external links or upload images. I’m preparing a discussion paper on the CKB treasury with source references and diagrams. Could you please help enable the normal permissions needed to include links and images, or let me know how to qualify for them under the forum rules? Thank you.</p>
+            <p><small>5 posts - 3 participants</small></p>
+            <p><a href="https://talk.nervos.org/t/request-for-trust-level-1-on-nervos-talk/11611">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/request-for-trust-level-1-on-nervos-talk/11611</link>
+          <pubDate>Wed, 30 Dec 2026 08:14:55 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11611</guid>
+          <source url="https://talk.nervos.org/t/request-for-trust-level-1-on-nervos-talk/11611.rss">Request for Trust Level 1 on Nervos Talk</source>
+        </item>
         <item>
           <title>Building Walk on Fiber: A fitness app for everyday movement, communities and rewards</title>
           <dc:creator><![CDATA[Web3legend]]></dc:creator>
@@ -299,7 +316,7 @@
 </li>
 </ul>
 <p>Nervos CKB was built on a distinct thesis: Layer 1 should anchor verifiable state and sovereign ownership like digital land, while Layer 2 moves value at the speed of everyday life<sup></sup>. DiCoBa puts that architecture to work where financial trust matters most—turning physical cash boxes, fragile spreadsheets, and closed telecom ledgers into biometric, community-governed banks where neighbors control their own shares and CKB holders power the underlying rails<sup></sup>. Thank you</p>
-            <p><small>2 posts - 2 participants</small></p>
+            <p><small>4 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network/11605">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network/11605</link>
@@ -698,7 +715,7 @@ const made = await sorus.create(signer, { name: 'My first meetup', max: 100, iss
 <p>The <strong>next Fiber campaign on CKBoost</strong> is expected to go live in <strong>early January</strong>. We are also exploring sponsoring and supporting <strong>community testing campaigns</strong> to help ecosystem projects gather product feedback and acquire early users. A reminder that all of these activities happen on our <a href="https://t.me/+FpFa74ubID4xNzg0" rel="noopener nofollow ugc">Build on CKB Telegram group</a>, so we recommend community developers join to stay up to date with the latest news.</p>
 <p>We encourage community members to explore the submitted projects and share their feedback, and builders to keep us updated on their progress.</p>
 <p>Stay tuned!</p>
-            <p><small>6 posts - 6 participants</small></p>
+            <p><small>7 posts - 7 participants</small></p>
             <p><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600</link>
@@ -4074,45 +4091,6 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11523</guid>
           <source url="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523.rss">[DIS] Rypto. CKB Content &amp; Advocacy Campaign (Phase 2)</source>
-        </item>
-        <item>
-          <title>A fresh example of repeatedly seeking funding through small projects</title>
-          <dc:creator><![CDATA[CDEX]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>On December 17, three separately registered Fiber Hackathon projects released <code>v0.1.0</code> within <strong>nine seconds</strong> of each other: <a href="https://github.com/EmadQureshiKhi/Proba/releases/tag/v0.1.0" rel="noopener nofollow ugc">Proba</a> at <strong>05:47:38</strong>, <a href="https://github.com/ArhamKhan117/Vowd/releases/tag/v0.1.0" rel="noopener nofollow ugc">Vowd</a> at <strong>05:47:42</strong>, and <a href="https://github.com/Aliyaan-Nasir/Ownd/releases/tag/v0.1.0" rel="noopener nofollow ugc">Ownd</a> at <strong>05:47:47</strong> (UTC).</p>
-<p>On December 17, all three repositories switched from UTC+0 to UTC+3 in their Git commit timestamps. Their first UTC+3 commits appeared within 9 minutes and 25 seconds of one another. About ten minutes earlier, the last commits with a UTC+0 offset in the three repositories were also just <strong>40 seconds</strong> apart. The first commits carrying a UTC+3 offset all dealt with licensing, again in the same order: <a href="https://github.com/EmadQureshiKhi/Proba/commit/1c4062141d23de978e9def491fd499ccd7c4623a" rel="noopener nofollow ugc">Proba</a> → <a href="https://github.com/ArhamKhan117/Vowd/commit/ce3753bb8c34fd4508e9ad848af7532b9979573e" rel="noopener nofollow ugc">Vowd</a> → <a href="https://github.com/Aliyaan-Nasir/Ownd/commit/7825341a74e7f966cb51d11825f097d6604e79c9" rel="noopener nofollow ugc">Ownd</a>.</p>
-<p>That brought me back to the point raised in <a href="https://talk.nervos.org/t/dao/11476/3">post #3</a>: could the same group be repeatedly seeking funding under different project names? We looked further into these three entries. <strong>The records suggest that one team may have coordinated the development and releases of Proba, Vowd, and Ownd.</strong></p>
-<h2><a name="p-28501-the-same-order-shows-up-beyond-the-releases-1" class="anchor" href="https://talk.nervos.org#p-28501-the-same-order-shows-up-beyond-the-releases-1" aria-label="Heading link"></a>The same order shows up beyond the releases</h2>
-<ul>
-<li><strong>Repository creation:</strong> On November 28, the repositories were created in the order Proba → Vowd → Ownd, within <strong>6 minutes and 11 seconds</strong>.</li>
-<li><strong>Registration:</strong> Among the 293 latest registration records available on <a href="https://ckboost.netlify.app/campaign/0x279c0e333974713deec12ddb210bb787ae07ae54b884cbc141d26fe9f03ca450" rel="noopener nofollow ugc">CKBoost</a>, sorted by timestamp, <a href="https://testnet.explorer.nervos.org/transaction/0xc7490c34fb4cd8d73ecce8d8bad0ded6fe94041d46b6f50bf75b368d5902187e" rel="noopener nofollow ugc">Proba’s registration update</a>, <a href="https://testnet.explorer.nervos.org/transaction/0xeb58682dbfa9cbd8de2233e605d56bd45871f7e7b6fe2e47ffcb1734f9843f98" rel="noopener nofollow ugc">Vowd’s registration</a>, and <a href="https://testnet.explorer.nervos.org/transaction/0xbcfc97a5b9037af1d83ce4657a2fdb4e24afd9d94fbe8726cc6ba0ab7c76497d" rel="noopener nofollow ugc">Ownd’s registration</a> were entries <strong>158, 159, and 160</strong>, spanning <strong>11 minutes and 10 seconds</strong>.</li>
-<li><strong>Final submissions and forum posts:</strong> The final Quest 3 submissions followed the same order: <a href="https://testnet.explorer.nervos.org/transaction/0xe81f61c0cba53c7fadb49477ccb63552c5094de3ae5119ac3912f54ef4a91056" rel="noopener nofollow ugc">Proba</a> → <a href="https://testnet.explorer.nervos.org/transaction/0x8fb4000e87b6f78334a6713d5270b69e23dabfbd79dc4029d1ffd9d34423f524" rel="noopener nofollow ugc">Vowd</a> → <a href="https://testnet.explorer.nervos.org/transaction/0xa1e3c2ecf368552c27ad0d4015c5db006c16ad1b4af591fd944a30b581a08be0" rel="noopener nofollow ugc">Ownd</a>. So did their introductions on Nervos Talk: <a href="https://talk.nervos.org/t/11510">Proba</a>, <a href="https://talk.nervos.org/t/11512">Vowd</a>, <a href="https://talk.nervos.org/t/11516">Ownd</a>.</li>
-</ul>
-<h2><a name="p-28501-development-setup-file-conventions-and-custom-tooling-2" class="anchor" href="https://talk.nervos.org#p-28501-development-setup-file-conventions-and-custom-tooling-2" aria-label="Heading link"></a>Development setup, file conventions, and custom tooling</h2>
-<p><a href="https://github.com/ArhamKhan117/Vowd/blob/main/scripts/nodes/lib.ts#L2" rel="noopener nofollow ugc">Vowd</a>, <a href="https://github.com/EmadQureshiKhi/Proba/blob/main/apps/server/src/config/ports.ts#L2" rel="noopener nofollow ugc">Proba</a>, and <a href="https://github.com/Aliyaan-Nasir/Ownd/blob/main/ops/src/lib/ports.ts#L2" rel="noopener nofollow ugc">Ownd</a> reserve ports <strong>41000–41099, 42000–42099, and 43000–43099</strong>, respectively. All three source files say the range is restricted because other projects run on the same machine. Ownd’s comment specifically says it’s a shared Mac.</p>
-<p>All three repositories use <code>tools/make_readme_art.py</code> to generate README artwork, with identical output paths and filenames, including <code>hero-dark.png</code>, <code>hero-light.png</code>, <code>pipeline.png</code>, <code>repository.png</code>, and <code>tree.png</code>. In that custom tool, this year’s <a href="https://github.com/EmadQureshiKhi/Proba/blob/4e58b8c2f86743354f5f414b534c1acf0aaafdfb/tools/make_readme_art.py#L458-L528" rel="noopener nofollow ugc">Proba</a> and <a href="https://github.com/ArhamKhan117/Hushd/blob/0bb33c3e8adf14eabf47bd9dd284bfbef15322ba/tools/make_readme_art.py#L330-L400" rel="noopener nofollow ugc">Hushd</a> from the previous NEAR hackathon share <strong>71 consecutive identical lines</strong>.</p>
-<h2><a name="p-28501-the-same-git-committer-configuration-and-a-history-of-collaboration-3" class="anchor" href="https://talk.nervos.org#p-28501-the-same-git-committer-configuration-and-a-history-of-collaboration-3" aria-label="Heading link"></a>The same Git committer configuration and a history of collaboration</h2>
-<ul>
-<li><strong>Ownd ↔ Proba:</strong> In July 2025, repositories under the two accounts already showed matching Git author and committer metadata. It appears <strong>once</strong> in <a href="https://github.com/Aliyaan-Nasir/ESG-Dashboard/commit/7c643033f2850ecae10ce9323837f282307e5613" rel="noopener nofollow ugc">an initialization commit under Ownd’s account</a> and <strong>45 times across seven repositories</strong> under <a href="https://github.com/EmadQureshiKhi/KPMGESG/commit/983483cfed3e4f8ba09faeb9b0e7852e402230f4" rel="noopener nofollow ugc">Proba’s account</a>.</li>
-<li><strong>Proba ↔ Vowd:</strong> Their developers built <a href="https://github.com/ArhamKhan117/Nimbus#contributors" rel="noopener nofollow ugc">Nimbus</a> together in August 2026. The README names both of them, and they made <strong>109 and 76 commits</strong>, respectively. Some of their other repositories were also created close together: Jig and Weir <strong>26 seconds</strong> apart, GreenTrace and Vael <strong>181 seconds</strong> apart, and Sworn and fairseat <strong>49 seconds</strong> apart.</li>
-<li><strong>Vowd ↔ Ownd:</strong> <a href="https://github.com/ArhamKhan117/Hushd" rel="noopener nofollow ugc">Hushd</a> and <a href="https://github.com/Aliyaan-Nasir/Parry" rel="noopener nofollow ugc">Parry</a> were created <strong>40 seconds</strong> apart for the previous NEAR hackathon. Vowd and Ownd were created <strong>67 seconds</strong> apart for this one. Both times, the account behind Vowd created its repository first.</li>
-</ul>
-<h2><a name="p-28501-mainnet-testing-and-records-from-the-previous-near-hackathon-4" class="anchor" href="https://talk.nervos.org#p-28501-mainnet-testing-and-records-from-the-previous-near-hackathon-4" aria-label="Heading link"></a>Mainnet testing and records from the previous NEAR hackathon</h2>
-<p>On December 15, all three projects received their first mainnet funding from the same high-volume upstream address within about <strong>64 minutes</strong>: <a href="https://explorer.nervos.org/transaction/0xe84f94701349939d484019a0566fd27d4ae327a819a0e79644b7290bc7df8b7d" rel="noopener nofollow ugc">Proba</a>, <a href="https://explorer.nervos.org/transaction/0x17affe14b725c9289a1351a03a368d2f0d88735dbd98516e67e86a970d4f1335" rel="noopener nofollow ugc">Vowd</a>, and <a href="https://explorer.nervos.org/transaction/0x831a63c239a751c79a5122b66b32c75ba4eeb4e4060728cc1bf88718f9611b5c" rel="noopener nofollow ugc">Ownd</a>. Later, in block <strong>21,262,996</strong>, <a href="https://explorer.nervos.org/transaction/0x6d085eac1de19fabd0d3293392eb29a1cc1e1af141fcc9443481ebd8f9c1e3d7" rel="noopener nofollow ugc">Vowd funded a visitor wallet</a>. The very next transaction in the block was <a href="https://explorer.nervos.org/transaction/0x39bc591790d6a1749122875c8ec78662e219ff9139e223476812993bb37053f6" rel="noopener nofollow ugc">Ownd funding a player wallet</a>.</p>
-<p>At the previous NEAR hackathon, the corresponding projects were <a href="https://github.com/Aliyaan-Nasir/Parry" rel="noopener nofollow ugc">Parry</a>, <a href="https://github.com/ArhamKhan117/Hushd" rel="noopener nofollow ugc">Hushd</a>, and <a href="https://github.com/grinchchristmasinc/emadqureshikhi--tredio" rel="noopener nofollow ugc">Tredio</a>. All three repositories had <code>AGENTS.md</code>, <code>JUDGES.md</code>, <code>MAINNET.md</code>, and <code>SECURITY.md</code>, all used <code>pnpm verify</code>, and all <strong>566 commits</strong> carried a UTC+3 offset. The automatic wallet top-up modules in <a href="https://github.com/Aliyaan-Nasir/Parry/blob/main/services/src/topup.ts" rel="noopener nofollow ugc">Parry</a> and <a href="https://github.com/ArhamKhan117/Hushd/blob/main/services/src/topup.ts" rel="noopener nofollow ugc">Hushd</a> also share the same path and opening comment.</p>
-<p>The three NEAR projects consolidated testnet funds from <strong>128, 23, and 32 temporary accounts</strong>, respectively. Hushd and Tredio used similar naming conventions for those accounts. Before the deadline, <a href="https://testnet.nearblocks.io/txns/13isHFUQdvJh6YCfgjRdsoPpxJiHtPHgRf3WvYGtJaVZ" rel="noopener nofollow ugc">Tredio’s last consolidation transaction</a> and <a href="https://testnet.nearblocks.io/txns/2DJAhAPq8USLMaXvxzBCyiAX74PNchNLrUvKBySqULUN" rel="noopener nofollow ugc">the start of Hushd’s next round of consolidation</a> were <strong>56 seconds</strong> apart.</p>
-<p>Every record cited here is public. With a little digging, the CKB organizers could have found the same records themselves. This is only part of what I’ve gathered.</p>
-            <p><small>6 posts - 4 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/a-fresh-example-of-repeatedly-seeking-funding-through-small-projects/11521">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/a-fresh-example-of-repeatedly-seeking-funding-through-small-projects/11521</link>
-          <pubDate>Sun, 20 Dec 2026 01:15:44 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>Yes</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11521</guid>
-          <source url="https://talk.nervos.org/t/a-fresh-example-of-repeatedly-seeking-funding-through-small-projects/11521.rss">A fresh example of repeatedly seeking funding through small projects</source>
         </item>
   </channel>
 </rss>
