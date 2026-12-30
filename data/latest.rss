@@ -5,8 +5,110 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Tue, 29 Dec 2026 17:18:57 +0000</lastBuildDate>
+      <lastBuildDate>Tue, 29 Dec 2026 22:43:47 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Building Walk on Fiber: A fitness app for everyday movement, communities and rewards</title>
+          <dc:creator><![CDATA[Web3legend]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>Hi Nervos community,</p>
+<p>Walk started with a very personal problem. I wanted to keep track of my own steps and become more intentional about walking.</p>
+<p>Once I started using Walk to set my own daily targets, I wondered what would happen if walking wasn’t something we only tracked individually, but something we could do with friends and communities.</p>
+<p>I started building an Android application around that idea for the Fiber Network Product Hackathon. Today, Walk is an Android alpha, with a working fitness experience, a shared challenge system and a real testnet payment integration.</p>
+<p><strong>Try Walk:</strong> <a href="https://walkfolks.fit/" rel="noopener nofollow ugc">https://walkfolks.fit/</a></p>
+<p><strong>Source code:</strong> <a href="https://github.com/ulegend01/walk-fiber-hackathon-private" class="inline-onebox" rel="noopener nofollow ugc">GitHub - ulegend01/walk-fiber-hackathon-private: Private Walk hackathon source backup · GitHub</a></p>
+<p><strong>Original product demonstration:</strong> <a href="https://x.com/uledjend/status/2133594120287404413" rel="noopener nofollow ugc">https://x.com/uledjend/status/2133594120287404413</a></p>
+<h2><a name="p-28821-h-1-what-walk-does-today-1" class="anchor" href="https://talk.nervos.org#p-28821-h-1-what-walk-does-today-1" aria-label="Heading link"></a>1. What Walk does today</h2>
+<p>The goal is to make the steps people already take count towards something.</p>
+<p>You can set a daily target, monitor your activity, see your streak and distance, and switch between daily, weekly, monthly and yearly activity views.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/d/d1cdc23913d156df5c7ce9e0eee80e6bc300cfee.jpeg" data-download-href="https://talk.nervos.org/uploads/default/d1cdc23913d156df5c7ce9e0eee80e6bc300cfee" title="Walk: daily goal and steps"><img src="https://talk.nervos.org/uploads/default/optimized/2X/d/d1cdc23913d156df5c7ce9e0eee80e6bc300cfee_2_240x462.jpeg" alt="Walk: daily goal and steps" data-base62-sha1="tW0CTe0abq1wMe9gAUKxy0ixKh0" width="240" height="462" srcset="https://talk.nervos.org/uploads/default/optimized/2X/d/d1cdc23913d156df5c7ce9e0eee80e6bc300cfee_2_240x462.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/d/d1cdc23913d156df5c7ce9e0eee80e6bc300cfee_2_360x693.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/d/d1cdc23913d156df5c7ce9e0eee80e6bc300cfee_2_480x924.jpeg 2x" data-dominant-color="A7B6AC"></a></div><br>
+<div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/2/201d19738fd84a3498df0f83ce7e241219d8f7e7.jpeg" data-download-href="https://talk.nervos.org/uploads/default/201d19738fd84a3498df0f83ce7e241219d8f7e7" title="Walk: weekly activity history"><img src="https://talk.nervos.org/uploads/default/optimized/2X/2/201d19738fd84a3498df0f83ce7e241219d8f7e7_2_236x500.jpeg" alt="Walk: weekly activity history" data-base62-sha1="4A5CHHNZ7kP04GJ8lE51PwHkUvR" width="236" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/2/201d19738fd84a3498df0f83ce7e241219d8f7e7_2_236x500.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/2/201d19738fd84a3498df0f83ce7e241219d8f7e7_2_354x750.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/2/201d19738fd84a3498df0f83ce7e241219d8f7e7_2_472x1000.jpeg 2x" data-dominant-color="F2F3EC"></a></div><p></p>
+<p>The Android app reads step records from Health Connect with the user’s permission. Your local fitness goals and history are useful without a wallet, and you can choose whether to participate in shared activities.</p>
+<p>With the social features, you can connect with friends, join a community, create challenges and participate in shared walking goals.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/e/ee807b7cdcf43992f4ceeefa03214be200423b6e.jpeg" data-download-href="https://talk.nervos.org/uploads/default/ee807b7cdcf43992f4ceeefa03214be200423b6e" title="Walk: free and sponsored challenges"><img src="https://talk.nervos.org/uploads/default/optimized/2X/e/ee807b7cdcf43992f4ceeefa03214be200423b6e_2_236x500.jpeg" alt="Walk: free and sponsored challenges" data-base62-sha1="y1SUqKfpCkzCdrD439vb5maQmNU" width="236" height="500" srcset="https://talk.nervos.org/uploads/default/optimized/2X/e/ee807b7cdcf43992f4ceeefa03214be200423b6e_2_236x500.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/e/ee807b7cdcf43992f4ceeefa03214be200423b6e_2_354x750.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/e/ee807b7cdcf43992f4ceeefa03214be200423b6e_2_472x1000.jpeg 2x" data-dominant-color="E7EBE0"></a></div><p></p>
+<p>I didn’t want Walk to be another app people install just because there is a reward. Even when no reward is available, it should serve a purpose.</p>
+<h2><a name="p-28821-h-2-challenges-communities-and-sponsorship-2" class="anchor" href="https://talk.nervos.org#p-28821-h-2-challenges-communities-and-sponsorship-2" aria-label="Heading link"></a>2. Challenges, communities and sponsorship</h2>
+<p>There are two main types of challenge.</p>
+<p><strong>Free challenges:</strong> A friend, community or organiser can create a goal for people to complete together. They don’t need to fund a reward. The point is accountability and consistency.</p>
+<p><strong>Sponsored challenges:</strong> An eligible organiser can set the target, define the rules and fund a reward budget. Participants join, record their activity, and submit evidence for review.</p>
+<p>The system checks the source of the activity, overlapping or replayed records, eligibility and reward availability. A separate reviewer can then approve evidence before a reward is claimed.</p>
+<p>This is not an automatic payout just because the app reports that someone walked a certain number of steps. The challenge has rules and the reward has to be accounted for.</p>
+<p>Potential applications include university fitness challenges, walking clubs, workplace wellness programmes and community events. I would like to test whether organisers and sponsors actually find value in running these campaigns.</p>
+<h2><a name="p-28821-h-3-where-fiber-fits-3" class="anchor" href="https://talk.nervos.org#p-28821-h-3-where-fiber-fits-3" aria-label="Heading link"></a>3. Where Fiber fits</h2>
+<p>There is a reason I chose Fiber for this particular problem.</p>
+<p>A campaign may have many participants receiving relatively small rewards. I wanted to explore how those payments could be handled without forcing people to understand blockchain transactions or payment channels simply because they want to participate in a walking challenge.</p>
+<p>Fiber provides an off-chain payment-channel network on Nervos CKB. The app handles the experience of joining, completing and claiming a reward; the backend manages the payment operation.</p>
+<p>The prototype uses two project-operated Fiber testnet nodes, with the Android client communicating with the Walk API rather than directly accessing the nodes or their credentials.</p>
+<p>Walk maintains separate records for available wallet balances, funds reserved for sponsored challenges, rewards awaiting approval and external payment receipts. An internal Wallet credit is not the same thing as a completed Fiber payment. I wanted the product to make that distinction correctly.</p>
+<h2><a name="p-28821-h-4-a-real-testnet-reward-payment-4" class="anchor" href="https://talk.nervos.org#p-28821-h-4-a-real-testnet-reward-payment-4" aria-label="Heading link"></a>4. A real testnet reward payment</h2>
+<p>The most important point in the integration was demonstrating a real reward payout, rather than showing a simulated balance or just putting a crypto button on a step counter.</p>
+<p>Here is one completed test:</p>
+<ol>
+<li>A sponsored challenge was allocated a budget of 0.2 testnet CKB from the sponsor’s Walk Wallet. This was an internal ledger reservation, not a new Fiber transaction.</li>
+<li>The participant joined and submitted device-recorded Health Connect evidence.</li>
+<li>Source, overlap, replay and eligibility checks ran, and a separate human review approved the evidence.</li>
+<li>The claim generated an exact-amount testnet invoice and initiated the fixed reward payment.</li>
+<li>Node B reported success for a payment of <strong>0.1 testnet CKB</strong>. Node A recorded the matching invoice as paid. The Walk reward receipt and ledger recorded the same outcome.</li>
+</ol>
+<p><strong>Fiber payment hash:</strong></p>
+<p><code>0x6edf3fb1bcb76d99ab8d7d6993c7e08f236c0c724c1688c64bdbf988348ebbf0</code></p>
+<p>This is an off-chain Fiber payment hash, not an L1 transaction hash. There is no corresponding on-chain transfer to look up in a block explorer for this individual payment.</p>
+<p>Both nodes were project-operated and the demonstration used controlled or assisted accounts. The testnet tokens have no real-world monetary value.</p>
+<p>The <a href="https://github.com/ulegend01/walk-fiber-hackathon-private/blob/feature/walk-1.4-product/FIBER_EVIDENCE_SUMMARY.md" rel="noopener nofollow ugc">sanitized Fiber evidence report</a> documents the matching sender, receiver, claim receipt and ledger states. It also explains the separation between internal reward credits and direct payments.</p>
+<h2><a name="p-28821-h-5-the-engineering-behind-the-product-5" class="anchor" href="https://talk.nervos.org#p-28821-h-5-the-engineering-behind-the-product-5" aria-label="Heading link"></a>5. The engineering behind the product</h2>
+<p><strong>Mobile:</strong> Expo, React Native and TypeScript, with Android Health Connect integration.</p>
+<p><strong>Backend:</strong> Node.js, SQLite, authentication, communities, challenges, evidence review, a reward ledger and payment reconciliation.</p>
+<p><strong>Payments:</strong> Two Fiber v0.11.0-rc2 testnet nodes; exact amount and network validation, unique claim state, duplicate and replay protection, and reconciliation of uncertain payment outcomes rather than blind retries.</p>
+<p><strong>Web:</strong> A Cloudflare-hosted public product site with installation instructions, organiser and sponsor information and a shared challenge view.</p>
+<p><strong>Operations:</strong> A restricted operator platform for campaign oversight, user management, reward reservations, transaction monitoring, wallet liabilities, faucet allowances and liquidity reconciliation.</p>
+<p>The current architecture is roughly:</p>
+<pre><code class="lang-plaintext">Android app / public website
+            |
+        HTTPS API
+            |
+    +-------+---------+
+    |                 |
+  SQLite        Private Fiber RPC
+  ledger         Testnet channel
+</code></pre>
+<p>The Android alpha currently advertised on the public website is <strong>1.4.11</strong>. One documented release validation recorded 159 passing automated source tests, a passing TypeScript check and 71 isolated site/API checks. It also included installation and review on a physical Android device. These are development and release checks, not proof that every possible user flow works.</p>
+<p>The <a href="https://github.com/ulegend01/walk-fiber-hackathon-private" rel="noopener nofollow ugc">public repository</a> contains the architecture, instructions for running isolated fixtures, the judge brief, release validation and testnet payment evidence. I developed Walk with AI coding assistance, human review and hands-on testing.</p>
+<h2><a name="p-28821-h-6-what-i-have-learned-so-far-6" class="anchor" href="https://talk.nervos.org#p-28821-h-6-what-i-have-learned-so-far-6" aria-label="Heading link"></a>6. What I have learned so far</h2>
+<p>The initial version of Walk was about steps. The moment I introduced shared challenges and financial rewards, the work became much more than a fitness interface.</p>
+<p><strong>Activity verification:</strong> Health Connect is useful, but a record from a device is not cryptographic proof of someone physically walking. The current testnet flow incorporates human review. Production-grade activity verification remains unresolved.</p>
+<p><strong>Payment reliability:</strong> An invoice, an eligible claim, an internal credit and a paid Fiber receipt are different things. The system has to keep them consistent even when a request is repeated or the outcome is uncertain.</p>
+<p><strong>Infrastructure:</strong> A publicly hosted website does not mean the full backend is independently hosted. My current API and Fiber services still depend on an operator-hosted computer and network connection. I’ve worked on recovery tooling and health monitoring, but independent managed hosting remains a priority.</p>
+<p><strong>Adoption:</strong> The initial users and campaigns include founder-led tests, assisted users and synthetic test cases. I’m not treating those as independent adoption, revenue or product-market fit. The next stage needs actual users who want to walk and return to the app.</p>
+<h2><a name="p-28821-h-7-where-walk-goes-after-the-hackathon-7" class="anchor" href="https://talk.nervos.org#p-28821-h-7-where-walk-goes-after-the-hackathon-7" aria-label="Heading link"></a>7. Where Walk goes after the hackathon</h2>
+<p>My goal is to continue building Walk beyond the competition.</p>
+<p>First, I want to improve onboarding and Health Connect reliability, get the application into the hands of more Android users, and see what they actually do with it. A small seven-day walking challenge with a university or fitness community would be useful for this.</p>
+<p>The next important milestones are:</p>
+<ul>
+<li>Test onboarding, first-goal completion and day-seven activity with a real pilot cohort.</li>
+<li>Improve shared challenge participation and evidence review.</li>
+<li>Make hosting independent of my development machine.</li>
+<li>Establish protected production signing and more reliable distribution.</li>
+<li>Evaluate better activity verification and abuse prevention before any real-money rewards.</li>
+<li>Explore sponsorship and campaign services as potential business models, without making rewards necessary for everyday use.</li>
+</ul>
+<p>Walk is not yet a production-ready financial service. All payment features discussed here use CKB testnet. Direct milestone-to-invoice payouts, independent user validation and production-grade security remain open.</p>
+<p>I’d appreciate feedback from the Nervos community, especially on Fiber payment reconciliation, liquidity management, and how we can make the payment experience simpler for users who don’t come from crypto.</p>
+<p>And if you run a walking club, campus community or fitness group and would be interested in testing Walk with your people, I’d love to hear from you.</p>
+<p><strong>Get Walk for Android:</strong> <a href="https://walkfolks.fit/" rel="noopener nofollow ugc">https://walkfolks.fit/</a></p>
+<p><strong>Hackathon roundup:</strong> <a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600" class="inline-onebox">Show Me the Use Case: Fiber Network Product Hackathon Roundup</a></p>
+<p>Every step counts. Walk with your people.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/building-walk-on-fiber-a-fitness-app-for-everyday-movement-communities-and-rewards/11606">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/building-walk-on-fiber-a-fitness-app-for-everyday-movement-communities-and-rewards/11606</link>
+          <pubDate>Tue, 29 Dec 2026 22:43:47 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11606</guid>
+          <source url="https://talk.nervos.org/t/building-walk-on-fiber-a-fitness-app-for-everyday-movement-communities-and-rewards/11606.rss">Building Walk on Fiber: A fitness app for everyday movement, communities and rewards</source>
+        </item>
         <item>
           <title>Introducing DiCoBa: Bringing Millions of Community Bank Savers onto Nervos CKB and the Fiber Network</title>
           <dc:creator><![CDATA[baclaire]]></dc:creator>
@@ -197,7 +299,7 @@
 </li>
 </ul>
 <p>Nervos CKB was built on a distinct thesis: Layer 1 should anchor verifiable state and sovereign ownership like digital land, while Layer 2 moves value at the speed of everyday life<sup></sup>. DiCoBa puts that architecture to work where financial trust matters most—turning physical cash boxes, fragile spreadsheets, and closed telecom ledgers into biometric, community-governed banks where neighbors control their own shares and CKB holders power the underlying rails<sup></sup>. Thank you</p>
-            <p><small>1 post - 1 participant</small></p>
+            <p><small>2 posts - 2 participants</small></p>
             <p><a href="https://talk.nervos.org/t/introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network/11605">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network/11605</link>
@@ -4011,56 +4113,6 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11521</guid>
           <source url="https://talk.nervos.org/t/a-fresh-example-of-repeatedly-seeking-funding-through-small-projects/11521.rss">A fresh example of repeatedly seeking funding through small projects</source>
-        </item>
-        <item>
-          <title>Nervos All-Stars: an open call to build something together</title>
-          <dc:creator><![CDATA[T_Silva]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/7/753cbf35e180bad5b28b89769f90276d96d29776.png" data-download-href="https://talk.nervos.org/uploads/default/753cbf35e180bad5b28b89769f90276d96d29776" title="Nervos All-Stars"><img src="https://talk.nervos.org/uploads/default/optimized/2X/7/753cbf35e180bad5b28b89769f90276d96d29776_2_690x377.png" alt="Nervos All-Stars" data-base62-sha1="gJ80QHo2h0M5mmns49l4koOsUm2" width="690" height="377" srcset="https://talk.nervos.org/uploads/default/optimized/2X/7/753cbf35e180bad5b28b89769f90276d96d29776_2_690x377.png, https://talk.nervos.org/uploads/default/original/2X/7/753cbf35e180bad5b28b89769f90276d96d29776.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/7/753cbf35e180bad5b28b89769f90276d96d29776.png 2x" data-dominant-color="163433"></a></div><p></p>
-<p>Following the invite in Telegram General on 18 Dec. This topic is where it lives from now on, so nothing gets lost in chat.</p>
-<p><strong>In short</strong></p>
-<ul>
-<li>Open to anyone. The names mentioned in Telegram were examples, not a team.</li>
-<li>Every contribution is credited: code, reviews, docs, design, testing, ideas.</li>
-<li>One week of proposals here, then a poll picks the first project.</li>
-<li>Work happens in a shared GitHub org that belongs to the group, not to any one of us.</li>
-</ul>
-<h2><a name="p-28492-why-1" class="anchor" href="https://talk.nervos.org#p-28492-why-1" aria-label="Heading link"></a>Why</h2>
-<p>Many people here already ship good things on their own. On our own we only go so far. Arthur put it well in the chat: open, composable primitives with enough common ground that what we build separately works together, so that someone none of us has met can combine two or three of our projects into something nobody planned.</p>
-<h2><a name="p-28492-how-it-works-2" class="anchor" href="https://talk.nervos.org#p-28492-how-it-works-2" aria-label="Heading link"></a>How it works</h2>
-<ol>
-<li>Reply with one primitive you wish existed, or one thing you can bring. One idea per post, a few lines is enough.</li>
-<li>After a week, the ideas with support go into a poll.</li>
-<li>The first pick gets its own repo in the shared org, with its authors named from the first commit.</li>
-<li>A contributors list in the org credits every kind of help, not only code.</li>
-</ol>
-<h2><a name="p-28492-two-candidates-to-start-3" class="anchor" href="https://talk.nervos.org#p-28492-two-candidates-to-start-3" aria-label="Heading link"></a>Two candidates to start</h2>
-<p>Both came from Arthur in the chat:</p>
-<ul>
-<li><strong>Composability</strong>: making existing and coming projects work together.</li>
-<li><strong>A common security baseline</strong>, starting with P0 items on a PQC agenda. If this is the pick, I can bring a security checklist for CKB builders as a first draft for everyone to change.</li>
-</ul>
-<h2><a name="p-28492-poll-4" class="anchor" href="https://talk.nervos.org#p-28492-poll-4" aria-label="Heading link"></a>Poll</h2>
-
-<ul>
-<li>Composability between our projects</li>
-<li>Common security baseline (PQC first)</li>
-<li>Something else (reply below)</li>
-</ul>
-<p><a href="https://talk.nervos.org/t/nervos-all-stars-an-open-call-to-build-something-together/11518/1">Click to view the poll.</a></p>
-<p>The org link goes here once it exists. Licence: to be decided.</p>
-<p>Corrections and better ideas are welcome. That is the point.</p>
-            <p><small>2 posts - 2 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/nervos-all-stars-an-open-call-to-build-something-together/11518">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/nervos-all-stars-an-open-call-to-build-something-together/11518</link>
-          <pubDate>Sat, 19 Dec 2026 13:19:17 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11518</guid>
-          <source url="https://talk.nervos.org/t/nervos-all-stars-an-open-call-to-build-something-together/11518.rss">Nervos All-Stars: an open call to build something together</source>
         </item>
   </channel>
 </rss>
