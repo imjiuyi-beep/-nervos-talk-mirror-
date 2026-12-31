@@ -5,8 +5,89 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Wed, 30 Dec 2026 08:14:55 +0000</lastBuildDate>
+      <lastBuildDate>Thu, 31 Dec 2026 04:45:42 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Signed pickup and return records for camera rentals (CKB testnet prototype)</title>
+          <dc:creator><![CDATA[Baro_Nguyen]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>Hi all, I’m Baro, a developer from Hanoi.</p>
+<p>I built a small app for camera rental shops. The shop and the renter both sign the photos and checklist when the camera goes out, and again when it comes back. Neither side can change the record later.</p>
+<p>Photos stay off chain. The hash of the agreed document sits in a CKB cell, and the contract only accepts changes signed by the right people. If the renter disappears, the shop can close the record alone, and it’s marked as closed by the shop.</p>
+<p>I ran pickup and return on testnet, playing both sides with two JoyID wallets. No shop uses it yet, and the contract isn’t audited.</p>
+<p>Demo: <a href="https://baronguyen001.github.io/ckb-handover-log/" class="inline-onebox" rel="noopener nofollow ugc">Handover Log</a><br>
+Code: <a href="https://github.com/baronguyen001/ckb-handover-log" class="inline-onebox" rel="noopener nofollow ugc">GitHub - baronguyen001/ckb-handover-log: A signed condition record for rented cameras on Nervos CKB (testnet prototype) · GitHub</a></p>
+<p>Two things I’d like your view on:</p>
+<ol>
+<li>Right now the two sides pass a file to each other to sign. Is there a better way on CKB that doesn’t need my own server?</li>
+<li>The contract is about 29 KB, so deploying it locks about 29,000 CKB. Where would you start to make it smaller?</li>
+</ol>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/signed-pickup-and-return-records-for-camera-rentals-ckb-testnet-prototype/11616">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/signed-pickup-and-return-records-for-camera-rentals-ckb-testnet-prototype/11616</link>
+          <pubDate>Thu, 31 Dec 2026 04:45:42 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11616</guid>
+          <source url="https://talk.nervos.org/t/signed-pickup-and-return-records-for-camera-rentals-ckb-testnet-prototype/11616.rss">Signed pickup and return records for camera rentals (CKB testnet prototype)</source>
+        </item>
+        <item>
+          <title>What is a token for, if not for selling?</title>
+          <dc:creator><![CDATA[LusoCryptoLabs]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>In November 2020, when CKB got its first token standard, a community team called Portal Wallet marked it with a coffee token. <a href="https://technode.com/2020/11/17/nervos-launches-new-token-standards-furthering-defi-push/" rel="noopener nofollow ugc">One token could be converted to one cup of coffee</a>.</p>
+<p>We keep coming back to that. No chart, no roadmap, no raise. Just a promise that somebody could hold, give to a friend, or drink.</p>
+<p>Since then, most people have come to know tokens as two things: memes and fundraising. Both have their place. But a token is something simpler. It is a way to count something a group of people cares about, that nobody can quietly change.</p>
+<h2><a name="p-28842-what-people-could-count-1" class="anchor" href="https://talk.nervos.org#p-28842-what-people-could-count-1" aria-label="Heading link"></a>What people could count</h2>
+<ul>
+<li><strong>A visit.</strong> A café gives a coin with each coffee. Ten coins paid at the counter is a free one. A regular can give theirs to a friend.</li>
+<li><strong>A promise.</strong> A baker hands out 50 coins, each good for one loaf. In Kenya, people already <a href="https://grassecon.substack.com/p/2025-sarafu-network-study-results" rel="noopener nofollow ugc">issue vouchers for their own goods and work</a>: 4,476 users and 251,449 exchanges in two years, by the project’s own count.</li>
+<li><strong>An hour.</strong> Neighbours who help each other: one hour given, one coin.</li>
+<li><strong>A thank you.</strong> An open source project thanks the people who fix, translate and answer questions.</li>
+<li><strong>Being there.</strong> A meetup puts a QR code on the table. A year later, the people who came can still show it.</li>
+<li><strong>A share of something small.</strong> A band, a team or a class decides who holds how many, and everybody can check.</li>
+</ul>
+<p>A database can do most of this, and for one shop it is often enough. The difference starts when a second person wants to join in. The bakery next door can give something to everyone who holds the café’s coin, without asking the café for its customer list. The coins stay with the people who earned them, even if the café changes its app.</p>
+<h2><a name="p-28842-so-we-are-building-a-tool-for-it-2" class="anchor" href="https://talk.nervos.org#p-28842-so-we-are-building-a-tool-for-it-2" aria-label="Heading link"></a>So we are building a tool for it</h2>
+<p><a href="https://sita.lusocryptolabs.com" rel="noopener nofollow ugc">SiTa</a> is a page where you make a token without writing code. Developers already have a good tool in the <a href="https://app.ckbccc.com/" rel="noopener nofollow ugc">CCC app</a>. We wanted something the café owner could use, and we spent most of the time on what comes after the token exists:</p>
+<ul>
+<li>give it away with links and QR codes, or airdrop it to a list or to the holders of another token</li>
+<li>fix the supply for ever, or keep the key and make more</li>
+<li>lock your own share by date, where everyone can see it</li>
+<li>set a price, and let people buy, sell and make offers (with iCKB’s limit order script, thanks to <a class="mention" href="https://talk.nervos.org/u/phroi">@phroi</a>)</li>
+<li>take it at a counter: any phone becomes a till that shows a code, the customer scans it and pays, and both screens show the same four letters. The coins melt, so each one is used once, and somebody whose coins came from a link needs no CKB to pay</li>
+<li>move it to a Bitcoin address with RGB++, and back</li>
+</ul>
+<h2><a name="p-28842-what-is-still-missing-3" class="anchor" href="https://talk.nervos.org#p-28842-what-is-still-missing-3" aria-label="Heading link"></a>What is still missing</h2>
+<ul>
+<li>The till waits for the coins to be on the chain. That usually takes less than a minute, which is slow for a queue.</li>
+<li>Coins paid at the till cannot go back to the shop to be used again. They melt, and that is the only way for now.</li>
+<li>It does not check coins at a door or count votes.</li>
+<li>Coins take up space on the chain. A gift link carries 180 CKB for the person who opens it. With an airdrop list, each person sets aside 146 CKB of their own when they claim. For one coffee coin, that is a lot.</li>
+</ul>
+<h2><a name="p-28842-where-it-goes-from-here-4" class="anchor" href="https://talk.nervos.org#p-28842-where-it-goes-from-here-4" aria-label="Heading link"></a>Where it goes from here</h2>
+<p>SiTa runs on testnet, so trying it costs nothing. We have not decided to take it to mainnet. If people find it useful, we will consider it. If they do not, it was still worth asking.</p>
+<p>So, two questions:</p>
+<ol>
+<li>What would you count? A real group and a real reason, even a small one.</li>
+<li>What would stop you from using this for it?</li>
+</ol>
+<p>Come try it, and see if you like it. If you make a coin, leave the link here.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/what-is-a-token-for-if-not-for-selling/11613">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/what-is-a-token-for-if-not-for-selling/11613</link>
+          <pubDate>Thu, 31 Dec 2026 02:00:49 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11613</guid>
+          <source url="https://talk.nervos.org/t/what-is-a-token-for-if-not-for-selling/11613.rss">What is a token for, if not for selling?</source>
+        </item>
         <item>
           <title>Request for Trust Level 1 on Nervos Talk</title>
           <dc:creator><![CDATA[NervosGrid]]></dc:creator>
@@ -3530,567 +3611,6 @@ WOTS 最怕卡在内存池里因为手续费太低被迫重签。利用 CKB Lock
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11526</guid>
           <source url="https://talk.nervos.org/t/project-proposal-data-cell-open-and-verifiable-data-services-for-ckb-phase-1-monitoring-and-independently-verifying-large-ckb-movements-data-cell-ckb-ckb/11526.rss">[Project Proposal] Data.cell — Open and Verifiable Data Services for CKB | Phase 1 Monitoring and independently verifying large CKB movements | Data.cell — CKB 开放式可验证数据服务平台 | 第一期 · CKB 链上大额资产变动监控与独立验证系统</source>
-        </item>
-        <item>
-          <title>Accountability Goes Both Ways: Why CKB Projects Need Community Adoption After Builders Ship</title>
-          <dc:creator><![CDATA[ebubedev]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <p>There has been important discussion lately across DAO and Spark threads about grant accountability: whether treasury funds are creating real value, why payouts move to exchanges, and why funded projects end up quiet or unused. Raising those concerns is healthy. If someone takes funding without delivering or tries to game proposals, the community should call it out and tighten milestones.</p>
-<p>At the same time, no project gets funded in the dark. Spark proposals go through public review stages before the committee decides, and DAO proposals go through open discussion and a token-holder vote. In practice, very few people leave feedback during discussion or show up to vote, leaving those decisions to a small group of participants while the loudest pushback only appears after a proposal passes. Whether you support a project or think it should not be funded, discussion and voting are where everyone gets a say.</p>
-<p>Once a project does pass, the builder needs the community to rally around it when milestone reports and releases drop: testing it, pointing out what is broken, actually using it, and sharing it with others. Right now, look at this forum. Grant-review and governance threads regularly get hundreds of views and dozens of replies, while live testnet and mainnet projects get 20 to 50 views and almost no replies. Even when coordinators leave a 7 to 14 day window open after milestone reports specifically for community review, almost no one shows up. Outside of other developers and a handful of their friends, very few people try what gets shipped.</p>
-<p>As the DAO’s own data shows, most recent grants are in the few-thousand to $10,000 range. That barely covers development time, servers, and living costs (which is why builders convert payouts to fiat), leaving zero budget for marketing. Most builders here are engineers, not marketers. When someone ships a working product on a small grant and hears silence for months, calling it “abandoned” only tells half the story.</p>
-<p>We all care about CKB’s market cap and want real growth, but no ecosystem grows when its own holders ignore the products being built on it. How many already-funded DAO and Spark projects have you personally tried or shared outside CKB? Keep holding bad actors accountable, yes, but let’s also show up for the builders who actually deliver so the work we already funded has a real shot at succeeding.</p>
-            <p><small>6 posts - 3 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/accountability-goes-both-ways-why-ckb-projects-need-community-adoption-after-builders-ship/11524">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/accountability-goes-both-ways-why-ckb-projects-need-community-adoption-after-builders-ship/11524</link>
-          <pubDate>Sun, 20 Dec 2026 15:52:59 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11524</guid>
-          <source url="https://talk.nervos.org/t/accountability-goes-both-ways-why-ckb-projects-need-community-adoption-after-builders-ship/11524.rss">Accountability Goes Both Ways: Why CKB Projects Need Community Adoption After Builders Ship</source>
-        </item>
-        <item>
-          <title>[DIS] Rypto. CKB Content &amp; Advocacy Campaign (Phase 2)</title>
-          <dc:creator><![CDATA[Rypto]]></dc:creator>
-          <category>CKB Community Fund DAO</category>
-          <description><![CDATA[
-            <p>&gt; **Updated 22 Dec 2026:** Proposal restructured based on community feedback. December is now a transition month at the Phase 1 rate. Phase 2 starts January with the full expanded scope. December content listed with full links and analytics. Cost-per-piece corrected.</p>
-<h2><a name="p-28510-summary-1" class="anchor" href="https://talk.nervos.org#p-28510-summary-1" aria-label="Heading link"></a>Summary</h2>
-<p>This proposal requests a grant of <strong>$7,125 over 5 months</strong> to continue and expand the CKB content and advocacy campaign led by Rypto (<span class="mention">@RyptoCrypto</span>).</p>
-<p>The grant is structured in two parts:</p>
-<ul>
-<li><strong>December 2026 (transition month):</strong> $1,125 — continuing the same deliverables and rate as Phase 1 to ensure no gap in content coverage during the transition between phases.</li>
-<li><strong>January – April 2027 (Phase 2):</strong> $1,500/month ($6,000) — expanded scope including monthly AMAs, a permanently pinned CKB video, and CKBA Monthly Call attendance.</li>
-</ul>
-<p>Phase 1 of this campaign (July–November 2026) delivered 43 dedicated CKB posts and a CKCon presentation, generating over 113,000 impressions and 32,000 dedicated video views during one of the worst stretches of market sentiment in recent memory. The full campaign report is available in the <a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign/10364">original proposal thread</a>.</p>
-<ul>
-<li><strong>Grant Amount Requested:</strong> $7,125</li>
-<li><strong>Duration:</strong> 5 months (December 2026 – April 2027)</li>
-<li><strong>Monthly Payment:</strong> $1,125 (December) then $1,500 (January – April)</li>
-<li><strong>Funding Address:</strong> ckb1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsq287phmg5ucstsrn652w6trfp5f9qql4zs5saesn</li>
-</ul>
-<blockquote>
-<p><strong>Note on December:</strong> Content production has continued without interruption since Phase 1 ended. Rather than leave a gap in coverage during one of the most important narrative windows for CKB, I continued the work at the same pace. The December transition month covers this work at the Phase 1 rate and deliverable scope. This allows Phase 2 to start clean in January with everything properly organised.</p>
-<p>In hindsight, I should have submitted this proposal earlier to bridge the gap more neatly, I’m still new to this type of process. The goal is simply to ensure continuity without missing a month.</p>
-</blockquote>
-<hr>
-<h2><a name="p-28510-why-now-a-once-in-a-decade-opportunity-2" class="anchor" href="https://talk.nervos.org#p-28510-why-now-a-once-in-a-decade-opportunity-2" aria-label="Heading link"></a>Why Now? A Once-in-a-Decade Opportunity</h2>
-<p>The quantum computing threat to blockchain security has become one of the dominant narratives in crypto. NSA, NIST and CISA have all issued statements urging accelerated transitions to post-quantum cryptography. Research estimates that roughly 35% of Bitcoin’s circulating supply sits in wallets with exposed public keys. The Ethereum Foundation is targeting 2029 for full quantum protection. The broader market has responded with fear. the Fear &amp; Greed index hit 3 in early December, and BTC dropped over 20% in a single week.</p>
-<p><strong>CKB is one of the very few established blockchains already designed with quantum resistance in mind.</strong> And the market has noticed, CKB surged over 40% in a single day in early December while most of the market was in freefall, with volume spiking nearly 400%.</p>
-<p>The price action over the full duration of Phase 1 tells the same story. Over the past 5 months (July to December 18, 2026), CKB is up roughly 55–68%, rising from a July 2026 trading range of 0.000820–0.000889 to $0.001376. Against Bitcoin, the outperformance is even more striking, CKB/BTC is up approximately 119% over the same period, climbing from 1.40 sats to 3.06 sats, with a peak of 4.19 sats on December 6.</p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Phase 1 Start (Aug 2026)</th>
-<th>Current (Dec 18, 2026)</th>
-<th>Change</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>CKB/USD</td>
-<td>$0.000820</td>
-<td>$0.001376</td>
-<td>+67.8%</td>
-</tr>
-<tr>
-<td>CKB/BTC</td>
-<td>1.40 sats</td>
-<td>3.06 sats</td>
-<td>+118.6%</td>
-</tr>
-<tr>
-<td>BTC/USD</td>
-<td>$63,000</td>
-<td>$44,700</td>
-<td>−29.0%</td>
-</tr>
-</tbody>
-</table>
-</div><p>As Jackie said at the recent CKBA Ecosystem Monthly Call, <strong>this is a once-in-a-decade opportunity</strong> to show the value of CKB to a mainstream crypto audience that is actively looking for quantum-safe infrastructure.</p>
-<p>Looking ahead, I believe the broader market is overdue for a momentum shift. Historically, crypto has bounced back strongly from fear-driven sell-offs, and the industry’s response to the quantum threat has been rapid and effective, major chains are already announcing post-quantum roadmaps, standards bodies are acting, and the conversation has shifted from panic to solutions. As confidence returns and new capital flows back into the space, CKB needs to be as loud as possible. The projects that are visible during a recovery are the ones that capture new investors’ attention, and CKB has the strongest quantum-resistance story of any established chain. This is the window to make sure people know that. <em>(This reflects my personal view of market direction and is not financial advice.)</em></p>
-<p>This is exactly the kind of moment that content campaigns are built for, and this one is already running.</p>
-<hr>
-<h2><a name="p-28510-what-phase-1-delivered-3" class="anchor" href="https://talk.nervos.org#p-28510-what-phase-1-delivered-3" aria-label="Heading link"></a>What Phase 1 Delivered</h2>
-<p>The first grant (July–November 2026, $4,500) established a consistent CKB content presence on X, reaching an audience that was largely unfamiliar with Nervos:</p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Metric</th>
-<th>Phase 1 Total</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>CKB posts</td>
-<td>43 + 1 CKCon presentation</td>
-</tr>
-<tr>
-<td>Total impressions</td>
-<td>113,105</td>
-</tr>
-<tr>
-<td>Dedicated video views</td>
-<td>32,424</td>
-</tr>
-<tr>
-<td>Total likes</td>
-<td>2,701</td>
-</tr>
-<tr>
-<td>Total reposts</td>
-<td>704</td>
-</tr>
-<tr>
-<td>Total comments</td>
-<td>110</td>
-</tr>
-<tr>
-<td>Total engagements</td>
-<td>3,515</td>
-</tr>
-</tbody>
-</table>
-</div><p><strong>Key outcomes:</strong></p>
-<ul>
-<li>Account-wide engagement rate climbed to <strong>3.8%</strong> (up 35% period-over-period), with CKB-specific content achieving a <strong>5.1% engagement rate</strong> - well above industry benchmarks</li>
-<li>Total account engagements reached <strong>54.9K</strong> (up 109%) with <strong>1.4M impressions</strong> (up 54%) over the 3-month reporting window</li>
-<li>CKB content engagement consistently matched or outperformed account-wide averages</li>
-<li>Covered all three content pillars consistently: simplification &amp; onboarding, narrative positioning (including quantum resistance), and ecosystem updates</li>
-<li>Presented at CKCon in Kuala Lumpur (recorded presentation)</li>
-<li>Content continued beyond the grant, multiple CKB videos published in December at no additional cost, demonstrating commitment to CKB beyond contractual obligations</li>
-<li>Every monthly milestone report delivered on time with full transparency, links, analytics, and cumulative tracking in a consistent professional format</li>
-</ul>
-<p>The audience built during a downturn is a more durable one. These aren’t hype-cycle followers, they engaged with CKB content when there was no price action to ride.</p>
-<hr>
-<h2><a name="p-28510-project-introduction-4" class="anchor" href="https://talk.nervos.org#p-28510-project-introduction-4" aria-label="Heading link"></a>Project Introduction</h2>
-<p>CKB’s challenge has never been its technology, it’s visibility and comprehension. Most of the broader crypto audience still doesn’t understand what Nervos is, how the Cell model works, why CKB is quantum-resistant, or what’s being built on it.</p>
-<p>Phase 1 proved that accessible, consistent content can close that gap. Phase 2 continues the work at a time when the audience is actively seeking this information. The quantum narrative has put CKB on some people’s radar for the first time, but awareness without understanding doesn’t stick. The job now is to convert that curiosity into real comprehension before the news cycle moves on.</p>
-<hr>
-<h2><a name="p-28510-team-roles-5" class="anchor" href="https://talk.nervos.org#p-28510-team-roles-5" aria-label="Heading link"></a>Team &amp; Roles</h2>
-<p><strong>Rypto (Lead, Content &amp; Advocacy)</strong></p>
-<ul>
-<li>Crypto content creator running the Rypto channel (<span class="mention">@RyptoCrypto</span>) on X.</li>
-<li>33,600 followers with 3,600 verified followers.</li>
-<li>4+ years building the channel as a solo operation</li>
-<li>Delivered Phase 1 of this grant on time, with full monthly reporting and 100% organic engagement, every milestone report submitted professionally with detailed analytics</li>
-<li>Continued producing CKB content through December beyond the grant period, showing genuine commitment to the ecosystem</li>
-</ul>
-<p><strong>Mark (Assistant, Editing &amp; Management)</strong></p>
-<ul>
-<li>Video editor and business development support for Rypto content</li>
-<li>Assists with content management, administration, and campaign coordination</li>
-</ul>
-<hr>
-<h2><a name="p-28510-content-strategy-6" class="anchor" href="https://talk.nervos.org#p-28510-content-strategy-6" aria-label="Heading link"></a>Content Strategy</h2>
-<p>The same three content pillars from Phase 1, now with sharper relevance:</p>
-<p><strong>1. Simplification &amp; Onboarding</strong> Making CKB’s technology accessible to people encountering it for the first time, the Cell model, tokenomics, how CKB relates to Bitcoin, why the halving matters. With new eyes on CKB, this pillar is more important than ever.</p>
-<p><strong>2. Narrative Positioning</strong> Positioning CKB within the broader crypto conversation. The quantum resistance narrative is now mainstream, and CKB is one of the few chains that can credibly claim it. This pillar also covers CKB’s relationship to Bitcoin, its PoW consensus, and long-term infrastructure positioning.</p>
-<p><strong>3. Ecosystem Coverage</strong> Covering what’s being built, Fiber Network, RGB++, QuotaCell, hackathon projects, developer tooling, and any new ecosystem launches. This keeps the community informed and shows external audiences that CKB is an active, building ecosystem.</p>
-<hr>
-<h2><a name="p-28510-content-formats-cadence-7" class="anchor" href="https://talk.nervos.org#p-28510-content-formats-cadence-7" aria-label="Heading link"></a>Content Formats &amp; Cadence</h2>
-<p><strong>December 2026 (transition month) - same as Phase 1:</strong></p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Format</th>
-<th>Cadence</th>
-<th>Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Short-form video (X)</td>
-<td>~8–10 per month (minimum)</td>
-<td>Core deliverable - 60–90 second explainers and commentary. 11 CKB posts published by December 22, already exceeding the monthly minimum.</td>
-</tr>
-</tbody>
-</table>
-</div><p><strong>January – April 2027 (Phase 2) - expanded scope:</strong></p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Format</th>
-<th>Cadence</th>
-<th>Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Short-form video (X)</td>
-<td>~8–10 per month (minimum)</td>
-<td>Core deliverable, 60–90 second explainers and commentary</td>
-</tr>
-<tr>
-<td>Written X posts/threads</td>
-<td>2 per month (minimum)</td>
-<td>Deeper dives, data breakdowns, or timely commentary</td>
-</tr>
-<tr>
-<td>Monthly AMA / X Space</td>
-<td>1 per month (NEW)</td>
-<td>Live Q&amp;A with the CKB community, open format, taking questions on CKB tech, ecosystem, and narrative</td>
-</tr>
-<tr>
-<td>Pinned CKB video (NEW)</td>
-<td>Ongoing</td>
-<td>A CKB video will be pinned to the top of the <span class="mention">@RyptoCrypto</span> profile at all times, ensuring any new visitor sees CKB content immediately</td>
-</tr>
-<tr>
-<td>CKBA Ecosystem Monthly Call (NEW)</td>
-<td>Monthly</td>
-<td>Commitment to join each monthly call to stay in the loop on ecosystem developments and, where relevant, report or summarize key takeaways for the broader community</td>
-</tr>
-<tr>
-<td>Meetups &amp; conferences</td>
-<td>Subject to availability</td>
-<td>Available to attend and represent CKB at in-person events when opportunities arise, subject to scheduling and logistics</td>
-</tr>
-</tbody>
-</table>
-</div><p>All deliverable targets are <strong>minimums</strong>. Output may exceed these figures in any given month depending on narrative developments and ecosystem news.</p>
-<hr>
-<h2><a name="p-28510-key-benefits-to-the-ckb-ecosystem-8" class="anchor" href="https://talk.nervos.org#p-28510-key-benefits-to-the-ckb-ecosystem-8" aria-label="Heading link"></a>Key Benefits to the CKB Ecosystem</h2>
-<ul>
-<li><strong>Capitalising on the quantum narrative</strong> — CKB is in the spotlight. Consistent content ensures the conversation doesn’t fade when the news cycle moves on.</li>
-<li><strong>Onboarding new audiences</strong> — People hearing about CKB for the first time need accessible explanations, not documentation. That’s what this campaign delivers.</li>
-<li><strong>Community engagement via AMAs</strong> — Monthly live sessions give the community a direct line to discuss CKB, ask questions, and stay engaged.</li>
-<li><strong>Always-visible CKB presence</strong> — A CKB video pinned to the profile means every new visitor lands on CKB content first.</li>
-<li><strong>Plugged into the ecosystem</strong> — Monthly attendance at the CKBA Ecosystem Monthly Call keeps content aligned with the latest developments and allows key updates to be reported back to the wider community.</li>
-<li><strong>Proven track record</strong> — Phase 1 delivered measurable results with full transparency. This isn’t a cold start, it’s a continuation of work that’s already producing.</li>
-</ul>
-<hr>
-<h2><a name="p-28510-deliverables-milestones-9" class="anchor" href="https://talk.nervos.org#p-28510-deliverables-milestones-9" aria-label="Heading link"></a>Deliverables &amp; Milestones</h2>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Month</th>
-<th>Period</th>
-<th>Scope</th>
-<th>Videos</th>
-<th>Written Posts</th>
-<th>AMA/Space</th>
-<th>Report</th>
-<th>Payment</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Transition</td>
-<td>Dec 2026</td>
-<td>Phase 1 scope</td>
-<td>~8–10</td>
-<td>—</td>
-<td>—</td>
-<td>Content links + analytics</td>
-<td>$1,125</td>
-</tr>
-<tr>
-<td>Month 1</td>
-<td>Jan 2027</td>
-<td>Phase 2 scope</td>
-<td>~8–10</td>
-<td>2</td>
-<td>1 AMA</td>
-<td>Content links + analytics</td>
-<td>$1,500</td>
-</tr>
-<tr>
-<td>Month 2</td>
-<td>Feb 2027</td>
-<td>Phase 2 scope</td>
-<td>~8–10</td>
-<td>2</td>
-<td>1 AMA</td>
-<td>Content links + analytics</td>
-<td>$1,500</td>
-</tr>
-<tr>
-<td>Month 3</td>
-<td>Mar 2027</td>
-<td>Phase 2 scope</td>
-<td>~8–10</td>
-<td>2</td>
-<td>1 AMA</td>
-<td>Content links + analytics</td>
-<td>$1,500</td>
-</tr>
-<tr>
-<td>Month 4</td>
-<td>Apr 2027</td>
-<td>Phase 2 scope</td>
-<td>~8–10</td>
-<td>2</td>
-<td>1 AMA</td>
-<td>Content links + analytics + campaign summary</td>
-<td>$1,500</td>
-</tr>
-</tbody>
-</table>
-</div><p>Payment will follow the same milestone reporting and two-week community review process used in Phase 1.</p>
-<p><strong>Monthly reports will include:</strong></p>
-<ul>
-<li>Table of all CKB content produced with links</li>
-<li>Impressions, video views, likes, reposts, comments per post</li>
-<li>Monthly totals and engagement rate</li>
-<li>Account-wide growth comparison (month-over-month)</li>
-<li>Topics covered by pillar</li>
-<li>Cumulative campaign totals (Phase 1 + Phase 2)</li>
-</ul>
-<hr>
-<h2><a name="p-28510-budget-breakdown-10" class="anchor" href="https://talk.nervos.org#p-28510-budget-breakdown-10" aria-label="Heading link"></a>Budget Breakdown</h2>
-<p><strong>December (transition month):</strong> $1,125<br>
-<strong>Phase 2 monthly budget (Jan–Apr):</strong> $1,500<br>
-<strong>Total (5 months):</strong> $7,125</p>
-<p><strong>December cost breakdown:</strong></p>
-<ul>
-<li><strong>Content production</strong> (~8–10 videos): $1,125 (same rate and scope as Phase 1)</li>
-</ul>
-<p><strong>Phase 2 cost breakdown (per month):</strong></p>
-<ul>
-<li><strong>Content production</strong> (~8–10 videos + 2 written posts per month): $1,125/month</li>
-<li><strong>Monthly AMA / X Space</strong> (NEW): $225/month</li>
-<li><strong>CKBA Call attendance, pinned profile content &amp; community reporting</strong> (NEW): $150/month</li>
-</ul>
-<p>Estimated cost per content piece (Phase 2): ~$115 (based on ~10 videos + 2 posts + 1 AMA = ~13 pieces/month)</p>
-<p>All engagement is 100% organic. No budget is allocated to paid promotion, boosted posts, or artificial engagement of any kind.</p>
-<hr>
-<h2><a name="p-28510-whats-changed-since-phase-1-11" class="anchor" href="https://talk.nervos.org#p-28510-whats-changed-since-phase-1-11" aria-label="Heading link"></a>What’s Changed Since Phase 1</h2>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Phase 1 (Aug–Nov)</th>
-<th>Phase 2 (Jan–Apr)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Monthly budget</td>
-<td>$1,125</td>
-<td>$1,500 (+$375)</td>
-</tr>
-<tr>
-<td>Deliverables</td>
-<td>Videos</td>
-<td>Videos + written posts + AMA + pinned video + CKBA Call</td>
-</tr>
-<tr>
-<td>Market conditions</td>
-<td>Low sentiment, sideways action</td>
-<td>Quantum narrative driving attention to CKB</td>
-</tr>
-<tr>
-<td>Engagement rate</td>
-<td>3.1% → 3.6%</td>
-<td>3.8% account-wide, 5.1% on CKB content</td>
-</tr>
-<tr>
-<td>CKB content track record</td>
-<td>Consistent but untracked</td>
-<td>43 posts, 113K impressions, proven engagement</td>
-</tr>
-</tbody>
-</table>
-</div><p>The $375/month increase in Phase 2 reflects expanded deliverables and the proven value of the campaign. Phase 2 adds a monthly AMA, regular attendance at the CKBA Ecosystem Monthly Call with community reporting, and a permanently pinned CKB video on a profile with 33,600 followers, none of which were part of Phase 1. At ~$115 per content piece with all deliverable targets treated as minimums, this remains strong value for a campaign that has already demonstrated its impact on CKB’s visibility. The additional budget allows me and my team to dedicate more time to CKB, focus on over-delivering rather than hitting the floor, and continue building on the momentum and commitment shown throughout Phase 1 and beyond.</p>
-<hr>
-<h2><a name="p-28510-risk-mitigation-12" class="anchor" href="https://talk.nervos.org#p-28510-risk-mitigation-12" aria-label="Heading link"></a>Risk &amp; Mitigation</h2>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Risk</th>
-<th>Mitigation</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Quantum narrative fades from mainstream attention</td>
-<td>Content pillars are diversified, simplification and ecosystem coverage continue regardless of which narrative is trending</td>
-</tr>
-<tr>
-<td>Content fatigue / repetition</td>
-<td>Rotating topics across all three pillars, covering new ecosystem developments as they launch</td>
-</tr>
-<tr>
-<td>Low engagement on individual posts</td>
-<td>Consistent volume approach, not every post will perform, but the aggregate reach compounds over time</td>
-</tr>
-<tr>
-<td>Algorithm suppression</td>
-<td>Consistent posting cadence and diversified content formats (video, written threads, live Spaces) reduce dependency on any single algorithm cycle</td>
-</tr>
-<tr>
-<td>Overlap with other CKB creators</td>
-<td>Rypto’s audience is primarily outside the existing CKB community, the content is designed to bring new people in, not compete for existing attention</td>
-</tr>
-</tbody>
-</table>
-</div><hr>
-<h2><a name="p-28510-december-status-transition-month-13" class="anchor" href="https://talk.nervos.org#p-28510-december-status-transition-month-13" aria-label="Heading link"></a>December Status - Transition Month</h2>
-<p>CKB content has continued without interruption since Phase 1 ended, maintaining the same pace and quality:</p>
-<p><strong>December CKB content (11 original posts as of 22 Dec):</strong></p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>Date</th>
-<th>Post</th>
-<th>Impressions</th>
-<th>Likes</th>
-<th>Reposts</th>
-<th>Video Views</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>2 Dec</td>
-<td><a href="https://x.com/RyptoCrypto/status/2128143181795541364" rel="noopener nofollow ugc">Bitcoin mining farms can’t touch CKB</a></td>
-<td>3,436</td>
-<td>79</td>
-<td>19</td>
-<td>1,788</td>
-</tr>
-<tr>
-<td>2</td>
-<td>2 Dec</td>
-<td><a href="https://x.com/RyptoCrypto/status/2128242970272870600" rel="noopener nofollow ugc">Code in almost anything on CKB</a></td>
-<td>2,722</td>
-<td>105</td>
-<td>22</td>
-<td>1,168</td>
-</tr>
-<tr>
-<td>3</td>
-<td>3 Dec</td>
-<td><a href="https://x.com/RyptoCrypto/status/2128588971613515968" rel="noopener nofollow ugc">Put Bitcoin to work in DeFi without a bridge</a></td>
-<td>4,409</td>
-<td>113</td>
-<td>21</td>
-<td>1,983</td>
-</tr>
-<tr>
-<td>4</td>
-<td>5 Dec</td>
-<td><a href="https://x.com/RyptoCrypto/status/2129307884022337793" rel="noopener nofollow ugc">$CKB <img src="https://talk.nervos.org/images/emoji/apple/eyes.png?v=15" title=":eyes:" class="emoji" alt=":eyes:" loading="lazy" width="20" height="20"></a></td>
-<td>2,461</td>
-<td>94</td>
-<td>14</td>
-<td>—</td>
-</tr>
-<tr>
-<td>5</td>
-<td>10 Dec</td>
-<td><a href="https://x.com/RyptoCrypto/status/2131036982113447950" rel="noopener nofollow ugc">Who’s going to pay for quantum security?</a></td>
-<td>2,558</td>
-<td>78</td>
-<td>20</td>
-<td>955</td>
-</tr>
-<tr>
-<td>6</td>
-<td>11 Dec</td>
-<td><a href="https://x.com/RyptoCrypto/status/2131507117601243373" rel="noopener nofollow ugc">Wallet with no seed phrase on CKB (JoyID)</a></td>
-<td>1,749</td>
-<td>59</td>
-<td>12</td>
-<td>633</td>
-</tr>
-<tr>
-<td>7</td>
-<td>14 Dec</td>
-<td><a href="https://x.com/RyptoCrypto/status/2132451829011075243" rel="noopener nofollow ugc">Quantum-resistant locks live on $CKB mainnet</a></td>
-<td>2,233</td>
-<td>79</td>
-<td>10</td>
-<td>—</td>
-</tr>
-<tr>
-<td>8</td>
-<td>15 Dec</td>
-<td><a href="https://x.com/RyptoCrypto/status/2132845841740128647" rel="noopener nofollow ugc">Quantum-safe crypto names on CKB</a></td>
-<td>1,802</td>
-<td>82</td>
-<td>16</td>
-<td>624</td>
-</tr>
-<tr>
-<td>9</td>
-<td>16 Dec</td>
-<td><a href="https://x.com/RyptoCrypto/status/2133243538431226093" rel="noopener nofollow ugc">CKB Bet sports betting and poker platform</a></td>
-<td>2,628</td>
-<td>92</td>
-<td>17</td>
-<td>1,041</td>
-</tr>
-<tr>
-<td>10</td>
-<td>17 Dec</td>
-<td><a href="https://x.com/RyptoCrypto/status/2133589753165431046" rel="noopener nofollow ugc">Nervos asks CoinGecko and CoinMarketCap for quantum tag</a></td>
-<td>2,188</td>
-<td>74</td>
-<td>19</td>
-<td>790</td>
-</tr>
-<tr>
-<td>11</td>
-<td>21 Dec</td>
-<td><a href="https://x.com/RyptoCrypto/status/2135047181585285530" rel="noopener nofollow ugc">CKB’s own daily newspaper (Nervos Lens)</a></td>
-<td>1,348</td>
-<td>49</td>
-<td>13</td>
-<td>431</td>
-</tr>
-<tr>
-<td></td>
-<td></td>
-<td><strong>Totals</strong></td>
-<td><strong>27,534</strong></td>
-<td><strong>904</strong></td>
-<td><strong>183</strong></td>
-<td><strong>9,413</strong></td>
-</tr>
-</tbody>
-</table>
-</div><p>Topics covered: RGB++, RISC-V, CKB’s security model, quantum resistance, JoyID, CKB Bet, Nervos Lens, and more. Plus 2 ecosystem reposts and 3 CKB-related replies.</p>
-<p>The December milestone report will be submitted in the same format as Phase 1, with full links and analytics.</p>
-<hr>
-<h2><a name="p-28510-closing-14" class="anchor" href="https://talk.nervos.org#p-28510-closing-14" aria-label="Heading link"></a>Closing</h2>
-<p>Phase 1 proved the model: consistent, accessible CKB content can reach audiences outside the existing community, build durable engagement, and position CKB’s narrative in the broader crypto conversation, even during the worst market conditions.</p>
-<p>Phase 2 arrives at the best possible moment. The quantum computing threat has put blockchain security, and CKB’s quantum-resistant design, at the centre of the crypto conversation. New people are discovering CKB every day. The job now is to make sure they understand what they’ve found.</p>
-<p>I’m asking for the community’s support to continue this work, with an expanded scope (monthly AMAs, pinned CKB content, CKBA Call attendance) and a proven track record behind it. The December transition month ensures there’s no gap in coverage, and Phase 2 starts clean in January.</p>
-<p>Happy to answer any questions from the community.</p>
-<p>— Rypto (<span class="mention">@RyptoCrypto</span>)</p>
-<hr>
-<h2><a name="p-28510-supporting-links-15" class="anchor" href="https://talk.nervos.org#p-28510-supporting-links-15" aria-label="Heading link"></a>Supporting Links</h2>
-<p><strong>Phase 1 Reports (full thread):</strong> <a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign/10364">Original proposal and monthly reports</a></p>
-<p><strong>December 2026 CKB Content:</strong> See the full table with links and analytics in the December Status section above.</p>
-<p><strong>Channel:</strong></p>
-<ul>
-<li>X: <a href="https://x.com/RyptoCrypto" rel="noopener nofollow ugc">@RyptoCrypto</a></li>
-</ul>
-            <p><small>7 posts - 5 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523</link>
-          <pubDate>Sun, 20 Dec 2026 12:43:53 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11523</guid>
-          <source url="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523.rss">[DIS] Rypto. CKB Content &amp; Advocacy Campaign (Phase 2)</source>
         </item>
   </channel>
 </rss>
