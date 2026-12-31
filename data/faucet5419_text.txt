@@ -1,0 +1,230 @@
+Skip to last reply
+Skip to top
+Skip to main content
+Sign Up
+Log In
+​
+Topics
+More
+CATEGORIES
+Announcements & Meta
+Infrastructure
+Applications & Ecosystem
+Cryptoeconomics & Mechanism Design
+Miners Pub
+DAOs & Funding
+All categories
+TAGS
+lang-zh
+lang-en
+CKB
+dapp
+lang-es
+All tags
+​
+​
+
+The forum now supports rendering Mermaid diagrams directly in posts, and the Babel Reunited translation plugin has completed an important fix to the underlying rendering layer.
+
+This feature came from community suggestions and analysis: @ArthurZhang raised the need in Forum tooling suggestion: Mermaid diagram support for technical posts, identified the official component, and pinpointed its compatibility issue with the translation plugin; @phroi’s ongoing testing feedback helped us dig out the root cause of the rendering problem. Thanks to both of you.
+
+You can now draw diagrams like this:
+
+Just write a ```mermaid code block in your post and it will automatically render as a diagram after publishing. For example, a flowchart:
+
+​
+
+Write a mermaid block
+
+Post it
+
+Rendered as SVG
+
+Fullscreen on hover
+
+Other diagram types such as sequence diagrams are also supported:
+
+​
+Translator
+Forum
+Author
+Translator
+Forum
+Author
+Diagram source is protected
+Post with a diagram
+Translate the prose
+Translated text
+Same diagram, translated prose
+
+For syntax reference, see the Mermaid official documentation. You can see the rendered result in real time in the editor preview.
+
+A few notes:
+
+Hovering over a diagram shows a fullscreen button; syntax errors won’t break the page — they’ll just display an error message box.
+Also shipping with this release is a fix to the underlying rendering layer: post body content now goes through Discourse’s core rendering pipeline in full. Features that had stopped working in translation-enabled categories are restored — the copy/fullscreen buttons in the top-right corner of code blocks, click-to-enlarge for images, and so on — and they work in translated views as well. You can verify this by switching the language tab at the top of this post: diagrams render correctly in the translated version too.
+Text inside diagrams is intentionally left untranslated. This is a deliberate trade-off: diagram source code is structure-sensitive, and having a model translate labels can easily corrupt the diagram. Better to leave it untranslated than to translate it badly.
+
+Feel free to give it a try.
+
+我觉得水龙头好像有问题
+Infrastructure
+lang-zh
+1.1k
+views
+Mar 2021
+1 / 8
+Mar 2021
+Apr 2021
+post by gaozhengxin on Mar 16, 2021
+gaozhengxin
+Mar 2021
+Original
+English
+简体中文
+Español
+
+哈囉！
+
+我是新开发者，刚开始学习CKB。
+
+我在 https://faucet.nervos.org/ 申请测试币，收到了这个错误
+
+Get up to 10 times claim per IP per day.
+
+
+切换网络也没用。
+
+我就查了下水龙头帐号的交易记录，发现今天 3 月 16 号一共就发了 10 笔转账，都是 8 点到 9 点之间的，3 月 15 号和 3 月 14 号也是同样的情况。
+
+
+
+1 Reply
+​
+​
+1.1k
+views
+post by watson on Mar 16, 2021
+watson
+Mar 2021
+Original
+English
+简体中文
+Español
+
+谢谢你的反馈，我们会尽快调查并修复问题
+
+
+
+​
+​
+post by shaojunda on Mar 16, 2021
+shaojunda
+gaozhengxin
+Mar 2021
+Original
+English
+简体中文
+Español
+
+你有使用梯子吗？
+
+
+
+​
+​
+post by gaozhengxin on Mar 16, 2021
+gaozhengxin
+Mar 2021
+Original
+English
+简体中文
+Español
+
+有的呢
+
+
+
+2 Replies
+​
+​
+post by shaojunda on Mar 18, 2021
+shaojunda
+Mar 2021
+Original
+English
+简体中文
+Español
+
+好的，我会尽快排查一下。
+
+
+
+​
+​
+post by shaojunda on Mar 18, 2021
+shaojunda
+gaozhengxin
+Mar 2021
+Original
+English
+简体中文
+Español
+
+应该已经修复了，可以再用一下看看。
+
+
+
+​
+​
+11 days later
+post by Monve on Mar 29, 2021
+post by Monve on Apr 2, 2021
+Reply
+
+
+New & Unread Topics
+Topic list, column headers with buttons are sortable.
+Topic	Replies	Views	Activity
+
+Optimized SP1 Verifier for ckb-vm
+Infrastructure
+CKB
+CKB-VM
+lang-en
+	3	229	Apr 9
+
+Deep Dive into CKB-VM Memory Model: Design of W^X
+Infrastructure
+CKB-VM
+lang-en
+	0	91	Jun 17
+
+Vellum, extended: from identity to reputation on did:ckb
+Infrastructure
+CKB
+NFT
+dapp
+lang-en
+	1	150	Jun 22
+
+面向 RGB++ 的 BTC Indexer 选型调研
+Infrastructure
+RGBpp
+lang-zh
+	0	112	Jul 15
+
+Deep Dive Into CKB-VM Cycles
+Infrastructure
+CKB-VM
+	0	93	Aug 2
+
+Introducing Eterna Registry - a blockchain-based land registry and marketplace system
+Infrastructure
+CKB
+lang-en
+	6	369	Feb 25
+Want to read more? Browse other topics in 
+Infrastructure
+ or view latest topics.
+Powered by Discourse
