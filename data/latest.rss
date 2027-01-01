@@ -5,8 +5,84 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Fri, 01 Jan 2027 01:22:45 +0000</lastBuildDate>
+      <lastBuildDate>Fri, 01 Jan 2027 15:22:18 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>垄上（Ridge）｜一款运行在 CKB 上的全链农场游戏，一起建设属于我们的链上小镇</title>
+          <dc:creator><![CDATA[tianlitao]]></dc:creator>
+          <category>Applications &amp; Ecosystem</category>
+          <description><![CDATA[
+            <p>大家好，最近做了一款基于 CKB 的全链农场游戏，取名叫「垄上」。</p>
+<p>做这个项目的初衷很简单，我希望持有 CKB 的人，除了持有之外，还能有更多参与生态的方式，能够使用手中的 CKB，和其他人一起做一些有趣的事情，共同建设一些东西。</p>
+<p>于是就有了这个链上小镇。<br>
+</p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/c/cb41736d4f4e6715ac83ed49cf3f239272410815.jpeg" data-download-href="https://talk.nervos.org/uploads/default/cb41736d4f4e6715ac83ed49cf3f239272410815" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/c/cb41736d4f4e6715ac83ed49cf3f239272410815_2_690x431.jpeg" alt="image" data-base62-sha1="t059zqShJfjBKD9zyx9gMXzhPVP" width="690" height="431" srcset="https://talk.nervos.org/uploads/default/optimized/2X/c/cb41736d4f4e6715ac83ed49cf3f239272410815_2_690x431.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/c/cb41736d4f4e6715ac83ed49cf3f239272410815_2_1035x646.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/c/cb41736d4f4e6715ac83ed49cf3f239272410815_2_1380x862.jpeg 2x" data-dominant-color="ABB698"></a></div><p></p>
+<h2><a name="p-28869-h-1" class="anchor" href="https://talk.nervos.org#p-28869-h-1" aria-label="Heading link"></a><img src="https://talk.nervos.org/images/emoji/apple/sheaf_of_rice.png?v=15" title=":sheaf_of_rice:" class="emoji" alt=":sheaf_of_rice:" loading="lazy" width="20" height="20"> 关于垄上</h2>
+<p>玩法类似于大家以前玩过的 QQ 农场，不过这一次，整个游戏运行在 CKB 上。</p>
+<p>每个玩家都可以拥有自己的农场，所有人的农场共同组成一座 3D 小镇。</p>
+<ul>
+<li>开垦土地、播种、收获、扩建农场</li>
+<li>串门、偷菜、帮助邻居打理农场</li>
+<li>养狗、宠物探险、收集图鉴</li>
+<li>动态昼夜与天气系统，天气会实际影响收成</li>
+<li>每日订单、集市交易、好友赠种</li>
+<li>全服共同建设小镇</li>
+</ul>
+<h2><a name="p-28869-h-2" class="anchor" href="https://talk.nervos.org#p-28869-h-2" aria-label="Heading link"></a><img src="https://talk.nervos.org/images/emoji/apple/house_with_garden.png?v=15" title=":house_with_garden:" class="emoji" alt=":house_with_garden:" loading="lazy" width="20" height="20"> 一个人种田，一群人造镇</h2>
+<p>这是我目前最想做好的部分。</p>
+<p>我希望大家种植不仅仅是为了赚取更多的游戏金币、升级自己的农场，还能通过自己的劳动改变整个小镇。</p>
+<p>玩家可以通过种植、完成订单获得印章，并将印章贡献给小镇，推动整个小镇的发展。<br>
+</p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/5/5e7d198bab0ef1f19a500de684b5b1bac712f751.jpeg" data-download-href="https://talk.nervos.org/uploads/default/5e7d198bab0ef1f19a500de684b5b1bac712f751" title="image"><img src="https://talk.nervos.org/uploads/default/optimized/2X/5/5e7d198bab0ef1f19a500de684b5b1bac712f751_2_690x431.jpeg" alt="image" data-base62-sha1="dtSUfAnvlWYivdPQXDyLlZvRkDD" width="690" height="431" srcset="https://talk.nervos.org/uploads/default/optimized/2X/5/5e7d198bab0ef1f19a500de684b5b1bac712f751_2_690x431.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/5/5e7d198bab0ef1f19a500de684b5b1bac712f751_2_1035x646.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/5/5e7d198bab0ef1f19a500de684b5b1bac712f751_2_1380x862.jpeg 2x" data-dominant-color="A6B29A"></a></div><p></p>
+<p>目前设计了六个建设阶段：</p>
+<ul>
+<li><strong>修复风车</strong>：解锁七日天气预报</li>
+<li><strong>建设引水渠</strong>：降低作物缺水概率</li>
+<li><strong>建设水磨</strong>：减少虫害</li>
+<li><strong>建设农研所</strong>：提高应季作物产量</li>
+<li><strong>建设温室钟楼</strong>：抵消恶劣天气带来的额外风险</li>
+<li><strong>培育世界树</strong>：解锁全镇星辉景观</li>
+</ul>
+<p>所有建设进度都记录在链上，建设成果由整个小镇的居民共享，包括未来加入的新玩家。</p>
+<p>希望有一天，当我们再次打开游戏时，能看到一座由大家从零开始、慢慢建设起来的繁荣小镇。</p>
+<h2><a name="p-28869-ckb-cell-3" class="anchor" href="https://talk.nervos.org#p-28869-ckb-cell-3" aria-label="Heading link"></a><img src="https://talk.nervos.org/images/emoji/apple/puzzle_piece.png?v=15" title=":puzzle_piece:" class="emoji" alt=":puzzle_piece:" loading="lazy" width="20" height="20"> CKB 的 Cell 模型非常适合这类游戏。</h2>
+<ul>
+<li>每座农场都是一个独立的 Cell。</li>
+<li>整个小镇拥有一个公共的 Town Cell。</li>
+<li>农场存档和小镇建设进度保存在链上。</li>
+<li>游戏核心规则由 Rust 编写，通过 CKB-VM 验证。</li>
+<li>不依赖中心化游戏服务器进行游戏结算。</li>
+</ul>
+<p>开垦农场需要占用约 332 CKB 的链上存储空间，后续扩地和开通手账会增加容量占用。按照当前合约规则，关闭农场可以收回占用的 CKB，交易手续费除外。</p>
+<p>目前合约采用可升级设计，升级权限暂由项目方单签管理，后续会逐步探索更加去中心化的治理方式。</p>
+<h2><a name="p-28869-h-4" class="anchor" href="https://talk.nervos.org#p-28869-h-4" aria-label="Heading link"></a><img src="https://talk.nervos.org/images/emoji/apple/thought_balloon.png?v=15" title=":thought_balloon:" class="emoji" alt=":thought_balloon:" loading="lazy" width="20" height="20"> 关于经济激励</h2>
+<p>目前我并不打算引入经济激励，也没有设计任何 Play to Earn 机制。</p>
+<p>个人认为，单纯依靠经济激励吸引用户参与游戏，很难长期持续。当激励减少或者消失时，玩家往往也就离开了。</p>
+<p>我更想尝试另一种方式：</p>
+<p><strong>如果没有经济奖励，仅仅依靠游戏本身的趣味性、社交互动和共同建设带来的成就感，能不能让大家愿意持续参与？</strong></p>
+<p>这也是我做这个项目想验证的一件事情。</p>
+<p>我希望 CKB 不仅仅是钱包里的一个数字，也可以成为大家参与、互动和共同创造的媒介。</p>
+<h2><a name="p-28869-h-5" class="anchor" href="https://talk.nervos.org#p-28869-h-5" aria-label="Heading link"></a><img src="https://talk.nervos.org/images/emoji/apple/tractor.png?v=15" title=":tractor:" class="emoji" alt=":tractor:" loading="lazy" width="20" height="20"> 一起来种田吧</h2>
+<p>目前 V4 版本已经正式部署到 CKB 主网，项目代码全部公开。</p>
+<ul>
+<li><strong>主网体验</strong>：<a href="https://ckb-farm.pages.dev/" rel="noopener nofollow ugc">https://ckb-farm.pages.dev</a></li>
+<li><strong>测试网体验</strong>：<a href="https://ckb-farm-testnet.pages.dev/" rel="noopener nofollow ugc">https://ckb-farm-testnet.pages.dev</a></li>
+<li><strong>GitHub</strong>：<a href="https://github.com/tianlitao/qq-farm" class="inline-onebox" rel="noopener nofollow ugc">GitHub - tianlitao/qq-farm: 垄上 (Ridge) — Fully on-chain social farming game on Nervos CKB (Rust CKB script + WASM &amp; CCC web client) · GitHub</a></li>
+<li><strong>合约审查报告</strong>：<a href="https://github.com/tianlitao/qq-farm/blob/main/AUDIT-V4.md" rel="noopener nofollow ugc">AUDIT-V4</a></li>
+</ul>
+<p>不连接钱包也可以先逛逛小镇。项目仍在持续迭代中。</p>
+<p>欢迎大家来小镇安家，也欢迎提出新的玩法和建设建议。</p>
+<p>如果你觉得小镇里还应该增加什么建筑、设施或者互动玩法，也可以在下面留言。</p>
+<p><strong>希望未来这座小镇的样子，不是由我一个人决定，而是由每一个参与其中的人共同决定。</strong></p>
+            <p><small>2 posts - 2 participants</small></p>
+            <p><a href="https://talk.nervos.org/t/ridge-ckb/11623">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/ridge-ckb/11623</link>
+          <pubDate>Fri, 01 Jan 2027 15:22:18 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11623</guid>
+          <source url="https://talk.nervos.org/t/ridge-ckb/11623.rss">垄上（Ridge）｜一款运行在 CKB 上的全链农场游戏，一起建设属于我们的链上小镇</source>
+        </item>
         <item>
           <title>Same Rust scripts, about 30% fewer bytes: a build recipe and what it cost us to trust it</title>
           <dc:creator><![CDATA[LusoCryptoLabs]]></dc:creator>
@@ -3315,280 +3391,6 @@ await sorus.give(anaSigner, made.collection, 1, joao).send()
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11536</guid>
           <source url="https://talk.nervos.org/t/chaintagpay-a-programmable-payment-identity-for-crypto/11536.rss">ChainTagPay: A Programmable Payment Identity for Crypto</source>
-        </item>
-        <item>
-          <title>Spark Program | HoldProof — Unlinkable Holder Attestation on CKB</title>
-          <dc:creator><![CDATA[Abraham_wisdom]]></dc:creator>
-          <category>Applications &amp; Ecosystem</category>
-          <description><![CDATA[
-            <h2><a name="p-28537-h-1-project-overview-and-positioning-1" class="anchor" href="https://talk.nervos.org#p-28537-h-1-project-overview-and-positioning-1" aria-label="Heading link"></a>1. Project overview and positioning / 项目概述与定位</h2>
-<p>HoldProof is a reusable zero-knowledge primitive for CKB that lets anyone prove <strong>“I control a holding of at least X”</strong> to a third party while revealing <strong>only a nullifier</strong> — not their address, not their exact balance, and not which cell backs the claim.</p>
-<p>Where <strong>zk-Lock</strong> conditions <em>spending</em> a cell on a Groth16 proof, HoldProof conditions the <em>creation</em> of an <strong>attestation</strong> cell on a Groth16 proof. Same on-chain rails (<code>groth16-ckb</code>), opposite direction: zk-Lock gates a spend; HoldProof proves a private fact to a verifier.</p>
-<p>The cryptographic core — circuit, on-chain verifier type script, and a live testnet deployment — is <strong>already shipped and funded by no one</strong> (see §9). The Spark-funded scope is the integration layer that turns the primitive into something developers can actually consume: a Rust indexer that publishes the Merkle snapshot of eligible holders, a TypeScript SDK for browser proof generation, and a reproducible end-to-end reference demo + tutorial. A production web app and the phase-2 hardening (global nullifier registry, snapshot anchoring) are <strong>out of scope</strong> for this grant (§12).</p>
-<h2><a name="p-28537-h-2-team-profile-2" class="anchor" href="https://talk.nervos.org#p-28537-h-2-team-profile-2" aria-label="Heading link"></a>2. Team profile / 团队简介</h2>
-<ul>
-<li><strong>Name:</strong> Abraham Anavheoba</li>
-<li><strong>GitHub:</strong> <a href="https://github.com/ANAVHEOBA" rel="noopener nofollow ugc">ANAVHEOBA</a> (org: <code>leap-ab</code>)</li>
-<li><strong>Contact:</strong> <a href="mailto:wisdomvolt@gmail.com">wisdomvolt@gmail.com</a></li>
-<li><strong>Role:</strong> Solo developer</li>
-</ul>
-<p><strong>Relevant prior work (already shipped for this project, not funded):</strong></p>
-<ul>
-<li><strong>HoldProof circuit</strong> — a Circom/Groth16 circuit (5,983 constraints, BN254), with 9 passing soundness tests (including forged-leaf, over-threshold, and tamper cases).</li>
-<li><strong>HoldProof type script</strong> — a CKB-VM (RISC-V, <code>no_std</code>) type script that reuses the <code>verifier-core</code> / <code>wire-decode</code> / <code>groth16-schema</code> crates from <code>groth16-ckb</code> (MIT) and adds the HoldProof policy layer. 5 passing end-to-end <code>ckb-testtool</code> tests.</li>
-<li><strong>Live on Pudge testnet</strong> — script cell, verifying-key cell, and a minted attestation, all confirmed on-chain (transaction hashes in §5 / §8). On-chain verification costs ~84.6M cycles.</li>
-<li><strong>Public repository:</strong> <a href="https://github.com/leap-ab/leapzk" rel="noopener nofollow ugc">https://github.com/leap-ab/leapzk</a> (MIT).</li>
-</ul>
-<h2><a name="p-28537-h-3-project-background-and-problem-statement-3" class="anchor" href="https://talk.nervos.org#p-28537-h-3-project-background-and-problem-statement-3" aria-label="Heading link"></a>3. Project background and problem statement / 项目背景与问题陈述</h2>
-<p>CKB now has the cryptographic building blocks for zero-knowledge: an on-chain Groth16/BN254 verifier (<code>groth16-ckb</code>), and <code>zk-Lock</code>, which uses it to gate spends. What is still missing is a way to prove a <strong>private fact about holdings</strong> to a third party.</p>
-<p>On a transparent chain, “prove you hold ≥ N” normally means revealing your address — which leaks your entire balance and history. There is no standard, privacy-preserving way for an app, a DAO, or an airdrop to learn <em>“this is a real holder past a threshold”</em> without learning <em>who</em>.</p>
-<p>Even with a circuit and the verifier in hand, a developer today must hand-assemble the commitment scheme, the Merkle snapshot of eligible holders, the witness encoding, and the transaction construction for every new use case. The attestation primitive — and the developer-facing integration layer around it — does not exist as ecosystem infrastructure.</p>
-<h2><a name="p-28537-h-4-solution-approach-4" class="anchor" href="https://talk.nervos.org#p-28537-h-4-solution-approach-4" aria-label="Heading link"></a>4. Solution approach / 解决方案</h2>
-<p>A single, narrow primitive: a CKB <strong>type script</strong> that permits the creation of an attestation cell <strong>iff</strong> a valid Groth16 proof satisfies the HoldProof circuit and policy. The circuit proves, in zero knowledge:</p>
-<ol>
-<li>knowledge of an <code>identitySecret</code> whose commitment’s leaf is in a published Merkle snapshot;</li>
-<li>that the committed <code>value</code> is <strong>≥ a threshold</strong> (64-bit range-checked);</li>
-<li>a <code>nullifier</code> derived from the secret and an <code>externalNullifier</code> (one anonymous ID per holder per context → sybil resistance);</li>
-<li>a <code>signalHash</code> bound to the recipient (so a proof cannot be stolen from the mempool).</li>
-</ol>
-<p>Design choices settled during the already-shipped core work:</p>
-<ul>
-<li><strong>Trust-minimized, no trusted signer.</strong> The Merkle snapshot is built deterministically from <em>public</em> CKB state, so a prover cannot forge <code>value</code> — a wrong value yields a leaf that is not in the tree and verification fails. This removes the trusted “Commitment Mapper” that comparable Ethereum systems (Sismo) depend on.</li>
-<li><strong>Verifying-key storage mirrors the secp256k1 system-script pattern</strong> — a 32-byte <code>vk_hash</code> in the type script <code>args</code>, with the full verifying key in a shared <code>cell_dep</code>.</li>
-<li><strong>Recipient binding.</strong> <code>signalHash</code> must equal the attestation cell’s lock-script hash; the on-chain script enforces it, so a proof is non-transferable to another recipient.</li>
-<li><strong>Minimal on-chain policy, compose for the rest.</strong> The script verifies the proof and records the public statement; global uniqueness and snapshot anchoring are composed in phase-2, keeping the audit surface tight.</li>
-</ul>
-<h2><a name="p-28537-h-5-technical-architecture-5" class="anchor" href="https://talk.nervos.org#p-28537-h-5-technical-architecture-5" aria-label="Heading link"></a>5. Technical architecture / 技术架构</h2>
-<pre><code class="lang-auto">```mermaid
-flowchart TD
-    A[Public CKB cells] --&gt;|scan| B[Rust indexer]
-    B --&gt;|build| C[Merkle snapshot]
-    C --&gt;|serve root and paths| D[HTTP API]
-    D --&gt;|fetch path| E[TypeScript SDK]
-    I[Circom circuit] --&gt;|snarkjs artifacts| E
-    E --&gt;|generate| F[Groth16 proof]
-    F --&gt;|mint tx via CCC| G[HoldProof type script on CKB]
-    K[groth16-ckb verifier-core] --&gt;|verifies| G
-    G --&gt;|attestation cell| H[On-chain record: nullifier, threshold, bound recipient]
-```
-</code></pre>
-<p><strong>Attestation cell (output):</strong></p>
-<pre><code class="lang-auto">type.code_hash: (holdproof-type script hash)
-type.args:      vk_hash (32B)       # matches VK cell_dep by data_hash
-lock:           (recipient)
-data:           merkleRoot(32) || threshold(32) || externalNullifier(32)
-                || signalHash(32) || nullifier(32) = 160 bytes (public record)
-</code></pre>
-<p><strong>Cell deps (referenced by the mint tx):</strong></p>
-<ul>
-<li><code>holdproof-type</code> script cell (the code)</li>
-<li><code>vkey</code> cell (data = serialized VK; matched by data_hash)</li>
-</ul>
-<p><strong>Witness (mint tx):</strong></p>
-<ul>
-<li><code>witness.output_type</code>: molecule <code>Groth16Witness</code> = proof (128B) || public_inputs (5 × 32B)</li>
-</ul>
-<p><strong>On-chain script logic</strong> (built on the <code>verifier-core</code> crate from <code>groth16-ckb</code>), run on each output in the script group at <strong>creation</strong>:</p>
-<ol>
-<li>Read <code>vk_hash</code> from <code>type.args</code>; locate the <code>cell_dep</code> whose <code>blake2b(data) == vk_hash</code>.</li>
-<li>Decode the <code>Groth16Witness</code> from <code>witness.output_type</code> (proof + public inputs).</li>
-<li>Call <code>verifier-core::verify(vk, proof, public_inputs)</code>.</li>
-<li>Enforce HoldProof policy: exactly 5 public inputs; the cell <code>data</code> equals the public inputs; <code>signalHash</code> equals the cell’s lock-script hash reduced into the scalar field.</li>
-<li>Succeed only if all checks pass.</li>
-</ol>
-<p><strong>Off-chain pipeline</strong> (the Spark-funded integration layer):</p>
-<pre><code class="lang-auto">public CKB cells -&gt; Rust indexer -&gt; Merkle snapshot root/paths (HTTP API)
-                                         |
-Circom circuit -&gt; snarkjs proof &lt;- TS SDK (fetch path) -&gt; CCC -&gt; CKB mint tx
-</code></pre>
-<p>The indexer and the circuit must agree on the hash function: the indexer builds the tree with a <strong>circomlib-compatible Poseidon</strong>, so the roots and paths it serves match the Poseidon the circuit recomputes in-circuit.</p>
-<p><strong>Live testnet artifacts (already deployed):</strong></p>
-<ul>
-<li>Script cell: <code>0xf863d91a640cdf20a9f05a7d5b3efb176a7e8600e74fcfdf58c5498b64f7927b</code></li>
-<li>VK cell: <code>0x6e5ff0d584d846c2131256b7e2d5f512157bdadb3e02583e6b2b41c68169aabd</code></li>
-<li>Minted attestation: <code>0xb4002aabebe71c10dc5c2f9592f61445534ddfa3b582f1c404d8225e07e90725</code></li>
-</ul>
-<h2><a name="p-28537-h-6-weekly-execution-plan-6" class="anchor" href="https://talk.nervos.org#p-28537-h-6-weekly-execution-plan-6" aria-label="Heading link"></a>6. Weekly execution plan / 执行计划</h2>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Week</th>
-<th>Focus</th>
-<th>Concrete output</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Rust indexer: scan Pudge cells via <code>ckb-sdk</code>/RPC, define the eligible-holder set, build the Merkle tree with a circomlib-compatible Poseidon</td>
-<td>Indexer builds a snapshot root from live testnet cells; a parity test asserts the Rust root == the <code>circomlibjs</code> root on fixed vectors</td>
-</tr>
-<tr>
-<td>2</td>
-<td>HTTP API (<code>/snapshot/latest</code>, <code>/path?commitment=…</code>) + TypeScript SDK (<code>generateProof</code>, input-builders) wrapping snarkjs and the circuit artifacts</td>
-<td>SDK fetches a path from the backend and produces a valid proof end-to-end, programmatically</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Reference demo (CLI + minimal web page): given an address, fetch the snapshot, prove “≥ threshold”, mint + verify an attestation on Pudge</td>
-<td>A reproducible end-to-end run from clean checkout → a testnet attestation tx hash</td>
-</tr>
-<tr>
-<td>4</td>
-<td>Tutorial, architecture docs, reproducibility CI (pin Circom/snarkjs, verify vkey hash)</td>
-<td>A third party can follow the tutorial from clean checkout to a successful testnet attestation</td>
-</tr>
-</tbody>
-</table>
-</div><p>Four weeks solo. Conservative by design: it excludes scope I cannot defend within Spark’s timeline (production web app, wallet integration, phase-2 hardening, mainnet).</p>
-<h2><a name="p-28537-h-7-funding-requirements-7" class="anchor" href="https://talk.nervos.org#p-28537-h-7-funding-requirements-7" aria-label="Heading link"></a>7. Funding requirements / 所需资金与资金分配明细</h2>
-<p>Total request: <strong>$1,680</strong>.</p>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Hours / cost</th>
-<th>Subtotal</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Rust indexer + circomlib-Poseidon parity (week 1)</td>
-<td>45h × $12/hr</td>
-<td>$540</td>
-</tr>
-<tr>
-<td>HTTP API + TypeScript SDK (week 2)</td>
-<td>45h × $12/hr</td>
-<td>$540</td>
-</tr>
-<tr>
-<td>Reference demo (CLI + minimal web) + end-to-end on Pudge (week 3)</td>
-<td>30h × $12/hr</td>
-<td>$360</td>
-</tr>
-<tr>
-<td>Tutorial + docs + reproducibility CI (week 4)</td>
-<td>20h × $12/hr</td>
-<td>$240</td>
-</tr>
-<tr>
-<td><strong>Total</strong></td>
-<td><strong>140h</strong></td>
-<td><strong>$1,680</strong></td>
-</tr>
-</tbody>
-</table>
-</div><p>Payment cadence per Spark norms: 20% upfront at project start, 80% drawn at weekly sync meetings based on demonstrated progress.</p>
-<h2><a name="p-28537-h-8-deliverables-and-verification-methods-8" class="anchor" href="https://talk.nervos.org#p-28537-h-8-deliverables-and-verification-methods-8" aria-label="Heading link"></a>8. Deliverables and verification methods / 交付物与验证方式</h2>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Deliverable</th>
-<th>How to verify</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Rust indexer + snapshot API</td>
-<td>Public GitHub repo; <code>cargo run</code> builds a root from live Pudge cells; <code>cargo test</code> passes</td>
-</tr>
-<tr>
-<td>Poseidon parity</td>
-<td>CI test asserts the Rust Merkle root equals the <code>circomlibjs</code> root on committed vectors</td>
-</tr>
-<tr>
-<td>TypeScript SDK</td>
-<td>npm-installable; <code>generateProof(...)</code> returns a proof that <code>snarkjs.verify</code> accepts</td>
-</tr>
-<tr>
-<td>End-to-end reference demo</td>
-<td>A documented command produces a Pudge attestation <strong>transaction hash</strong> from a clean checkout</td>
-</tr>
-<tr>
-<td>Tutorial</td>
-<td>Markdown in repo: “Prove you hold ≥ X on CKB, privately”; a third party reproduces it clean-checkout → testnet attestation</td>
-</tr>
-<tr>
-<td>Already-live testnet artifacts</td>
-<td>Explorer links for the script cell, VK cell, and minted attestation (§5)</td>
-</tr>
-</tbody>
-</table>
-</div><p>Documentation scope: repository markdown only (README, tutorial, architecture reference, SDK docs). No hosted docs site within this grant.</p>
-<h2><a name="p-28537-h-9-current-state-vs-funded-scope-vs-9" class="anchor" href="https://talk.nervos.org#p-28537-h-9-current-state-vs-funded-scope-vs-9" aria-label="Heading link"></a>9. Current state vs funded scope / 当前状态 vs. 资助范围</h2>
-<p><strong>Already shipped (not funded by this grant):</strong></p>
-<ul>
-<li>HoldProof circuit (Circom/Groth16, 5,983 constraints, 9 soundness tests).</li>
-<li>HoldProof on-chain type script (RISC-V, reuses <code>groth16-ckb</code>’s verifier core + HoldProof policy), 5 end-to-end CKB-VM tests.</li>
-<li>Live Pudge deployment: script cell, VK cell, and a <strong>minted attestation</strong> (verified on-chain).</li>
-</ul>
-<p><strong>Funded by this grant:</strong></p>
-<ul>
-<li>The Rust indexer that builds and publishes the public-cell Merkle snapshot (root + paths).</li>
-<li>The TypeScript SDK for browser proof generation.</li>
-<li>A reproducible end-to-end reference demo + tutorial.</li>
-</ul>
-<p><strong>Explicitly out of scope for this grant (§12):</strong></p>
-<ul>
-<li>Production web application and wallet integration.</li>
-<li>Phase-2 hardening: SMT global nullifier-uniqueness registry; on-chain <code>merkleRoot</code> anchoring cell.</li>
-<li>Mainnet deployment (audit-gated; requires a multi-party trusted-setup ceremony).</li>
-</ul>
-<h2><a name="p-28537-h-10-ckb-ecosystem-alignment-ckb-10" class="anchor" href="https://talk.nervos.org#p-28537-h-10-ckb-ecosystem-alignment-ckb-10" aria-label="Heading link"></a>10. CKB ecosystem alignment / CKB 生态契合度</h2>
-<ul>
-<li><strong>Complements existing zk work.</strong> zk-Lock gates spends; the SP1 verifier (XuJiandong’s team) is for heavy computation; HoldProof is the attestation primitive. All three are complementary uses of <code>groth16-ckb</code>.</li>
-<li><strong>Builds on what is already shipped.</strong> It turns <code>groth16-ckb</code> into the load-bearing piece of a second ecosystem primitive rather than an orphan demo.</li>
-<li><strong>Unlocks new application categories.</strong> Sybil-resistant airdrops, token-gated DAO/app access, private proof-of-funds for OTC/lending, and eligibility tiers all reduce to “prove ≥ X privately” once the primitive exists.</li>
-<li><strong>Idiomatic cell-model / Web5 design.</strong> A single-purpose attestation cell that composes with other scripts, rather than a monolithic stack — small composable primitives layered organically.</li>
-</ul>
-<h2><a name="p-28537-h-11-risks-and-mitigations-11" class="anchor" href="https://talk.nervos.org#p-28537-h-11-risks-and-mitigations-11" aria-label="Heading link"></a>11. Risks and mitigations / 风险与缓解措施</h2>
-<div class="md-table">
-<table>
-<thead>
-<tr>
-<th>Risk</th>
-<th>Mitigation</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Poseidon mismatch: a Rust Poseidon with different constants than circomlib would make every proof fail</td>
-<td>Use a circomlib-compatible Poseidon (<code>poseidon-rs</code>); a CI parity test asserts the Rust root equals the <code>circomlibjs</code> root on fixed vectors before any other work proceeds</td>
-</tr>
-<tr>
-<td>Defining the “eligible-holder set” from public cells is convention-dependent</td>
-<td>v1 uses a documented registration convention (cells carrying an <code>identityCommitment</code>); canonical-snapshot anchoring is deferred to phase-2 and stated as such</td>
-</tr>
-<tr>
-<td>snarkjs / Circom version drift breaks reproducibility</td>
-<td>Pin exact versions; CI verifies the vkey hash is unchanged at each commit</td>
-</tr>
-<tr>
-<td>Indexer trust: the snapshot is reproducible from public state but not yet anchored on-chain</td>
-<td>Documented as trust-minimized (anyone can recompute the root); on-chain anchoring is phase-2</td>
-</tr>
-<tr>
-<td>Verifier cycle cost ~84.6M per verification</td>
-<td>Empirically measured (~2.4% of a block budget); acceptable for the attestation workloads this milestone targets</td>
-</tr>
-</tbody>
-</table>
-</div><h2><a name="p-28537-h-12-out-of-scope-explicit-12" class="anchor" href="https://talk.nervos.org#p-28537-h-12-out-of-scope-explicit-12" aria-label="Heading link"></a>12. Out of scope (explicit) / 明确不在范围内</h2>
-<p>To keep evaluation crisp, this grant does <strong>not</strong> cover: a production web application, wallet integration, the phase-2 SMT nullifier-uniqueness registry, on-chain snapshot anchoring, a multi-party trusted-setup ceremony, mainnet deployment, or a security audit. These are deliberately deferred so the Spark milestone stays focused on the developer-facing integration layer on testnet.</p>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://talk.nervos.org/t/spark-program-holdproof-unlinkable-holder-attestation-on-ckb/11530">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/spark-program-holdproof-unlinkable-holder-attestation-on-ckb/11530</link>
-          <pubDate>Mon, 21 Dec 2026 10:14:16 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11530</guid>
-          <source url="https://talk.nervos.org/t/spark-program-holdproof-unlinkable-holder-attestation-on-ckb/11530.rss">Spark Program | HoldProof — Unlinkable Holder Attestation on CKB</source>
         </item>
   </channel>
 </rss>
