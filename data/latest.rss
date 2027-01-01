@@ -5,8 +5,103 @@
     <link>https://talk.nervos.org/latest</link>
     <description>Latest topics</description>
     <language>en</language>
-      <lastBuildDate>Thu, 31 Dec 2026 21:02:06 +0000</lastBuildDate>
+      <lastBuildDate>Fri, 01 Jan 2027 01:22:45 +0000</lastBuildDate>
       <atom:link href="https://talk.nervos.org/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Same Rust scripts, about 30% fewer bytes: a build recipe and what it cost us to trust it</title>
+          <dc:creator><![CDATA[LusoCryptoLabs]]></dc:creator>
+          <category>Infrastructure</category>
+          <description><![CDATA[
+            <p>Every byte of a script on chain locks 1 CKB for as long as its code cell exists. We took two scripts that were already built for size (<code>opt-level = "z"</code>, LTO, one codegen unit, stripped) and changed only how they are built. No line of the source changed.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.nervos.org/uploads/default/original/2X/3/3be1548091af63d42bb0086f9f0ba06a25fe5397.jpeg" data-download-href="https://talk.nervos.org/uploads/default/3be1548091af63d42bb0086f9f0ba06a25fe5397" title="Every byte of the two scripts drawn as a dot: 113,872 bytes now, and 48,272 that are gone"><img src="https://talk.nervos.org/uploads/default/optimized/2X/3/3be1548091af63d42bb0086f9f0ba06a25fe5397_2_690x388.jpeg" alt="Every byte of the two scripts drawn as a dot: 113,872 bytes now, and 48,272 that are gone" data-base62-sha1="8xIWaB5ZzOoCTi889mqxmCXLBr1" width="690" height="388" srcset="https://talk.nervos.org/uploads/default/optimized/2X/3/3be1548091af63d42bb0086f9f0ba06a25fe5397_2_690x388.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/3/3be1548091af63d42bb0086f9f0ba06a25fe5397_2_1035x582.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/3/3be1548091af63d42bb0086f9f0ba06a25fe5397_2_1380x776.jpeg 2x" data-dominant-color="534643"></a></div><p></p>
+<p><strong>In short</strong></p>
+<ul>
+<li>Two scripts went from 162,144 to 113,872 bytes. Publishing them locks 114,166 CKB instead of 162,438.</li>
+<li>About half of the saving needs only stable Rust. The other half needs a pinned nightly and an option that is still unstable.</li>
+<li>A smaller binary is a new binary, so we ran all the checks again on its exact bytes.</li>
+<li>It is on testnet. Nothing is on mainnet yet.</li>
+</ul>
+<h2><a name="p-28865-the-numbers-1" class="anchor" href="https://talk.nervos.org#p-28865-the-numbers-1" aria-label="Heading link"></a>The numbers</h2>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Build</th>
+<th>Script 1</th>
+<th>Script 2</th>
+<th>Total bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before, Rust 1.99.1</td>
+<td>84,792</td>
+<td>77,352</td>
+<td>162,144</td>
+</tr>
+<tr>
+<td>Own linker script, <code>zba</code> and <code>zbb</code></td>
+<td>71,464</td>
+<td>64,840</td>
+<td>136,304</td>
+</tr>
+<tr>
+<td>Also <code>core</code> rebuilt for size, panics without text</td>
+<td>59,400</td>
+<td>54,472</td>
+<td>113,872</td>
+</tr>
+</tbody>
+</table>
+</div><p>The scripts are the type and the lock of <a href="https://github.com/LusoCryptoLabs/sorus" rel="noopener nofollow ugc">Sorus</a>.</p>
+<h2><a name="p-28865-the-recipe-2" class="anchor" href="https://talk.nervos.org#p-28865-the-recipe-2" aria-label="Heading link"></a>The recipe</h2>
+<p><strong>Step 1, stable Rust.</strong> Turn on <code>zba</code> and <code>zbb</code>, which need CKB-VM version 1 or later (<code>hash_type</code> <code>data1</code>, <code>data2</code> or <code>type</code>, not <code>data</code>), and use a <a href="https://github.com/LusoCryptoLabs/sorus/blob/main/contracts/small.ld" rel="noopener nofollow ugc">linker script</a> that leaves no padding in the file.</p>
+<p><strong>Step 2, nightly.</strong> Rebuild <code>core</code> and <code>alloc</code> with your own size settings, and make a panic stop the VM at once instead of formatting a message nobody reads on chain:</p>
+<pre><code class="lang-auto">RUSTFLAGS="-C target-feature=-a,+forced-atomics,+zba,+zbb \
+  -C link-arg=-Tsmall.ld -C link-arg=-zmax-page-size=4096 -C link-arg=--no-eh-frame-hdr \
+  -Zunstable-options -Cpanic=immediate-abort" \
+cargo +nightly-2026-10-26 build --release --locked \
+  -Zbuild-std=core,alloc -Zbuild-std-features=compiler-builtins-mem
+</code></pre>
+<p>The whole thing is in the <a href="https://github.com/LusoCryptoLabs/sorus/blob/main/Makefile" rel="noopener nofollow ugc">Makefile</a>. None of these options is ours. They come with Rust and the linker, and <a href="https://github.com/johnthagen/min-sized-rust" rel="noopener nofollow ugc">min-sized-rust</a> explains the <code>build-std</code> and panic ones. Other CKB projects already use some, such as <a href="https://github.com/toastmanAu/ckb-mldsa-lock" rel="noopener nofollow ugc">ckb-mldsa-lock</a>.</p>
+<h2><a name="p-28865-what-to-watch-for-3" class="anchor" href="https://talk.nervos.org#p-28865-what-to-watch-for-3" aria-label="Heading link"></a>What to watch for</h2>
+<ul>
+<li><strong>Error codes.</strong> A panic, or running out of memory, used to leave with a code. Now it is a VM error. The transaction is refused in both cases, but a test or an app that reads that code will notice.</li>
+<li><strong><code>ebreak</code>.</strong> CKB-VM goes past this instruction as if nothing happened, so a panic compiled to it would not stop the script. Ours compile to an illegal instruction, which does stop it. We <a href="https://github.com/LusoCryptoLabs/sorus/blob/main/scripts/no_ebreak.sh" rel="noopener nofollow ugc">check every build</a> for it.</li>
+<li><strong>Cycles.</strong> <code>core</code> built for size can be slower. These two scripts did not get slower, but in another contract of ours the largest transactions went from 70 to 71 million cycles, over what a node accepts for one transaction. That one could only take step 1, and we have not switched it.</li>
+<li><strong>Pages.</strong> Code and constants need separate pages. Our first linker script put them together and the VM refused to load it (<code>MemWriteOnFreezedPage</code>).</li>
+<li><strong>Pinning.</strong> Another compiler version gives other bytes. We pin it, and a <a href="https://github.com/LusoCryptoLabs/sorus/blob/main/Dockerfile.repro" rel="noopener nofollow ugc">clean container</a> gives the same hashes.</li>
+<li><strong>When.</strong> With <code>hash_type</code> <code>data1</code> or <code>data2</code> the new binary has a new code hash, so the time to do this is before publishing.</li>
+</ul>
+<h2><a name="p-28865-what-we-ran-on-the-small-bytes-4" class="anchor" href="https://talk.nervos.org#p-28865-what-we-ran-on-the-small-bytes-4" aria-label="Heading link"></a>What we ran on the small bytes</h2>
+<ul>
+<li>The full test suites, and the package’s tests on a local node and on testnet.</li>
+<li>Every rule turned off, one at a time, 324 in all. A test noticed 319, and another rule refused the same thing in the other 5.</li>
+<li>About 190,000 script runs, old build against new. No case where one accepted and the other refused.</li>
+<li>About 452,000 transactions in long random histories, against a separate ledger. No difference.</li>
+<li>371,539 cases against a model written only from the spec. No difference.</li>
+<li>A passkey on a real phone, <a href="https://testnet.explorer.nervos.org/transaction/0x1650abaa9d3097501641a56be37e23ad1018a67e5c542debd7d8f4aa41a7ad1e" rel="noopener nofollow ugc">on testnet</a>.</li>
+</ul>
+<p>These are our own checks, written up in <a href="https://github.com/LusoCryptoLabs/sorus/blob/main/docs/CHECKS.md" rel="noopener nofollow ugc">CHECKS.md</a>. They lower the risk and do not prove there is no bug.</p>
+<p>For another way to look at the cost of bytes, see <a href="https://talk.nervos.org/t/10732">the CellScript 0.30 measurements</a>.</p>
+<h2><a name="p-28865-questions-5" class="anchor" href="https://talk.nervos.org#p-28865-questions-5" aria-label="Heading link"></a>Questions</h2>
+<ul>
+<li>Does anyone already build mainnet scripts this way? Did anything go wrong?</li>
+<li>Is there a risk in <code>immediate-abort</code> on CKB-VM that we missed?</li>
+<li>Would a small build option be useful in <code>ckb-script-templates</code>?</li>
+</ul>
+<p>Corrections are welcome.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://talk.nervos.org/t/same-rust-scripts-about-30-fewer-bytes-a-build-recipe-and-what-it-cost-us-to-trust-it/11620">Read full topic</a></p>
+          ]]></description>
+          <link>https://talk.nervos.org/t/same-rust-scripts-about-30-fewer-bytes-a-build-recipe-and-what-it-cost-us-to-trust-it/11620</link>
+          <pubDate>Fri, 01 Jan 2027 01:22:45 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">talk.nervos.org-topic-11620</guid>
+          <source url="https://talk.nervos.org/t/same-rust-scripts-about-30-fewer-bytes-a-build-recipe-and-what-it-cost-us-to-trust-it/11620.rss">Same Rust scripts, about 30% fewer bytes: a build recipe and what it cost us to trust it</source>
+        </item>
         <item>
           <title>Bringing the Agent Economy to CKB: Four Products Now in Testnet Preview</title>
           <dc:creator><![CDATA[Sonami]]></dc:creator>
@@ -3494,72 +3589,6 @@ Circom circuit -&gt; snarkjs proof &lt;- TS SDK (fetch path) -&gt; CCC -&gt; CKB
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">talk.nervos.org-topic-11530</guid>
           <source url="https://talk.nervos.org/t/spark-program-holdproof-unlinkable-holder-attestation-on-ckb/11530.rss">Spark Program | HoldProof — Unlinkable Holder Attestation on CKB</source>
-        </item>
-        <item>
-          <title>Discussion for decentralized marketing</title>
-          <dc:creator><![CDATA[Gerard]]></dc:creator>
-          <category>General</category>
-          <description><![CDATA[
-            <p>I’ve been following CKB’s social media activity quite closely lately, and something bothers me.</p>
-<p>On December 21, LunarCrush reported that SHIB had around 70 times more social media engagements than CKB, DOGE 34 times more, PEPE 22 times more and even FARTCOIN almost eight times more. Nine of the ten meme coins I compared were ahead of us.</p>
-<p>Here’s the comparison:</p>
-<p>Project| 24h engagements| vs. CKB| Updated (UTC)</p>
-<p>SHIB| 5,100,000| 69.8x| 05:12</p>
-<p>DOGE| 2,500,000| 34.2x| 07:41</p>
-<p>PEPE| 1,600,000| 21.9x| 04:46</p>
-<p>FARTCOIN| 569,100| 7.8x| 06:18</p>
-<p>TRUMP| 555,500| 7.6x| 06:18</p>
-<p>WIF| 338,900| 4.6x| 06:18</p>
-<p>PENGU| 206,900| 2.8x| 06:18</p>
-<p>BONK| 166,300| 2.3x| 06:18</p>
-<p>FLOKI| 84,300| 1.15x| 05:12</p>
-<p>CKB| 73,100| 1x| 05:45</p>
-<p>POPCAT| 33,300| 0.46x|</p>
-<p>These are approximate snapshots of the preceding 24 hours, taken at different times on December 21, 2026. They measure attention, not utility or adoption, and do not represent a global ranking.</p>
-<p>No disrespect to those communities. They’re clearly doing something right. But given what is being built on CKB, I find this difficult to accept. We’re not talking enough about the network, its technology or the things people can actually do with it.</p>
-<p>I’d like us to try something different for 90 days.</p>
-<p>My suggestion is to set aside up to $3,000 a day, paid in CKB, to reward community members who create useful content. That’s a maximum of $270,000 over three months. The funds could be released in three stages, with a review after each 30-day period.</p>
-<p>Anyone should be able to take part. It shouldn’t matter whether you have 50 followers or 50,000.</p>
-<p>There is one thing I would insist on: posts about buying, selling, price targets and speculation should not qualify. I’d rather see someone explain how Fiber works, share an idea for an application, write a tutorial, show what they’ve built or ask a good question about the network. Well-founded criticism should be welcome too.</p>
-<p>Reward contribution, not speculation.</p>
-<p>There’s another thing I believe is equally important. If someone in the community comes up with an idea and that idea is eventually put into practice, it should carry their name.</p>
-<p>The person who first proposed it should be credited by name or by their chosen public username in the application details, project documentation or the published rules, depending on what the idea becomes. The original proposal and its author should also be recorded so that this recognition doesn’t disappear over time. If several people contributed to the idea, they should all receive appropriate credit.</p>
-<p>Someone may have a great idea without being a developer or having a large following. That doesn’t make their contribution any less valuable. The people who build it deserve recognition, and so do the people who came up with it.</p>
-<p>Here’s how I see it working:</p>
-<p>1. Each creator registers a CKB wallet address.</p>
-<p>2. They publish original, useful content.</p>
-<p>3. An independent provider measures the genuine shares of eligible posts. I would like us to approach LunarCrush to see whether it can do this reliably.</p>
-<p>4. The daily reward pool is divided according to each eligible creator’s share of the total verified reposts.</p>
-<p>5. The corresponding rewards are sent in CKB from the program wallet to the creators’ registered wallets, with the amounts and transactions available for public review.</p>
-<p>The daily calculation would be straightforward:</p>
-<p>Creator’s reward = daily pool x creator’s verified eligible shares / total verified eligible shares.</p>
-<p>For example, if the daily pool is $3,000 and there are 6,000 verified shares:</p>
-<p>Creator| Verified shares| Reward in CKB (USD equivalent)</p>
-<p>A| 2| $1</p>
-<p>B| 60| $30</p>
-<p>C| 540| $270</p>
-<p>D| 1,400| $700</p>
-<p>E| 2,000| $1,000</p>
-<p>Other eligible creators| 1,998| $999</p>
-<p>Total| 6,000| $3,000</p>
-<p>This is just an example, not a fixed payment per share. The amount will vary with the total number of eligible shares that day.</p>
-<p>I want everyone who contributes and has a measurable impact to benefit, not just the biggest accounts. The same rules should apply to me.</p>
-<p>Of course, we would first need to make sure that the data can be verified, that fake or purchased engagement is excluded, and that compensation is allowed on the channels we use. No one would be paid to repost someone else’s content.</p>
-<p>I’d also like to see how much has been spent on CKB marketing in 2024, 2025 and 2026, and what results that spending has produced. Perhaps some of the existing budget could be put towards this experiment. Any separate running or measurement costs should be made public and approved in advance.</p>
-<p>After 30, 60 and 90 days, we would look at how much more visible CKB has become, how many new people are talking about it, and how the community’s activity compares with the starting point. If it doesn’t work, we stop. If it does, we have something worth building on.</p>
-<p>I’d genuinely like to hear what the team, developers and other community members think about this.</p>
-<p>If we believe in decentralization, why not give the community a greater role in promoting the network?</p>
-<p>CKB WATCH — Transparency, Performance &amp; Accountability</p>
-            <p><small>13 posts - 7 participants</small></p>
-            <p><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528">Read full topic</a></p>
-          ]]></description>
-          <link>https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528</link>
-          <pubDate>Mon, 21 Dec 2026 08:38:31 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">talk.nervos.org-topic-11528</guid>
-          <source url="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528.rss">Discussion for decentralized marketing</source>
         </item>
   </channel>
 </rss>
