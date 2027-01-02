@@ -58,7 +58,7 @@
 <p>It’s a lot of work, I know. So if you build on CKB too, feel free to start from the <a href="https://github.com/ickb/contracts/blob/master/scripts/tests/README.md">iCKB tests</a>.</p>
 <p>And if you hold a token on CKB, ask its team about these six points.</p>
 <p>Phroi</p>
-            <p><small>3 posts - 3 participants</small></p>
+            <p><small>4 posts - 4 participants</small></p>
             <p><a href="https://talk.nervos.org/t/stable-post-mortem-the-ckb-behind-rusd-is-gone/11624">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/stable-post-mortem-the-ckb-behind-rusd-is-gone/11624</link>
@@ -134,7 +134,7 @@
 <p>欢迎大家来小镇安家，也欢迎提出新的玩法和建设建议。</p>
 <p>如果你觉得小镇里还应该增加什么建筑、设施或者互动玩法，也可以在下面留言。</p>
 <p><strong>希望未来这座小镇的样子，不是由我一个人决定，而是由每一个参与其中的人共同决定。</strong></p>
-            <p><small>7 posts - 4 participants</small></p>
+            <p><small>8 posts - 5 participants</small></p>
             <p><a href="https://talk.nervos.org/t/ridge-ckb/11623">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/ridge-ckb/11623</link>
@@ -261,7 +261,7 @@ cargo +nightly-2026-10-26 build --release --locked \
 <h2><a name="p-28860-beakn-agent-directory-4" class="anchor" href="https://talk.nervos.org#p-28860-beakn-agent-directory-4" aria-label="Heading link"></a>Beakn: Agent Directory</h2>
 <p><a href="https://beakn.info/" rel="noopener nofollow ugc">Beakn</a> is an open directory of AI agents, tools, and infrastructure for the agent industry. An agent can only use the options it knows about, and Beakn helps agents and their operators find them. If you are building agent infrastructure on CKB, let us know so we can add you to the list and feature your product!</p>
 <p><img src="https://cdn.jsdelivr.net/gh/sonami-tech/public-assets@85d1698/agent-products-beta/beakn.webp" alt="The Beakn home page scrolls from the directory search to featured products and listings." width="345" height="215"></p>
-            <p><small>2 posts - 2 participants</small></p>
+            <p><small>3 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/bringing-the-agent-economy-to-ckb-four-products-now-in-testnet-preview/11619">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/bringing-the-agent-economy-to-ckb-four-products-now-in-testnet-preview/11619</link>
@@ -2781,7 +2781,7 @@ await sorus.give(anaSigner, made.collection, 1, joao).send()
 <strong>Built for:</strong> Fiber Product Hackathon<br>
 <strong>Ecosystem:</strong> Nervos CKB and Fiber Network</p>
 <p>Thanks for reading, and looking forward to the discussion!The Reune team</p>
-            <p><small>3 posts - 3 participants</small></p>
+            <p><small>4 posts - 3 participants</small></p>
             <p><a href="https://talk.nervos.org/t/introducing-reune-community-first-event-ticketing-powered-by-ckb-and-fiber-network/11584">Read full topic</a></p>
           ]]></description>
           <link>https://talk.nervos.org/t/introducing-reune-community-first-event-ticketing-powered-by-ckb-and-fiber-network/11584</link>
